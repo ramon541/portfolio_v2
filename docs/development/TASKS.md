@@ -971,7 +971,7 @@ Reviewer confirma Brand vs Lovable (`brand.tsx` @ 91ca9ee…), logo-filter, favi
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK)  
 - Evidências: Brand src `/brand/ramon-*.svg`; `brand.css` `filter: var(--logo-filter)`; layout `icons.icon` → `/favicon.svg`; tokens light `brightness(0) saturate(100%)` / dark `none`  
 - Limitações: sem montagem em Header/Footer (TASK-015/017); sem comparação visual pixel-perfect light/dark no browser neste ciclo; title/description scaffold intactos (TASK-029); overrides contextuais (`.footer .brand`, `.about-art > .brand`, `.hero-monogram`) ficam nas features  
-- Revisão ou commit de referência: pendente `/gcp`
+- Revisão ou commit de referência: `126fb48f53f548ca64e38631a107c8ef00db5c82`
 
 #### Registro de revisão
 
@@ -980,7 +980,7 @@ Reviewer confirma Brand vs Lovable (`brand.tsx` @ 91ca9ee…), logo-filter, favi
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-010.md
-- Revisão ou commit validado: pendente `/gcp`
+- Revisão ou commit validado: `126fb48f53f548ca64e38631a107c8ef00db5c82`, `5be7c55133a7eba35076d4800fea0b34b069a072`
 - Pendências: Nenhuma
 
 ---
