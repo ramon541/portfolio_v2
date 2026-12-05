@@ -2158,7 +2158,7 @@ Review comportamental + a11y motion.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). Motion: hero `editorial-entry` (2º child delay 80ms); monogram `identity-entry` 180ms; orbit `orbit-entry` 280ms; 35 `[data-reveal=pending]` below fold (todos os seletores Lovable); após scroll completo → pending 0 / visible 35 (stagger delay `1`/`2` em project/tech items). Reduce: `matchMedia` true; `data-reveal` attrs 0; hero/monogram `animation: none`; project opacity 1 / transition none.
 - Evidências: métricas CDP acima; SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`.
 - Limitações: evidência em viewport do browser tool (não matriz completa 320–1920); sem pixel-diff vs Lovable preview; focus-within reveal não exercitado via teclado neste ciclo (CSS parity presente).
-- Revisão ou commit de referência: `docs/development/reviews/TASK-028.md` (DONE) — hashes via `/gcp`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-028.md` (DONE) — `86b0e00`, `c4b41da`
 
 #### Registro de revisão
 
@@ -2167,7 +2167,7 @@ Review comportamental + a11y motion.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-028.md
-- Revisão ou commit validado: pendente hashes `/gcp`
+- Revisão ou commit validado: `86b0e00` (animation), `c4b41da` (docs review)
 - Pendências: nenhuma
 
 ---
