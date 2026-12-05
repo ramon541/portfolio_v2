@@ -825,7 +825,7 @@ Script inline síncrono no `<head>` do root layout (parity Lovable `__root.tsx` 
 - Tentativa de revisão: 1  
 - Resultado: DONE  
 - Relatório: docs/development/reviews/TASK-008.md  
-- Revisão ou commit validado: `b96a983f2b3c8ad10575ac5136ad9be44344faac` (docs hash após commit de aprovação)  
+- Revisão ou commit validado: `b96a983f2b3c8ad10575ac5136ad9be44344faac`, `b1dc65bfc6752ffbd64aa6641371a62fa5dfe110`  
 - Pendências: Nenhuma  
 
 ---
