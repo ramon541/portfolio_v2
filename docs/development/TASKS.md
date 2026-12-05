@@ -731,8 +731,8 @@ Reviewer confirma fontes oficiais via `next/font`, sem Geist/CDN, lint/build OK.
 - Verificações executadas: `yarn lint`; `yarn build`; grep `Geist|googleapis` em `src/`  
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK); zero matches Geist/Google CSS em `src/`  
 - Evidências: `fonts.ts` exporta `fontSans`, `fontDisplay`, `fontMono`, `fontVariables`; layout importa `@/config/fonts`; `theme.css` mapeia `--font-sans|display|mono`  
-- Limitações: pesos exatos Lovable cobertos pelo eixo variável (não subset discreto 400/500/600); sem comparação visual pixel-perfect de tipografia vs Lovable neste ciclo; ThemeProvider/layout global (TASK-008/018) fora do escopo; TECH-004 na auditoria permanece DIVERGENT até Reviewer/DONE  
-- Revisão ou commit de referência: (sem commit — ciclo automático; `/gcp` após DONE do Reviewer)  
+- Limitações: pesos exatos Lovable cobertos pelo eixo variável (não subset discreto 400/500/600); sem comparação visual pixel-perfect de tipografia vs Lovable neste ciclo; ThemeProvider/layout global (TASK-008/018) fora do escopo  
+- Revisão ou commit de referência: `be511e64707cf73bf172e178e25e17d9dc50217a`  
 
 #### Registro de revisão
 
@@ -741,7 +741,7 @@ Reviewer confirma fontes oficiais via `next/font`, sem Geist/CDN, lint/build OK.
 - Tentativa de revisão: 1  
 - Resultado: DONE  
 - Relatório: docs/development/reviews/TASK-007.md  
-- Revisão ou commit validado: (hashes via `/gcp` nesta sessão)  
+- Revisão ou commit validado: `be511e64707cf73bf172e178e25e17d9dc50217a`, `2a8c1e8aa5793366f3b6a9d08bd4772388e1ef0c`  
 - Pendências: Nenhuma  
 
 ---
