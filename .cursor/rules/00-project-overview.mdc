@@ -1,0 +1,47 @@
+---
+description: Visão geral, stack, objetivos e restrições fundamentais do portfólio
+alwaysApply: true
+---
+
+# Visão geral do projeto
+
+Portfólio profissional focado em apresentação de serviços, trabalhos, autoridade e conversão (contato/orçamento).
+
+## Referência visual (SSOT)
+
+- Protótipo Lovable **"Portfólio, Ramon Dias"** = fonte oficial de UI/UX e identidade.
+- Objetivo: fidelidade visual 100% (pixel-perfect); código Next.js com arquitetura superior.
+- Regra dedicada: `18-lovable-design-fidelity`.
+
+## Stack obrigatória
+
+| Tecnologia | Versão alvo / instalada | Status no repo |
+|---|---|---|
+| Next.js | 16.5.0 | Instalado |
+| React / React DOM | 19.3.1 | Instalado |
+| TypeScript | 5.x (efetivo 5.9.3) | Instalado (`strict`) |
+| Tailwind CSS | 4.3.3 | Instalado (CSS-first) |
+| Zod | 4.x (preferencial) | **Ainda não é dependência direta** |
+| shadcn/ui | Base **técnica** de UI | **Ainda não inicializado** |
+
+Opcionais sob autorização: Prettier, runner/Playwright, Storybook. Preferencial theming: `next-themes` + deps shadcn — só se o Lovable/aprovação exigirem.
+
+## Design System
+
+- Tokens **extraídos do Lovable** → Tailwind v4 → shadcn adaptado à marca.
+- shadcn = comportamento/a11y; estética vem do protótipo, não do default shadcn.
+- Multi-tema na arquitetura; temas efetivos = os do Lovable (+ novos só com aprovação).
+- Detalhes: `07`, `15`, `16`, `17`, `18`, `21` (responsividade).
+
+## Estado atual vs alvo
+
+- Hoje: `app/` na raiz; alias `@/*` → `./*`; scaffold Create Next App.
+- Alvo: Feature-Based sob `src/` + DS derivado do Lovable + `components/ui` (shadcn).
+- Não inventar identidade visual; não criar UI sem analisar o Lovable.
+
+## Obrigatório / Proibido
+
+- Antes de codar UI: analisar Lovable; docs Next instaladas; regras aplicáveis.
+- Sem deps/versões sem autorização; sem inventar conteúdo profissional.
+- Nomes técnicos em inglês; UI em pt-BR.
+- Proibido: redesenhar o protótipo; valores ad hoc vs tokens do Lovable; Pages Router; alegar fidelidade sem verificação.

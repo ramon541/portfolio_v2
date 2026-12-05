@@ -1,0 +1,37 @@
+---
+description: Fidelidade visual obrigatória ao protótipo Lovable — SSOT de UI/UX e identidade
+alwaysApply: true
+---
+
+# Fidelidade visual — Lovable
+
+O projeto **"Portfólio, Ramon Dias"** no Lovable é a **SSOT** de UI, UX e identidade visual. A implementação Next.js deve ser **pixel-perfect** em relação ao protótipo aprovado — mesma interface e experiência, arquitetura superior.
+
+## Prioridade de referências
+
+1. Pedidos explícitos do responsável pelo projeto  
+2. Protótipo Lovable aprovado  
+3. Identidade oficial da marca  
+4. Design System extraído do protótipo  
+5. Padrões estéticos do shadcn/ui (**nunca** prevalecem sobre a marca)
+
+Em divergência entre referências: **informe o conflito** antes de alterar o resultado visual.
+
+## Antes de qualquer UI
+
+Analisar no Lovable (código, preview, CSS, tema, componentes, assets, **comportamento responsivo**). Sem acesso: declarar a limitação e pedir recursos — **não** inventar valores definitivos. Extração: `15`; theming: `17`; shadcn: `16`; regressão: `13`; responsividade: `21`.
+
+Fidelidade **não** justifica reproduzir overflow, overlap ou falhas de a11y — registrar o problema no Lovable e corrigir preservando a identidade (sem redesenhar).
+
+## Liberdade vs fidelidade
+
+- **Permitido:** refatorar, Feature-Based, tokens, SOLID, a11y, SEO, RSC, shadcn equivalente, otimizações — **sem regressão visual/comportamental**.
+- **Proibido:** redesenhar, reinterpretar marca, cores/fontes/espaçamentos genéricos, estilos default do shadcn que divirjam, efeitos/seções extras, mudar ordem/hierarquia, placeholders no lugar de assets disponíveis, alegar equivalência sem verificação.
+
+## Temas
+
+Reproduzir apenas os temas existentes no Lovable. Arquitetura multi-tema pode existir; **não** inventar segunda identidade nem seletor de tema sem aprovação.
+
+## Resultado esperado
+
+**Mesma interface. Mesma experiência. Melhor arquitetura.**

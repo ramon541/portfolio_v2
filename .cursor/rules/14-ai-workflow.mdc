@@ -1,0 +1,49 @@
+---
+description: Fluxo obrigatório dos agentes — Lovable, checklist de UI, implementação e revisão
+alwaysApply: true
+---
+
+# Workflow de agentes de IA
+
+## Antes de implementar
+
+1. Ler regras aplicáveis e `AGENTS.md`.
+2. **UI:** analisar o equivalente no Lovable ("Portfólio, Ramon Dias") — código, preview, CSS, tema, assets (regra `18`). Sem acesso: parar e pedir recursos.
+3. Inspecionar arquivos Next relacionados e padrões existentes.
+4. Consultar `node_modules/next/dist/docs/` antes de APIs Next.
+5. Buscar reuso; preferir a solução mais simples.
+6. Mudanças estruturais/complexas: plano breve; conflitos de referência visual: reportar antes de decidir.
+
+## Checklist de interface (obrigatório)
+
+- [ ] Referência Lovable inspecionada (ou limitação declarada)?
+- [ ] Tokens/valores derivados do protótipo (não genéricos)?
+- [ ] Componente reutilizável / shadcn como base técnica?
+- [ ] Aparência alinhada ao Lovable (não default shadcn)?
+- [ ] Temas = os do Lovable (sem inventar seletor/tema extra)?
+- [ ] Responsivo conforme Lovable + regra `21` (320+, intermediários, overflow)?
+- [ ] A11y sem regressão visual não comunicada?
+- [ ] SRP / sem overengineering?
+
+Consultar `06`, `07`, `13`, `15`, `16`, `17`, `18`, `21` conforme o domínio.
+
+## Durante
+
+- Mesma UI/UX do Lovable; arquitetura Next independente do código Lovable.
+- Tokens semânticos; limites server/client e Feature-Based.
+- Sem deps/versões/configs sem autorização; sem redesenhar “de melhoria”.
+- Melhorias a11y com impacto visual: justificar e comunicar.
+
+## Depois
+
+1. Revisar fidelidade visual, tokens, arquitetura, a11y, segurança.
+2. Rodar types/`eslint`/testes/build e comparações visuais disponíveis.
+3. Corrigir regressões; listar o que **não** foi verificado.
+4. Nunca alegar pixel-perfect ou equivalência sem evidência.
+5. Commits somente com autorização explícita; seguir a regra `20` (Gitmoji + type + descrição PT-BR; sem coautoria de IA).
+6. Tarefas e status: respeitar a regra `19` e `docs/development/TASKS.md`.
+
+## Escopo de regras
+
+Não implementar DS/features/deps só porque as regras as descrevem.
+Não criar commits, push, amend, rebase ou alterar histórico sem autorização (detalhes na regra `20`).

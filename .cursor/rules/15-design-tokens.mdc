@@ -1,0 +1,42 @@
+---
+description: Utilize ao definir ou alterar design tokens — extração a partir do Lovable, cores, tipografia, espaçamentos e escalas
+globs: "**/styles/**/*.{css},**/globals.css,**/config/fonts.ts"
+alwaysApply: false
+---
+
+# Design Tokens
+
+**Origem:** identidade visual do Lovable ("Portfólio, Ramon Dias"). Fluxo:
+
+`Lovable → extração → Primitive/Semantic/Component (+ responsive) → CSS vars → Tailwind v4 → shadcn → UI`
+
+Criar o DS **não** deve alterar a aparência do protótipo. Sem Lovable acessível: não fechar valores definitivos.
+
+Arquitetura: **Primitive → Semantic → Component → Componentes**. Sem ciclos. Agrupar arquivos enquanto a complexidade for baixa. Doc futura: `docs/design-system.md` (apontar fontes de verdade; não duplicar valores que envelhecem).
+
+## Primitive
+
+`brand-*`, `neutral-*`, `space-*`, `weight-*`, etc. — escalas e identidade extraídas. Não usar em componentes se existir semântico.
+
+## Semantic
+
+Contrato estável (compatível shadcn): `primary`/`primary-foreground`, `secondary`/`…`, `accent`/`…`, `background`/`foreground`, `card`/`…`, `popover`/`…`, `muted`/`…`, `destructive`, `border`, `input`, `ring` (+ chart/sidebar se houver no protótipo).
+
+Também: tipografia/layout (`section-spacing`, `layout-gutter`, `grid-gap`…).
+
+Mesmo valor numérico com **finalidades diferentes** → avaliar tokens semânticos distintos. Não unificar só por igualdade numérica. Mesma finalidade → um token compartilhado.
+
+## Component / Responsive
+
+Component tokens só com necessidade (`card-padding`, `button-height`…). Responsive tokens quando o Lovable variar por viewport ou quando fluid spacing/type for decisão global (ex.: `section-spacing`, `layout-gutter`) — candidato `src/styles/tokens/responsive.css`; estratégia na regra `21`. Uma fonte de verdade por token; sem duplicar `spacing`/`typography`.
+
+## Cores, tipo, espaço, motion
+
+- Extrair do Lovable; OKLCH ok se preservar fidelidade.
+- Fontes: `config/fonts.ts` + `next/font` = mesmas famílias/pesos/escalas do protótipo.
+- Espaçamentos/radius/sombras/animações: valores da referência; unidade base 0.25rem só como organização, não para “arredondar” a marca.
+- Contraste WCAG; exceções (logos) justificadas.
+
+## Critério para novo token
+
+Decisão global alinhada ao Lovable/aprovação. Ajuste local → utilitário justificado. Sem paletas genéricas de biblioteca no lugar da marca.

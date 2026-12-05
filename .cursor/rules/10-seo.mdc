@@ -1,0 +1,34 @@
+---
+description: Utilize ao implementar ou revisar SEO, Metadata API, sitemap, robots, Open Graph ou JSON-LD
+alwaysApply: false
+---
+
+# SEO
+
+Usar recursos nativos do Next.js App Router.
+
+## Metadata
+
+- `metadata` / `generateMetadata` por rota.
+- Títulos e descriptions únicos e honestos.
+- Canonical URLs quando houver risco de duplicação.
+- Open Graph e Twitter Cards alinhados ao conteúdo real.
+- Metadados dinâmicos em páginas de projeto a partir dos dados tipados do projeto.
+
+## Descoberta
+
+- `sitemap` e `robots` via convenções App Router quando o site for publicado.
+- URLs semânticas (`/projetos/[slug]`, etc.).
+- HTML semântico e hierarquia de headings coerente (um `h1` principal por página).
+- `lang` adequado no documento (pt-BR para o portfólio).
+
+## Rich results
+
+- JSON-LD apenas com dados verificáveis (Person, ProfessionalService, Project — quando aplicável).
+- Alt text em imagens informativas; decorativas tratadas corretamente.
+
+## Proibido
+
+- Inventar clientes, avaliações, depoimentos, cases ou claims para SEO.
+- Conteúdo duplicado ou keyword stuffing.
+- Dados estruturados falsos ou exagerados.

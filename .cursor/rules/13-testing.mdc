@@ -1,0 +1,45 @@
+---
+description: Utilize ao escrever, revisar ou configurar testes unitários, integração, E2E, qualidade ou regressão visual
+alwaysApply: false
+---
+
+# Testes e qualidade
+
+## Estado atual
+
+Sem runner no `package.json`. Scripts: `eslint`, `next build` / `dev` / `start`.
+
+Não instalar Vitest/Jest/Playwright/Cypress sem autorização.
+
+## Estratégia proporcional
+
+1. Funções/utilitários com regras relevantes.
+2. Schemas Zod.
+3. UI crítica (formulário, navegação).
+4. Integração do contato.
+5. E2E de conversão, se houver infra.
+6. **Regressão visual** vs Lovable (abaixo).
+
+Não usar % de cobertura como único critério. Não testar internals frágeis.
+
+## Regressão visual (fidelidade Lovable)
+
+UI não está “visualmente concluída” com divergências relevantes injustificadas (regra `18`).
+
+Quando Playwright/ferramentas de comparação estiverem disponíveis e autorizadas:
+
+- Comparar Lovable vs Next em condições equivalentes (viewport, fontes, conteúdo, tema, estado de animação).
+- Matriz mínima de regressão: 375, 390, 768, 1024, 1440, 1920. Matriz ampliada e DoD responsivo: regra `21` (incl. 320, intermediários, ultrawide/4K no escopo).
+- Além de screenshot: overflow horizontal involuntário, cortes, overlaps, legibilidade, nav/menus, interações.
+- Próximo aos breakpoints Lovable (360 / 600 / 800 / 1100 / 1600) e valores imediatamente antes/depois.
+- Sem referência Lovable para uma largura: validar consistência derivada; **não** alegar pixel-perfect.
+- Tolerâncias não mascaram diferenças; quirks de browser ≠ regressão.
+- Não declarar equivalência/cobertura integral sem evidência do que foi comparado.
+
+## Antes de concluir
+
+Quando disponível: types, `eslint`, testes do escopo, `next build` se afetar build/rotas. Comandos Next 16 — sem flags obsoletas.
+
+## Honestidade
+
+Se uma verificação não rodou, declarar. Não ignorar erros para “fechar” a tarefa.

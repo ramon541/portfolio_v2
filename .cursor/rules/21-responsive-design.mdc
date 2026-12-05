@@ -1,0 +1,61 @@
+---
+description: Responsividade obrigatória — mobile-first, fluid/intrinsic layout, breakpoints Lovable, overflow, viewports 320–4K
+globs: "**/*.{tsx,css},**/globals.css,**/styles/**/*,**/components/**/*,**/features/**/*,**/app/**/*"
+alwaysApply: false
+---
+
+# Responsive Design
+
+SSOT visual: Lovable (regra `18`). Esta regra é a SSOT de **estratégia responsiva**. Tokens: `15`. Tailwind: `07`. Layout primitives: `06`. A11y: `11`. Testes: `13`.
+
+## Princípios
+
+- **Mobile-first** + progressive enhancement; estilos base válidos sem variantes.
+- **Fluid / intrinsic** antes de media queries por propriedade.
+- Breakpoints = mudanças **estruturais**; valores contínuos via tokens/`clamp()` quando o Lovable for fluido ou derivado.
+- Largura **e** altura da viewport; CSS pixels; sem UA/device sniffing.
+- CSS antes de JS: sem `window.innerWidth`/hooks de viewport para layout puro; sem Client Component só por responsividade.
+- Temas (`17`): mesmos contratos responsivos em light/dark.
+
+## Breakpoints
+
+1. Extrair e preservar os do Lovable (auditoria: 1600 / 1100 / 800 / 600 / 360 CSS px).
+2. Mapear para Tailwind v4 (`sm` 40rem, `md` 48rem, `lg` 64rem, `xl` 80rem, `2xl` 96rem) **somente** quando o comportamento for equivalente.
+3. Custom extras (`xs`, `3xl`, `4xl`) só com necessidade concreta; centralizar em `--breakpoint-*` (rem).
+4. Sem media queries arbitrárias espalhadas; sem breakpoint por componente se Container Query / intrinsic resolver.
+
+## Responsive tokens
+
+Centralizar decisões recorrentes (gutter, max-width, section spacing/gap, grid-gap, header-height…) — candidato: `src/styles/tokens/responsive.css` — **sem duplicar** `spacing`/`typography`. Expor via `@theme`. Nomes semânticos (`layout-gutter`, `section-spacing`…). Valores = Lovable ou derivados documentados. Fluid (`clamp`/`min`/`max`) com teto em viewports grandes; tipografia fluida preserva zoom do usuário (não só `vw`).
+
+## Layout
+
+- Preferir Flex/Grid + `minmax`/`auto-fit`/`min(100%, …)`/`min-width: 0` quando reproduzirem o Lovable.
+- Colunas fixas do protótipo → não forçar `auto-fit`.
+- Container Queries (`@container`) para cards/compostos cujo layout depende do **container**, não da viewport.
+- Reutilizar `Container` / `Section` / `Stack` / `Grid` / `SectionHeading` com tokens — sem wrappers de uma classe.
+- ≥1920 / ultrawide / 4K: `max-width` por finalidade (conteúdo, texto, galeria); full-bleed só onde o design prevê; sem crescimento indefinido de texto/cards/espaços.
+
+## Navegação, mídia, viewport
+
+- Nav adapta-se ao espaço real; Sheet/menu mobile conforme Lovable; CTA principal visível; foco/teclado intactos (`16`, `11`).
+- `next/image`: `sizes`, `aspect-ratio`, `object-fit`/`position` do Lovable; sem distorcer logos.
+- Preferir `svh`/`dvh`/`lvh` a `100vh` cego; `env(safe-area-inset-*)` quando necessário; fixed/sticky não cobrem conteúdo.
+- Overflow horizontal involuntário = bug de causa (não `overflow-x: hidden` global).
+- shadcn flutuantes (Dialog/Sheet/Select…) cabem na viewport e rolam conteúdo longo.
+
+## Cobertura e DoD
+
+Faixas de cobertura (critério, **não** lista obrigatória de breakpoints): 320→3840+ CSS px, retrato/paisagem, split-view, zoom, font-size do SO.
+
+Interface responsivamente concluída só se: ≥320px; intermediários; tablet/laptop/desktop/ultrawide no escopo; fidelidade + funções + legibilidade + a11y; sem overflow/overlap/corte indevidos; tokens corretos; evidências reais; **Reviewer** aprova (`19`).
+
+## Workflow
+
+**Antes:** Lovable (breakpoints, tipo, espaço, reorg, nav, bugs) → tokens → layout compartilhado → estratégia. Bugs Lovable: registrar; corrigir a11y/overflow/overlap **sem** redesenhar. Sem referência para uma largura: derivar dos padrões existentes e documentar.
+
+**Depois:** validar 320, representativos, intermediários, breakpoints afetados; overflow/overlap/corte; a11y; listar resoluções **efetivamente** testadas + limitações; `READY_FOR_REVIEW` — sem autoaprovar.
+
+**Reviewer:** verificação independente (não só evidências do Developer); registrar viewports/orientações/cenários/screenshots/divergências.
+
+Matriz de referência e regressão visual: regra `13`. Não instalar Playwright sem autorização. Não declarar cobertura integral sem evidência.

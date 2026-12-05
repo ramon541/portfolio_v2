@@ -1,0 +1,47 @@
+---
+description: Utilize ao implementar ou revisar Light/Dark/System Mode, ThemeProvider ou next-themes — alinhado ao Lovable
+alwaysApply: false
+---
+
+# Tematização
+
+## Fonte de verdade
+
+Temas efetivos = os do Lovable ("Portfólio, Ramon Dias").
+
+| Situação no Lovable | Ação |
+|---|---|
+| Light + Dark | Reproduzir ambos fielmente |
+| Apenas um tema | Preservar integralmente; preparar arquitetura multi-tema; **não** inventar segunda identidade; **não** adicionar seletor de tema automaticamente |
+| Novo tema desejado | Derivar da marca e **aprovar** antes de implementar |
+
+## Estratégia técnica (quando houver dark)
+
+- Light em `:root`; dark em `.dark` (mesmos nomes semânticos).
+- Preferir `bg-background text-foreground` em vez de pares `dark:` hardcoded.
+- `dark:` pontual só se o protótipo exigir e tokens não cobrirem.
+
+Tailwind v4 — override para classe (validar no init shadcn):
+
+```css
+@custom-variant dark (&:where(.dark, .dark *));
+```
+
+Estado atual do repo: `prefers-color-scheme` em `globals.css` — migrar só na implementação alinhada ao Lovable.
+
+## ThemeProvider
+
+`next-themes` preferencial **se** houver necessidade real (multi-tema ou seletor no Lovable/aprovado).
+
+Local: `src/components/providers/theme-provider.tsx` — fronteira client; Root Layout permanece Server Component; `suppressHydrationWarning` só no atributo gerenciado (ex. `<html>`).
+
+## Responsividade
+
+Mesmos contratos de layout/breakpoints em todos os temas (regra `21`). Não duplicar layouts por tema. Validar light e dark nas viewports relevantes.
+
+## Proibido
+
+- Inventar dark/light/system para “completar” o DS.
+- Transformar o layout raiz em Client Component por tema.
+- Condicionais JS de cor quando tokens bastam.
+- Alterar a experiência Lovable para acomodar theming não aprovado.

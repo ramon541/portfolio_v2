@@ -1,0 +1,42 @@
+---
+description: Utilize ao instalar, configurar, adicionar ou customizar componentes shadcn/ui adaptados ao Lovable
+globs: "**/components/ui/**/*.{ts,tsx},components.json"
+alwaysApply: false
+---
+
+# shadcn/ui
+
+Base **técnica e comportamental** dos primitivos em `components/ui/`. A estética vem do Lovable (regra `18`), **nunca** o contrário.
+
+## Estado atual
+
+Ainda não inicializado. `init`/`add` só com autorização; instalar o mínimo necessário.
+
+## Configuração alvo
+
+App Router + RSC, TypeScript, Tailwind v4, CSS Variables, aliases `@/*`, CSS entry = `globals.css` do projeto. Preservar imports shadcn exigidos; mapear tokens ao DS extraído do Lovable.
+
+## Antes de criar / customizar
+
+1. Equivalente no Lovable.
+2. Já no projeto Next?
+3. Primativo shadcn adequado como base?
+4. Preferir nesta ordem: **tokens → CSS variables → variantes → composição → utilitários semânticos**; editar o arquivo do componente só se insuficiente.
+5. Código próprio só se necessário.
+
+## Obrigatório
+
+- Adaptar todos os componentes shadcn à identidade do Lovable.
+- Não aceitar aparência default que divirja do protótipo.
+- Preservar a11y, foco e teclado.
+- `cn()` / CVA quando disponíveis e úteis.
+- Mudanças globais via tokens (`15`), não N edits manuais.
+- Não sobrescrever customizações locais em updates CLI sem diff consciente.
+
+## Integração
+
+Tokens semânticos (`primary`, `background`…) carregam os valores do Lovable. Temas conforme regra `17`. Classes `bg-primary text-primary-foreground` — sem pares zinc/white default como “marca”.
+
+## Responsividade
+
+Dialog, Sheet, Dropdown, Popover, Select e similares permanecem na viewport; conteúdo longo rolável; tokens/layout da regra `21`. Não substituir primitivos acessíveis por implementação própria só para “caber” no mobile.

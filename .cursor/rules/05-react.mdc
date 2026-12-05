@@ -1,0 +1,45 @@
+---
+description: Padrões React 19 — componentes, estado, efeitos, hooks e memoização
+globs: "**/*.{tsx,jsx}"
+alwaysApply: false
+---
+
+# React 19
+
+## Componentes
+
+- Apenas funcionais.
+- Render pura: sem mutar props/estado; sem side effects durante render.
+- Composição (`children`, slots) em vez de árvores de boolean props.
+- Chaves estáveis em listas; evitar index se a ordem puder mudar.
+
+## Estado
+
+- Estado local por padrão.
+- Não guardar no estado o que pode ser derivado na renderização.
+- Evitar duplicação de estado.
+- Sem biblioteca de estado global sem necessidade concreta.
+- Context só para dados genuinamente transversais (ex.: tema/locale se existirem) — não para evitar props em 1–2 níveis.
+
+## Efeitos e hooks
+
+- `useEffect` para sincronizar com sistemas externos — não para orquestrar todo fluxo.
+- Evitar cascatas de efeitos; preferir handlers e cálculo na renderização.
+- Custom hooks para lógica React reutilizável com estado/efeitos.
+- Funções puras permanecem funções puras (não viram hooks).
+- Respeitar Rules of Hooks.
+
+## Memoização
+
+- Não usar `useMemo` / `useCallback` / `memo` por padrão.
+- Aplicar só com custo mensurável ou identidade referencial exigida por filho otimizado.
+- Seguir orientação do React Compiler do projeto se/quando habilitado — sem otimização manual redundante.
+
+## Formulários (nativo)
+
+Preferir controlled/uncontrolled nativos + Server Actions + `useActionState` / `useFormStatus` antes de libs de formulário.
+
+## Proibido
+
+- Class components, mixins, padrões legados desnecessários.
+- Side effects disfarçados em render.

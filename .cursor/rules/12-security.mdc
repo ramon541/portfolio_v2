@@ -1,0 +1,39 @@
+---
+description: Utilize ao implementar Server Actions, Route Handlers, env, formulários, uploads ou qualquer entrada externa
+alwaysApply: false
+---
+
+# Segurança
+
+Proporcional a um portfólio (sem auth/DB por padrão). Não introduzir auth/banco “por precaução”.
+
+## Entradas públicas
+
+- Server Actions e Route Handlers = superfície pública.
+- Validar e sanitizar todo input externo (Zod quando autorizado).
+- Nunca confiar só na validação client-side.
+- Respostas de erro genéricas ao usuário; logar detalhes só no servidor, sem dados sensíveis.
+
+## Segredos
+
+- Segredos apenas em env de servidor (sem `NEXT_PUBLIC_`).
+- Não versionar `.env*` com credenciais.
+- Não logar tokens, PII desnecessária ou payloads completos.
+
+## Web
+
+- Evitar `dangerouslySetInnerHTML`; se inevitável, sanitizar.
+- Validar URLs externas antes de redirect ou embed.
+- Anti-spam / rate limit no contato conforme capacidade do deploy.
+- Minimizar coleta e retenção de dados pessoais.
+
+## Dependências
+
+- Não adicionar pacotes desconhecidos sem avaliar necessidade e manutenção.
+- Não executar código de fontes não confiáveis no build.
+
+## Proibido
+
+- Expor stack traces ao cliente.
+- Hardcode de API keys.
+- Confiar em hidden fields como controle de autorização (quando houver auth no futuro).

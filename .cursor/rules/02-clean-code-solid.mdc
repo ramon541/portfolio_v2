@@ -1,0 +1,63 @@
+---
+description: Clean Code e SOLID pragmáticos — SRP, OCP, LSP, ISP, DIP, DRY, KISS, YAGNI
+alwaysApply: true
+---
+
+# Clean Code e SOLID (pragmático)
+
+Aplicar princípios quando reduzirem custo de mudança. Não criar abstrações por semelhança superficial.
+
+No Design System: UI depende de tokens semânticos (DIP); extensão via tokens/variantes (OCP). Detalhes em `15-design-tokens`.
+
+## SRP
+
+- Um motivo claro para mudar por módulo/componente/hook.
+- Separar apresentação, validação, integração e dados quando mudarem por razões distintas.
+- Não extrair código só para “reduzir linhas”.
+
+## OCP
+
+- Extender via composição, `children`, props e variantes.
+- Evitar duplicar componentes por diferenças mínimas e condicionais explosivas.
+- Estratégias/abstrações só com variação real recorrente.
+
+## LSP
+
+- Variantes e substitutos preservam o contrato (props, a11y, comportamento).
+- Sem herança de classes como padrão de reuso.
+
+## ISP
+
+- Contratos pequenos; props opcionais só quando usadas.
+- Não forçar consumidores a passar dados irrelevantes.
+
+## DIP
+
+- Isolar integrações externas quando houver substituição/testabilidade.
+- UI não acopla a provedores externos; injeção simples se agregar valor.
+- Sem DI container.
+
+## Complementares
+
+| Princípio | Regra |
+|---|---|
+| DRY | Evitar duplicar conhecimento/regras — não micro-helpers triviais |
+| KISS | Preferir a solução mais simples que atenda |
+| YAGNI | Não implementar o hipotético |
+| SoC | Separar concerns com motivos distintos de mudança |
+| Composition > Inheritance | Compor UI e comportamento |
+| Co-location | Manter o que muda junto, perto |
+| Encapsulation | Expor contratos públicos mínimos |
+| SSOT | Uma fonte para dados/config de domínio |
+
+## Nomenclatura (resumo)
+
+- Arquivos/dirs: `kebab-case` · Componentes/tipos: `PascalCase` · Funções/vars: `camelCase`
+- Hooks: `use*` · Booleanos: `is`/`has`/`can`/`should` · Constantes globais imutáveis: `UPPER_SNAKE_CASE`
+- Named exports por padrão; default quando o framework exigir
+- Comentários: só decisões não óbvias
+
+## Proibido
+
+- Overengineering, god components, “utils” sem dono, refactors fora do escopo da tarefa.
+- Limites arbitrários de linhas/props como métrica absoluta de qualidade.

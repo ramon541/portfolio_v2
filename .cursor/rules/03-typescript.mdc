@@ -1,0 +1,61 @@
+---
+description: Convenções TypeScript strict — tipos, inferência, Zod e proibições
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# TypeScript
+
+Projeto com `strict: true`. Alias atual: `@/*` → `./*` (ajustar se migrar para `src/`).
+
+## Obrigatório
+
+- Preferir `unknown` a `any` para dados ainda não validados.
+- `import type` para imports só de tipo.
+- Inferência quando suficiente; tipos explícitos em contratos públicos.
+- Unions para estados finitos; discriminated unions para variantes de operação.
+- `satisfies` quando valida contrato sem perder inferência.
+- Generics só com reutilização real.
+- Não desabilitar o typechecker; `@ts-expect-error` só temporário e justificado (nunca `@ts-ignore` permanente).
+
+## type vs interface
+
+| Usar | Quando |
+|---|---|
+| `interface` | Contratos de props/objetos extensíveis por declaração |
+| `type` | Unions, interseções, mapped/conditional, aliases derivados |
+
+Sem dogmatismo: consistência local no módulo importa mais.
+
+## Assertions
+
+- Evitar `as` para esconder erros; preferir narrowing/validação.
+- Evitar `!` non-null sem invariante documentada.
+- Não duplicar tipos que já existem em schemas ou no framework (`Metadata`, `LayoutProps`, etc.).
+
+## Zod (quando dependência direta autorizada)
+
+```ts
+import { z } from "zod";
+
+export const contactSchema = z.object({
+  name: z.string().min(1, "Informe seu nome"),
+  email: z.email("Informe um e-mail válido"), // API Zod 4
+});
+
+export type ContactInput = z.input<typeof contactSchema>;
+export type ContactData = z.infer<typeof contactSchema>; // alias de z.output
+```
+
+- Inferir com `z.infer` / `z.input` / `z.output`.
+- Até Zod ser dependência direta no `package.json`, não importar o pacote transitivo do ESLint.
+
+## Exemplos
+
+```ts
+// ❌
+const data = payload as User;
+// ✅
+const parsed = userSchema.safeParse(payload);
+if (!parsed.success) return { ok: false, error: "Dados inválidos" };
+```

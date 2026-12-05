@@ -1,0 +1,43 @@
+---
+description: Tailwind CSS v4 — CSS-first, utilitários semânticos, responsividade e integração com o Design System
+globs: "**/*.{css,tsx},**/globals.css,**/styles/**/*"
+alwaysApply: false
+---
+
+# Tailwind CSS v4 — estilização e responsividade
+
+Versão: **4.3.3** (+ `@tailwindcss/turbopack`). Abordagem **CSS-first** obrigatória.
+
+Valores visuais vêm do Lovable (regra `18`). Tokens/tipografia: `15`. Temas: `17`. shadcn: `16`. Responsividade: `21`.
+
+Não usar escalas/paletas genéricas do Tailwind ou shadcn no lugar da identidade do protótipo.
+
+## Entry e mapeamento
+
+- `app/globals.css` (ou `src/app/globals.css`): ponto de entrada — importa módulos na ordem correta; **sem duplicar** tokens.
+- `styles/theme.css`: mapeia Design Tokens → namespaces Tailwind via `@theme` / `@theme inline`.
+- Preservar imports exigidos pelo shadcn (ex.: `shadcn/tailwind.css` quando inicializado).
+
+Namespaces relevantes (validar na doc instalada):
+
+`--color-*`, `--font-*`, `--text-*`, `--font-weight-*`, `--leading-*`, `--tracking-*`, `--spacing-*`, `--radius-*`, `--shadow-*`, `--breakpoint-*`, `--ease-*`, `--animate-*`.
+
+## Estilização
+
+- Classes utilitárias semânticas: `bg-background`, `text-foreground`, `py-section`, `gap-grid`, etc.
+- Preferir tokens a valores arbitrários; arbitrário só com necessidade legítima.
+- Classes numéricas Tailwind (`p-4`, `gap-2`) ok para ajustes **locais** que não sejam decisões do DS.
+- Mapear variantes com classes **completas** (scanner); sem concatenar pedaços dinâmicos.
+- Evitar `@apply` excessivo e estilos inline desnecessários.
+- Sem `tailwind.config.js` se CSS-first + shadcn forem suficientes; sem configs legadas v3 sem justificativa.
+
+## Responsividade
+
+Contrato completo na regra `21`. Aqui: utilitários mobile-first alinhados aos breakpoints/tokens do Lovable; `--breakpoint-*` centralizados; sem hooks JS de viewport para o que CSS resolve.
+
+## Proibido
+
+- Hex/RGB/HSL/OKLCH soltos em componentes quando houver token derivado do Lovable.
+- `text-white` / `bg-black` / `text-zinc-900` / defaults shadcn como identidade.
+- Alterar espaçamentos/proporções para facilitar implementação.
+- Padrões visuais genéricos de IA; duplicar tokens entre `globals.css` e `styles/`.

@@ -1,0 +1,318 @@
+---
+description: Regras obrigatórias de criação, nomenclatura, organização e validação de commits Git
+alwaysApply: true
+---
+
+# Commits Git
+
+Regras obrigatórias para Planner, Developer e Reviewer Agents. Fonte oficial de mensagens, atomicidade, autorização e validação de commits neste projeto.
+
+## Formato obrigatório
+
+```text
+:<gitmoji>: <type>: <description>
+```
+
+Exemplo:
+
+```text
+:sparkles: feat: Implementa a seção de portfólio
+```
+
+Três blocos, separados por um único espaço:
+
+1. **Gitmoji** — shortcode oficial da finalidade.
+2. **Type** — tag de classificação (inglês, minúsculas).
+3. **Description** — o que foi realizado (português brasileiro).
+
+Não use scopes, IDs de tarefa nem extras no título, salvo solicitação explícita.
+
+## Gitmoji
+
+- Shortcodes oficiais: https://gitmoji.dev/
+- Formato textual (`:sparkles:`), nunca Unicode (`✨`)
+- Não invente shortcodes
+- Um único Gitmoji por mensagem
+- Escolha pelo sentido predominante da alteração
+
+Correto: `:sparkles: feat: Implementa o formulário de contato`  
+Incorreto: `✨ feat: …` · `feat: …` · `:feature: feat: …`
+
+## Combinações oficiais (Gitmoji + Type)
+
+| Gitmoji | Type | Finalidade |
+|---|---|---|
+| :sparkles: | feat | Novas funcionalidades |
+| :bug: | fix | Correções de bugs |
+| :adhesive_bandage: | fix | Correções pontuais |
+| :ambulance: | hotfix | Correções críticas |
+| :recycle: | recycle | Refatorações |
+| :art: | style | Formatação e organização do código |
+| :lipstick: | style | Alterações visuais e estilização |
+| :memo: | docs | Documentação |
+| :white_check_mark: | test | Criação ou alteração de testes |
+| :camera_flash: | test | Atualização de snapshots |
+| :zap: | perf | Melhorias de performance |
+| :wrench: | config | Configurações |
+| :hammer: | chore | Scripts de desenvolvimento |
+| :building_construction: | arch | Alterações arquiteturais |
+| :fire: | remove | Remoção de código ou arquivos |
+| :coffin: | remove | Remoção de código morto |
+| :heavy_plus_sign: | deps | Adição de dependências |
+| :heavy_minus_sign: | deps | Remoção de dependências |
+| :arrow_up: | deps | Atualização de dependências |
+| :arrow_down: | deps | Downgrade de dependências |
+| :pushpin: | deps | Fixação de versões |
+| :lock: | security | Correções de segurança |
+| :wheelchair: | a11y | Melhorias de acessibilidade |
+| :iphone: | responsive | Melhorias de responsividade |
+| :bento: | assets | Alterações de assets |
+| :mag: | seo | Melhorias de SEO |
+| :label: | types | Alterações de tipagem |
+| :safety_vest: | validation | Alterações de validações |
+| :dizzy: | animation | Animações e transições |
+| :speech_balloon: | content | Alterações de textos |
+| :children_crossing: | ux | Melhorias de experiência do usuário |
+| :truck: | move | Movimentação ou renomeação de arquivos |
+| :pencil2: | fix | Correções de erros de escrita |
+| :rotating_light: | fix | Correções de lint ou compilação |
+| :see_no_evil: | config | Alterações no gitignore |
+| :green_heart: | ci | Correções de CI |
+| :construction_worker: | ci | Alterações de CI/CD |
+| :rocket: | deploy | Alterações relacionadas ao deploy |
+| :rewind: | revert | Reversão de alterações |
+| :bookmark: | release | Versionamento |
+| :tada: | init | Inicialização do projeto |
+| :boom: | breaking | Alterações incompatíveis |
+
+- Use `recycle` (não `refactor`)
+- Emoji e tag devem ser coerentes
+- Fora da tabela: consulte Gitmoji oficial e peça aprovação antes de nova tag
+
+## Descrição
+
+- Português brasileiro; breve, objetiva, específica
+- Começa com maiúscula e, de preferência, verbo de ação
+- Diz o que foi feito; linguagem técnica clara
+- Sem redundância nem detalhes desnecessários de implementação
+- Sem ponto final
+- Mensagem completa preferencialmente ≤ 100 caracteres
+- Deve refletir fielmente o diff do commit
+
+Verbos preferidos: Adiciona, Implementa, Corrige, Refatora, Remove, Atualiza, Centraliza, Configura, Otimiza, Padroniza, Organiza, Ajusta, Extrai, Integra, Documenta.
+
+Evite: Ajustes, Alterações, Melhorias, Correções gerais, Atualização de código, Finaliza tarefa, Implementações diversas, Update, Changes, Fix stuff, WIP.
+
+## Exemplos válidos
+
+```text
+:sparkles: feat: Implementa a Hero Section
+:sparkles: feat: Adiciona o formulário de orçamento
+:bug: fix: Corrige a navegação do menu mobile
+:recycle: recycle: Extrai componentes compartilhados
+:lipstick: style: Ajusta os espaçamentos da seção de serviços
+:art: style: Padroniza a organização dos imports
+:memo: docs: Adiciona as diretrizes arquiteturais
+:memo: docs: Registra a aprovação da TASK-005
+:building_construction: arch: Organiza a estrutura de features
+:wrench: config: Configura os aliases do TypeScript
+:zap: perf: Otimiza o carregamento das imagens
+:wheelchair: a11y: Melhora a navegação por teclado
+:iphone: responsive: Ajusta o layout da galeria em dispositivos móveis
+:white_check_mark: test: Adiciona testes do formulário de contato
+:label: types: Padroniza os contratos de projetos
+:safety_vest: validation: Adiciona o schema Zod de contato
+:bento: assets: Adiciona os logotipos oficiais da marca
+:mag: seo: Configura os metadados do portfólio
+:lipstick: style: Centraliza as cores nos Design Tokens
+:lipstick: style: Ajusta a fidelidade visual ao Lovable
+:dizzy: animation: Implementa as transições da galeria
+:arrow_up: deps: Atualiza as dependências do projeto
+:fire: remove: Remove componentes não utilizados
+```
+
+## Exemplos inválidos
+
+```text
+feat: Adiciona formulário
+✨ feat: Adiciona formulário
+:sparkles: feat(contact): Adiciona formulário
+:sparkles: FEAT: Adiciona formulário
+:sparkles: feat: add contact form
+:sparkles: feat: ajustes
+:sparkles: fix: Corrige formulário
+:recycle: refactor: Refatora componentes
+:sparkles: :bug: feat: Implementa formulário
+:sparkles: feat: TASK-001 Implementa formulário
+:sparkles: feat: Implementa formulário.
+```
+
+## Proibição de coautoria automática
+
+É proibido qualquer referência de coautoria automática de agentes de IA na mensagem.
+
+Nunca incluir:
+
+```text
+Co-authored-by: Cursor <cursoragent@cursor.com>
+```
+
+Também proibido: `Co-authored-by: Cursor|ChatGPT|Claude|Copilot`, `Generated by AI`, `Generated with Cursor`, `Created by AI Agent`, Signed-off-by automático, trailers de agentes, assinaturas promocionais, referências a modelo/ferramenta.
+
+- Mensagem = exclusivamente o título padronizado
+- Não use flags CLI que adicionem trailers não solicitados
+- Não altere autor/committer do Git
+- Preserve identidade legítima do usuário
+- Não remova atribuições humanas existentes sem autorização
+
+### Remediação obrigatória antes do push
+
+Se o commit a ser enviado contiver trailer/coautoria de agente (ex.: `Co-authored-by: Cursor <cursoragent@cursor.com>`), **antes do `git push`**:
+
+1. Inspecionar: `git log -1 --format=%B`
+2. Reescrever **somente** a mensagem, removendo o trailer e mantendo o título padronizado:
+
+```bash
+git commit --amend -m "$(cat <<'EOF'
+:sparkles: feat: Mensagem original sem trailers
+
+EOF
+)"
+```
+
+3. Confirmar de novo com `git log -1 --format=%B` (sem `Co-authored-by` nem trailers de IA)
+4. Só então executar o `git push` autorizado
+
+Condições deste amend (exceção autorizada pela regra):
+
+- Finalidade exclusiva: remover coautoria/trailers de agente injetados
+- Não alterar o diff do commit (sem stage extra; sem `--no-edit` se o trailer permanecer)
+- Preferir amend do HEAD local ainda não enviado; se o commit **já foi pushed** com o trailer, pedir autorização explícita para `push --force-with-lease` (nunca force em `main`/`master` sem pedido explícito)
+- Não usar esta exceção para reescrever histórico por outros motivos
+
+## Commits atômicos
+
+- Uma alteração coerente e logicamente relacionada por commit
+- Não agrupe mudanças não relacionadas
+- Finalidade predominante claramente identificável
+- Alterações independentes → commits distintos
+- Não fragmente artificialmente o que precisa ficar junto
+- Preferir estado funcional após cada commit
+
+Exemplo correto:
+
+```text
+:lipstick: style: Centraliza os tokens de espaçamento
+:recycle: recycle: Extrai o componente Section
+:sparkles: feat: Implementa a seção de serviços
+```
+
+Evite: `:sparkles: feat: Adiciona tokens, configurações, serviços e testes`
+
+## Validação antes do commit
+
+1. Inspecionar `git status`
+2. Inspecionar alterações existentes
+3. Identificar a tarefa relacionada
+4. Confirmar escopo da tarefa
+5. Identificar arquivos modificados pelo usuário
+6. Detectar arquivos não relacionados
+7. Detectar arquivos sensíveis
+8. Inspecionar o diff a ser commitado
+9. Executar verificações técnicas aplicáveis
+10. Selecionar Gitmoji adequado
+11. Selecionar tag correspondente
+12. Escrever descrição objetiva
+13. Validar a mensagem
+14. Confirmar ausência de coautoria automática
+
+- Não use `git add .` / `git add -A` indiscriminadamente
+- Adicione explicitamente os arquivos da alteração
+- Preserve staged/unstaged do usuário
+- Não inclua staged não relacionado
+
+Nunca incluir: `.env`/segredos, credenciais, tokens, chaves privadas, temporários, logs desnecessários, gerados não previstos, deps locais, alterações fora do escopo.
+
+## Integração com o workflow de tarefas
+
+Respeitar `19-task-workflow.mdc`, `docs/development/TASKS.md` e `docs/development/reviews/`.
+
+### Planner Agent
+
+Quando autorizado a commitár: tags de documentação/configuração.
+
+```text
+:memo: docs: Adiciona o planejamento de desenvolvimento
+:memo: docs: Atualiza a auditoria do Lovable
+:wrench: config: Adiciona as regras de commits
+```
+
+### Developer Agent
+
+Quando autorizado:
+
+- Implementar só a tarefa selecionada
+- Executar verificações exigidas
+- Criar commits coerentes com as alterações
+- Registrar hashes no `TASKS.md`
+- Encaminhar para `READY_FOR_REVIEW` (nunca autoaprovar `DONE`)
+- Commit ≠ aprovação da tarefa
+
+```text
+:sparkles: feat: Implementa a seção de contato
+```
+
+Correções do Reviewer → commits adicionais; sem reescrever histórico sem autorização:
+
+```text
+:bug: fix: Corrige a validação do formulário
+:lipstick: style: Ajusta a tipografia conforme o Lovable
+:recycle: recycle: Remove duplicações nos componentes
+```
+
+### Reviewer Agent
+
+Não altera código da implementação. Quando autorizado, só commits de revisão/backlog:
+
+```text
+:memo: docs: Registra a revisão da TASK-008
+:memo: docs: Registra a aprovação da TASK-008
+:memo: docs: Atualiza o progresso do projeto
+```
+
+Registrar a referência exata do código revisado separadamente dos commits de documentação.
+
+## Autorização de operações Git
+
+Não criar commits automaticamente, salvo pedido do usuário ou autorização explícita do workflow.
+
+Se pedirem só sugestão de mensagem: retornar exclusivamente a mensagem padronizada.
+
+Exigem autorização explícita: `git push`, `git push --force`, `git reset --hard`, `git clean -fd`, `git commit --amend` (exceto remoção de coautoria de agente antes do push — ver acima), `git rebase`, reescrita de histórico, exclusão de branches, alteração de config global do Git.
+
+Antes de qualquer `git push` autorizado: validar `git log` do(s) commit(s) a enviar; se houver coautoria de agente, amend de limpeza **obrigatório** e só depois o push.
+
+- Não desabilitar hooks para commitar
+- Não usar `--no-verify`
+
+## Validação estrutural da mensagem
+
+Regex de formato:
+
+```regex
+^:[a-z0-9_+-]+: [a-z]+: [^\r\n]+$
+```
+
+Além do formato, verificar: shortcode oficial; tag autorizada; combinação coerente; PT-BR; fidelidade ao diff; sem espaços extras; sem trailers/coautoria; sem ponto final.
+
+Commitlint/Husky: considerar customização futura para Gitmoji + tags. **Não instalar nem configurar essas ferramentas neste momento.**
+
+## Verificação após o commit
+
+Após commit autorizado:
+
+```bash
+git log -1 --format=%B
+```
+
+Confirmar formato, Gitmoji, tag, descrição, ausência de coautoria/trailers. Se a ferramenta injetar conteúdo proibido (ex. `Co-authored-by: Cursor <cursoragent@cursor.com>`): aplicar a remediação por amend desta regra **antes** de qualquer push; se o amend não for seguro (já pushed / histórico compartilhado), informar e pedir autorização para force-with-lease. Não declarar sucesso sem inspecionar a mensagem registrada.

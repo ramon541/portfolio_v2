@@ -1,0 +1,76 @@
+---
+description: Arquitetura feature-based, Design System, responsabilidades e dependências
+alwaysApply: true
+---
+
+# Arquitetura
+
+Feature-Based pragmática + Design System centralizado. Criar diretórios só com responsabilidade concreta.
+
+**Visual SSOT:** Lovable ("Portfólio, Ramon Dias") — regra `18`. Alterações visuais/layout: consultar também a regra `21` (responsividade). A estrutura de pastas/código **não** precisa espelhar o Lovable; a aparência e o comportamento do usuário, sim.
+
+## Estrutura alvo
+
+```text
+src/
+├── app/                 # rotas, layouts, metadata; globals.css como entry de estilos
+├── styles/              # tokens, themes, theme.css, base.css
+├── components/
+│   ├── ui/              # atoms / shadcn/ui
+│   ├── shared/          # molecules / compostos multi-feature
+│   ├── layout/          # templates estruturais
+│   └── providers/       # ThemeProvider e outros providers
+├── features/            # organisms de domínio + lógica da feature
+├── config/              # site, nav, SEO, fonts.ts
+├── hooks/
+├── lib/                 # cn(), infra compartilhada
+└── types/
+```
+
+A estrutura de `styles/` (tokens/themes/responsive) é referência de responsabilidades — agrupar arquivos enquanto a complexidade não justificar separação. Ver regras `15`, `17` e `21`.
+
+Feature sob demanda: `components/`, `hooks/`, `schemas/`, `actions/`, `services/`, `data/`, `utils/`, `types/`, `constants/`.
+
+## Responsabilidades
+
+| Área | Faz | Não faz |
+|---|---|---|
+| `app/` | Rotas, composição, metadata, import de estilos globais | Negócio complexo; tokens duplicados |
+| `styles/` | Primitive/semantic/component tokens, temas, mapeamento Tailwind | Regras de negócio |
+| `features/` | Domínio co-localizado | Internos de outras features; tokens ad hoc |
+| `components/ui/` | Primitivos shadcn/acessíveis | Negócio, fetch, copy de feature |
+| `components/shared/` | Compostos multi-feature | Específicos de uma feature |
+| `components/layout/` | Container, Section, Header, Footer (tokens responsivos — `21`) | Domínio de portfolio/contato |
+| `components/providers/` | Fronteiras client (tema) | Layout inteiro como client |
+| `config/fonts.ts` | Fonte única de verdade tipográfica (`next/font`) | Famílias hardcoded em componentes |
+| `lib/` | Infra (`cn`, helpers) | Dump de utils |
+
+## Design System (obrigatório arquitetural)
+
+- Tokens derivados do Lovable; componentes consomem **semânticos** (não hex locais nem `bg-white`/`text-zinc-*` semânticos).
+- Dependência: Primitive → Semantic → Component → UI.
+- Temas: redefinir valores semânticos; quantidade/conteúdo de temas = Lovable (+ aprovação).
+- shadcn/ui = base técnica de `components/ui/`; estética adaptada ao protótipo.
+
+## Dependências
+
+```text
+app → features, components, hooks, lib, config, styles (via globals)
+features → components, hooks, lib, config
+components/* ↛ features
+ui ↛ regras de negócio
+lib ↛ UI de apresentação
+styles ↛ React/features
+```
+
+- Sem ciclos; server-only fora do cliente.
+- Imports `@/`; relativos só na mesma feature/pasta.
+- Barrels só com valor e sem misturar server/client.
+
+## Estado do repositório
+
+Código ainda em `app/` na raiz. Migrar para `src/` e inicializar DS/shadcn apenas com autorização.
+
+## YAGNI
+
+Sem auth, banco, CMS, state global ou Storybook sem necessidade/aprovação.

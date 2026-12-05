@@ -1,0 +1,65 @@
+---
+description: Componentização, Atomic Design complementar, variantes e reuso
+globs: "**/components/**/*.{ts,tsx},**/features/**/components/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Componentes e Atomic Design
+
+Atomic Design é metodologia complementar à Feature-Based — **não** criar pastas rígidas `atoms/molecules/organisms`.
+
+## Mapeamento
+
+| Atomic | Onde | Exemplos |
+|---|---|---|
+| Atoms | `components/ui/` (shadcn) | Button, Input, Badge, Checkbox |
+| Molecules | `components/shared/` | SectionHeading, FormField, ThemeToggle (só se existir no Lovable) |
+| Organisms | `features/*/components` ou `shared/` | HeroSection, ContactForm, ProjectGrid |
+| Templates | `components/layout/` | Container, Section, PageContainer |
+| Pages | `app/` | Composição de rota |
+
+Organismos de domínio ficam na feature. Responsabilidade e reuso concreto > classificação teórica.
+
+## Contrato mínimo
+
+- Nome PascalCase, SRP, props tipadas, comportamento previsível, HTML semântico, a11y.
+- `className` + `cn()` para composição.
+- Variantes visuais (`variant`, `size`, `density`) — sem regras de negócio.
+- Consumir tokens semânticos; sem condicionais JS de tema quando CSS tokens bastarem.
+
+```tsx
+// ❌
+<Button isHero isOutline isLarge />
+// ✅
+<Button variant="outline" size="lg">Contato</Button>
+```
+
+## Antes de criar
+
+1. Analisar o equivalente no Lovable (regra `18`).
+2. Já existe no projeto Next?
+3. Existe no shadcn/ui como base técnica? (regra `16`)
+4. Composição resolve?
+5. Só então implementar — aparência = protótipo, não default shadcn.
+
+## Layout
+
+Criar `Container`, `Section`, `Stack`, `Inline`, `Grid`, `SectionHeading` só com padrão/contrato real — não wrappers de uma única classe. Consumir tokens responsivos; estratégia mobile-first / intrinsic / CQ: regra `21`.
+
+```tsx
+<Section>
+  <Container>
+    <SectionHeading title="…" description="…" />
+    <ProjectGrid />
+  </Container>
+</Section>
+```
+
+## Anti-padrões
+
+- Redesenhar ou “melhorar” visualmente fora do Lovable sem aprovação.
+- Aparência default do shadcn incompatível com o protótipo.
+- Duplicar shadcn; wrappers que só repassam props.
+- Promoções prematuras para `shared/`.
+- `div` clicável no lugar de `button`/`a`.
+- Props booleanas de aparência em excesso; valores hardcoded vs tokens do Lovable.

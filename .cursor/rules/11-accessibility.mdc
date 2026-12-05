@@ -1,0 +1,36 @@
+---
+description: Utilize ao implementar ou revisar acessibilidade, WCAG, teclado, ARIA, foco ou leitores de tela
+alwaysApply: false
+---
+
+# Acessibilidade (WCAG 2.2 AA)
+
+## Obrigatório
+
+- Navegação completa por teclado; ordem de foco lógica.
+- Estados de foco visíveis (não remover outline sem substituto).
+- Contraste adequado texto/UI em **Light e Dark** (validar pares semânticos do tema).
+- HTML semântico (`button`, `a`, `nav`, `main`, `header`, `footer`, headings).
+- Labels associados a controles; erros de formulário anunciáveis (`aria-describedby` / `aria-invalid` quando necessário).
+- Alt text em imagens informativas; decorativas com alt vazio ou CSS background.
+- Áreas de clique adequadas (~44×44 CSS px quando apropriado, WCAG 2.2).
+- Reflow ≥320 CSS px; texto até 200%; zoom até 400% sem perda de conteúdo/função (detalhes de layout: `21`).
+- Sem desabilitar zoom (`user-scalable=no` / `maximum-scale`).
+- Respeitar `prefers-reduced-motion`.
+- ARIA só quando HTML nativo não bastar; papéis corretos.
+
+## Preferência
+
+Elementos nativos antes de widgets custom. Não usar `div` como botão/link.
+
+## Formulários
+
+- Cada input com label visível (ou nome acessível equivalente).
+- Mensagens de erro claras em pt-BR e vinculadas ao campo.
+- Não depender só de cor para status.
+
+## Proibido
+
+- Remover foco visual por estética.
+- Modais/menus sem trap/escape/retorno de foco quando a interação exigir.
+- Conteúdo só em hover sem alternativa teclado/touch.

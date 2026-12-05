@@ -1,0 +1,36 @@
+---
+description: Utilize ao otimizar performance, bundle, imagens, cache, LCP, INP ou CLS
+alwaysApply: false
+---
+
+# Performance
+
+## Prioridades
+
+1. Minimizar JS no cliente (RSC por padrão; client só na folha interativa).
+2. Evitar dependências pesadas sem justificativa.
+3. Imagens com `next/image`, `sizes` coerente, aspect-ratio e espaço reservado (CLS) — regra `21`.
+4. Fontes via `next/font`.
+5. Evitar waterfalls e fetches redundantes.
+6. Cache com Cache Components (`'use cache'`, `cacheLife`, tags) conforme natureza do conteúdo.
+7. Lazy/`dynamic` import só com benefício claro.
+
+## Core Web Vitals
+
+| Métrica | Foco no portfólio |
+|---|---|
+| LCP | Hero/imagem principal otimizada; HTML estático cedo |
+| INP | Handlers leves; pouco JS; sem main-thread blocking |
+| CLS | Dimensões estáveis; sem saltos de fonte/layout |
+
+## Cache (Next 16)
+
+- Com `cacheComponents`, não depender de `revalidate` segment config legado.
+- Conteúdo editorial do portfólio: cacheável quando estático.
+- Formulários/mutações: dinâmicos, fora do cache indevido.
+
+## Proibido
+
+- Micro-otimizações sem evidência que prejudiquem legibilidade.
+- Memoização generalizada.
+- Tornar a app inteira dinâmica “por precaução”.

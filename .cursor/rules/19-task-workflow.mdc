@@ -1,0 +1,55 @@
+---
+description: Workflow obrigatório de planejamento, implementação e revisão independente de tarefas
+alwaysApply: true
+---
+
+# Workflow de tarefas
+
+## Fontes oficiais
+
+- Progresso: `docs/development/TASKS.md`
+- Auditoria Lovable: `docs/development/LOVABLE-AUDIT.md`
+- Reviews: `docs/development/reviews/TASK-XXX.md`
+- Visual SSOT: Lovable + regra `18`
+- Arquitetura/stack: regras `00`–`18`, `21` (responsividade)
+- Commits Git: regra `20` (formato Gitmoji + type + descrição; atomicidade; sem coautoria de IA)
+
+## Papéis
+
+| Agente | Pode | Não pode |
+|---|---|---|
+| Planner | Auditar, criar/ajustar tarefas, dependências, impedimentos; commits `docs`/`config` quando autorizado | Implementar UI/código de produto |
+| Developer | Uma tarefa elegível por vez; `PENDING`/`CHANGES_REQUESTED` → `IN_PROGRESS` → `READY_FOR_REVIEW` ou `BLOCKED`; commits da implementação quando autorizado | Autoaprovar (`DONE`) |
+| Reviewer | Sessão independente; `READY_FOR_REVIEW` → `IN_REVIEW` → `DONE` / `CHANGES_REQUESTED` / `BLOCKED`; commits só de review/backlog quando autorizado | Corrigir o código da tarefa |
+
+## Status
+
+`PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_REVIEW` · `CHANGES_REQUESTED` · `BLOCKED` · `DONE`
+
+Dependências só desbloqueiam com status **DONE**. Progresso = apenas `DONE` / total ativo.
+
+## Developer (resumo)
+
+1. Ler TASKS + tarefa + regras listadas + auditoria + Lovable.  
+2. Implementar só o escopo; tokens/shadcn/fidelidade.  
+3. Rodar checks reais; registrar evidências; `READY_FOR_REVIEW`.  
+4. Commits somente com autorização; seguir integralmente a regra `20`; registrar hashes no TASKS.  
+5. Parar — não iniciar outra tarefa automaticamente. Commit ≠ aprovação (`DONE`).
+
+## Reviewer (resumo)
+
+1. Diff + critérios + Lovable + rules — sem assumir correção.  
+2. Arquitetura, DS, visual/responsivo (quando aplicável — `21`), funcional, qualidade.  
+3. Relatório em `reviews/`; problemas `REV-*` com severidade; viewports/orientações realmente testadas.  
+4. Só `DONE` se critérios obrigatórios PASS (não UNVERIFIED), inclusive DoD responsivo quando a tarefa for de UI.  
+5. Sem alterar código da implementação; commits autorizados só para registros de revisão/backlog (regra `20`).
+
+## Commits (ponte para a regra `20`)
+
+- Formato, Gitmoji, tags, descrição PT-BR, atomicidade, validação e proibição de coautoria de IA: **somente** `20-git-commits.mdc`.
+- Não criar commits automaticamente; não usar `--no-verify`; não reescrever histórico sem autorização.
+- Correções pós-review → commits adicionais (Developer), sem amend do histórico anterior sem autorização.
+
+## Impedimentos
+
+Registrar em TASKS; não inventar UI/tokens/assets do Lovable. Critérios de aceite não podem ser enfraquecidos para aprovar.

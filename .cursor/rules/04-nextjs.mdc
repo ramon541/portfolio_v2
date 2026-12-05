@@ -1,0 +1,55 @@
+---
+description: Next.js 16 App Router — RSC, cacheComponents, Server Actions e roteamento
+globs: "**/app/**/*.{ts,tsx},**/features/**/*.{ts,tsx},next.config.*"
+alwaysApply: false
+---
+
+# Next.js 16 (App Router)
+
+Versão instalada: **16.5.0**. Antes de qualquer API: `node_modules/next/dist/docs/`.
+
+## Configuração ativa
+
+`next.config.ts` já define `cacheComponents: true` e `partialPrefetching: true`.
+
+Com Cache Components:
+
+- Fetch/dados são dinâmicos por padrão; cache explícito com `'use cache'`.
+- Usar `cacheLife` / `cacheTag` / `updateTag` / `revalidateTag` conforme docs.
+- Funções/componentes com `'use cache'` devem ser **async**.
+- **Não** exportar route segment configs removidos/incompatíveis: `dynamic`, `revalidate`, `fetchCache`, `experimental_ppr`, `runtime = 'edge'`.
+- PPR é o comportamento padrão; não reintroduzir flags experimentais antigas.
+
+```tsx
+export async function getProjects() {
+  "use cache";
+  // cacheLife("hours") quando fizer sentido
+  return loadProjects();
+}
+```
+
+## Server vs Client
+
+- Server Components por padrão.
+- `"use client"` só na folha que precisa de estado, efeitos, eventos ou APIs do browser.
+- Não transformar `page`/`layout` inteiros em client por conveniência.
+- Proteger módulos de servidor com `server-only` quando houver risco de importação no cliente.
+
+## Roteamento e assets
+
+- Somente App Router para rotas novas.
+- Layouts para UI persistente; `loading.tsx` / `error.tsx` quando agregarem.
+- `next/link`, `next/image`, `next/font` quando apropriados.
+- Tipagens de rota do framework (`LayoutProps`, etc.) quando disponíveis.
+- Server Actions para mutações adequadas; Route Handlers só com necessidade real de HTTP.
+- Não criar Route Handler só para “proxy” interno no mesmo servidor.
+
+## Proibido
+
+- Pages Router: `getServerSideProps`, `getStaticProps`, `_app`, `_document`.
+- Tornar toda a app dinâmica sem justificativa.
+- Inventar opções de `next.config` ou APIs de cache de versões antigas.
+
+## Conteúdo do portfólio
+
+Priorizar shell estático / pré-renderizável; partes dinâmicas (formulário) isoladas e streaming-friendly.

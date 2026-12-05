@@ -1,0 +1,54 @@
+---
+description: Utilize ao implementar formulários, validação Zod, Server Actions, contato ou orçamento
+alwaysApply: false
+---
+
+# Formulários e Zod
+
+## Pré-requisito
+
+Zod **não** está no `package.json`. Antes de usá-lo:
+
+1. Obter autorização para adicionar `zod` como dependência direta.
+2. Preferir Zod 4.x alinhado ao ecossistema atual (transitivo já resolve 4.6.7 — pinar versão autorizada).
+3. Não importar Zod transitivo do ESLint.
+
+## Organização (feature)
+
+```text
+features/contact/
+├── components/contact-form.tsx
+├── schemas/contact.schema.ts
+├── actions/submit-contact.action.ts
+└── services/contact.service.ts
+```
+
+## Validação
+
+- Schema Zod = fonte única de regras; tipos via `z.infer` / `z.input` / `z.output`.
+- Validar **sempre no servidor**; cliente é UX, não segurança.
+- `safeParse` para falhas esperadas; mensagens em pt-BR.
+- Não duplicar regras em ifs paralelos ao schema.
+
+```ts
+const result = contactSchema.safeParse(raw);
+if (!result.success) {
+  return { ok: false, fieldErrors: /* mapear */, formError: "Verifique os campos." };
+}
+```
+
+## UX do formulário
+
+Cobrir: estado inicial, submitting, erros por campo, erro geral, sucesso, anti double-submit, labels, feedback visual, teclado.
+
+Preferir nativos React + Server Actions + `useActionState` / `useFormStatus`. Usar primitivos shadcn (`Input`, `Label`, `Button`, `Textarea`…) quando instalados. Não adicionar React Hook Form sem necessidade comprovada. Estilizar via tokens (`gap-form`, `gap-field`), não valores ad hoc. Layout responsivo (stack de colunas, 320+, teclado virtual): regra `21`. Contato atual do Lovable = mailto (sem form) salvo DEC-005.
+
+## Contratos de resposta
+
+Retornos tipados e previsíveis (`ok: true | false`). Nunca expor stack traces, paths ou detalhes internos ao cliente.
+
+## Integração
+
+- Separar validação, UI e envio (e-mail/API).
+- Rate limiting / anti-spam compatível com o deploy — proporcional ao portfólio.
+- Minimizar dados pessoais coletados.
