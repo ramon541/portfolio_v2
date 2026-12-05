@@ -249,7 +249,9 @@ Quando autorizado a commitár: tags de documentação/configuração.
 
 ### Developer Agent
 
-Quando autorizado:
+No **ciclo automático** (`19` / skill `task-cycle`): implementar, verificar, `READY_FOR_REVIEW` — **sem** `git commit` nem push. Os commits da implementação entram no `/gcp` após `DONE` do Reviewer.
+
+Fora do ciclo, quando autorizado explicitamente:
 
 - Implementar só a tarefa selecionada
 - Executar verificações exigidas
@@ -262,7 +264,7 @@ Quando autorizado:
 :sparkles: feat: Implementa a seção de contato
 ```
 
-Correções do Reviewer → commits adicionais; sem reescrever histórico sem autorização:
+Correções pós-review no ciclo: novas alterações do Developer **sem** commit até o próximo `DONE` + skill `gcp`. Fora do ciclo, commits adicionais sem reescrever histórico sem autorização:
 
 ```text
 :bug: fix: Corrige a validação do formulário
@@ -272,19 +274,21 @@ Correções do Reviewer → commits adicionais; sem reescrever histórico sem au
 
 ### Reviewer Agent
 
-Não altera código da implementação. Quando autorizado, só commits de revisão/backlog:
+Não altera código da implementação.
+
+No ciclo automático, após marcar `DONE`: **invocar a skill `gcp`** (autorização explícita do workflow) para commit(s) atômicos + push do escopo (código da TASK + `reviews/` + updates em `TASKS.md`). Exemplos típicos no mesmo `/gcp` (commits separados atômicos):
 
 ```text
-:memo: docs: Registra a revisão da TASK-008
+:sparkles: feat: Implementa a seção de contato
 :memo: docs: Registra a aprovação da TASK-008
 :memo: docs: Atualiza o progresso do projeto
 ```
 
-Registrar a referência exata do código revisado separadamente dos commits de documentação.
+Fora do ciclo, quando autorizado, só commits de revisão/backlog (`:memo: docs: …`). Registrar a referência exata do código revisado separadamente dos commits de documentação.
 
 ## Autorização de operações Git
 
-Não criar commits automaticamente, salvo pedido do usuário ou autorização explícita do workflow.
+Não criar commits automaticamente, salvo pedido do usuário, invocação da skill `gcp`, ou autorização explícita do workflow (inclui Reviewer em `DONE` no ciclo `task-cycle`).
 
 Se pedirem só sugestão de mensagem: retornar exclusivamente a mensagem padronizada.
 

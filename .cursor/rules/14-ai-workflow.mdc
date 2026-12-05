@@ -40,10 +40,10 @@ Consultar `06`, `07`, `13`, `15`, `16`, `17`, `18`, `21` conforme o domínio.
 2. Rodar types/`eslint`/testes/build e comparações visuais disponíveis.
 3. Corrigir regressões; listar o que **não** foi verificado.
 4. Nunca alegar pixel-perfect ou equivalência sem evidência.
-5. Commits somente com autorização explícita; seguir a regra `20` (Gitmoji + type + descrição PT-BR; sem coautoria de IA).
-6. Tarefas e status: respeitar a regra `19` e `docs/development/TASKS.md`.
+5. Commits somente com autorização explícita (pedido do usuário, skill `gcp`, ou Reviewer em `DONE` no ciclo `task-cycle`); seguir a regra `20` (Gitmoji + type + descrição PT-BR; sem coautoria de IA). No ciclo automático o Developer não commitá — o Reviewer executa `gcp` após aprovar.
+6. Tarefas e status: respeitar a regra `19`, skill `task-cycle` e `docs/development/TASKS.md`.
 
 ## Escopo de regras
 
 Não implementar DS/features/deps só porque as regras as descrevem.
-Não criar commits, push, amend, rebase ou alterar histórico sem autorização (detalhes na regra `20`).
+Não criar commits, push, amend, rebase ou alterar histórico sem autorização (detalhes na regra `20`; ciclo em `19`).

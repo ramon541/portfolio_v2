@@ -3,8 +3,9 @@ name: gcp
 description: >-
   Cria commits atômicos e faz push (padrão ao invocar /gcp) seguindo Gitmoji +
   type + descrição PT-BR do projeto. Use when the user types /gcp, attaches this
-  skill, or asks to commit, push, commit and push, sugerir mensagem de commit,
-  limpar Co-authored-by, or run git commit/push no portfolio_v2.
+  skill, Reviewer reaches DONE in task-cycle, or asks to commit, push, commit
+  and push, sugerir mensagem de commit, limpar Co-authored-by, or run git
+  commit/push no portfolio_v2.
 ---
 
 # Git commit e push (padrão do projeto)
@@ -13,21 +14,24 @@ description: >-
 
 Antes de qualquer commit/push, **ler** `.cursor/rules/20-git-commits.mdc` (formato, tabela Gitmoji+type, atomicidade, autorização, coautoria). Esta skill orquestra o fluxo; a regra é a SSOT — não inventar tags/Gitmojis fora dela.
 
-Também respeitar: user rules de git (sem `git config`, sem `--no-verify`, amend só nas condições permitidas); `19-task-workflow.mdc` quando houver tarefa.
+Também respeitar: user rules de git (sem `git config`, sem `--no-verify`, amend só nas condições permitidas); `19-task-workflow.mdc` / skill `task-cycle` quando houver tarefa.
 
 ## Autorização
 
 **Invocar esta skill (`/gcp` ou anexar `gcp`) = autorização explícita para commit(s) atômicos + limpeza de coautoria + push.** Executar o fluxo completo sem pedir confirmação extra, salvo bloqueio de segurança (segredos, force push, etc.).
 
-| Pedido do usuário | Ação |
+| Pedido / contexto | Ação |
 |---|---|
 | `/gcp` / skill anexada (sem outro qualificativo) | **Commit(s) + limpeza + push** |
+| Reviewer marca `DONE` no ciclo automático (`task-cycle` / handoff `approved`) | **Commit(s) + limpeza + push** do escopo da TASK (código + review/docs) — autorização explícita do workflow |
 | “commit e push” | Commit(s) + limpeza + push |
 | “commit” / “faça o commit” | Commit autorizado; **não** push |
 | “push” | Push autorizado (após limpeza de coautoria) |
 | Só mensagem / “sugira o commit” | Retornar **apenas** a(s) mensagem(ns) no formato; não rodar `git commit` |
 
-Sem `/gcp` e sem pedido explícito de commit/push: não commitár nem dar push.
+Sem `/gcp`, sem pedido explícito de commit/push e sem `DONE` do Reviewer no ciclo: não commitár nem dar push.
+
+No ciclo automático: Developer **não** invoca esta skill; só o Reviewer após `DONE` (ou o orquestrador/hook se `phase=approved` e `gcpDone=false`).
 
 ## Formato da mensagem
 
@@ -119,4 +123,6 @@ Só com push autorizado.
 
 ## Integração com tarefas
 
-Se a alteração for de uma TASK: após commit autorizado, registrar hash no bloco da tarefa em `docs/development/TASKS.md` quando o workflow exigir — em commit `docs` separado se necessário. Commit ≠ `DONE`.
+Se a alteração for de uma TASK: após commit autorizado, registrar hash no bloco da tarefa em `docs/development/TASKS.md` quando o workflow exigir — em commit `docs` separado se necessário.
+
+No ciclo automático (`19` / `task-cycle`): esta skill roda **depois** de `DONE`. Atualizar handoff para `phase=idle` e `gcpDone=true` ao concluir push com sucesso. Commit do `/gcp` versiona o trabalho já aprovado — não substitui a aprovação do Reviewer.
