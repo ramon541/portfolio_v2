@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 24 |
+| PENDING | 23 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 11 |
-| Conclusão | **31%** |
+| DONE | 12 |
+| Conclusão | **34%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -75,7 +75,7 @@
 | TASK-011 | Camada de conteúdo bilíngue | 3 | P0 | TASK-004 | DONE |
 | TASK-012 | Layout: Container, Section, Heading | 3 | P1 | TASK-006, TASK-007, TASK-034 | PENDING |
 | TASK-013 | PendingButton compartilhado | 3 | P1 | TASK-009 | PENDING |
-| TASK-014 | Rotas i18n App Router | 4 | P0 | TASK-004, TASK-011 | PENDING |
+| TASK-014 | Rotas i18n App Router | 4 | P0 | TASK-004, TASK-011 | DONE |
 | TASK-015 | Header + nav + skip link + Sheet mobile | 4 | P0 | TASK-009–014, TASK-010 | PENDING |
 | TASK-016 | Preferences (locale + tema) | 4 | P0 | TASK-008, TASK-014, TASK-009 | PENDING |
 | TASK-017 | Footer | 4 | P1 | TASK-010, TASK-009, TASK-011 | PENDING |
@@ -1112,7 +1112,7 @@ Botão com mensagem pendente (currículo/links) conforme Lovable.
 
 ### TASK-014 — Rotas i18n App Router
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 4  
 **Prioridade:** P0  
 **Complexidade:** M  
@@ -1131,6 +1131,29 @@ Conteúdo visual das pages (stubs OK até features).
 #### Cursor Rules aplicáveis
 
 `04-nextjs.mdc`, `01-architecture.mdc`
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-04
+- Arquivos alterados: `src/config/locale.ts`, `src/components/shared/locale-root-redirect.tsx`, `src/app/page.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/projects/[slug]/page.tsx`, `src/app/layout.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou rotas i18n App Router (`/`, `/pt`, `/en`, `/[locale]/projects/[slug]`) com validação de locale/slug via content helpers; bridge client em `/` para preferência `ramon-locale`; lang HTML alinhado ao Lovable; stubs sem seções visuais.
+- Decisões técnicas: `[locale]` dinâmico + `generateStaticParams` para PT/EN e slugs `mobile`/`engineering`; `/` permanece portfólio PT (como Lovable) com `LocaleRootRedirect` só se `localStorage["ramon-locale"]==="en"`; root layout continua Server; script de lang no `<head>` (parity `__root.tsx`); persistência da preferência fica para TASK-016 (Preferences).
+- Verificações executadas: `yarn lint`; `yarn build`
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, Cache Components)
+- Evidências: rotas geradas — `○ /`, `○ /pt`, `○ /en`, `○ /pt/projects/mobile`, e paths PPR para `/pt/projects/engineering`, `/en/projects/mobile`, `/en/projects/engineering` (+ shells `[locale]`); Lovable MCP `read_file` de `index.tsx` / `$locale.projects.$slug.tsx` / `__root.tsx` @ `91ca9ee…`
+- Limitações: stubs sem UI de seções/Header/SEO Metadata API (TASK-015/018/027/029); escrita de `ramon-locale` só na TASK-016; invalid locale/slug → `notFound()` (UI 404 default Next)
+- Revisão ou commit de referência: sem commit (ciclo automático)
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-04
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-014.md
+- Revisão ou commit validado: (hashes após `/gcp`)
+- Pendências: Nenhuma
 
 ---
 
@@ -1979,6 +2002,8 @@ Template ao final.
 | 2026-12-04 | Developer: TASK-010 Brand + favicon oficiais (`--logo-filter`, metadata SVG); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-010 DONE (tentativa 1); parity Brand/favicon vs Lovable @ 91ca9ee…; logo-filter + lint/build OK; reviews/TASK-010.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-011 camada de conteúdo bilíngue (`src/content` portfolio/projects/metadata); parity Lovable SSOT; status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Developer: TASK-014 rotas i18n App Router (`/`, `/pt`, `/en`, cases) + preferência `ramon-locale`; status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-014 DONE (tentativa 1); rotas LOV-UI-001–005 + ramon-locale; notFound; lint/build/smoke OK; reviews/TASK-014.md; `/gcp` |
 
 ---
 
