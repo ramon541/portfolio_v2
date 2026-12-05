@@ -2038,7 +2038,7 @@ Review funcional + visual.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-026.md
-- Commits: `5e32734` (feat), `e610b4e` (docs review), (docs hashes a seguir)
+- Commits: `5e32734` (feat), `e610b4e` (docs review), `54a4633` (docs hashes)
 - Pendências: nenhuma
 
 ---
