@@ -49,14 +49,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 8 |
+| PENDING | 7 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 27 |
-| Conclusão | **77%** |
+| DONE | 28 |
+| Conclusão | **80%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -94,7 +94,7 @@
 | TASK-026 | Contact Section (mailto) | 5 | P0 | TASK-012, TASK-013, TASK-018 | DONE |
 | TASK-027 | Páginas de case study | 5 | P1 | TASK-014, TASK-015, TASK-017, TASK-011 | DONE |
 | TASK-028 | Scroll reveal + animações hero | 6 | P1 | TASK-019–026 | DONE |
-| TASK-029 | SEO metadata bilíngue + robots cases | 7 | P1 | TASK-014, TASK-027 | PENDING |
+| TASK-029 | SEO metadata bilíngue + robots cases | 7 | P1 | TASK-014, TASK-027 | DONE |
 | TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-015–027 | PENDING |
 | TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-010, TASK-007, TASK-019–022 | PENDING |
 | TASK-032 | Validação visual + responsiva final vs Lovable | 8 | P0 | TASK-028–031, TASK-033, TASK-034 | PENDING |
@@ -2176,7 +2176,7 @@ Review comportamental + a11y motion.
 
 ### TASK-029 — SEO metadata bilíngue
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 7  
 **Prioridade:** P1  
 **Complexidade:** S  
@@ -2198,16 +2198,51 @@ Só metadata/SEO técnico; sem inventar OG images se Lovable não define.
 
 #### Critérios
 
-- [ ] PT/EN descriptions corretas  
-- [ ] Cases `noindex, follow`  
+- [x] PT/EN descriptions corretas  
+- [x] Cases `noindex, follow`  
 
 #### Definition of Done
 
 Review inspeciona head das rotas.
 
-#### Registros
+#### Checklist de implementação
 
-Template ao final.
+- [x] Helper `createPortfolioMetadata` mapeia `portfolioHead` → Next Metadata API  
+- [x] `/` usa portfolioHead PT + title override Lovable index  
+- [x] `/pt` e `/en` usam `portfolioHead(locale)` via `generateMetadata`  
+- [x] Cases usam `portfolioHead(..., true)` + overrides title/description + `noindex, follow`  
+- [x] Sem `og:image` / `twitter:image` inventados  
+- [x] `yarn lint` + `yarn build` OK  
+- [x] Evidência de `<head>` via curl/Python nas rotas  
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-05  
+- Arquivos alterados: `src/lib/portfolio-metadata.ts`, `src/app/page.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/projects/[slug]/page.tsx`, `src/config/site.ts`, `src/content/metadata.ts` (comentário SSOT), `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- Resumo: Conectou a Metadata API do Next ao SSOT `portfolioHead` (Lovable @ `91ca9ee…`) para home PT/EN, `/` com title override e cases com overrides + robots noindex.  
+- Decisões técnicas: Mapper em `src/lib/portfolio-metadata.ts` (sem Next em `src/content`); root layout/`siteConfig` permanece scaffold `__root`; cases reutilizam o mapper (parity do map Lovable); twitter title/description espelham OG (Next Metadata; Lovable só define `twitter:card`); sem OG images.  
+- Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` (`metadata.ts`, `index.tsx`, `pt.tsx`, `en.tsx`, `$locale.projects.$slug.tsx`, `__root.tsx`) @ `91ca9ee…`; docs Next `generate-metadata.md`; `yarn lint`; `yarn build`; inspeção de `<head>` em `yarn start --port 3342`  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack); heads alinhados ao Lovable  
+- Evidências (prod `http://127.0.0.1:3342`):  
+  - `/` — title `Ramon Dias — Portfólio de Engenharia Mobile`; description PT portfolioHead; `og:locale=pt_BR`; sem robots  
+  - `/pt` — title `Ramon Dias — Desenvolvimento Mobile e Engenharia de Software`; description PT; `og:locale=pt_BR`  
+  - `/en` — title `Ramon Dias — Mobile Developer & Software Engineering`; description EN; `og:locale=en_US`  
+  - `/pt/projects/mobile` — title `Pulse — Ramon Dias`; description Pulse PT; `robots=noindex, follow`; `og:locale=pt_BR`  
+  - `/en/projects/engineering` — title `Nexus — Ramon Dias`; description Nexus EN; `robots=noindex, follow`; `og:locale=en_US`  
+  - Todos: `og:type=website`, `twitter:card=summary_large_image`; sem og/twitter image  
+- Limitações: sitemap/robots.txt fora do escopo; sem comparação HTTP vs preview Lovable autenticado; root `/` description = portfolioHead PT (como Lovable index), não o scaffold `__root`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-029.md` (DONE) — `0b6103e`
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-05
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-029.md
+- Revisão ou commit validado: `0b6103e` (seo)
+- Pendências: Nenhuma
 
 ---
 
@@ -2580,6 +2615,8 @@ Template ao final.
 | 2026-12-05 | Reviewer: TASK-027 DONE (tentativa 1); cases Pulse/Nexus fiéis ao Lovable @ 91ca9ee… (seções, stack, back, casePage, noindex, 404); lint/build/CDP 320–1920 OK; reviews/TASK-027.md; `/gcp` |
 | 2026-12-05 | Developer: TASK-028 scroll reveal + animações hero (`use-scroll-reveal`, motion.css, reduced-motion); status READY_FOR_REVIEW; sem commit |
 | 2026-12-05 | Reviewer: TASK-028 DONE (tentativa 1); data-reveal + hero entry fiéis ao Lovable @ 91ca9ee…; reduced-motion OK; lint/build/CDP OK; reviews/TASK-028.md; `/gcp` |
+| 2026-12-05 | Developer: TASK-029 SEO metadata bilíngue (`portfolioHead` → Metadata API; `/` `/pt` `/en` + cases noindex); status READY_FOR_REVIEW; sem commit |
+| 2026-12-05 | Reviewer: TASK-029 DONE (tentativa 1); parity portfolioHead @ 91ca9ee…; lint/build/head :3345 OK; reviews/TASK-029.md; `/gcp` |
 
 ---
 
