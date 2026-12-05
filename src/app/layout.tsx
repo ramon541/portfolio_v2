@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { fontVariables } from "@/config/fonts";
+import {
+  THEME_STORAGE_KEY,
+  getThemeInitScript,
+} from "@/components/providers/theme-config";
+import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,8 +14,22 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fontVariables} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html
+      lang="en"
+      className={`${fontVariables} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Lovable-parity anti-FOUC: runs before paint (see `__root.tsx` @ 91ca9ee…) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: getThemeInitScript(THEME_STORAGE_KEY),
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }
