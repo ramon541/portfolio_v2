@@ -1046,8 +1046,8 @@ Reviewer confirma parity de strings vs Lovable SSOT + lint/build; sem commit do 
 - Verificações executadas: MCP `read_file` @ SSOT; comparação de string literals (294/74/24 = 0 diffs); `yarn lint`; `yarn build`  
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK); parity PT/EN 100% nos três módulos  
 - Evidências: `profile.email` + links `null`; demos `mobile`/`engineering` com `demo: true`; `getLocale`/`getProject`/`demoLabel`/`portfolioHead` exportados; apostrophe tipográfica U+2019 e `résumé` preservados  
-- Limitações: sem wiring UI/rotas (TASK-014+); SEO Metadata API Next ainda não consome `portfolioHead` (TASK-029); TECH-007 na auditoria permanece MISSING até Reviewer/DONE
-- Revisão ou commit de referência: working tree (sem commit — ciclo automático)
+- Limitações: sem wiring UI/rotas (TASK-014+); SEO Metadata API Next ainda não consome `portfolioHead` (TASK-029)
+- Revisão ou commit de referência: `bdc45cdb5e79ac852793cea06f99511e5f9b2136`
 
 #### Registro de revisão
 
@@ -1056,7 +1056,7 @@ Reviewer confirma parity de strings vs Lovable SSOT + lint/build; sem commit do 
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-011.md
-- Revisão ou commit validado: (preenchido após `/gcp`)
+- Revisão ou commit validado: `bdc45cdb5e79ac852793cea06f99511e5f9b2136`, `f102eeff403c792c023ca53eae9b98e5b9d93891`
 - Pendências: Nenhuma
 
 ---
