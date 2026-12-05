@@ -4,14 +4,15 @@
 **Referência Lovable:** Portfólio, Ramon Dias · commit `bde64b41478c880776d4a633ea031f4e9cf4c217`  
 **Auditoria:** [LOVABLE-AUDIT.md](./LOVABLE-AUDIT.md)  
 **Reviews:** [reviews/](./reviews/)  
-**Workflow:** `.cursor/rules/19-task-workflow.mdc`
+**Workflow:** `.cursor/rules/19-task-workflow.mdc`  
+**Ciclo automático:** `.cursor/skills/task-cycle/SKILL.md` · handoff `.cursor/workflow/handoff.json`
 
 ---
 
 ## Instruções de utilização
 
-1. **Developer:** escolher **uma** tarefa elegível (`PENDING` ou `CHANGES_REQUESTED`, dependências `DONE`), implementar só o escopo, marcar `READY_FOR_REVIEW`, parar.  
-2. **Reviewer:** sessão independente; revisar; gravar `docs/development/reviews/TASK-XXX.md`; só Reviewer marca `DONE`.  
+1. **Ciclo (`task-cycle`):** orquestrador lança Task Developer → `READY_FOR_REVIEW` (sem commit) → Task Reviewer independente → `DONE` ou `CHANGES_REQUESTED` (relança Developer). Max 5 ciclos.  
+2. **Aprovação:** só o Reviewer marca `DONE`; em seguida executa a skill `gcp` (commit atômico + push de código + review/docs). Developer não commitá no ciclo.  
 3. Não reutilizar IDs; não renumerar; não enfraquecer critérios.  
 4. Progresso = `DONE` / total de tarefas ativas (não canceladas).
 
@@ -20,8 +21,8 @@
 | Papel | Responsabilidade |
 |---|---|
 | Planner | Auditoria, backlog, dependências |
-| Developer | Implementação |
-| Reviewer | Aprovação independente |
+| Developer | Implementação (Task/subagent; sem commit no ciclo) |
+| Reviewer | Aprovação independente + `/gcp` no `DONE` |
 
 ### Status permitidos
 
