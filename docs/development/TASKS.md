@@ -585,7 +585,7 @@ Custom visual final; todos os primitives.
 - Tentativa de revisão: 1  
 - Resultado: DONE  
 - Relatório: docs/development/reviews/TASK-005.md  
-- Revisão ou commit validado: `5cfeec6474440f7ef79ea83951bbd4e86650c4bb` (docs no mesmo `/gcp`)  
+- Revisão ou commit validado: `5cfeec6474440f7ef79ea83951bbd4e86650c4bb`, `95a26ceb32ebab2018d3444ff57d7fcfb23ddafc`  
 - Pendências: Nenhuma  
 
 ---
