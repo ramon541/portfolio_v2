@@ -1,7 +1,7 @@
 /*
  * Projects section — Lovable `.project-*` / Pulse / Nexus @ 91ca9ee…
  * Mobile-first inversion of Lovable desktop-first max-width ladder (rule 21).
- * Scroll reveal (data-reveal) deferred to TASK-028.
+ * Scroll reveal: `motion.css` + `use-scroll-reveal` (TASK-028).
  */
 
 /* ——— Base: ≤360 (also covers 320 by derivation) ——— */

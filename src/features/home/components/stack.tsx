@@ -13,7 +13,7 @@ import {
 /**
  * Stack organism — parity with Lovable `Stack` @ 91ca9ee… (LOV-UI-013 / LOV-UI-030).
  * Official tech SVGs from `public/tech/*` (TASK-002 / LOV-ASSET-003–006).
- * Zustand uses Lucide `Layers` (no SVG in SSOT). Scroll reveal = TASK-028.
+ * Zustand uses Lucide `Layers` (no SVG in SSOT).
  */
 
 const OFFICIAL_ICONS: Record<string, string> = {

@@ -2,7 +2,7 @@
  * Stack section — Lovable `.group-caption` / `.core-grid` / `.tech-*` / `.stack-lower`
  * @ 91ca9ee… (TASK-022 / LOV-UI-013 / LOV-UI-030 / LOV-ASSET-003–006).
  * Mobile-first inversion of Lovable desktop-first max-width ladder (rule 21).
- * Dark icons: `--official-icon-filter` (tokens.css). Scroll reveal deferred to TASK-028.
+ * Dark icons: `--official-icon-filter` (tokens.css). Scroll reveal: `motion.css` (TASK-028).
  */
 
 /* ——— Base: ≤600 (also covers 320 by derivation) ——— */

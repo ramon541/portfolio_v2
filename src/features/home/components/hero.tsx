@@ -10,7 +10,7 @@ import { HeroSocial } from "./hero-social";
 
 /**
  * Hero organism — parity with Lovable `Hero` @ 91ca9ee… (LOV-UI-010 / LOV-UI-027).
- * Entrance animations deferred to TASK-028.
+ * Entrance animations: `motion.css` (LOV-UX-008 / TASK-028).
  */
 export function Hero({ locale }: { locale: Locale }) {
   const t = copy[locale];

@@ -1,7 +1,7 @@
 /*
  * Hero + identity-scene — Lovable `.hero*` / `.identity-scene*` @ 91ca9ee…
  * Mobile-first inversion of Lovable desktop-first max-width ladder (rule 21).
- * Entrance animations (editorial-entry / identity-entry / orbit-entry) = TASK-028.
+ * Entrance animations: `motion.css` (editorial-entry / identity-entry / orbit-entry).
  */
 
 /* ——— Base: ≤360 (also covers 320 by derivation) ——— */

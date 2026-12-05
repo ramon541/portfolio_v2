@@ -1,0 +1,164 @@
+/*
+ * Scroll reveal + hero entry — Lovable styles.css @ 91ca9ee…
+ * (LOV-UX-007 / LOV-UX-008 / LOV-TOKEN-060).
+ * Timing tokens: tokens.css + tokens/responsive.css (--reveal-*).
+ * Mobile-first inversion of Lovable max-width: 600px reveal-x ladder (rule 21).
+ */
+
+[data-reveal] {
+  --reveal-x: 0px;
+  --reveal-y: var(--reveal-distance);
+  --reveal-scale: 1;
+  transition:
+    opacity var(--reveal-duration) var(--reveal-easing),
+    translate var(--reveal-duration) var(--reveal-easing),
+    scale var(--reveal-duration) var(--reveal-easing);
+}
+
+.project-item[data-reveal],
+.tech-item[data-reveal],
+.skill-item[data-reveal] {
+  --reveal-scale: 0.96;
+}
+
+/* Mobile base (≤600) — Lovable max-width: 600px offsets */
+.about-art[data-reveal] {
+  --reveal-x: -16px;
+  --reveal-y: 24px;
+  --reveal-scale: 0.94;
+}
+
+.about-text[data-reveal],
+.timeline[data-reveal] {
+  --reveal-x: 16px;
+  --reveal-y: 24px;
+}
+
+@media (min-width: 601px) {
+  .about-art[data-reveal] {
+    --reveal-x: -32px;
+  }
+
+  .about-text[data-reveal],
+  .timeline[data-reveal] {
+    --reveal-x: 32px;
+  }
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  translate: var(--reveal-x) var(--reveal-y);
+  scale: var(--reveal-scale);
+}
+
+[data-reveal="visible"],
+[data-reveal="pending"]:focus-within {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+[data-reveal="visible"][data-reveal-delay="1"] {
+  transition-delay: var(--reveal-stagger);
+}
+
+[data-reveal="visible"][data-reveal-delay="2"] {
+  transition-delay: calc(var(--reveal-stagger) * 2);
+}
+
+[data-reveal="visible"][data-reveal-delay="3"] {
+  transition-delay: calc(var(--reveal-stagger) * 3);
+}
+
+[data-reveal="visible"][data-reveal-delay="4"] {
+  transition-delay: calc(var(--reveal-stagger) * 4);
+}
+
+/* Precise, one-shot entrances complement the engineering grid. */
+@keyframes editorial-entry {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes identity-entry {
+  from {
+    opacity: 0;
+    scale: 0.86;
+    rotate: -6deg;
+  }
+
+  to {
+    opacity: 0.85;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes orbit-entry {
+  from {
+    opacity: 0;
+    scale: 0.72;
+    rotate: -35deg;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: editorial-entry 900ms var(--reveal-easing) both;
+  }
+
+  .hero-copy > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .hero-copy > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .hero-copy > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  .hero-copy > :nth-child(5) {
+    animation-delay: 320ms;
+  }
+
+  .hero-copy > :nth-child(6) {
+    animation-delay: 400ms;
+  }
+
+  .hero-monogram {
+    animation: identity-entry 1200ms var(--reveal-easing) 180ms both;
+  }
+
+  .scene-orbit {
+    animation: orbit-entry 1500ms var(--reveal-easing) 280ms both;
+  }
+
+  .platforms,
+  .scene-caption {
+    animation: editorial-entry 900ms var(--reveal-easing) 500ms both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    transition: none;
+  }
+}

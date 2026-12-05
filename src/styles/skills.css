@@ -3,7 +3,7 @@
  * @ 91ca9ee… (TASK-024 / LOV-UI-015 / LOV-UI-032).
  * Mobile-first inversion of Lovable desktop-first max-width ladder (rule 21).
  * 1 col ≤600 → 2 cols ≥601; gap 30px (601–800) → 60px (≥801).
- * Scroll reveal deferred to TASK-028.
+ * Scroll reveal: `motion.css` (TASK-028).
  */
 
 /* ——— Base: ≤600 (also covers 320 by derivation) ——— */

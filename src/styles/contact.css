@@ -4,7 +4,7 @@
  * LOV-UI-034 / LOV-UX-010).
  * Mobile-first inversion of Lovable desktop-first max-width ladder (rule 21).
  * CTA + email wrap/touch-friendly ≤600; h2 steps 29→33→38→46.
- * Scroll reveal deferred to TASK-028.
+ * Scroll reveal: `motion.css` (TASK-028).
  */
 
 /* ——— Base: ≤600 (also covers 320 by derivation) ——— */

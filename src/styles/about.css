@@ -3,7 +3,7 @@
  * @ 91ca9ee… (TASK-025 / LOV-UI-016 / LOV-UI-033).
  * Mobile-first inversion of Lovable desktop-first max-width ladder (rule 21).
  * 1 col ≤600 → 2 cols ≥601 (0.9fr / 1.1fr); art panel uses --art-background
- * (light/dark via tokens). Scroll reveal deferred to TASK-028.
+ * (light/dark via tokens). Scroll reveal: `motion.css` (TASK-028).
  */
 
 /* ——— Base: ≤600 (also covers 320 by derivation) ——— */

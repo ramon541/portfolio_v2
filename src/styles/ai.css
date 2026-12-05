@@ -3,7 +3,7 @@
  * @ 91ca9ee… (TASK-023 / LOV-UI-014 / LOV-UI-031).
  * Mobile-first inversion of Lovable desktop-first max-width ladder (rule 21).
  * 601–800 keeps 5 columns (LOV-RESP-001); structural stack only at ≤600.
- * Scroll reveal deferred to TASK-028.
+ * Scroll reveal: `motion.css` (TASK-028).
  */
 
 /* ——— Base: ≤600 (also covers 320 by derivation) ——— */

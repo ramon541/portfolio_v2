@@ -2,7 +2,7 @@
  * Experience section — Lovable `.split-section` / `.timeline` / `#experience`
  * @ 91ca9ee… (TASK-021 / LOV-UI-012 / LOV-UI-029).
  * Mobile-first inversion of Lovable desktop-first max-width ladder (rule 21).
- * Gap via --split-gap (TASK-034). Scroll reveal deferred to TASK-028.
+ * Gap via --split-gap (TASK-034). Scroll reveal: `motion.css` (TASK-028).
  */
 
 /* ——— Base: ≤600 (also covers 320 by derivation) ——— */
