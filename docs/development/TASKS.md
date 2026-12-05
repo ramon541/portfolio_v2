@@ -1791,7 +1791,7 @@ Review com comparação visual da seção.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-022.md
-- Commits: pendente `/gcp`
+- Commits: `423764b` (feat), `e202c91` (docs review)
 - Pendências: nenhuma
 
 ---
@@ -2455,6 +2455,7 @@ Template ao final.
 | 2026-12-04 | Developer: TASK-021 Experience Section (split/timeline/details, experience.css, shell wiring); status READY_FOR_REVIEW; sem commit |
 | 2026-12-05 | Reviewer: TASK-021 DONE — Experience fiel ao Lovable @ 91ca9ee…; lint/build/CDP OK; review `docs/development/reviews/TASK-021.md`; `/gcp` |
 | 2026-12-05 | Developer: TASK-022 Stack Section (core grid/tags/ícones oficiais, stack.css, shell wiring); status READY_FOR_REVIEW; sem commit |
+| 2026-12-05 | Reviewer: TASK-022 DONE — Stack fiel ao Lovable @ 91ca9ee…; lint/build/CDP OK; review `docs/development/reviews/TASK-022.md`; `/gcp` |
 
 ---
 
