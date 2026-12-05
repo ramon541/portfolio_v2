@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 28 |
+| PENDING | 27 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 7 |
-| Conclusão | **20%** |
+| DONE | 8 |
+| Conclusão | **23%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -69,7 +69,7 @@
 | TASK-005 | Inicializar shadcn/ui (CSS variables) | 1 | P0 | TASK-004 | DONE |
 | TASK-006 | Extrair Design Tokens do Lovable | 2 | P0 | TASK-005 | DONE |
 | TASK-007 | Configurar fontes oficiais (`next/font`) | 2 | P0 | TASK-004 | DONE |
-| TASK-008 | ThemeProvider light/dark + anti-FOUC | 2 | P0 | TASK-006 | PENDING |
+| TASK-008 | ThemeProvider light/dark + anti-FOUC | 2 | P0 | TASK-006 | DONE |
 | TASK-009 | Primitivos `Button` + `Sheet` + `cn` | 3 | P0 | TASK-005, TASK-006 | PENDING |
 | TASK-010 | Brand + favicon com assets oficiais | 3 | P0 | TASK-002, TASK-006 | PENDING |
 | TASK-011 | Camada de conteúdo bilíngue | 3 | P0 | TASK-004 | PENDING |
@@ -748,7 +748,7 @@ Reviewer confirma fontes oficiais via `next/font`, sem Geist/CDN, lint/build OK.
 
 ### TASK-008 — ThemeProvider light/dark + anti-FOUC
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 2  
 **Prioridade:** P0  
 **Complexidade:** M  
@@ -771,6 +771,62 @@ UI do botão sol/lua (TASK-016); inventar “system” como terceira opção de 
 #### Cursor Rules aplicáveis
 
 `17-theming.mdc`, `18-lovable-design-fidelity.mdc`, `05-react.mdc`, `04-nextjs.mdc`
+
+#### Checklist de implementação
+
+- [x] `src/components/providers/theme-provider.tsx` (client boundary)  
+- [x] `theme-config.ts` com key `ramon-theme` + script anti-FOUC  
+- [x] Root layout Server Component envolve `children` com `ThemeProvider`  
+- [x] Script blocking no `<head>` alinhado ao Lovable (`prefers-color-scheme` se sem preferência)  
+- [x] `suppressHydrationWarning` só no `<html>`  
+- [x] `setTheme` / `useTheme` disponíveis para TASK-016  
+- [x] Sem UI de Preferences / terceiro tema de marca  
+- [x] `yarn lint` + `yarn build` OK  
+
+#### Critérios de aceite técnicos
+
+- [x] Classe `.dark` via `attribute="class"` (tokens `.dark` da TASK-006)  
+- [x] `localStorage` key `ramon-theme`  
+- [x] Fallback `prefers-color-scheme` quando sem preferência salva  
+- [x] Layout raiz permanece Server Component  
+
+#### Definition of Done
+
+Reviewer confirma parity Lovable (key + `.dark` + anti-FOUC), layout server, lint/build OK; sem toggle UI.
+
+#### Como verificar (manual)
+
+1. DevTools → Application → Local Storage: chave `ramon-theme` ausente → `<html>` ganha `.dark` só se o SO estiver em dark (`prefers-color-scheme`).  
+2. `localStorage.setItem('ramon-theme','dark')` + reload → `<html class="… dark">` antes da pintura (sem flash light).  
+3. `localStorage.setItem('ramon-theme','light')` + reload → sem `.dark`.  
+4. Console: importar `useTheme`/`setTheme` no provider (API pronta; toggle UI = TASK-016).
+
+#### Estratégia anti-FOUC
+
+Script inline síncrono no `<head>` do root layout (parity Lovable `__root.tsx` @ `91ca9ee…`) lê `ramon-theme` e aplica `classList.toggle('dark', …)` antes do paint; `next-themes` reinjeta script + hidrata estado/`setTheme` no client.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-04  
+- Arquivos alterados: `src/components/providers/theme-config.ts`, `src/components/providers/theme-provider.tsx`, `src/app/layout.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`; removido `src/components/providers/.gitkeep`  
+- Resumo: ThemeProvider com `next-themes` (storage `ramon-theme`, classe `.dark`, system default), script anti-FOUC no `<head>`, layout Server wrapping children.  
+- Decisões técnicas: `next-themes@0.4.6` já instalado (TASK-001); `defaultTheme="system"` + `enableSystem` espelha fallback Lovable; script head trata `system`/ausente como `prefers-color-scheme`; `suppressHydrationWarning` no `<html>`; sem Preferences UI.  
+- Verificações executadas: `yarn lint`; `yarn build`  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK)  
+- Evidências: provider exporta `ThemeProvider`, `useTheme`, `THEME_STORAGE_KEY`; layout importa config server-safe + provider client  
+- Limitações: sem toggle visual (TASK-016); `next-themes` pode adicionar classe `light` além de remover/adicionar `dark` (compatível com tokens `:root`/`.dark`); lang/i18n do script Lovable fora do escopo (TASK-018); sem claim pixel-perfect de seções  
+- Revisão ou commit de referência: `b96a983f2b3c8ad10575ac5136ad9be44344faac`  
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)  
+- Data: 2026-12-04  
+- Tentativa de revisão: 1  
+- Resultado: DONE  
+- Relatório: docs/development/reviews/TASK-008.md  
+- Revisão ou commit validado: `b96a983f2b3c8ad10575ac5136ad9be44344faac` (docs hash após commit de aprovação)  
+- Pendências: Nenhuma  
 
 ---
 
@@ -1763,6 +1819,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-005 DONE (tentativa 1); components.json/cn/lint/build OK; sem UI prematura; reviews/TASK-005.md; TECH-002 parcial; `/gcp` |
 | 2026-12-04 | Developer: TASK-007 fontes oficiais via `next/font` (Inter / Space Grotesk / JetBrains Mono); Geist removido; status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-007 DONE (tentativa 1); fonts.ts SSOT + layout/theme; Geist/CDN ausentes; LOV-TOKEN-010–014 OK; lint/build OK; reviews/TASK-007.md; TECH-004 → RESOLVED; `/gcp` |
+| 2026-12-04 | Developer: TASK-008 ThemeProvider (next-themes) + anti-FOUC `ramon-theme`/`.dark`; status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-008 DONE (tentativa 1); parity LOV-UX-004 vs Lovable SSOT; layout Server; lint/build OK; reviews/TASK-008.md; TECH-005 parcial (toggle → TASK-016); `/gcp` |
 
 ---
 
