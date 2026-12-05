@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 23 |
+| PENDING | 22 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 12 |
-| Conclusão | **34%** |
+| DONE | 13 |
+| Conclusão | **37%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -94,7 +94,7 @@
 | TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-015–027 | PENDING |
 | TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-010, TASK-007, TASK-019–022 | PENDING |
 | TASK-032 | Validação visual + responsiva final vs Lovable | 8 | P0 | TASK-028–031, TASK-033, TASK-034 | PENDING |
-| TASK-033 | Auditoria responsiva do Lovable | 0 | P0 | NONE | PENDING |
+| TASK-033 | Auditoria responsiva do Lovable | 0 | P0 | NONE | DONE |
 | TASK-034 | Responsive Design Tokens + breakpoints | 2 | P0 | TASK-006, TASK-033 | PENDING |
 | TASK-035 | Infraestrutura de testes responsivos | 7 | P2 | TASK-001 | PENDING |
 
@@ -1839,7 +1839,7 @@ Template ao final + relatório dedicado.
 
 ### TASK-033 — Auditoria responsiva do Lovable
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 0 — Preparação  
 **Prioridade:** P0  
 **Complexidade:** M  
@@ -1869,18 +1869,28 @@ Implementar UI Next; alterar o Lovable; inventar novos layouts.
 
 #### Critérios de aceite
 
-- [ ] Tabela breakpoint → comportamentos confirmada/atualizada  
-- [ ] Problemas Lovable registrados (ou “nenhum identificado” com método)  
-- [ ] Recomendações de mapeamento Tailwind/`--breakpoint-*`  
-- [ ] Viewports efetivamente inspecionadas listadas (CSS vs preview)  
+- [x] Tabela breakpoint → comportamentos confirmada/atualizada  
+- [x] Problemas Lovable registrados (ou “nenhum identificado” com método)  
+- [x] Recomendações de mapeamento Tailwind/`--breakpoint-*`  
+- [x] Viewports efetivamente inspecionadas listadas (CSS vs preview)
 
 #### Definition of Done
 
 Reviewer confirma que a auditoria é utilizável como SSOT responsivo para TASK-034+.
 
-#### Registros
+#### Registro de implementação
 
-Template ao final.
+- Agente: Developer Agent (task-cycle, ciclo 1)  
+- Data: 2026-12-05  
+- Arquivos alterados: `docs/development/LOVABLE-AUDIT.md` (§8 SSOT + LOV-TOKEN-051–053 + TECH-015 + limitações), `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- Resumo: Completou inventário de 10 MQs em `styles.css` @ `91ca9ee…`; mapa estrutural por faixa/seção; derivações 320/375/768/1024/1440/1920; recomendação `--breakpoint-xs|sm|md|lg|xl` (360/600/800/1100/1600) sem alias Tailwind nativo; registrou LOV-RESP-001–004; CDP overflow limpo nas larguras oficiais.  
+- Decisões técnicas: SSOT = MQs Lovable (não inventar 320/768 como breakpoints); Next mobile-first invertendo faixas; nav Sheet em **800** (não 768).  
+- Verificações executadas: MCP `get_project` + `read_file`/`grep_files` styles+header; CDP Emulation+evaluate 320→1920; baselines PNG 375/768/1440 L+D + hero MCP.  
+- Resultados: auditoria §8 utilizável para TASK-034; sem overflow bloqueante.  
+- Evidências: `LOVABLE-AUDIT.md` §8.1–8.7; baselines em `docs/development/baselines/`.  
+- Limitações: CDP light-only; PNG ideais 320/390/800/1100/1600 pendentes; sem landscape/zoom/font-size SO.  
+- Revisão: `docs/development/reviews/TASK-033.md` (DONE, tentativa 1)  
+- Commits: _(preenchido após `/gcp`)_
 
 ---
 
@@ -2004,6 +2014,8 @@ Template ao final.
 | 2026-12-04 | Developer: TASK-011 camada de conteúdo bilíngue (`src/content` portfolio/projects/metadata); parity Lovable SSOT; status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Developer: TASK-014 rotas i18n App Router (`/`, `/pt`, `/en`, cases) + preferência `ramon-locale`; status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-014 DONE (tentativa 1); rotas LOV-UI-001–005 + ramon-locale; notFound; lint/build/smoke OK; reviews/TASK-014.md; `/gcp` |
+| 2026-12-05 | Developer: TASK-033 auditoria responsiva Lovable (§8 SSOT, MQs 360/600/800/1100/1600, CDP, mapeamento `--breakpoint-*`); status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-033 DONE (tentativa 1); MQ CSS MCP + CDP URL pública reexecutados; SSOT §8 OK para TASK-034+; reviews/TASK-033.md; `/gcp` |
 
 ---
 
