@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+
+import { Header } from "@/components/layout/header";
 import { getLocale } from "@/content/portfolio";
 import { demoLabel, getProject } from "@/content/projects";
 import { isLocale, isProjectSlug, LOCALES, PROJECT_SLUGS } from "@/config/locale";
@@ -12,6 +14,7 @@ export function generateStaticParams() {
 /**
  * LOV-UI-004 / LOV-UI-005 — `/[locale]/projects/[slug]` case stubs.
  * Invalid locale or slug → 404 (Lovable `beforeLoad` @ `91ca9ee…`).
+ * TASK-015: Header in casePage mode (nav links to locale home + hash).
  */
 export default async function ProjectCasePage({
   params,
@@ -34,22 +37,29 @@ export default async function ProjectCasePage({
   const content = project[locale];
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-3 bg-background px-gutter py-section text-foreground">
-      <p className="font-mono text-sm text-muted-foreground">
-        i18n · TASK-014 · /{locale}/projects/{slug}
-      </p>
-      <p className="text-sm uppercase tracking-wide text-primary">
-        {demoLabel(locale)}
-      </p>
-      <h1 className="font-display text-4xl font-medium tracking-tight">
-        {project.name}
-      </h1>
-      <p className="max-w-prose text-center text-muted-foreground">
-        {content.tagline}
-      </p>
-      <p className="max-w-prose text-center text-sm text-muted-foreground">
-        {content.description}
-      </p>
-    </main>
+    <>
+      <Header locale={locale} casePage />
+      <main
+        id="main"
+        className="flex flex-1 flex-col items-center justify-center gap-3 bg-background px-gutter py-section text-foreground"
+        tabIndex={-1}
+      >
+        <p className="font-mono text-sm text-muted-foreground">
+          i18n · TASK-015 · /{locale}/projects/{slug}
+        </p>
+        <p className="text-sm uppercase tracking-wide text-primary">
+          {demoLabel(locale)}
+        </p>
+        <h1 className="font-display text-4xl font-medium tracking-tight">
+          {project.name}
+        </h1>
+        <p className="max-w-prose text-center text-muted-foreground">
+          {content.tagline}
+        </p>
+        <p className="max-w-prose text-center text-sm text-muted-foreground">
+          {content.description}
+        </p>
+      </main>
+    </>
   );
 }

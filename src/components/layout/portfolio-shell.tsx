@@ -1,0 +1,37 @@
+import { Header } from "@/components/layout/header";
+import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
+import { sectionIds } from "@/config/nav";
+import { copy, type Locale } from "@/content/portfolio";
+
+/**
+ * Portfolio page chrome for TASK-015: Header + main#main + section id stubs
+ * so the active-section IntersectionObserver has targets. Full sections = Fase 5.
+ */
+export function PortfolioShell({ locale }: { locale: Locale }) {
+  const labels = copy[locale].nav;
+
+  return (
+    <>
+      <Header locale={locale} />
+      <main
+        id="main"
+        className="flex flex-1 flex-col bg-background text-foreground"
+        tabIndex={-1}
+      >
+        {sectionIds.map((id, i) => (
+          <Section key={id} id={id} aria-label={labels[i]}>
+            <Container>
+              <p className="font-mono text-sm text-muted-foreground">
+                #{id} · stub · TASK-015
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-medium">
+                {labels[i]}
+              </h2>
+            </Container>
+          </Section>
+        ))}
+      </main>
+    </>
+  );
+}
