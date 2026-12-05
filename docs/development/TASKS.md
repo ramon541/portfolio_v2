@@ -49,14 +49,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 9 |
+| PENDING | 8 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 26 |
-| Conclusão | **74%** |
+| DONE | 27 |
+| Conclusão | **77%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -93,7 +93,7 @@
 | TASK-025 | About Section | 5 | P1 | TASK-010, TASK-012, TASK-013, TASK-018 | DONE |
 | TASK-026 | Contact Section (mailto) | 5 | P0 | TASK-012, TASK-013, TASK-018 | DONE |
 | TASK-027 | Páginas de case study | 5 | P1 | TASK-014, TASK-015, TASK-017, TASK-011 | DONE |
-| TASK-028 | Scroll reveal + animações hero | 6 | P1 | TASK-019–026 | PENDING |
+| TASK-028 | Scroll reveal + animações hero | 6 | P1 | TASK-019–026 | DONE |
 | TASK-029 | SEO metadata bilíngue + robots cases | 7 | P1 | TASK-014, TASK-027 | PENDING |
 | TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-015–027 | PENDING |
 | TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-010, TASK-007, TASK-019–022 | PENDING |
@@ -2113,7 +2113,7 @@ Review de ambas as rotas PT/EN.
 
 ### TASK-028 — Scroll reveal e animações hero
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 6  
 **Prioridade:** P1  
 **Complexidade:** M  
@@ -2139,17 +2139,36 @@ Novas animações não presentes no Lovable.
 
 #### Critérios
 
-- [ ] Reveal ao scroll  
-- [ ] Hero entry com delays  
-- [ ] `prefers-reduced-motion` desliga motion  
+- [x] Reveal ao scroll  
+- [x] Hero entry com delays  
+- [x] `prefers-reduced-motion` desliga motion  
 
 #### Definition of Done
 
 Review comportamental + a11y motion.
 
-#### Registros
+#### Registro de implementação
 
-Template ao final.
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-05
+- Arquivos alterados: `src/hooks/use-scroll-reveal.ts`, `src/components/layout/scroll-reveal-main.tsx`, `src/components/layout/portfolio-shell.tsx`, `src/styles/motion.css`, `src/app/globals.css`, `src/features/home/components/hero.tsx`, `src/features/home/components/stack.tsx` (comentário), `src/styles/hero.css`, `src/styles/{projects,experience,stack,ai,skills,about,contact}.css` (comentários), `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Portou `use-scroll-reveal` + CSS `data-reveal`/hero entry do Lovable @ `91ca9ee…`; client boundary só em `main`; reduced motion desliga attributes e animações.
+- Decisões técnicas: hook + `ScrollRevealMain` client leaf (shell Server); tokens `--reveal-*` existentes; `motion.css` mobile-first para offsets about/timeline (≤600 → ±16px; ≥601 → ±32px); hero entry sob `prefers-reduced-motion: no-preference` + override reduce (parity Lovable + `base.css`).
+- Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` hook+CSS @ `91ca9ee…`; `yarn lint`; `yarn build`; CDP Runtime.evaluate em `http://127.0.0.1:3320/pt` (motion on + scroll full-page + `Emulation.setEmulatedMedia` reduce).
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). Motion: hero `editorial-entry` (2º child delay 80ms); monogram `identity-entry` 180ms; orbit `orbit-entry` 280ms; 35 `[data-reveal=pending]` below fold (todos os seletores Lovable); após scroll completo → pending 0 / visible 35 (stagger delay `1`/`2` em project/tech items). Reduce: `matchMedia` true; `data-reveal` attrs 0; hero/monogram `animation: none`; project opacity 1 / transition none.
+- Evidências: métricas CDP acima; SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`.
+- Limitações: evidência em viewport do browser tool (não matriz completa 320–1920); sem pixel-diff vs Lovable preview; focus-within reveal não exercitado via teclado neste ciclo (CSS parity presente).
+- Revisão ou commit de referência: `docs/development/reviews/TASK-028.md` (DONE) — hashes via `/gcp`
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-05
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-028.md
+- Revisão ou commit validado: pendente hashes `/gcp`
+- Pendências: nenhuma
 
 ---
 
@@ -2559,6 +2578,8 @@ Template ao final.
 | 2026-12-05 | Reviewer: TASK-026 DONE (tentativa 1); Contact fiel ao Lovable @ 91ca9ee… (mailto, contact-band, pending socials, sem form); lint/build/CDP 320–1440 OK; reviews/TASK-026.md; `/gcp` |
 | 2026-12-05 | Developer: TASK-027 páginas de case study Pulse/Nexus (seções, stack tags, voltar, noindex); status READY_FOR_REVIEW; sem commit |
 | 2026-12-05 | Reviewer: TASK-027 DONE (tentativa 1); cases Pulse/Nexus fiéis ao Lovable @ 91ca9ee… (seções, stack, back, casePage, noindex, 404); lint/build/CDP 320–1920 OK; reviews/TASK-027.md; `/gcp` |
+| 2026-12-05 | Developer: TASK-028 scroll reveal + animações hero (`use-scroll-reveal`, motion.css, reduced-motion); status READY_FOR_REVIEW; sem commit |
+| 2026-12-05 | Reviewer: TASK-028 DONE (tentativa 1); data-reveal + hero entry fiéis ao Lovable @ 91ca9ee…; reduced-motion OK; lint/build/CDP OK; reviews/TASK-028.md; `/gcp` |
 
 ---
 
