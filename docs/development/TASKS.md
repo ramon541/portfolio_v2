@@ -1849,7 +1849,7 @@ Review visual + conteúdo.
 #### Registros
 
 - Review: [TASK-023.md](./reviews/TASK-023.md) — DONE (2026-12-05)
-- Commits: _(preenchido pelo `/gcp`)_
+- Commits: `54c0201` (feat), `d5c9740` (docs review), _(hashes via próximo commit)_
 
 ---
 
