@@ -1,16 +1,16 @@
 {
-  "active": false,
-  "runId": "",
-  "mode": "idle",
+  "active": true,
+  "runId": "2026-12-05T01:33:00-03:00",
+  "mode": "all",
   "maxTasks": 5,
   "maxCorrectionCycles": 3,
-  "tasksCompletedThisRun": 0,
-  "tasksAttempted": [],
+  "tasksCompletedThisRun": 1,
+  "tasksAttempted": ["TASK-026"],
   "currentTaskId": null,
   "stopReason": null,
-  "startedAt": null,
-  "updatedAt": null,
-  "lastCompletedTaskId": null,
-  "nextExpected": null,
-  "notes": ""
+  "startedAt": "2026-12-05T01:33:00-03:00",
+  "updatedAt": "2026-12-05T01:40:00-03:00",
+  "lastCompletedTaskId": "TASK-026",
+  "nextExpected": "developing",
+  "notes": "all: planned queue P0/P1 026→027→028→029→030 (recompute after each DONE); TASK-026 DONE"
 }

@@ -49,9 +49,9 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 11 |
+| PENDING | 10 |
 | IN_PROGRESS | 0 |
-| READY_FOR_REVIEW | 0 |
+| READY_FOR_REVIEW | 1 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
@@ -91,7 +91,7 @@
 | TASK-023 | AI Section | 5 | P1 | TASK-012, TASK-018 | DONE |
 | TASK-024 | Skills Section | 5 | P1 | TASK-012, TASK-018 | DONE |
 | TASK-025 | About Section | 5 | P1 | TASK-010, TASK-012, TASK-013, TASK-018 | DONE |
-| TASK-026 | Contact Section (mailto) | 5 | P0 | TASK-012, TASK-013, TASK-018 | PENDING |
+| TASK-026 | Contact Section (mailto) | 5 | P0 | TASK-012, TASK-013, TASK-018 | DONE |
 | TASK-027 | Páginas de case study | 5 | P1 | TASK-014, TASK-015, TASK-017, TASK-011 | PENDING |
 | TASK-028 | Scroll reveal + animações hero | 6 | P1 | TASK-019–026 | PENDING |
 | TASK-029 | SEO metadata bilíngue + robots cases | 7 | P1 | TASK-014, TASK-027 | PENDING |
@@ -1979,7 +1979,7 @@ Review visual.
 
 ### TASK-026 — Contact Section (mailto)
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 5  
 **Prioridade:** P0  
 **Complexidade:** S  
@@ -2005,10 +2005,10 @@ Formulário, Zod forms, Server Actions de envio (DEC-005).
 
 #### Critérios
 
-- [ ] mailto correto (`profile.email`)  
-- [ ] Visual da contact-band  
-- [ ] Sem form inventado  
-- [ ] CTA e e-mail usáveis em 320+ (áreas de toque / wrap)  
+- [x] mailto correto (`profile.email`)  
+- [x] Visual da contact-band  
+- [x] Sem form inventado  
+- [x] CTA e e-mail usáveis em 320+ (áreas de toque / wrap)  
 
 #### Cursor Rules aplicáveis (extra)
 
@@ -2018,9 +2018,28 @@ Formulário, Zod forms, Server Actions de envio (DEC-005).
 
 Review funcional + visual.
 
-#### Registros
+#### Registro de implementação
 
-Template ao final.
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-05
+- Arquivos alterados: `src/features/home/components/contact.tsx`, `src/features/home/components/contact-pending.tsx`, `src/styles/contact.css`, `src/app/globals.css`, `src/components/layout/portfolio-shell.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou a seção Contact fiel ao Lovable (`Contact` + CSS `.contact-band`/`.contact-actions`/`.contact-meta`/`.contact-email` @ `91ca9ee…`): heading 07, CTA mailto, e-mail visível, PendingButton LinkedIn/GitHub; sem formulário (DEC-005 / TECH-014).
+- Decisões técnicas: organism Server em `features/home`; client boundary `contact-pending.tsx` para ícones brand (padrão HeroSocial); reuso Button lg + PendingButton + Heading + Container; CSS mobile-first h2 29→33→38→46; wrap ≤600; `overflow-wrap: anywhere` no e-mail; scroll reveal adiado (TASK-028); stub `#contact` removido (última seção stub).
+- Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` Contact + CSS @ `91ca9ee…`; regra `08` confirmada (sem form); `yarn lint`; `yarn build`; CDP Emulation + Runtime.evaluate em 320/360/600/601/800/801/1440 light+dark; smoke EN; PendingButton `role=status`.
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: h2 29@≤360 / 33@600 / 38@601–800 / 46@≥801; actions/meta wrap@≤600 nowrap@≥601; mailto `mailto:ramondiasmonteiro@gmail.com`; CTA h=48; forms=0; pending=2; `docOverflow`/`sectionOverflow`/`visualOverflow` false; light bandBg lab~100 / dark lab~8; EN “Get in touch” / “View LinkedIn”.
+- Evidências: métricas CDP acima; screenshots `contact-320-light.png` / `contact-320-dark.png` / `contact-1440-light.png` / `contact-1440-dark.png` (browser); SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`.
+- Limitações: scroll reveal = TASK-028; screenshot tool viewport ocasionalmente ≠ Emulation (métricas CDP são evidência primária); produção local `yarn start --port 3220` só para smoke; LinkedIn/GitHub continuam pending (DEC-004).
+- Revisão ou commit de referência: docs/development/reviews/TASK-026.md (DONE) + `/gcp` hashes abaixo
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-05
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-026.md
+- Commits: `5e32734` (feat); docs review/hashes a seguir no `/gcp`
+- Pendências: nenhuma
 
 ---
 
@@ -2517,6 +2536,8 @@ Template ao final.
 | 2026-12-05 | Reviewer: TASK-021 DONE — Experience fiel ao Lovable @ 91ca9ee…; lint/build/CDP OK; review `docs/development/reviews/TASK-021.md`; `/gcp` |
 | 2026-12-05 | Developer: TASK-022 Stack Section (core grid/tags/ícones oficiais, stack.css, shell wiring); status READY_FOR_REVIEW; sem commit |
 | 2026-12-05 | Reviewer: TASK-022 DONE — Stack fiel ao Lovable @ 91ca9ee…; lint/build/CDP OK; review `docs/development/reviews/TASK-022.md`; `/gcp` |
+| 2026-12-05 | Developer: TASK-026 Contact Section (mailto CTA + e-mail + PendingButton LinkedIn/GitHub; contact-band; sem form); status READY_FOR_REVIEW; sem commit |
+| 2026-12-05 | Reviewer: TASK-026 DONE (tentativa 1); Contact fiel ao Lovable @ 91ca9ee… (mailto, contact-band, pending socials, sem form); lint/build/CDP 320–1440 OK; reviews/TASK-026.md; `/gcp` |
 
 ---
 
