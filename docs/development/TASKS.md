@@ -45,10 +45,10 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 12 |
+| PENDING | 11 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
-| IN_REVIEW | 0 |
+| IN_REVIEW | 1 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
 | DONE | 23 |
@@ -85,7 +85,7 @@
 | TASK-021 | Experience Section | 5 | P1 | TASK-012, TASK-018 | DONE |
 | TASK-022 | Stack Section | 5 | P1 | TASK-002, TASK-012, TASK-018 | DONE |
 | TASK-023 | AI Section | 5 | P1 | TASK-012, TASK-018 | DONE |
-| TASK-024 | Skills Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
+| TASK-024 | Skills Section | 5 | P1 | TASK-012, TASK-018 | DONE |
 | TASK-025 | About Section | 5 | P1 | TASK-010, TASK-012, TASK-013, TASK-018 | PENDING |
 | TASK-026 | Contact Section (mailto) | 5 | P0 | TASK-012, TASK-013, TASK-018 | PENDING |
 | TASK-027 | Páginas de case study | 5 | P1 | TASK-014, TASK-015, TASK-017, TASK-011 | PENDING |
@@ -1860,7 +1860,7 @@ Review visual + conteúdo.
 
 ### TASK-024 — Skills Section
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 5  
 **Prioridade:** P1  
 **Complexidade:** M  
@@ -1878,10 +1878,10 @@ Grid de competências (4 itens + tags) conforme Lovable `#skills`.
 
 #### Critérios
 
-- [ ] 2 colunas → 1 no mobile  
-- [ ] Ícones Lucide equivalentes  
-- [ ] Copy fiel  
-- [ ] Sem overflow/corte em 320–600  
+- [x] 2 colunas → 1 no mobile  
+- [x] Ícones Lucide equivalentes  
+- [x] Copy fiel  
+- [x] Sem overflow/corte em 320–600  
 
 #### Cursor Rules aplicáveis (extra)
 
@@ -1891,9 +1891,27 @@ Grid de competências (4 itens + tags) conforme Lovable `#skills`.
 
 Review independente.
 
-#### Registros
+#### Registro de implementação
 
-Template ao final.
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-05
+- Arquivos alterados: `src/features/home/components/skills.tsx`, `src/styles/skills.css`, `src/app/globals.css`, `src/components/layout/portfolio-shell.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou a seção Skills fiel ao Lovable (`Skills` + CSS `.skills-grid`/`.skill-item`/`.skill-tags` @ `91ca9ee…`): heading 05, 4 competências com ícones Lucide, tags com bullet primary, copy bilíngue via `src/content/portfolio`.
+- Decisões técnicas: organism Server em `features/home`; `Container as="section" id="skills" className="section"` (parity Experience/Stack); breakpoints estruturais 601/801 para honrar max-width inclusivo (1→2 col; gap 0→30→60; margin-top/padding/h3 do Lovable); scroll reveal adiado (TASK-028); stubs about/contact preservados.
+- Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` Skills + CSS @ `91ca9ee…`; `yarn lint`; `yarn build`; CDP Emulation + Runtime.evaluate em 320/600/601/800/801/1440; smoke EN copy; screenshots `skills-320-light.png` / `skills-1440-dark.png`.
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `cols=1` @320/600; `cols=2` @601+; `gap` 0→30 (601–800)→60 (≥801); sem `docOverflow`/`sectionOverflow`/`itemOverflow`; 4 itens + tags 4/4/4/3; stub `#skills` removido; about/contact stubs + Hero/Projects/Experience/Stack/AI intactos.
+- Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy no snapshot.
+- Limitações: scroll reveal = TASK-028; screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária); tema da sessão de screenshot pode estar dark por preferência persistida.
+- Revisão ou commit de referência: ver Registro de revisão + hashes `/gcp` abaixo
+
+#### Registro de revisão
+
+- Agente: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-05
+- Resultado: DONE
+- Relatório: `docs/development/reviews/TASK-024.md`
+- Evidências do Reviewer: Lovable MCP `get_project` + `read_file` @ `91ca9ee…`; `yarn lint` + `yarn build` reexecutados (exit 0); CDP Emulation 320/600/601/800/801/1440 + smoke PT/EN em `localhost:3160`
+- Commits `/gcp`: (preenchido após push)
 
 ---
 
