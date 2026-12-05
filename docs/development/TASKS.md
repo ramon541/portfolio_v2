@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 13 |
+| PENDING | 12 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 22 |
-| Conclusão | **63%** |
+| DONE | 23 |
+| Conclusão | **66%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -84,7 +84,7 @@
 | TASK-020 | Projects Section | 5 | P0 | TASK-012, TASK-018, TASK-011 | DONE |
 | TASK-021 | Experience Section | 5 | P1 | TASK-012, TASK-018 | DONE |
 | TASK-022 | Stack Section | 5 | P1 | TASK-002, TASK-012, TASK-018 | DONE |
-| TASK-023 | AI Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
+| TASK-023 | AI Section | 5 | P1 | TASK-012, TASK-018 | DONE |
 | TASK-024 | Skills Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
 | TASK-025 | About Section | 5 | P1 | TASK-010, TASK-012, TASK-013, TASK-018 | PENDING |
 | TASK-026 | Contact Section (mailto) | 5 | P0 | TASK-012, TASK-013, TASK-018 | PENDING |
@@ -1798,7 +1798,7 @@ Review com comparação visual da seção.
 
 ### TASK-023 — AI Section
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 5  
 **Prioridade:** P1  
 **Complexidade:** M  
@@ -1820,10 +1820,10 @@ Só `#ai`; sem novas etapas ou copy inventado.
 
 #### Critérios
 
-- [ ] Layout 5 colunas → stack mobile  
-- [ ] Tipografia/espaços fiéis  
-- [ ] Bilíngue  
-- [ ] Intermediários (600–800) sem compressão ilegível; 320 OK  
+- [x] Layout 5 colunas → stack mobile  
+- [x] Tipografia/espaços fiéis  
+- [x] Bilíngue  
+- [x] Intermediários (600–800) sem compressão ilegível; 320 OK  
 
 #### Cursor Rules aplicáveis (extra)
 
@@ -1833,9 +1833,23 @@ Só `#ai`; sem novas etapas ou copy inventado.
 
 Review visual + conteúdo.
 
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-05
+- Arquivos alterados: `src/features/home/components/ai-section.tsx`, `src/styles/ai.css`, `src/app/globals.css`, `src/components/layout/portfolio-shell.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou a seção AI fiel ao Lovable (`AISection` + CSS `.ai-band`/`.ai-workflow`/`.workflow-step`/`.ai-foot` @ `91ca9ee…`): heading 04, 5 passos com ícones Lucide, pillars com Check, faixa `ai-band`.
+- Decisões técnicas: organism Server em `features/home`; `<section id="ai" className="ai-band">` + `Container` interno (parity Lovable); `#ai` fora do nav (LOV-UI-014) mas inserido na ordem Lovable após Stack; breakpoints estruturais 601/801 para honrar max-width inclusivo (1→5 col; type 18/12 → 14/11 → 17/12); scroll reveal adiado (TASK-028); LOV-RESP-001 preservado (5 col em 601–800).
+- Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` AISection + CSS @ `91ca9ee…` + CSS publicado `styles-DEC3FC4f.css`; `yarn lint`; `yarn build`; CDP Emulation + Runtime.evaluate em 320/600/601/800/801/1440; smoke EN copy; screenshots `ai-320-dark.png` / `ai-1440-light.png`.
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `colCount=1` @320/600 (border-left timeline); `colCount=5` @601+; h3/p 18/12 → 14/11 (601–800) → 17/12 (≥801); sem `docOverflow`/`sectionOverflow`; steps=5; pillars PT/EN do `copy`; stubs skills/about/contact + Hero/Projects/Experience/Stack intactos.
+- Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy no snapshot.
+- Limitações: 601–800 permanece 5 col apertadas por fidelidade (LOV-RESP-001); scroll reveal = TASK-028; screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária).
+- Revisão ou commit de referência: `docs/development/reviews/TASK-023.md` — DONE (Reviewer); hashes via `/gcp`
+
 #### Registros
 
-Template ao final.
+- Review: [TASK-023.md](./reviews/TASK-023.md) — DONE (2026-12-05)
+- Commits: _(preenchido pelo `/gcp`)_
 
 ---
 
