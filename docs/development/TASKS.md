@@ -1367,7 +1367,7 @@ Reviewer confirma parity Lovable Preferences @ `91ca9ee…`, persistência local
 - Resultado: DONE
 - Relatório: `docs/development/reviews/TASK-016.md`
 - Resumo: Parity Lovable Preferences @ `91ca9ee…`; `ramon-locale` + ThemeProvider `ramon-theme`; path preserve; a11y; sem UI system; lint/build/smoke CDP OK; TECH-005 → RESOLVED
-- Commits `/gcp`: (preenchidos após push)
+- Commits `/gcp`: `ade973f` (feat Preferences); `7c0a3f0` (docs aprovação)
 
 ---
 
