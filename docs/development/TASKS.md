@@ -1105,7 +1105,7 @@ Primitivos de layout/tipografia de seção fiéis às classes Lovable (`.contain
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-012.md
-- Revisão ou commit validado: `417314a31b3f0d9494b3d83efdf3e8a7a7fdd3dd`, `0fb55312f64f1e4c9b856e48b3e87ed4da2a03be`, `7b40e33edc515c68daa0732917bc5b3d7be22f53`, `f42ed31ec1d808631988d7d76442235b14d83e6b`
+- Revisão ou commit validado: `417314a31b3f0d9494b3d83efdf3e8a7a7fdd3dd`, `0fb55312f64f1e4c9b856e48b3e87ed4da2a03be`, `7b40e33edc515c68daa0732917bc5b3d7be22f53`, `f42ed31ec1d808631988d7d76442235b14d83e6b`, `ec0d6c87448b1073429c387a3d0e8a60c1825427`
 - Pendências: Nenhuma
 
 ---
