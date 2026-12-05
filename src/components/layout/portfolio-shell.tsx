@@ -7,7 +7,7 @@ import { copy, type Locale } from "@/content/portfolio";
 
 /**
  * Portfolio page chrome: Header + main#main + section stubs + Footer.
- * Full sections = Fase 5; root layout polish = TASK-018.
+ * Document shell (html/body/fonts/theme/lang) = root layout; sections = Fase 5.
  */
 export function PortfolioShell({ locale }: { locale: Locale }) {
   const labels = copy[locale].nav;
