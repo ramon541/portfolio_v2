@@ -73,4 +73,5 @@ Nenhum **REV-*** aberto.
 
 | Hash | Mensagem |
 |---|---|
-| _(preenchido após `/gcp`)_ | |
+| `0e07f176702be2e947579747ad6b8f16f864ff7e` | `:memo: docs: Completa a auditoria responsiva do Lovable` |
+| `89cf11e062989ea488930188d853d68d21a6e713` | `:memo: docs: Registra a aprovação da TASK-033` |
