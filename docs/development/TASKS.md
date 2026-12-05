@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 14 |
+| PENDING | 13 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 21 |
-| Conclusão | **60%** |
+| DONE | 22 |
+| Conclusão | **63%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -83,7 +83,7 @@
 | TASK-019 | Hero Section | 5 | P0 | TASK-012, TASK-013, TASK-018 | DONE |
 | TASK-020 | Projects Section | 5 | P0 | TASK-012, TASK-018, TASK-011 | DONE |
 | TASK-021 | Experience Section | 5 | P1 | TASK-012, TASK-018 | DONE |
-| TASK-022 | Stack Section | 5 | P1 | TASK-002, TASK-012, TASK-018 | PENDING |
+| TASK-022 | Stack Section | 5 | P1 | TASK-002, TASK-012, TASK-018 | DONE |
 | TASK-023 | AI Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
 | TASK-024 | Skills Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
 | TASK-025 | About Section | 5 | P1 | TASK-010, TASK-012, TASK-013, TASK-018 | PENDING |
@@ -1729,7 +1729,7 @@ Review independente com evidências visuais.
 
 ### TASK-022 — Stack Section
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 5  
 **Prioridade:** P1  
 **Complexidade:** M  
@@ -1759,9 +1759,9 @@ Novas tecnologias não listadas no conteúdo Lovable.
 
 #### Critérios visuais
 
-- [ ] Grid 3→2 colunas nos breakpoints Lovable  
-- [ ] Ícones/filtros dark corretos  
-- [ ] Sem overflow em 320; gaps via tokens  
+- [x] Grid 3→2 colunas nos breakpoints Lovable  
+- [x] Ícones/filtros dark corretos  
+- [x] Sem overflow em 320; gaps via tokens  
 
 #### Cursor Rules aplicáveis (extra)
 
@@ -1771,9 +1771,28 @@ Novas tecnologias não listadas no conteúdo Lovable.
 
 Review com comparação visual da seção.
 
-#### Registros
+#### Registro de implementação
 
-Template ao final.
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-05
+- Arquivos alterados: `src/features/home/components/stack.tsx`, `src/styles/stack.css`, `src/app/globals.css`, `src/components/layout/portfolio-shell.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou a seção Stack fiel ao Lovable (`Stack` em `sections.tsx` + CSS `.group-caption`/`.core-grid`/`.tech-*`/`.stack-lower`/`.official-tech-icon` @ `91ca9ee…`): heading 03, core 6 techs, complementary/tools tags, hover, ícones SVG oficiais + Lucide Layers (Zustand).
+- Decisões técnicas: organism Server em `features/home`; `Container as="section" id="stack"`; `#stack` fora do nav (LOV-UI-013) mas inserido na ordem Lovable após Experience; `img` nativo + `--official-icon-filter` (parity Brand); breakpoints estruturais 601/801 para honrar max-width inclusivo do Lovable (core 2→3; lower 1→2; gap 8→30→55); scroll reveal adiado (TASK-028).
+- Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` Stack + CSS @ `91ca9ee…`; `yarn lint`; `yarn build`; CDP Emulation + Runtime.evaluate em 320/600/601/800/801/1440; smoke EN copy; screenshots `stack-320-dark.png` / `stack-1440-light.png`.
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `coreCols=2` @320/600; `coreCols=3` @601+; `lowerCols=1` @≤600 / `2` @≥601; `lowerGap` 8→30→55; `--official-icon-filter` dark=`invert(1)` / light=`none`; sem `docOverflow`/`sectionOverflow`; complementary=12, tools=10; stubs skills/about/contact + Hero/Projects/Experience intactos.
+- Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy no snapshot.
+- Limitações: gaps do Stack usam valores literais do Lovable (não há `--stack-gap` em TASK-034); scroll reveal = TASK-028; screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária).
+- Revisão ou commit de referência: `docs/development/reviews/TASK-022.md` (DONE) — hashes via `/gcp`
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-05
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-022.md
+- Commits: pendente `/gcp`
+- Pendências: nenhuma
 
 ---
 
@@ -2435,6 +2454,7 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-020 DONE (tentativa 1); parity Projects vs Lovable @ 91ca9ee…; CDP 320/600/800/1440/1920; lint/build OK; reviews/TASK-020.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-021 Experience Section (split/timeline/details, experience.css, shell wiring); status READY_FOR_REVIEW; sem commit |
 | 2026-12-05 | Reviewer: TASK-021 DONE — Experience fiel ao Lovable @ 91ca9ee…; lint/build/CDP OK; review `docs/development/reviews/TASK-021.md`; `/gcp` |
+| 2026-12-05 | Developer: TASK-022 Stack Section (core grid/tags/ícones oficiais, stack.css, shell wiring); status READY_FOR_REVIEW; sem commit |
 
 ---
 
