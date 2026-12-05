@@ -671,7 +671,7 @@ Reviewer confere amostra de tokens vs auditoria/CSS Lovable.
 - Tentativa de revisão: 1  
 - Resultado: DONE  
 - Relatório: docs/development/reviews/TASK-006.md  
-- Revisão ou commit validado: `e283297c47d64819178a9088ee14cadccba0415f`, `debdbf3bd783ae1304265c7f71048324494dba9d`  
+- Revisão ou commit validado: `e283297c47d64819178a9088ee14cadccba0415f`, `cbba249a35f2360795e9434192f89c9a466e9e9d`  
 - Pendências: Nenhuma  
 
 ---
