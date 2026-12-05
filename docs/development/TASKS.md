@@ -81,7 +81,7 @@
 | TASK-017 | Footer | 4 | P1 | TASK-010, TASK-009, TASK-011 | DONE |
 | TASK-018 | Root Layout composição global | 4 | P0 | TASK-007, TASK-008, TASK-015–017 | DONE |
 | TASK-019 | Hero Section | 5 | P0 | TASK-012, TASK-013, TASK-018 | DONE |
-| TASK-020 | Projects Section | 5 | P0 | TASK-012, TASK-018, TASK-011 | PENDING |
+| TASK-020 | Projects Section | 5 | P0 | TASK-012, TASK-018, TASK-011 | DONE |
 | TASK-021 | Experience Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
 | TASK-022 | Stack Section | 5 | P1 | TASK-002, TASK-012, TASK-018 | PENDING |
 | TASK-023 | AI Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
@@ -1593,7 +1593,7 @@ Hero pixel-faithful: copy, CTAs, social pending, identity-scene, hero-bottom.
 
 ### TASK-020 — Projects Section
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 5  
 **Prioridade:** P0  
 **Complexidade:** L  
@@ -1607,13 +1607,46 @@ Grid de projetos demo com ilustrações Pulse/Nexus e links para cases.
 
 #### Critérios responsivos
 
-- [ ] Colunas conforme Lovable (incl. 1 col ≤600)  
-- [ ] Cards sem overflow; imagens com proporção preservada  
-- [ ] Validar 320, 600, 800, 1440, 1920  
+- [x] Colunas conforme Lovable (incl. 1 col ≤600)  
+- [x] Cards sem overflow; imagens com proporção preservada  
+- [x] Validar 320, 600, 800, 1440, 1920  
 
 #### Cursor Rules aplicáveis
 
 `18`, `06`, `07`, `15`, `21`
+
+#### Checklist de implementação
+
+- [x] Projects organism em `features/home`  
+- [x] Grid Pulse/Nexus com ilustrações CSS+markup (sem assets inventados)  
+- [x] Links `/[locale]/projects/[slug]` (stubs TASK-014/015)  
+- [x] Content de `src/content` (projects + copy)  
+- [x] CSS/tokens alinhados ao Lovable @ `91ca9ee…`  
+- [x] Wiring no PortfolioShell (substitui stub `#projects`; demais stubs + Hero intactos)  
+- [x] Layout via Container/Heading (TASK-012)  
+- [x] `yarn lint` + `yarn build`  
+- [x] Evidência responsiva 320 / 600 / 800 / 1440 / 1920  
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-04
+- Arquivos alterados: `src/features/home/components/projects.tsx`, `src/styles/projects.css`, `src/app/globals.css`, `src/components/layout/portfolio-shell.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou a seção Projects fiel ao Lovable (`Projects` em `sections.tsx` + CSS Pulse/device/architecture @ `91ca9ee…`): heading 01, grid demo Pulse/Nexus, ilustrações CSS+markup, links para cases stub, bilíngue via `src/content`.
+- Decisões técnicas: organism Server em `features/home`; `Container as="section" id="projects"`; `next/link` para cases; WebMCP Lovable não portado; scroll reveal adiado (TASK-028); breakpoints Projects em `601px`/`801px`/`1101px` para honrar max-width inclusivo do Lovable (1 col ≤600); gaps explícitos no grid (35/20/28) em vez de `--grid-gap` no boundary 600.
+- Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` Projects + CSS @ `91ca9ee…`; `yarn lint`; `yarn build`; CDP Emulation + Runtime.evaluate em 320/600/601/800/1440/1920; smoke EN copy; screenshots `projects-320.png` / `projects-1440.png` / `projects-1920.png`.
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `colCount=1` @320/600; `colCount=2` @601/800/1440/1920; sem `docOverflow`/`itemOverflow`/`visualOverflow`; aspects 1.35→1.1→1.55; gap 35→20→28; side-note hidden ≤600; stubs experience/skills/about/contact intactos; links `/pt|/en/projects/mobile|engineering`.
+- Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy verificados no snapshot.
+- Limitações: páginas de case ainda stubs (TASK-027); scroll reveal = TASK-028; screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária); sem pixel-diff vs baselines PNG; light/dark visual smoke parcial (tokens `--pulse` já no DS).
+- Revisão ou commit de referência: `docs/development/reviews/TASK-020.md` (DONE) — hashes via `/gcp`
+
+#### Registro de revisão
+
+- Agente: Reviewer Agent (task-cycle)
+- Data: 2026-12-04
+- Resultado: DONE
+- Review: `docs/development/reviews/TASK-020.md`
+- Commits: (preenchido após `/gcp`)
 
 ---
 
@@ -2377,6 +2410,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-018 DONE (tentativa 1); parity `__root` @ 91ca9ee…; Server+ThemeProvider; metadata scaffold; Instant Nav; lint/build/CDP OK; reviews/TASK-018.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-019 Hero Section (feature home, identity-scene, CTAs/social pending, hero.css, shell wiring); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-019 DONE (tentativa 1); parity Hero vs Lovable @ 91ca9ee…; CDP 320–1600; lint/build OK; reviews/TASK-019.md; `/gcp` |
+| 2026-12-04 | Developer: TASK-020 Projects Section (grid Pulse/Nexus, CSS illustrations, shell wiring); status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-020 DONE (tentativa 1); parity Projects vs Lovable @ 91ca9ee…; CDP 320/600/800/1440/1920; lint/build OK; reviews/TASK-020.md; `/gcp` |
 
 ---
 
