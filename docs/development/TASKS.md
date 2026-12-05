@@ -1577,7 +1577,7 @@ Hero pixel-faithful: copy, CTAs, social pending, identity-scene, hero-bottom.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: sem `docOverflow` nos viewports testados; grid `block` @599 / `1.2fr 0.8fr` @600 / desktop @≥800; h1 38→43→44→52→64→72; scene 150→340→420→460; principles ocultos abaixo de 1100 e visíveis ≥1100; hero-large @1600 (pad 90 / gap 50 / scene 460 / bottom MT 70); sem overlap scene↔bottom.
 - Evidências: Pending CTA “Currículo ainda não disponibilizado.” com `role=status`; screenshot `hero-320.png` / `hero-1600.png` (browser); métricas CDP acima; Lovable preview `bilingual-work-and-wonder.lovable.app/pt` carregado para parity de copy/CTAs.
 - Limitações: sem comparação pixel-perfect lado a lado vs baselines PNG 375/768/1440 nem vs Lovable em todos os viewports da matriz (360, 375, 768, 1920 não medidos por CDP neste ciclo); boundary 1px herdado do ladder mobile-first (`min-width` vs Lovable `max-width`) em 600/800/1100/1600; animações hero = TASK-028; Stack/AI ainda ausentes do shell (stubs só nav sections).
-- Revisão ou commit de referência: — (sem commit; ciclo automático)
+- Revisão ou commit de referência: `94e6ed436fc2f0346d57dad397c029318408dd1d`
 
 #### Registro de revisão
 
@@ -1586,7 +1586,7 @@ Hero pixel-faithful: copy, CTAs, social pending, identity-scene, hero-bottom.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-019.md
-- Revisão ou commit validado: (hashes após `/gcp`)
+- Revisão ou commit validado: `94e6ed436fc2f0346d57dad397c029318408dd1d`, `e90919d0f12ce7f6f3ae01a2faa67d9e38cdec89`
 - Pendências: Nenhuma
 
 ---
