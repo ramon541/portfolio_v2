@@ -8,18 +8,20 @@ import { AISection } from "@/features/home/components/ai-section";
 import { Experience } from "@/features/home/components/experience";
 import { Hero } from "@/features/home/components/hero";
 import { Projects } from "@/features/home/components/projects";
+import { Skills } from "@/features/home/components/skills";
 import { Stack } from "@/features/home/components/stack";
 
 /**
  * Portfolio page chrome: Header + main#main + Hero + Projects + Experience +
- * Stack + AI + remaining stubs + Footer.
+ * Stack + AI + Skills + remaining stubs + Footer.
  * Document shell (html/body/fonts/theme/lang) = root layout; remaining sections = Fase 5.
  * `#stack` / `#ai` are not in nav `sectionIds` but exist in Lovable page order.
  */
 export function PortfolioShell({ locale }: { locale: Locale }) {
   const labels = copy[locale].nav;
   const stubIds = sectionIds.filter(
-    (id) => id !== "projects" && id !== "experience",
+    (id) =>
+      id !== "projects" && id !== "experience" && id !== "skills",
   );
 
   return (
@@ -35,6 +37,7 @@ export function PortfolioShell({ locale }: { locale: Locale }) {
         <Experience locale={locale} />
         <Stack locale={locale} />
         <AISection locale={locale} />
+        <Skills locale={locale} />
         {stubIds.map((id) => {
           const labelIndex = sectionIds.indexOf(id);
           return (

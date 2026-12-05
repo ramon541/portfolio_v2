@@ -1,0 +1,82 @@
+/*
+ * Skills section — Lovable `.skills-grid` / `.skill-item` / `.skill-tags`
+ * @ 91ca9ee… (TASK-024 / LOV-UI-015 / LOV-UI-032).
+ * Mobile-first inversion of Lovable desktop-first max-width ladder (rule 21).
+ * 1 col ≤600 → 2 cols ≥601; gap 30px (601–800) → 60px (≥801).
+ * Scroll reveal deferred to TASK-028.
+ */
+
+/* ——— Base: ≤600 (also covers 320 by derivation) ——— */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 29px;
+}
+
+.skill-item {
+  min-width: 0;
+  padding-block: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.skill-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted-foreground);
+  font: 11px var(--font-mono);
+}
+
+.skill-item h3 {
+  font-size: 23px;
+  margin-top: 16px;
+}
+
+.skill-item p {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  margin-top: 13px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 19px;
+  font: 9px / 1.8 var(--font-mono);
+  color: var(--muted-foreground);
+}
+
+.skill-tags span::before {
+  content: "·";
+  color: var(--primary);
+  margin-right: 6px;
+}
+
+/* ——— ≥601: 2 columns (Lovable default above 600) ——— */
+
+@media (min-width: 601px) {
+  .skills-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 30px;
+    margin-top: 42px;
+  }
+
+  .skill-item {
+    padding: 30px 0;
+  }
+
+  .skill-item h3 {
+    margin-top: 24px;
+  }
+}
+
+/* ——— ≥801: wider column gap (Lovable default above 800) ——— */
+
+@media (min-width: 801px) {
+  .skills-grid {
+    gap: 0 60px;
+  }
+}
