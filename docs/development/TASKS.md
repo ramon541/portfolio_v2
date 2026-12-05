@@ -1,0 +1,1558 @@
+# TASKS — Portfólio Ramon Dias (Next.js)
+
+**Projeto Next:** `portfolio_v2`  
+**Referência Lovable:** Portfólio, Ramon Dias · commit `bde64b41478c880776d4a633ea031f4e9cf4c217`  
+**Auditoria:** [LOVABLE-AUDIT.md](./LOVABLE-AUDIT.md)  
+**Reviews:** [reviews/](./reviews/)  
+**Workflow:** `.cursor/rules/19-task-workflow.mdc`
+
+---
+
+## Instruções de utilização
+
+1. **Developer:** escolher **uma** tarefa elegível (`PENDING` ou `CHANGES_REQUESTED`, dependências `DONE`), implementar só o escopo, marcar `READY_FOR_REVIEW`, parar.  
+2. **Reviewer:** sessão independente; revisar; gravar `docs/development/reviews/TASK-XXX.md`; só Reviewer marca `DONE`.  
+3. Não reutilizar IDs; não renumerar; não enfraquecer critérios.  
+4. Progresso = `DONE` / total de tarefas ativas (não canceladas).
+
+### Papéis
+
+| Papel | Responsabilidade |
+|---|---|
+| Planner | Auditoria, backlog, dependências |
+| Developer | Implementação |
+| Reviewer | Aprovação independente |
+
+### Status permitidos
+
+`PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_REVIEW` · `CHANGES_REQUESTED` · `BLOCKED` · `DONE`
+
+### Critérios globais de aceite
+
+- Fidelidade ao Lovable (commit SSOT) quando a tarefa for visual/funcional.  
+- Cursor Rules do projeto respeitadas (incl. `21-responsive-design` em UI).  
+- Sem deps/versões sem autorização.  
+- Sem inventar conteúdo/marca/assets.  
+- Sem formulário de contato (não existe no Lovable) salvo DEC-005 aprovado.  
+- Verificações declaradas = realmente executadas.  
+- **UI responsiva:** funcionar desde 320 CSS px; adaptar intermediários; sem overflow horizontal involuntário, overlap ou corte indevido; tokens/layout compartilhados; evidências das viewports testadas; Reviewer independente para `DONE`.
+
+---
+
+## Resumo de progresso
+
+| Métrica | Valor |
+|---|---|
+| Total ativas | 35 |
+| PENDING | 35 |
+| IN_PROGRESS | 0 |
+| READY_FOR_REVIEW | 0 |
+| IN_REVIEW | 0 |
+| CHANGES_REQUESTED | 0 |
+| BLOCKED | 0 |
+| DONE | 0 |
+| Conclusão | **0%** |
+
+*Atualizar esta tabela a cada mudança de status.*
+
+---
+
+## Índice
+
+| ID | Título | Fase | Prioridade | Deps | Status |
+|---|---|---|---|---|---|
+| TASK-001 | Autorizar e instalar dependências de fundação | 0 | P0 | NONE | PENDING |
+| TASK-002 | Exportar assets oficiais do Lovable | 0 | P0 | NONE | PENDING |
+| TASK-003 | Desbloquear preview autenticado / evidências | 0 | P1 | NONE | PENDING |
+| TASK-004 | Migrar estrutura Feature-Based `src/` | 1 | P0 | TASK-001 | PENDING |
+| TASK-005 | Inicializar shadcn/ui (CSS variables) | 1 | P0 | TASK-004 | PENDING |
+| TASK-006 | Extrair Design Tokens do Lovable | 2 | P0 | TASK-005 | PENDING |
+| TASK-007 | Configurar fontes oficiais (`next/font`) | 2 | P0 | TASK-004 | PENDING |
+| TASK-008 | ThemeProvider light/dark + anti-FOUC | 2 | P0 | TASK-006 | PENDING |
+| TASK-009 | Primitivos `Button` + `Sheet` + `cn` | 3 | P0 | TASK-005, TASK-006 | PENDING |
+| TASK-010 | Brand + favicon com assets oficiais | 3 | P0 | TASK-002, TASK-006 | PENDING |
+| TASK-011 | Camada de conteúdo bilíngue | 3 | P0 | TASK-004 | PENDING |
+| TASK-012 | Layout: Container, Section, Heading | 3 | P1 | TASK-006, TASK-007, TASK-034 | PENDING |
+| TASK-013 | PendingButton compartilhado | 3 | P1 | TASK-009 | PENDING |
+| TASK-014 | Rotas i18n App Router | 4 | P0 | TASK-004, TASK-011 | PENDING |
+| TASK-015 | Header + nav + skip link + Sheet mobile | 4 | P0 | TASK-009–014, TASK-010 | PENDING |
+| TASK-016 | Preferences (locale + tema) | 4 | P0 | TASK-008, TASK-014, TASK-009 | PENDING |
+| TASK-017 | Footer | 4 | P1 | TASK-010, TASK-009, TASK-011 | PENDING |
+| TASK-018 | Root Layout composição global | 4 | P0 | TASK-007, TASK-008, TASK-015–017 | PENDING |
+| TASK-019 | Hero Section | 5 | P0 | TASK-012, TASK-013, TASK-018 | PENDING |
+| TASK-020 | Projects Section | 5 | P0 | TASK-012, TASK-018, TASK-011 | PENDING |
+| TASK-021 | Experience Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
+| TASK-022 | Stack Section | 5 | P1 | TASK-002, TASK-012, TASK-018 | PENDING |
+| TASK-023 | AI Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
+| TASK-024 | Skills Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
+| TASK-025 | About Section | 5 | P1 | TASK-010, TASK-012, TASK-013, TASK-018 | PENDING |
+| TASK-026 | Contact Section (mailto) | 5 | P0 | TASK-012, TASK-013, TASK-018 | PENDING |
+| TASK-027 | Páginas de case study | 5 | P1 | TASK-014, TASK-015, TASK-017, TASK-011 | PENDING |
+| TASK-028 | Scroll reveal + animações hero | 6 | P1 | TASK-019–026 | PENDING |
+| TASK-029 | SEO metadata bilíngue + robots cases | 7 | P1 | TASK-014, TASK-027 | PENDING |
+| TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-015–027 | PENDING |
+| TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-010, TASK-007, TASK-019–022 | PENDING |
+| TASK-032 | Validação visual + responsiva final vs Lovable | 8 | P0 | TASK-028–031, TASK-033, TASK-034 | PENDING |
+| TASK-033 | Auditoria responsiva do Lovable | 0 | P0 | NONE | PENDING |
+| TASK-034 | Responsive Design Tokens + breakpoints | 2 | P0 | TASK-006, TASK-033 | PENDING |
+| TASK-035 | Infraestrutura de testes responsivos | 7 | P2 | TASK-001 | PENDING |
+
+### Paralelismo (após deps)
+
+- TASK-001 ∥ TASK-002 ∥ TASK-003 ∥ TASK-033  
+- Após TASK-004: TASK-007 ∥ TASK-011  
+- Após TASK-006+033: TASK-034  
+- Após TASK-006+009: várias seções Fase 5 em paralelo **se** arquivos distintos e Header/Layout prontos  
+- TASK-021–025 paralelizáveis entre si após TASK-018  
+- TASK-035 paraleliza com Fase 5–7 após autorização de deps de teste  
+
+### Caminho crítico
+
+`001 → 004 → 005 → 006 → 034 → 009 → 014 → 015/016 → 018 → 019 → … → 028 → 032`  
+(+ `002` no caminho de Brand/Stack; `033` alimenta `034` e critérios de `032`)
+
+---
+
+## Impedimentos abertos
+
+| ID | Descrição | Impacta |
+|---|---|---|
+| IMP-001 | Autorização para instalar deps (shadcn, lucide, zod, radix, etc.) | TASK-001+ |
+| IMP-002 | Export dos SVGs Lovable (`/__l5e/...`) | TASK-002, 010, 022 |
+| IMP-003 | Preview requer auth-bridge — regressão visual interativa | TASK-003, 032 |
+
+---
+
+## Matriz de rastreabilidade (resumo)
+
+| Requisito | Tarefas |
+|---|---|
+| LOV-UI-001–005 rotas | TASK-014, 027 |
+| LOV-UI-010–018 seções | TASK-019–026, 017 |
+| LOV-UI-020–035 componentes | TASK-009–027 |
+| LOV-UI-040–041 shadcn | TASK-005, 009 |
+| LOV-TOKEN-* | TASK-006, 007, 008 |
+| LOV-ASSET-* | TASK-002, 010, 022 |
+| LOV-UX-001–012 | TASK-015, 016, 026, 028, 008 |
+| LOV-FUNC-001–003 | TASK-011, 020, 027 |
+| TECH-001–013 | Fase 0–8 conforme gaps |
+| TECH-014 form | Excluído — DEC-005 |
+| TECH-015 responsive (breakpoints/tokens/DoD) | TASK-033, 034, 012, 015, 032, 035 |
+| Regra `21` / DoD responsivo | Critérios em tarefas de UI + TASK-032 |
+
+---
+
+# Fases e tarefas detalhadas
+
+## Fase 0 — Preparação
+
+### TASK-001 — Autorizar e instalar dependências de fundação
+
+**Status:** PENDING  
+**Fase:** 0 — Preparação  
+**Prioridade:** P0  
+**Complexidade:** S  
+**Tipo:** FOUNDATION  
+**Dependências:** NONE  
+**Requisitos relacionados:** TECH-002, TECH-012, DEC-001
+
+#### Objetivo
+
+Obter autorização e instalar dependências necessárias à fundação (sem alterar versões de Next/React/TW).
+
+#### Contexto
+
+Repo só tem Next/React/TW. Lovable/rules exigem shadcn, utilitários e Zod direto.
+
+#### Referência Lovable
+
+`package.json` Lovable (deps usadas de fato: radix sheet/slot, cva, clsx, tailwind-merge, lucide, zod).
+
+#### Escopo
+
+- Lista explícita de pacotes a instalar.  
+- Autorização registrada.  
+- Instalação via yarn.  
+- `zod` como dependência direta.
+
+#### Fora do escopo
+
+Implementar UI; instalar catálogo completo shadcn; Storybook/Playwright (salvo autorização separada).
+
+#### Diretrizes técnicas
+
+Manter Next 16.5.0 / React 19.3.1 / Tailwind 4.3.3. Preferir parity funcional Lovable, não copiar TanStack/Query.
+
+#### Cursor Rules aplicáveis
+
+`.cursor/rules/00-project-overview.mdc`, `01-architecture.mdc`, `14-ai-workflow.mdc`, `16-shadcn-ui.mdc`, `19-task-workflow.mdc`
+
+#### Arquivos previstos
+
+`package.json`, `yarn.lock`
+
+#### Dependências e pré-condições
+
+Aprovação do responsável (IMP-001).
+
+#### Checklist de implementação
+
+- [ ] Lista de deps proposta e aprovada  
+- [ ] Instalação executada  
+- [ ] Lockfile atualizado  
+- [ ] App ainda builda  
+
+#### Critérios de aceite funcionais
+
+- [ ] Deps necessárias listadas no `package.json`  
+- [ ] `zod` é dependência direta  
+
+#### Critérios de aceite visuais
+
+- [ ] N/A (sem UI)  
+
+#### Critérios de aceite técnicos
+
+- [ ] Sem upgrade não autorizado de Next/React/TW  
+- [ ] Sem secrets no repo  
+
+#### Validação esperada
+
+`yarn install`; `yarn lint`; `yarn build` se viável.
+
+#### Definition of Done
+
+Reviewer confirma deps + build/lint sem regressão de scaffold.
+
+#### Registro de implementação
+
+- Agente:  
+- Data:  
+- Arquivos alterados:  
+- Resumo:  
+- Decisões técnicas:  
+- Verificações executadas:  
+- Resultados:  
+- Evidências:  
+- Limitações:  
+- Revisão ou commit de referência:  
+
+#### Registro de revisão
+
+- Agente revisor:  
+- Data:  
+- Tentativa de revisão:  
+- Resultado:  
+- Relatório:  
+- Revisão ou commit validado:  
+- Pendências:  
+
+---
+
+### TASK-002 — Exportar assets oficiais do Lovable
+
+**Status:** PENDING  
+**Fase:** 0  
+**Prioridade:** P0  
+**Complexidade:** S  
+**Tipo:** FOUNDATION  
+**Dependências:** NONE  
+**Requisitos relacionados:** LOV-ASSET-001–007, TECH-008, IMP-002, DEC-002
+
+#### Objetivo
+
+Trazer wordmark, monogram, ícones tech e favicon oficiais para o repositório Next.
+
+#### Contexto
+
+Assets vivem como `.asset.json` + URLs `/__l5e/...` no Lovable.
+
+#### Referência Lovable
+
+`src/assets/*.svg.asset.json`, `public/favicon.svg`
+
+#### Escopo
+
+- Baixar/exportar SVGs.  
+- Colocar em `public/` ou `src/assets/` documentado.  
+- Registrar paths na auditoria/TASKS.
+
+#### Fora do escopo
+
+Componentes Brand; recoloração; placeholders inventados.
+
+#### Diretrizes técnicas
+
+Preservar SVG original; não otimizar de forma destrutiva sem diff visual.
+
+#### Cursor Rules aplicáveis
+
+`18-lovable-design-fidelity.mdc`, `14-ai-workflow.mdc`, `19-task-workflow.mdc`
+
+#### Arquivos previstos
+
+`public/brand/*`, `public/tech/*`, `public/favicon.svg` (orientativo)
+
+#### Checklist de implementação
+
+- [ ] Wordmark/monogram  
+- [ ] Ícones React/Expo/TS/Zod  
+- [ ] Favicon  
+- [ ] Paths documentados  
+
+#### Critérios de aceite funcionais
+
+- [ ] Arquivos presentes e referenciáveis  
+
+#### Critérios de aceite visuais
+
+- [ ] SVGs correspondem aos do Lovable (comparação lado a lado)  
+
+#### Critérios de aceite técnicos
+
+- [ ] Sem URLs `/__l5e` hardcoded como única fonte  
+
+#### Validação esperada
+
+Diff de arquivos; inspeção visual dos SVGs.
+
+#### Definition of Done
+
+Reviewer confirma assets oficiais no repo.
+
+#### Registro de implementação / revisão
+
+*(usar blocos padrão como TASK-001)*
+
+---
+
+### TASK-003 — Desbloquear preview autenticado e baseline visual
+
+**Status:** PENDING  
+**Fase:** 0  
+**Prioridade:** P1  
+**Complexidade:** S  
+**Tipo:** VALIDATION  
+**Dependências:** NONE  
+**Requisitos relacionados:** LOV-UX-020, TECH-013, IMP-003, DEC-003
+
+#### Objetivo
+
+Garantir acesso ao preview Lovable e capturar baselines (light/dark, viewports chave) para reviews.
+
+#### Escopo
+
+- Acesso ao preview.  
+- Screenshots de referência armazenados em local documentado (ex. `docs/development/baselines/`) **ou** links + procedimento.  
+- Atualizar LOVABLE-AUDIT limitações quando resolvido.
+
+#### Fora do escopo
+
+Implementar UI Next.
+
+#### Cursor Rules aplicáveis
+
+`13-testing.mdc`, `18-lovable-design-fidelity.mdc`, `19-task-workflow.mdc`
+
+#### Critérios de aceite
+
+- [ ] Preview acessível ao time/agentes  
+- [ ] Baselines documentados para 375, 768, 1440 (mínimo) light  
+- [ ] Ideal: 320, 390, 800, 1100, 1600, 1920 quando o preview permitir  
+- [ ] Nota dark capturada ou impedimento residual explícito  
+
+#### Definition of Done
+
+Reviewer confirma que regressão visual posterior é viável.
+
+#### Nota
+
+Completar mapeamento estrutural de breakpoints/problemas em TASK-033.
+
+---
+
+## Fase 1 — Fundação arquitetural
+
+### TASK-004 — Migrar estrutura Feature-Based `src/`
+
+**Status:** PENDING  
+**Fase:** 1  
+**Prioridade:** P0  
+**Complexidade:** M  
+**Tipo:** FOUNDATION  
+**Dependências:** TASK-001  
+**Requisitos relacionados:** TECH-001, LOV-UI-*
+
+#### Objetivo
+
+Reorganizar o app para `src/app`, `src/components`, `src/features`, `src/styles`, `src/config`, `src/lib`, `src/types` conforme rules; atualizar alias `@/*` → `./src/*`.
+
+#### Escopo
+
+- Mover App Router para `src/app`.  
+- Criar pastas-alvo vazias/mínimas necessárias.  
+- Ajustar `tsconfig` paths e imports.  
+- Manter scaffold funcional.
+
+#### Fora do escopo
+
+Design System completo; features visuais Lovable.
+
+#### Cursor Rules aplicáveis
+
+`01-architecture.mdc`, `04-nextjs.mdc`, `00-project-overview.mdc`, `19-task-workflow.mdc`
+
+#### Arquivos previstos
+
+`src/**`, `tsconfig.json`, possivelmente `next.config.ts`
+
+#### Critérios de aceite técnicos
+
+- [ ] Estrutura alinhada às rules  
+- [ ] `@/` resolve para `src`  
+- [ ] `yarn build` / `lint` OK  
+
+#### Definition of Done
+
+Reviewer valida estrutura + build.
+
+---
+
+### TASK-005 — Inicializar shadcn/ui
+
+**Status:** PENDING  
+**Fase:** 1  
+**Prioridade:** P0  
+**Complexidade:** M  
+**Tipo:** FOUNDATION  
+**Dependências:** TASK-004  
+**Requisitos relacionados:** TECH-002, LOV-UI-040
+
+#### Objetivo
+
+`components.json` + base shadcn (RSC, CSS variables, Tailwind v4) sem estética default permanente — tokens virão na TASK-006.
+
+#### Escopo
+
+Init shadcn; `lib/utils.ts` (`cn`); preparação CSS; **não** adicionar dezenas de componentes.
+
+#### Fora do escopo
+
+Custom visual final; todos os primitives.
+
+#### Cursor Rules aplicáveis
+
+`16-shadcn-ui.mdc`, `07-tailwind-design-system.mdc`, `04-nextjs.mdc`
+
+#### Critérios de aceite
+
+- [ ] `components.json` compatível App Router/RSC/TW4  
+- [ ] `cn()` disponível  
+- [ ] Build OK  
+
+---
+
+## Fase 2 — Design System
+
+### TASK-006 — Extrair Design Tokens do Lovable
+
+**Status:** PENDING  
+**Fase:** 2  
+**Prioridade:** P0  
+**Complexidade:** L  
+**Tipo:** FOUNDATION  
+**Dependências:** TASK-005  
+**Requisitos relacionados:** LOV-TOKEN-*, TECH-003
+
+#### Objetivo
+
+Portar tokens de `src/styles.css` Lovable para o Next (primitive/semantic/component + `@theme inline` + `.dark`), sem alterar aparência da referência.
+
+#### Escopo
+
+- Cores light/dark, radius, shadows, layout tokens relevantes, motion vars.  
+- Mapear namespaces Tailwind.  
+- Remover tema scaffold hex/`prefers-color-scheme` conflitante.  
+- `@custom-variant dark` alinhado a classe `.dark`.  
+- Extrair valores de layout/tipo/espaço que alimentarão TASK-034 (sem obrigar fluid tokens finais aqui).
+
+#### Fora do escopo
+
+Componentes de seção; fontes (`next/font` na 007); toggle UI; centralização final de `--breakpoint-*` / `responsive.css` (TASK-034).
+
+#### Diretrizes técnicas
+
+Valores = Lovable. shadcn tokens semânticos alinhados. Agrupar arquivos CSS se ainda simples.
+
+#### Cursor Rules aplicáveis
+
+`15-design-tokens.mdc`, `07-tailwind-design-system.mdc`, `17-theming.mdc`, `18-lovable-design-fidelity.mdc`, `21-responsive-design.mdc`
+
+#### Validação
+
+Comparar variáveis críticas com Lovable; página mínima `bg-background text-foreground`.
+
+#### Definition of Done
+
+Reviewer confere amostra de tokens vs auditoria/CSS Lovable.
+
+---
+
+### TASK-007 — Fontes oficiais com `next/font`
+
+**Status:** PENDING  
+**Fase:** 2  
+**Prioridade:** P0  
+**Complexidade:** S  
+**Tipo:** FOUNDATION  
+**Dependências:** TASK-004  
+**Requisitos relacionados:** LOV-TOKEN-010–014, TECH-004
+
+#### Objetivo
+
+Inter, Space Grotesk, JetBrains Mono via `next/font` + CSS variables (`font-sans`, `font-display`, `font-mono`).
+
+#### Escopo
+
+`src/config/fonts.ts`; aplicar no layout; remover Geist/Google CSS externo.
+
+#### Cursor Rules aplicáveis
+
+`15-design-tokens.mdc`, `09-performance.mdc`, `18-lovable-design-fidelity.mdc`
+
+#### Critérios visuais
+
+- [ ] Famílias corretas em heading/body/mono  
+
+---
+
+### TASK-008 — ThemeProvider light/dark + anti-FOUC
+
+**Status:** PENDING  
+**Fase:** 2  
+**Prioridade:** P0  
+**Complexidade:** M  
+**Tipo:** FOUNDATION  
+**Dependências:** TASK-006  
+**Requisitos relacionados:** LOV-UX-004, LOV-TOKEN-040, TECH-005
+
+#### Objetivo
+
+Parity com Lovable: classe `.dark`, `localStorage` `ramon-theme`, script inicial (incl. fallback `prefers-color-scheme` se sem preferência), provider client sem tornar layout inteiro client.
+
+#### Escopo
+
+`theme-provider.tsx`; integração no layout; `suppressHydrationWarning` só no `<html>` se necessário.
+
+#### Fora do escopo
+
+UI do botão sol/lua (TASK-016); inventar “system” como terceira opção de UI se Lovable só mostra toggle.
+
+#### Cursor Rules aplicáveis
+
+`17-theming.mdc`, `18-lovable-design-fidelity.mdc`, `05-react.mdc`, `04-nextjs.mdc`
+
+---
+
+## Fase 3 — Componentes compartilhados
+
+### TASK-009 — Primitivos Button e Sheet
+
+**Status:** PENDING  
+**Fase:** 3  
+**Prioridade:** P0  
+**Complexidade:** M  
+**Tipo:** UI  
+**Dependências:** TASK-005, TASK-006  
+**Requisitos relacionados:** LOV-UI-040, LOV-UI-041
+
+#### Objetivo
+
+Adicionar/adaptar `Button` e `Sheet` à identidade Lovable (altura ~48px CTAs, radius 6px, variantes usadas).
+
+#### Escopo
+
+Só componentes necessários; variantes default/outline/ghost/icon; a11y preservada.
+
+#### Cursor Rules aplicáveis
+
+`16-shadcn-ui.mdc`, `06-components.mdc`, `18-lovable-design-fidelity.mdc`
+
+---
+
+### TASK-010 — Brand e favicon
+
+**Status:** PENDING  
+**Fase:** 3  
+**Prioridade:** P0  
+**Complexidade:** S  
+**Tipo:** UI  
+**Dependências:** TASK-002, TASK-006  
+**Requisitos relacionados:** LOV-UI-023, LOV-ASSET-001–002,007
+
+#### Objetivo
+
+Componente `Brand` (wordmark/mark) + favicon; filtro `--logo-filter` light/dark.
+
+#### Cursor Rules aplicáveis
+
+`06-components.mdc`, `18-lovable-design-fidelity.mdc`
+
+---
+
+### TASK-011 — Camada de conteúdo bilíngue
+
+**Status:** PENDING  
+**Fase:** 3  
+**Prioridade:** P0  
+**Complexidade:** M  
+**Tipo:** FEATURE  
+**Dependências:** TASK-004  
+**Requisitos relacionados:** LOV-FUNC-001–003, TECH-007
+
+#### Objetivo
+
+Portar `portfolio.ts`, `projects.ts` (e tipos) para `src/` (ex. `src/content` ou `features/*/data`) sem alterar textos.
+
+#### Escopo
+
+Dados PT/EN; profile; demo projects; helpers `getLocale`/`getProject`.
+
+#### Fora do escopo
+
+UI; inventar links reais.
+
+#### Cursor Rules aplicáveis
+
+`01-architecture.mdc`, `03-typescript.mdc`, `18-lovable-design-fidelity.mdc`
+
+#### Nota Zod
+
+Opcional nesta tarefa: schema Zod dos contents **somente** se agregar validação sem mudar dados — senão adiar.
+
+---
+
+### TASK-012 — Container, Section, Heading
+
+**Status:** PENDING  
+**Fase:** 3  
+**Prioridade:** P1  
+**Complexidade:** S  
+**Tipo:** UI  
+**Dependências:** TASK-006, TASK-007, TASK-034  
+**Requisitos relacionados:** LOV-UI-025, LOV-TOKEN-051–053, TECH-015
+
+#### Objetivo
+
+Primitivos de layout/tipografia de seção fiéis às classes Lovable (`.container`, `.section`, `.section-heading`, `.eyebrow`), consumindo tokens responsivos (gutter, max-width, section spacing).
+
+#### Cursor Rules aplicáveis
+
+`06-components.mdc`, `07-tailwind-design-system.mdc`, `15-design-tokens.mdc`, `21-responsive-design.mdc`
+
+#### Critérios responsivos
+
+- [ ] Container fluido com max-width e padding lateral centralizados via tokens  
+- [ ] Section spacing compartilhado (sem paddings ad hoc repetidos)  
+- [ ] Validar 320, 600, 800, 1440, 1920 sem overflow involuntário
+
+---
+
+### TASK-013 — PendingButton
+
+**Status:** PENDING  
+**Fase:** 3  
+**Prioridade:** P1  
+**Complexidade:** S  
+**Tipo:** UI  
+**Dependências:** TASK-009  
+**Requisitos relacionados:** LOV-UI-026, LOV-UX-009
+
+#### Objetivo
+
+Botão com mensagem pendente (currículo/links) conforme Lovable.
+
+#### Critérios
+
+- [ ] Toggle mensagem `role="status"`  
+- [ ] Visual alinhado  
+
+---
+
+## Fase 4 — Layout e navegação
+
+### TASK-014 — Rotas i18n App Router
+
+**Status:** PENDING  
+**Fase:** 4  
+**Prioridade:** P0  
+**Complexidade:** M  
+**Tipo:** FEATURE  
+**Dependências:** TASK-004, TASK-011  
+**Requisitos relacionados:** LOV-UI-001–005, LOV-UX-005
+
+#### Objetivo
+
+Rotas `/`, `/pt`, `/en`, `/[locale]/projects/[slug]` com validação de locale/slug; redirect/preferência alinhada ao Lovable.
+
+#### Fora do escopo
+
+Conteúdo visual das pages (stubs OK até features).
+
+#### Cursor Rules aplicáveis
+
+`04-nextjs.mdc`, `01-architecture.mdc`
+
+---
+
+### TASK-015 — Header responsivo
+
+**Status:** PENDING  
+**Fase:** 4  
+**Prioridade:** P0  
+**Complexidade:** L  
+**Tipo:** UI  
+**Dependências:** TASK-009, TASK-010, TASK-011, TASK-012, TASK-014  
+**Requisitos relacionados:** LOV-UI-021, LOV-UX-001–003, TECH-015
+
+#### Objetivo
+
+Header sticky, nav desktop, Sheet mobile, skip link, active section observer — adaptação ao espaço real (não só a um breakpoint fixo).
+
+#### Critérios visuais
+
+- [ ] Fidelidade 1440 e ≤800 (menu)  
+- [ ] Altura 88/73 (tokens)  
+- [ ] Compactação ≤1100 conforme Lovable  
+- [ ] CTA/preferências acessíveis em 320+; Sheet sem overflow/overlap  
+- [ ] Teclado + foco no menu mobile  
+
+#### Cursor Rules aplicáveis
+
+`06-components.mdc`, `11-accessibility.mdc`, `18-lovable-design-fidelity.mdc`, `21-responsive-design.mdc`, `16-shadcn-ui.mdc`
+
+---
+
+### TASK-016 — Preferences (PT/EN + tema)
+
+**Status:** PENDING  
+**Fase:** 4  
+**Prioridade:** P0  
+**Complexidade:** S  
+**Tipo:** UI  
+**Dependências:** TASK-008, TASK-014, TASK-009  
+**Requisitos relacionados:** LOV-UI-024, LOV-UX-004–005
+
+#### Objetivo
+
+Switcher PT/EN + toggle sol/lua como no Lovable.
+
+---
+
+### TASK-017 — Footer
+
+**Status:** PENDING  
+**Fase:** 4  
+**Prioridade:** P1  
+**Complexidade:** S  
+**Tipo:** UI  
+**Dependências:** TASK-010, TASK-009, TASK-011  
+**Requisitos relacionados:** LOV-UI-022, LOV-UX-012
+
+---
+
+### TASK-018 — Root Layout composição global
+
+**Status:** PENDING  
+**Fase:** 4  
+**Prioridade:** P0  
+**Complexidade:** M  
+**Tipo:** FEATURE  
+**Dependências:** TASK-007, TASK-008, TASK-015, TASK-016, TASK-017  
+**Requisitos relacionados:** LOV-UI-001–003
+
+#### Objetivo
+
+Layout Next com fontes, tema, header/footer slots, `lang`, estrutura pronta para pages de locale.
+
+#### Critérios técnicos
+
+- [ ] Layout permanece Server Component com boundary client só onde necessário  
+
+---
+
+## Fase 5 — Features
+
+### TASK-019 — Hero Section
+
+**Status:** PENDING  
+**Fase:** 5  
+**Prioridade:** P0  
+**Complexidade:** L  
+**Tipo:** FEATURE  
+**Dependências:** TASK-012, TASK-013, TASK-018  
+**Requisitos relacionados:** LOV-UI-010, LOV-UI-027
+
+#### Objetivo
+
+Hero pixel-faithful: copy, CTAs, social pending, identity-scene, hero-bottom.
+
+#### Validação visual
+
+320, 360, 375, 600, 768, 800, 1100, 1440, 1600, 1920 vs Lovable/baselines quando disponíveis; listar o que não foi comparado.
+
+#### Critérios responsivos
+
+- [ ] Sem overflow/corte de tipografia ou CTAs em 320  
+- [ ] Reorg de colunas conforme Lovable (≤600 / ≥1600)  
+- [ ] Identity-scene / hero-bottom sem overlap indevido  
+
+#### Cursor Rules aplicáveis
+
+`18`, `06`, `07`, `15`, `05`, `04`, `21`
+
+---
+
+### TASK-020 — Projects Section
+
+**Status:** PENDING  
+**Fase:** 5  
+**Prioridade:** P0  
+**Complexidade:** L  
+**Tipo:** FEATURE  
+**Dependências:** TASK-012, TASK-018, TASK-011  
+**Requisitos relacionados:** LOV-UI-011, LOV-UI-028, LOV-FUNC-002
+
+#### Objetivo
+
+Grid de projetos demo com ilustrações Pulse/Nexus e links para cases.
+
+#### Critérios responsivos
+
+- [ ] Colunas conforme Lovable (incl. 1 col ≤600)  
+- [ ] Cards sem overflow; imagens com proporção preservada  
+- [ ] Validar 320, 600, 800, 1440, 1920  
+
+#### Cursor Rules aplicáveis
+
+`18`, `06`, `07`, `15`, `21`
+
+---
+
+### TASK-021 — Experience Section
+
+**Status:** PENDING  
+**Fase:** 5  
+**Prioridade:** P1  
+**Complexidade:** M  
+**Tipo:** FEATURE  
+**Dependências:** TASK-012, TASK-018  
+**Requisitos relacionados:** LOV-UI-012, LOV-UI-029
+
+#### Objetivo
+
+Implementar a seção Experiência (timeline + `<details>`) fiel ao Lovable.
+
+#### Contexto / Referência Lovable
+
+`Experience` em `sections.tsx`; `#experience`; copy `experience.*`.
+
+#### Escopo
+
+Layout split, heading 02, timeline pendente, lista expansível.
+
+#### Fora do escopo
+
+Dados profissionais reais além do copy atual; outras seções.
+
+#### Cursor Rules aplicáveis
+
+`18-lovable-design-fidelity.mdc`, `06-components.mdc`, `07-tailwind-design-system.mdc`, `01-architecture.mdc`, `21-responsive-design.mdc`
+
+#### Arquivos previstos
+
+`src/features/**/experience*.tsx` (orientativo)
+
+#### Checklist / aceite
+
+- [ ] Estrutura e tipografia fiéis  
+- [ ] Expand/collapse funcional  
+- [ ] Tokens semânticos  
+- [ ] Bilíngue  
+- [ ] Split → stack nos breakpoints Lovable; sem overflow em 320  
+
+#### Validação
+
+Comparar desktop/mobile/intermediários; teclado no summary.
+
+#### Definition of Done
+
+Review independente com evidências visuais.
+
+#### Registros
+
+Usar template de registro ao final deste arquivo.
+
+---
+
+### TASK-022 — Stack Section
+
+**Status:** PENDING  
+**Fase:** 5  
+**Prioridade:** P1  
+**Complexidade:** M  
+**Tipo:** FEATURE  
+**Dependências:** TASK-002, TASK-012, TASK-018  
+**Requisitos relacionados:** LOV-UI-013, LOV-UI-030, LOV-ASSET-003–006
+
+#### Objetivo
+
+Seção Tech Stack com core grid, tags e ícones oficiais.
+
+#### Referência Lovable
+
+`Stack` em `sections.tsx`; `#stack`.
+
+#### Escopo
+
+Core 6 techs + complementary + tools; hover; ícones SVG exportados.
+
+#### Fora do escopo
+
+Novas tecnologias não listadas no conteúdo Lovable.
+
+#### Cursor Rules aplicáveis
+
+`18-lovable-design-fidelity.mdc`, `06-components.mdc`, `15-design-tokens.mdc`
+
+#### Critérios visuais
+
+- [ ] Grid 3→2 colunas nos breakpoints Lovable  
+- [ ] Ícones/filtros dark corretos  
+- [ ] Sem overflow em 320; gaps via tokens  
+
+#### Cursor Rules aplicáveis (extra)
+
+`21-responsive-design.mdc`
+
+#### Definition of Done
+
+Review com comparação visual da seção.
+
+#### Registros
+
+Template ao final.
+
+---
+
+### TASK-023 — AI Section
+
+**Status:** PENDING  
+**Fase:** 5  
+**Prioridade:** P1  
+**Complexidade:** M  
+**Tipo:** FEATURE  
+**Dependências:** TASK-012, TASK-018  
+**Requisitos relacionados:** LOV-UI-014, LOV-UI-031
+
+#### Objetivo
+
+Faixa AI workflow (5 passos + pillars) fiel ao Lovable.
+
+#### Escopo / Fora
+
+Só `#ai`; sem novas etapas ou copy inventado.
+
+#### Cursor Rules aplicáveis
+
+`18-lovable-design-fidelity.mdc`, `06-components.mdc`, `07-tailwind-design-system.mdc`
+
+#### Critérios
+
+- [ ] Layout 5 colunas → stack mobile  
+- [ ] Tipografia/espaços fiéis  
+- [ ] Bilíngue  
+- [ ] Intermediários (600–800) sem compressão ilegível; 320 OK  
+
+#### Cursor Rules aplicáveis (extra)
+
+`21-responsive-design.mdc`
+
+#### Definition of Done
+
+Review visual + conteúdo.
+
+#### Registros
+
+Template ao final.
+
+---
+
+### TASK-024 — Skills Section
+
+**Status:** PENDING  
+**Fase:** 5  
+**Prioridade:** P1  
+**Complexidade:** M  
+**Tipo:** FEATURE  
+**Dependências:** TASK-012, TASK-018  
+**Requisitos relacionados:** LOV-UI-015, LOV-UI-032
+
+#### Objetivo
+
+Grid de competências (4 itens + tags) conforme Lovable `#skills`.
+
+#### Cursor Rules aplicáveis
+
+`18-lovable-design-fidelity.mdc`, `06-components.mdc`
+
+#### Critérios
+
+- [ ] 2 colunas → 1 no mobile  
+- [ ] Ícones Lucide equivalentes  
+- [ ] Copy fiel  
+- [ ] Sem overflow/corte em 320–600  
+
+#### Cursor Rules aplicáveis (extra)
+
+`21-responsive-design.mdc`
+
+#### Definition of Done
+
+Review independente.
+
+#### Registros
+
+Template ao final.
+
+---
+
+### TASK-025 — About Section
+
+**Status:** PENDING  
+**Fase:** 5  
+**Prioridade:** P1  
+**Complexidade:** M  
+**Tipo:** FEATURE  
+**Dependências:** TASK-010, TASK-012, TASK-013, TASK-018  
+**Requisitos relacionados:** LOV-UI-016, LOV-UI-033
+
+#### Objetivo
+
+Sobre mim com art panel (monogram) + parágrafos + PendingButton currículo.
+
+#### Cursor Rules aplicáveis
+
+`18-lovable-design-fidelity.mdc`, `06-components.mdc`
+
+#### Critérios visuais
+
+- [ ] about-grid / about-art fiéis light e dark  
+- [ ] Brand mark correto  
+- [ ] Stack single-column ≤600; art panel sem overflow  
+
+#### Cursor Rules aplicáveis (extra)
+
+`21-responsive-design.mdc`
+
+#### Definition of Done
+
+Review visual.
+
+#### Registros
+
+Template ao final.
+
+---
+
+### TASK-026 — Contact Section (mailto)
+
+**Status:** PENDING  
+**Fase:** 5  
+**Prioridade:** P0  
+**Complexidade:** S  
+**Tipo:** FEATURE  
+**Dependências:** TASK-012, TASK-013, TASK-018  
+**Requisitos relacionados:** LOV-UI-017, LOV-UI-034, LOV-UX-010, TECH-014
+
+#### Objetivo
+
+Seção contato com CTA `mailto`, e-mail visível e pendências LinkedIn/GitHub.
+
+#### Escopo
+
+Parity Lovable Contact.
+
+#### Fora do escopo
+
+Formulário, Zod forms, Server Actions de envio (DEC-005).
+
+#### Cursor Rules aplicáveis
+
+`18-lovable-design-fidelity.mdc`, `12-security.mdc`, `08-forms-zod.mdc` (somente para confirmar que form não se aplica)
+
+#### Critérios
+
+- [ ] mailto correto (`profile.email`)  
+- [ ] Visual da contact-band  
+- [ ] Sem form inventado  
+- [ ] CTA e e-mail usáveis em 320+ (áreas de toque / wrap)  
+
+#### Cursor Rules aplicáveis (extra)
+
+`21-responsive-design.mdc`
+
+#### Definition of Done
+
+Review funcional + visual.
+
+#### Registros
+
+Template ao final.
+
+---
+
+### TASK-027 — Páginas de case study
+
+**Status:** PENDING  
+**Fase:** 5  
+**Prioridade:** P1  
+**Complexidade:** M  
+**Tipo:** FEATURE  
+**Dependências:** TASK-014, TASK-015, TASK-017, TASK-011  
+**Requisitos relacionados:** LOV-UI-004, LOV-UI-005, LOV-UI-035, LOV-UX-011
+
+#### Objetivo
+
+Cases Pulse/Nexus com seções, stack tags, voltar, `noindex`.
+
+#### Escopo
+
+Rotas `[locale]/projects/[slug]`; 404 para slug inválido.
+
+#### Fora do escopo
+
+Galeria real de imagens de produto (conteúdo pendente no Lovable).
+
+#### Cursor Rules aplicáveis
+
+`04-nextjs.mdc`, `10-seo.mdc`, `18-lovable-design-fidelity.mdc`
+
+#### Critérios
+
+- [ ] Conteúdo bilíngue fiel  
+- [ ] Header mode casePage  
+- [ ] robots noindex nos cases  
+- [ ] Tipografia/conteúdo legíveis 320–1920; sem overflow em tags/stack  
+
+#### Cursor Rules aplicáveis (extra)
+
+`21-responsive-design.mdc`
+
+#### Definition of Done
+
+Review de ambas as rotas PT/EN.
+
+#### Registros
+
+Template ao final.
+
+---
+
+## Fase 6 — Comportamentos
+
+### TASK-028 — Scroll reveal e animações hero
+
+**Status:** PENDING  
+**Fase:** 6  
+**Prioridade:** P1  
+**Complexidade:** M  
+**Tipo:** FEATURE  
+**Dependências:** TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026  
+**Requisitos relacionados:** LOV-UX-007, LOV-UX-008, LOV-TOKEN-060
+
+#### Objetivo
+
+Reproduzir `data-reveal` + animações de entrada do hero; respeitar reduced motion.
+
+#### Escopo
+
+Hook equivalente a `use-scroll-reveal`; CSS de motion já nos tokens/estilos.
+
+#### Fora do escopo
+
+Novas animações não presentes no Lovable.
+
+#### Cursor Rules aplicáveis
+
+`18-lovable-design-fidelity.mdc`, `11-accessibility.mdc`, `05-react.mdc`
+
+#### Critérios
+
+- [ ] Reveal ao scroll  
+- [ ] Hero entry com delays  
+- [ ] `prefers-reduced-motion` desliga motion  
+
+#### Definition of Done
+
+Review comportamental + a11y motion.
+
+#### Registros
+
+Template ao final.
+
+---
+
+## Fase 7 — Qualidade
+
+### TASK-029 — SEO metadata bilíngue
+
+**Status:** PENDING  
+**Fase:** 7  
+**Prioridade:** P1  
+**Complexidade:** S  
+**Tipo:** FEATURE  
+**Dependências:** TASK-014, TASK-027  
+**Requisitos relacionados:** TECH-011
+
+#### Objetivo
+
+Metadata API parity com `portfolioHead` (títulos, descriptions, og, locale, noindex cases).
+
+#### Escopo / Fora
+
+Só metadata/SEO técnico; sem inventar OG images se Lovable não define.
+
+#### Cursor Rules aplicáveis
+
+`10-seo.mdc`, `04-nextjs.mdc`, `18-lovable-design-fidelity.mdc`
+
+#### Critérios
+
+- [ ] PT/EN descriptions corretas  
+- [ ] Cases `noindex, follow`  
+
+#### Definition of Done
+
+Review inspeciona head das rotas.
+
+#### Registros
+
+Template ao final.
+
+---
+
+### TASK-030 — Acessibilidade
+
+**Status:** PENDING  
+**Fase:** 7  
+**Prioridade:** P1  
+**Complexidade:** M  
+**Tipo:** TEST  
+**Dependências:** TASK-015, TASK-016, TASK-017, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027  
+**Requisitos relacionados:** LOV-UX-003, contraste temas
+
+#### Objetivo
+
+Auditoria a11y WCAG 2.2 AA pragmática: teclado, foco, labels, contraste light/dark, skip link.
+
+#### Escopo
+
+Correções sem redesign; mudanças visuais necessárias → documentar.
+
+#### Cursor Rules aplicáveis
+
+`11-accessibility.mdc`, `18-lovable-design-fidelity.mdc`
+
+#### Critérios
+
+- [ ] Navegação teclado completa  
+- [ ] Contraste OK nos temas  
+- [ ] Divergências visuais por a11y comunicadas  
+- [ ] Reflow ≥320 CSS px; texto 200% / zoom sem perda de função essencial  
+- [ ] Zoom do usuário não desabilitado  
+- [ ] Áreas de interação adequadas no mobile  
+
+#### Cursor Rules aplicáveis (extra)
+
+`21-responsive-design.mdc`
+
+#### Definition of Done
+
+Review confirma checklist a11y.
+
+#### Registros
+
+Template ao final.
+
+---
+
+### TASK-031 — Performance imagens e fontes
+
+**Status:** PENDING  
+**Fase:** 7  
+**Prioridade:** P2  
+**Complexidade:** S  
+**Tipo:** REFACTOR  
+**Dependências:** TASK-007, TASK-010, TASK-019, TASK-020, TASK-022  
+**Requisitos relacionados:** performance rules
+
+#### Objetivo
+
+Otimizar fontes/imagens sem regressão visual (LCP/CLS).
+
+#### Escopo
+
+`next/font` já aplicado; `next/image` onde aplicável; sizes/prioridade hero assets.
+
+#### Fora do escopo
+
+CDN novas; lazy agressivo que quebre LCP do hero.
+
+#### Cursor Rules aplicáveis
+
+`09-performance.mdc`, `18-lovable-design-fidelity.mdc`
+
+#### Critérios
+
+- [ ] Sem FOIT/FOUT grave  
+- [ ] Visual inalterado  
+
+#### Definition of Done
+
+Review + build.
+
+#### Registros
+
+Template ao final.
+
+---
+
+## Fase 8 — Validação final
+
+### TASK-032 — Validação visual e responsiva final
+
+**Status:** PENDING  
+**Fase:** 8  
+**Prioridade:** P0  
+**Complexidade:** L  
+**Tipo:** VALIDATION  
+**Dependências:** TASK-028, TASK-029, TASK-030, TASK-031, TASK-033, TASK-034  
+**Requisitos relacionados:** cobertura total LOV-*; TECH-013; TECH-015
+
+#### Objetivo
+
+Validação integral Next vs Lovable (commit SSOT): fidelidade visual + DoD responsivo (regra `21`); light/dark; fluxos nav, locale, cases, mailto.
+
+#### Pré-condições
+
+TASK-003 DONE ou método alternativo documentado para baselines. TASK-033/034 DONE (mapa de breakpoints + tokens).
+
+#### Escopo
+
+Comparações, checklist de requisitos, auditoria responsiva final, relatório `reviews/TASK-032.md`.
+
+#### Fora do escopo
+
+Novas features; instalar Playwright sem autorização (usar TASK-035 se aprovada).
+
+#### Cursor Rules aplicáveis
+
+`13-testing.mdc`, `18-lovable-design-fidelity.mdc`, `19-task-workflow.mdc`, `01-architecture.mdc`, `21-responsive-design.mdc`, `11-accessibility.mdc`
+
+#### Matriz mínima obrigatória (CSS px)
+
+320×568, 360×640, 375×667, 390×844, 600×800, 768×1024, 800 (largura), 1024×768, 1100, 1280×720, 1440×900, 1600, 1920×1080, 2560×1080 (ultrawide), 3840×2160 (smoke 4K: container/max-width/legibilidade).
+
+#### Critérios de aceite
+
+- [ ] Sem divergências visuais relevantes injustificadas  
+- [ ] Fluxos principais OK  
+- [ ] Tokens/reuso verificados  
+- [ ] Sem overflow horizontal involuntário nas larguras testadas  
+- [ ] Breakpoints Lovable (360/600/800/1100/1600) + intermediários validados  
+- [ ] Ultrawide/4K: conteúdo com max-width adequado (sem “esticar” indefinidamente)  
+- [ ] Light e dark nas viewports representativas  
+- [ ] Relatório com evidências + lista explícita do **não** testado  
+
+#### Definition of Done
+
+Reviewer APPROVED com evidências anexadas/linkadas; DoD responsivo da regra `21` atendido no escopo.
+
+#### Registros
+
+Template ao final + relatório dedicado.
+
+---
+
+### TASK-033 — Auditoria responsiva do Lovable
+
+**Status:** PENDING  
+**Fase:** 0 — Preparação  
+**Prioridade:** P0  
+**Complexidade:** M  
+**Tipo:** VALIDATION  
+**Dependências:** NONE  
+**Requisitos relacionados:** LOV-UX-020, TECH-015, LOV-TOKEN-051–053
+
+#### Objetivo
+
+Documentar o comportamento responsivo oficial do Lovable: breakpoints, mudanças de layout/tipo/espaço, nav, gaps e problemas (overflow/a11y) — base para tokens e implementação.
+
+#### Escopo
+
+- Inventário das media queries e efeitos (completar §8 da auditoria).  
+- Mapa viewport → mudança estrutural (hero, grids, header, about, AI…).  
+- Problemas de responsividade no protótipo (se houver) + correções propostas sem redesenho.  
+- Decisões para larguras sem referência Lovable (derivação documentada).  
+- Atualizar `LOVABLE-AUDIT.md` (seção responsiva) e referenciar neste backlog.
+
+#### Fora do escopo
+
+Implementar UI Next; alterar o Lovable; inventar novos layouts.
+
+#### Cursor Rules aplicáveis
+
+`18-lovable-design-fidelity.mdc`, `21-responsive-design.mdc`, `13-testing.mdc`, `19-task-workflow.mdc`
+
+#### Critérios de aceite
+
+- [ ] Tabela breakpoint → comportamentos confirmada/atualizada  
+- [ ] Problemas Lovable registrados (ou “nenhum identificado” com método)  
+- [ ] Recomendações de mapeamento Tailwind/`--breakpoint-*`  
+- [ ] Viewports efetivamente inspecionadas listadas (CSS vs preview)  
+
+#### Definition of Done
+
+Reviewer confirma que a auditoria é utilizável como SSOT responsivo para TASK-034+.
+
+#### Registros
+
+Template ao final.
+
+---
+
+### TASK-034 — Responsive Design Tokens e breakpoints
+
+**Status:** PENDING  
+**Fase:** 2 — Design System  
+**Prioridade:** P0  
+**Complexidade:** M  
+**Tipo:** FOUNDATION  
+**Dependências:** TASK-006, TASK-033  
+**Requisitos relacionados:** TECH-015, LOV-TOKEN-051–053
+
+#### Objetivo
+
+Centralizar breakpoints e tokens de layout responsivo (gutter, max-widths, section spacing/gap, grid-gap, header-height, fluid type/spacing quando derivados do Lovable) e expor ao Tailwind v4.
+
+#### Escopo
+
+- `--breakpoint-*` alinhados ao Lovable (+ Tailwind nativos só se equivalentes).  
+- Arquivo dedicado ou módulo coeso (ex. `src/styles/tokens/responsive.css`) sem duplicar spacing/typography.  
+- Utilitários semânticos (`px-gutter`, `py-section`, `gap-grid`…) via `@theme`.  
+- Documentar fluid vs fixo (quando `clamp` entra).
+
+#### Fora do escopo
+
+Componentes de seção; mudar identidade; instalar deps.
+
+#### Cursor Rules aplicáveis
+
+`15-design-tokens.mdc`, `07-tailwind-design-system.mdc`, `21-responsive-design.mdc`, `18-lovable-design-fidelity.mdc`
+
+#### Critérios de aceite
+
+- [ ] Breakpoints Lovable centralizados (sem MQ arbitrárias espalhadas)  
+- [ ] Tokens de layout consumíveis por Container/Section  
+- [ ] Valores = Lovable ou derivados documentados na TASK-033  
+- [ ] Smoke: página mínima em 320 e 1920 sem overflow  
+
+#### Definition of Done
+
+Review independente dos valores vs auditoria + namespaces Tailwind.
+
+#### Registros
+
+Template ao final.
+
+---
+
+### TASK-035 — Infraestrutura de testes responsivos
+
+**Status:** PENDING  
+**Fase:** 7 — Qualidade  
+**Prioridade:** P2  
+**Complexidade:** M  
+**Tipo:** FOUNDATION  
+**Dependências:** TASK-001  
+**Requisitos relacionados:** TECH-015
+
+#### Objetivo
+
+Quando autorizado: configurar Playwright (ou equivalente) para smoke responsivo — overflow horizontal, viewports-chave, regressão visual opcional.
+
+#### Escopo
+
+- Autorização explícita de deps/tooling.  
+- Suite mínima: 320 / breakpoints Lovable / 1440 / 1920; assert `scrollWidth ≤ clientWidth + 1` no documento.  
+- Hooks para screenshots vs baselines quando TASK-003 existir.  
+- Documentar como rodar; não bloquear o caminho crítico se não autorizado.
+
+#### Fora do escopo
+
+Cobrir 100% da matriz a cada PR; instalar sem autorização.
+
+#### Cursor Rules aplicáveis
+
+`13-testing.mdc`, `21-responsive-design.mdc`, `19-task-workflow.mdc`
+
+#### Critérios de aceite
+
+- [ ] Autorização registrada **ou** tarefa `BLOCKED` com motivo  
+- [ ] Se instalado: script(s) documentados no `package.json`  
+- [ ] Pelo menos um teste de overflow + um viewport smoke passando no scaffold/app atual  
+
+#### Definition of Done
+
+Reviewer confirma infra útil e proporcional; sem deps clandestinas.
+
+#### Registros
+
+Template ao final.
+
+---
+
+## Histórico
+
+| Data | Evento |
+|---|---|
+| 2026-12-04 | Planner criou auditoria + backlog inicial (32 tarefas) + regra `19-task-workflow` |
+| 2026-12-04 | Planner: regra `21-responsive-design` + integração nas rules; TASK-033–035; critérios responsivos em UI/DoD |
+
+---
+
+## Template de registro (obrigatório ao executar)
+
+```text
+### Registro de implementação
+- Agente:
+- Data:
+- Arquivos alterados:
+- Resumo:
+- Decisões técnicas:
+- Verificações executadas:
+- Resultados:
+- Evidências:
+- Limitações:
+- Revisão ou commit de referência:
+
+### Registro de revisão
+- Agente revisor:
+- Data:
+- Tentativa de revisão:
+- Resultado:
+- Relatório: docs/development/reviews/TASK-XXX.md
+- Revisão ou commit validado:
+- Pendências:
+```
