@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 21 |
+| PENDING | 20 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 14 |
-| Conclusão | **40%** |
+| DONE | 15 |
+| Conclusão | **43%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -73,7 +73,7 @@
 | TASK-009 | Primitivos `Button` + `Sheet` + `cn` | 3 | P0 | TASK-005, TASK-006 | DONE |
 | TASK-010 | Brand + favicon com assets oficiais | 3 | P0 | TASK-002, TASK-006 | DONE |
 | TASK-011 | Camada de conteúdo bilíngue | 3 | P0 | TASK-004 | DONE |
-| TASK-012 | Layout: Container, Section, Heading | 3 | P1 | TASK-006, TASK-007, TASK-034 | PENDING |
+| TASK-012 | Layout: Container, Section, Heading | 3 | P1 | TASK-006, TASK-007, TASK-034 | DONE |
 | TASK-013 | PendingButton compartilhado | 3 | P1 | TASK-009 | PENDING |
 | TASK-014 | Rotas i18n App Router | 4 | P0 | TASK-004, TASK-011 | DONE |
 | TASK-015 | Header + nav + skip link + Sheet mobile | 4 | P0 | TASK-009–014, TASK-010 | PENDING |
@@ -1063,7 +1063,7 @@ Reviewer confirma parity de strings vs Lovable SSOT + lint/build; sem commit do 
 
 ### TASK-012 — Container, Section, Heading
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 3  
 **Prioridade:** P1  
 **Complexidade:** S  
@@ -1081,9 +1081,32 @@ Primitivos de layout/tipografia de seção fiéis às classes Lovable (`.contain
 
 #### Critérios responsivos
 
-- [ ] Container fluido com max-width e padding lateral centralizados via tokens  
-- [ ] Section spacing compartilhado (sem paddings ad hoc repetidos)  
-- [ ] Validar 320, 600, 800, 1440, 1920 sem overflow involuntário
+- [x] Container fluido com max-width e padding lateral centralizados via tokens  
+- [x] Section spacing compartilhado (sem paddings ad hoc repetidos)  
+- [x] Validar 320, 600, 800, 1440, 1920 sem overflow involuntário
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-04
+- Arquivos alterados: `src/components/layout/container.tsx`, `src/components/layout/section.tsx`, `src/components/shared/heading.tsx`, `src/styles/layout.css`, `src/app/globals.css`, `src/app/page.tsx`, `src/app/[locale]/page.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`; removido `src/components/layout/.gitkeep`
+- Resumo: Implementou primitivos Container / Section / Heading fiéis ao Lovable (`91ca9ee…`), consumindo `--container-max`, `--layout-gutter` e `--section-spacing`; stub de páginas usa os primitivos para smoke responsivo.
+- Decisões técnicas: classe `.layout-container` (parity Lovable `.container`) evita colisão com utility Tailwind `container`; fórmula `min(var(--container-max), calc(100% - 2 * var(--layout-gutter)))`; Section usa `.section` + `padding-block: var(--section-spacing)`; Heading em `shared/` (LOV-UI-025) com markup `.section-heading` / `.eyebrow` / `.section-description`; tipografia do heading mobile-first nos breakpoints Lovable 600/800; `as` polimórfico em Container/Section.
+- Verificações executadas: Lovable MCP `read_file`/`grep_files` @ `91ca9ee…`; `yarn lint`; `yarn build`; CDP overflow smoke em stub `/pt` (viewports 320/600/800/1440/1920)
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack); CDP `overflow=false` em todas as larguras testadas; container 284→552→704→1200→1200; section pad 55/64/86 conforme tokens (limites 600/800 = ladder mobile-first TASK-034)
+- Evidências: CDP 320 gutter 18 / section 55 / h2 29 / container 284; 600 gutter 24 / section 64 / h2 30; 800 gutter 48 / section 86 / h2 38; 1440+ container 1200px; sem scroll horizontal
+- Limitações: stubs de página só exercitam os primitivos (sem seções de produto); boundary off-by-one 600/800 herdado do ladder `min-width` TASK-034 vs Lovable `max-width`; `.split-section .section-heading h2` 36px fica para features; sem pixel-perfect visual vs baselines PNG neste ciclo; sem commit
+- Revisão ou commit de referência: —
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-04
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-012.md
+- Revisão ou commit validado: `417314a31b3f0d9494b3d83efdf3e8a7a7fdd3dd` (feat) + docs `/gcp`
+- Pendências: Nenhuma
 
 ---
 
@@ -2037,6 +2060,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-033 DONE (tentativa 1); MQ CSS MCP + CDP URL pública reexecutados; SSOT §8 OK para TASK-034+; reviews/TASK-033.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-034 responsive tokens + breakpoints (`tokens/responsive.css`, `@theme` xs–xl Lovable); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-034 DONE (tentativa 1); breakpoints 360/600/800/1100/1600 + tokens layout vs §8; lint/build/smoke OK; reviews/TASK-034.md; `/gcp` |
+| 2026-12-04 | Developer: TASK-012 Container / Section / Heading + layout.css tokens; smoke CDP 320–1920; status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-012 DONE (tentativa 1); parity Lovable Container/Section/Heading @ 91ca9ee…; tokens TASK-034; lint/build/CDP 320–1920 OK; reviews/TASK-012.md; `/gcp` |
 
 ---
 
