@@ -1646,7 +1646,7 @@ Grid de projetos demo com ilustrações Pulse/Nexus e links para cases.
 - Data: 2026-12-04
 - Resultado: DONE
 - Review: `docs/development/reviews/TASK-020.md`
-- Commits: (preenchido após `/gcp`)
+- Commits: `b280e58` (feat), `3dfdeee` (docs review/TASKS)
 
 ---
 
