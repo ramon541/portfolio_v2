@@ -1968,7 +1968,7 @@ Review visual.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-025.md
-- Commits: `b368962` (feat), `95b4978` (docs review)
+- Commits: `b368962` (feat), `95b4978` (docs review), `b17c65c` (docs hashes)
 - Pendências: nenhuma
 
 ---
