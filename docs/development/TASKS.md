@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 27 |
+| PENDING | 26 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 8 |
-| Conclusão | **23%** |
+| DONE | 9 |
+| Conclusão | **26%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -70,7 +70,7 @@
 | TASK-006 | Extrair Design Tokens do Lovable | 2 | P0 | TASK-005 | DONE |
 | TASK-007 | Configurar fontes oficiais (`next/font`) | 2 | P0 | TASK-004 | DONE |
 | TASK-008 | ThemeProvider light/dark + anti-FOUC | 2 | P0 | TASK-006 | DONE |
-| TASK-009 | Primitivos `Button` + `Sheet` + `cn` | 3 | P0 | TASK-005, TASK-006 | PENDING |
+| TASK-009 | Primitivos `Button` + `Sheet` + `cn` | 3 | P0 | TASK-005, TASK-006 | DONE |
 | TASK-010 | Brand + favicon com assets oficiais | 3 | P0 | TASK-002, TASK-006 | PENDING |
 | TASK-011 | Camada de conteúdo bilíngue | 3 | P0 | TASK-004 | PENDING |
 | TASK-012 | Layout: Container, Section, Heading | 3 | P1 | TASK-006, TASK-007, TASK-034 | PENDING |
@@ -834,7 +834,7 @@ Script inline síncrono no `<head>` do root layout (parity Lovable `__root.tsx` 
 
 ### TASK-009 — Primitivos Button e Sheet
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 3  
 **Prioridade:** P0  
 **Complexidade:** M  
@@ -850,9 +850,64 @@ Adicionar/adaptar `Button` e `Sheet` à identidade Lovable (altura ~48px CTAs, r
 
 Só componentes necessários; variantes default/outline/ghost/icon; a11y preservada.
 
+#### Fora do escopo
+
+PendingButton (TASK-013); Header/nav wiring (TASK-015); Preferences toggle (TASK-016).
+
 #### Cursor Rules aplicáveis
 
-`16-shadcn-ui.mdc`, `06-components.mdc`, `18-lovable-design-fidelity.mdc`
+`16-shadcn-ui.mdc`, `06-components.mdc`, `18-lovable-design-fidelity.mdc`, `11-accessibility.mdc`, `15-design-tokens.mdc`
+
+#### Checklist de implementação
+
+- [x] `src/components/ui/button.tsx` com CVA + `asChild` (Slot)  
+- [x] Variantes default / outline / ghost (+ secondary / destructive / link parity Lovable)  
+- [x] Sizes default / sm / lg (CTA 48px) / icon  
+- [x] `src/components/ui/sheet.tsx` (Content / Trigger / Title / Description / Close / Overlay / Portal / Header / Footer)  
+- [x] Imports via `@/lib/utils` `cn` + `@radix-ui/react-slot` / `@radix-ui/react-dialog` (sem deps `cn`/`radix-ui` unificadas)  
+- [x] Tokens semânticos (`bg-primary`, `rounded-md` → 6px, `--hero-action-height`)  
+- [x] a11y: focus ring, teclado Dialog/Sheet, `sr-only` Fechar  
+- [x] `yarn lint` + `yarn build` OK  
+
+#### Critérios de aceite técnicos
+
+- [x] Button e Sheet sob `src/components/ui/`  
+- [x] Variantes usadas no Lovable disponíveis (default/outline/ghost + size icon)  
+- [x] `size="lg"` alinhado a CTA ~48px (`--hero-action-height`)  
+- [x] Radius `rounded-md` = `--radius-md` 6px  
+- [x] Sem catálogo shadcn completo; sem PendingButton/Header  
+
+#### Critérios de aceite visuais / tokens
+
+- [x] CTA `lg`: altura `var(--hero-action-height)` (48px), `px-[23px]`, `text-[13px]`, `shadow-none`, `rounded-md` (6px) — parity CSS Lovable `.hero-actions` / `.contact-actions`  
+- [x] Sheet: `bg-background`, overlay `bg-black/80`, slide sides, padding `p-6` como Lovable @ `91ca9ee…`  
+
+#### Definition of Done
+
+Reviewer confirma fontes vs Lovable Button/Sheet, tokens/radius/altura CTA, a11y Dialog, lint/build; sem wiring Header.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-04  
+- Arquivos alterados: `src/components/ui/button.tsx`, `src/components/ui/sheet.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`; removido `src/components/ui/.gitkeep`  
+- Resumo: Adicionou primitivos Button e Sheet alinhados ao Lovable (`91ca9ee…`): CVA + Slot/Dialog Radix já instalados; CTA `lg` com `--hero-action-height` (48px) e radius md (6px); Sheet mobile-ready com Title/Description/Trigger.  
+- Decisões técnicas: CLI `shadcn add` gerou scaffold com deps não autorizadas (`cn`, `radix-ui`) — removidas; reescrito sobre Lovable + `@/lib/utils` / `@radix-ui/react-*`; `lg` embute métricas de CTA do CSS Lovable (altura/padding/font/shadow); sr-only do close em pt-BR (`Fechar`); secondary/destructive/link mantidos por parity da API Lovable (não usados ainda).  
+- Verificações executadas: leitura MCP Lovable `button.tsx` / `sheet.tsx` / header+sections usage + CSS hero-actions; `yarn lint`; `yarn build`  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK)  
+- Evidências: Button variants default/outline/ghost + sizes lg/icon; Sheet exports Content/Trigger/Title/Description; tokens `--hero-action-height` / `--radius-md` já em `src/styles/`; package.json sem `cn`/`radix-ui`; next@16.5.0 / react@19.3.1 / tailwindcss@4.3.3 inalterados  
+- Limitações: sem demo visual na página; altura 46px em ≤600px e overrides de nav/mobile ficam nas TASK-015/019/034; PendingButton fora do escopo; comparação pixel-perfect em browser não executada nesta tarefa  
+- Revisão ou commit de referência: (pendente Reviewer + `/gcp`)  
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)  
+- Data: 2026-12-04  
+- Tentativa de revisão: 1  
+- Resultado: DONE  
+- Relatório: docs/development/reviews/TASK-009.md  
+- Revisão ou commit validado: (hashes via `/gcp`)  
+- Pendências: Nenhuma  
 
 ---
 
@@ -1821,6 +1876,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-007 DONE (tentativa 1); fonts.ts SSOT + layout/theme; Geist/CDN ausentes; LOV-TOKEN-010–014 OK; lint/build OK; reviews/TASK-007.md; TECH-004 → RESOLVED; `/gcp` |
 | 2026-12-04 | Developer: TASK-008 ThemeProvider (next-themes) + anti-FOUC `ramon-theme`/`.dark`; status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-008 DONE (tentativa 1); parity LOV-UX-004 vs Lovable SSOT; layout Server; lint/build OK; reviews/TASK-008.md; TECH-005 parcial (toggle → TASK-016); `/gcp` |
+| 2026-12-04 | Developer: TASK-009 Button + Sheet (CVA/Slot/Dialog; CTA lg 48px; radius md 6px); deps cn/radix-ui CLI revertidas; status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-009 DONE (tentativa 1); parity Lovable Button/Sheet @ 91ca9ee…; tokens/a11y/lint/build OK; reviews/TASK-009.md; TECH-002 → RESOLVED; `/gcp` |
 
 ---
 

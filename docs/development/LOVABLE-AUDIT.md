@@ -265,7 +265,7 @@ Mapeamento às resoluções de referência do plano:
 | ID | Item | Gap |
 |---|---|---|
 | TECH-001 | Feature-Based `src/` | **RESOLVED** (TASK-004 DONE) — App Router em `src/app`; pastas `components/*`, `features`, `styles`, `config`, `lib`, `hooks`, `types`; alias `@/*` → `./src/*` |
-| TECH-002 | shadcn init + Button/Sheet | **PARTIAL** (TASK-005 DONE) — `components.json` + `cn()` + prep CSS; Button/Sheet restantes em TASK-009 |
+| TECH-002 | shadcn init + Button/Sheet | **RESOLVED** (TASK-005 + TASK-009 DONE) — `components.json` + `cn()` + Button/Sheet sob `src/components/ui/` alinhados ao Lovable (CTA 48px / radius 6px) |
 | TECH-003 | Design tokens Lovable | **RESOLVED** (TASK-006 DONE) — tokens light/dark + `@theme inline` + motion/layout desktop; fontes `next/font` → TASK-007; responsive → TASK-034 |
 | TECH-004 | Fontes oficiais | **RESOLVED** (TASK-007 DONE) — Inter / Space Grotesk / JetBrains Mono via `next/font`; CSS vars no layout; sem Geist/CDN |
 | TECH-005 | Theme class `.dark` + toggle | **PARTIAL** — tokens `.dark` + ThemeProvider/`ramon-theme`/anti-FOUC (TASK-006/008 DONE); Preferences toggle UI → TASK-016 |
