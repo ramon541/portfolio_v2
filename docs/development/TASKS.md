@@ -1946,7 +1946,7 @@ Review independente dos valores vs auditoria + namespaces Tailwind.
 - Resultados: lint OK; build OK; overflow=false em 320 e 1920; tokens batem com §8.2 (ex.: 320→gutter 18/header 73/section 55; 1920→48/88/86/split 90/nav 30).
 - Evidências: CDP `scrollWidth === clientWidth` (320, 1920); ladder 601→24/73/64; 801→48/88/86/nav 20/split 45; 1101→nav 30/split 90.
 - Limitações: tipografia hero/section h1–h2 ainda não tokenizada (escopo de seções TASK-012/019); smoke na página stub i18n (sem Container/Section reais); `2xl` TW default permanece sem uso estrutural; sem Playwright (TASK-035).
-- Revisão ou commit de referência: sem commit (ciclo automático — Reviewer `/gcp` após DONE)
+- Revisão ou commit de referência: `96d8fec` (código); docs/aprovação via Reviewer `/gcp`
 
 ### Registro de revisão
 - Agente revisor: Reviewer Agent (task-cycle, sessão independente)
@@ -1954,7 +1954,7 @@ Review independente dos valores vs auditoria + namespaces Tailwind.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-034.md
-- Revisão ou commit validado: valores §8.2 + CSS Lovable `91ca9ee…` + `@theme` namespaces; lint/build/smoke CDP 320–1920 reexecutados
+- Revisão ou commit validado: `96d8fec` + `3d17978` + `b10cf4a` (valores §8.2 + CSS Lovable `91ca9ee…` + `@theme`; lint/build/smoke CDP 320–1920)
 - Pendências: nenhuma (obs. 1px boundary @360; TECH-015 permanece PARTIAL até UI/DoD)
 
 ---
