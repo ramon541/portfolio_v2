@@ -48,11 +48,11 @@
 | PENDING | 11 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
-| IN_REVIEW | 1 |
+| IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 23 |
-| Conclusão | **66%** |
+| DONE | 24 |
+| Conclusão | **69%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -1911,7 +1911,7 @@ Review independente.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-024.md
-- Commits: `2acd421` (feat), `0608279` (docs review)
+- Commits: `2acd421` (feat), `0608279` (docs review), `cec2a0d` (docs hashes)
 - Pendências: nenhuma
 
 ---
