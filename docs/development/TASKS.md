@@ -1890,7 +1890,7 @@ Reviewer confirma que a auditoria é utilizável como SSOT responsivo para TASK-
 - Evidências: `LOVABLE-AUDIT.md` §8.1–8.7; baselines em `docs/development/baselines/`.  
 - Limitações: CDP light-only; PNG ideais 320/390/800/1100/1600 pendentes; sem landscape/zoom/font-size SO.  
 - Revisão: `docs/development/reviews/TASK-033.md` (DONE, tentativa 1)  
-- Commits: `0e07f176702be2e947579747ad6b8f16f864ff7e` (auditoria); `89cf11e062989ea488930188d853d68d21a6e713` (aprovação)
+- Commits: `0e07f176702be2e947579747ad6b8f16f864ff7e` (auditoria); `89cf11e062989ea488930188d853d68d21a6e713` (aprovação); `72bed08ffb2ba3be9b14b859db25b99fe204d40b` (hashes)
 
 ---
 

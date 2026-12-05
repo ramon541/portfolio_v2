@@ -75,3 +75,6 @@ Nenhum **REV-*** aberto.
 |---|---|
 | `0e07f176702be2e947579747ad6b8f16f864ff7e` | `:memo: docs: Completa a auditoria responsiva do Lovable` |
 | `89cf11e062989ea488930188d853d68d21a6e713` | `:memo: docs: Registra a aprovação da TASK-033` |
+| `72bed08ffb2ba3be9b14b859db25b99fe204d40b` | `:memo: docs: Documenta os hashes do gcp da TASK-033` |
+
+Push: `origin/rewrite` (`eab0032..72bed08`). Trailers de coautoria de IA removidos antes do push.
