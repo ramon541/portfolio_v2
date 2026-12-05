@@ -1902,16 +1902,17 @@ Review independente.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `cols=1` @320/600; `cols=2` @601+; `gap` 0→30 (601–800)→60 (≥801); sem `docOverflow`/`sectionOverflow`/`itemOverflow`; 4 itens + tags 4/4/4/3; stub `#skills` removido; about/contact stubs + Hero/Projects/Experience/Stack/AI intactos.
 - Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy no snapshot.
 - Limitações: scroll reveal = TASK-028; screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária); tema da sessão de screenshot pode estar dark por preferência persistida.
-- Revisão ou commit de referência: ver Registro de revisão + hashes `/gcp` abaixo
+- Revisão ou commit de referência: `docs/development/reviews/TASK-024.md` — DONE (Reviewer); hashes via `/gcp`
 
 #### Registro de revisão
 
-- Agente: Reviewer Agent (task-cycle, sessão independente)
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
 - Data: 2026-12-05
+- Tentativa de revisão: 1
 - Resultado: DONE
-- Relatório: `docs/development/reviews/TASK-024.md`
-- Evidências do Reviewer: Lovable MCP `get_project` + `read_file` @ `91ca9ee…`; `yarn lint` + `yarn build` reexecutados (exit 0); CDP Emulation 320/600/601/800/801/1440 + smoke PT/EN em `localhost:3160`
-- Commits `/gcp`: (preenchido após push)
+- Relatório: docs/development/reviews/TASK-024.md
+- Commits: `2acd421` (feat), `0608279` (docs review)
+- Pendências: nenhuma
 
 ---
 
