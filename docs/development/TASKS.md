@@ -1720,7 +1720,7 @@ Review independente com evidências visuais.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-021.md
-- Commits: `1baccb3` (feat), `458264e` (docs review)
+- Commits: `1baccb3` (feat), `458264e` (docs review), `3c79d28` (docs hashes)
 - Pendências: nenhuma
 
 ---
