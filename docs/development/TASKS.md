@@ -1711,7 +1711,7 @@ Review independente com evidências visuais.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `colCount=1` @320/600; `colCount=2` @601+; heading left of timeline; h2 29→30→36; sem `docOverflow`/`sectionOverflow`/`visualOverflow`; details open/close + summary focus (`tabIndex=0`); stubs skills/about/contact intactos; Hero/Projects intactos.
 - Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy no snapshot.
 - Limitações: dados profissionais reais fora do escopo (copy pendente Lovable); scroll reveal = TASK-028; gap `--split-gap` herda off-by-one dos tokens TASK-034 nos limites exatos 600/800/1100 (estrutura/tipografia da seção usam 601/801); screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária); light/dark visual smoke parcial.
-- Revisão ou commit de referência: pendente `/gcp` (hashes abaixo após push)
+- Revisão ou commit de referência: `docs/development/reviews/TASK-021.md` (DONE) — hashes via `/gcp`
 
 #### Registro de revisão
 
@@ -1720,7 +1720,7 @@ Review independente com evidências visuais.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-021.md
-- Revisão ou commit validado: implementação uncommitted revisada; commits via `/gcp` (hashes no histórico abaixo)
+- Commits: `1baccb3` (feat), `458264e` (docs review)
 - Pendências: nenhuma
 
 ---
