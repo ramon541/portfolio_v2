@@ -49,14 +49,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 10 |
+| PENDING | 9 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 25 |
-| Conclusão | **71%** |
+| DONE | 26 |
+| Conclusão | **74%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -92,7 +92,7 @@
 | TASK-024 | Skills Section | 5 | P1 | TASK-012, TASK-018 | DONE |
 | TASK-025 | About Section | 5 | P1 | TASK-010, TASK-012, TASK-013, TASK-018 | DONE |
 | TASK-026 | Contact Section (mailto) | 5 | P0 | TASK-012, TASK-013, TASK-018 | DONE |
-| TASK-027 | Páginas de case study | 5 | P1 | TASK-014, TASK-015, TASK-017, TASK-011 | PENDING |
+| TASK-027 | Páginas de case study | 5 | P1 | TASK-014, TASK-015, TASK-017, TASK-011 | DONE |
 | TASK-028 | Scroll reveal + animações hero | 6 | P1 | TASK-019–026 | PENDING |
 | TASK-029 | SEO metadata bilíngue + robots cases | 7 | P1 | TASK-014, TASK-027 | PENDING |
 | TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-015–027 | PENDING |
@@ -2045,7 +2045,7 @@ Review funcional + visual.
 
 ### TASK-027 — Páginas de case study
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 5  
 **Prioridade:** P1  
 **Complexidade:** M  
@@ -2071,10 +2071,10 @@ Galeria real de imagens de produto (conteúdo pendente no Lovable).
 
 #### Critérios
 
-- [ ] Conteúdo bilíngue fiel  
-- [ ] Header mode casePage  
-- [ ] robots noindex nos cases  
-- [ ] Tipografia/conteúdo legíveis 320–1920; sem overflow em tags/stack  
+- [x] Conteúdo bilíngue fiel  
+- [x] Header mode casePage  
+- [x] robots noindex nos cases  
+- [x] Tipografia/conteúdo legíveis 320–1920; sem overflow em tags/stack  
 
 #### Cursor Rules aplicáveis (extra)
 
@@ -2084,9 +2084,28 @@ Galeria real de imagens de produto (conteúdo pendente no Lovable).
 
 Review de ambas as rotas PT/EN.
 
-#### Registros
+#### Registro de implementação
 
-Template ao final.
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-05  
+- Arquivos alterados: `src/features/projects/components/case-study.tsx`, `src/styles/case-study.css`, `src/app/[locale]/projects/[slug]/page.tsx`, `src/app/globals.css`, `src/features/home/components/projects.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- Resumo: Implementou páginas de case Pulse/Nexus fiéis ao Lovable (`$locale.projects.$slug.tsx` + `.case-page`/`.case-sections` @ `91ca9ee…`): back link, Heading, tech-tags, role, 10 seções bilíngues, Header `casePage` + Footer; `generateMetadata` com `robots: noindex, follow`.  
+- Decisões técnicas: organism Server em `features/projects`; CSS mobile-first (pad 30→60, cols 40→70, h2 22→25 @601); Instant Nav: `params` em Suspense + `generateMetadata` com `"use cache"` (docs Next + `generateStaticParams`); WebMCP omitido (shell Next); disclaimer demo inline como no Lovable (não `caseIntro`); galeria = copy textual (sem imagens inventadas); SEO bilíngue completo = TASK-029.  
+- Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` case route + CSS @ `91ca9ee…`; docs Next `generate-metadata` / Instant Nav; `yarn lint`; `yarn build`; CDP Emulation + Runtime.evaluate 320/601/1440/1920; smoke PT Pulse + EN Nexus; GET 404 slug inválido; curl robots meta.  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `docOverflow`/`mainOverflow`/`tagsOverflow` false; tags `flex-wrap`; cols `40px`@320 / `70px`@≥601; h2 22→25; pad 30→60; container max 1200@1440/1920; `meta robots=noindex, follow`; title `Pulse/Nexus — Ramon Dias`; Header nav casePage → `/{locale}#…`; 404 `/pt/projects/invalid-slug`.  
+- Evidências: métricas CDP acima; screenshots `case-nexus-en-320.png` / `case-pulse-pt-1440.png` (browser); snapshot a11y EN Nexus + PT Pulse; SSOT `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; prod local `yarn start --port 3285`.  
+- Limitações: galeria de imagens de produto fora do escopo (copy Lovable); SEO OG/locale completo = TASK-029; screenshot tool viewport ocasionalmente ≠ Emulation (CDP = evidência primária); sem pixel-diff vs baselines PNG; sem commit (ciclo automático).  
+- Revisão ou commit de referência: `docs/development/reviews/TASK-027.md` (DONE) — hashes via `/gcp`
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-05
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-027.md
+- Commits: (preenchido após `/gcp`)
+- Pendências: nenhuma
 
 ---
 
@@ -2538,6 +2557,9 @@ Template ao final.
 | 2026-12-05 | Reviewer: TASK-022 DONE — Stack fiel ao Lovable @ 91ca9ee…; lint/build/CDP OK; review `docs/development/reviews/TASK-022.md`; `/gcp` |
 | 2026-12-05 | Developer: TASK-026 Contact Section (mailto CTA + e-mail + PendingButton LinkedIn/GitHub; contact-band; sem form); status READY_FOR_REVIEW; sem commit |
 | 2026-12-05 | Reviewer: TASK-026 DONE (tentativa 1); Contact fiel ao Lovable @ 91ca9ee… (mailto, contact-band, pending socials, sem form); lint/build/CDP 320–1440 OK; reviews/TASK-026.md; `/gcp` |
+| 2026-12-05 | Developer: TASK-027 páginas de case study Pulse/Nexus (seções, stack tags, voltar, noindex); status READY_FOR_REVIEW; sem commit |
+| 2026-12-05 | Reviewer: TASK-027 DONE (tentativa 1); cases Pulse/Nexus fiéis ao Lovable @ 91ca9ee… (seções, stack, back, casePage, noindex, 404); lint/build/CDP 320–1920 OK; reviews/TASK-027.md; `/gcp` |
+| 2026-12-05 | Reviewer: TASK-027 DONE (tentativa 1); Cases Pulse/Nexus fiéis ao Lovable @ 91ca9ee… (seções, stack, back, casePage, noindex, 404); lint/build/CDP 320–1920 OK; reviews/TASK-027.md; `/gcp` |
 
 ---
 
