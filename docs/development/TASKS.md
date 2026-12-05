@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 19 |
+| PENDING | 18 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 16 |
-| Conclusão | **46%** |
+| DONE | 17 |
+| Conclusão | **49%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -74,7 +74,7 @@
 | TASK-010 | Brand + favicon com assets oficiais | 3 | P0 | TASK-002, TASK-006 | DONE |
 | TASK-011 | Camada de conteúdo bilíngue | 3 | P0 | TASK-004 | DONE |
 | TASK-012 | Layout: Container, Section, Heading | 3 | P1 | TASK-006, TASK-007, TASK-034 | DONE |
-| TASK-013 | PendingButton compartilhado | 3 | P1 | TASK-009 | PENDING |
+| TASK-013 | PendingButton compartilhado | 3 | P1 | TASK-009 | DONE |
 | TASK-014 | Rotas i18n App Router | 4 | P0 | TASK-004, TASK-011 | DONE |
 | TASK-015 | Header + nav + skip link + Sheet mobile | 4 | P0 | TASK-009–014, TASK-010 | DONE |
 | TASK-016 | Preferences (locale + tema) | 4 | P0 | TASK-008, TASK-014, TASK-009 | PENDING |
@@ -1112,22 +1112,76 @@ Primitivos de layout/tipografia de seção fiéis às classes Lovable (`.contain
 
 ### TASK-013 — PendingButton
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 3  
 **Prioridade:** P1  
 **Complexidade:** S  
 **Tipo:** UI  
 **Dependências:** TASK-009  
-**Requisitos relacionados:** LOV-UI-026, LOV-UX-009
+**Requisitos relacionados:** LOV-UI-026, LOV-UX-009, DEC-004
 
 #### Objetivo
 
-Botão com mensagem pendente (currículo/links) conforme Lovable.
+Botão compartilhado com mensagem pendente (currículo/GitHub/LinkedIn) conforme Lovable, para quando os links do profile forem `null`.
 
-#### Critérios
+#### Escopo
 
-- [ ] Toggle mensagem `role="status"`  
-- [ ] Visual alinhado  
+- `src/components/shared/pending-button.tsx` sobre `ui/Button`
+- Toggle da mensagem inline com `role="status"`
+- Estilos `.pending-control` / `.pending-message` fiéis ao Lovable
+- Sem inventar URLs reais (DEC-004)
+
+#### Fora do escopo
+
+Wiring em Hero/About/Contact (TASK-019/025/026); inventar links profissionais; overrides de contexto (`.hero-actions`, `.hero-social`, `.about-text`).
+
+#### Cursor Rules aplicáveis
+
+`06-components.mdc`, `11-accessibility.mdc`, `18-lovable-design-fidelity.mdc`, `16-shadcn-ui.mdc`, `19-task-workflow.mdc`
+
+#### Checklist de implementação
+
+- [x] `PendingButton` em `src/components/shared/`  
+- [x] Construído sobre `Button` (`variant="ghost"`)  
+- [x] Toggle de mensagem com `role="status"`  
+- [x] Classes/estilos alinhados ao Lovable @ `91ca9ee…`  
+- [x] Ícone opcional (`LucideIcon`, default `FileText`) + `ArrowUpRight`  
+- [x] Sem URLs inventadas (DEC-004)  
+- [x] `yarn lint` + `yarn build` OK  
+
+#### Critérios de aceite técnicos
+
+- [x] Toggle mensagem `role="status"`  
+- [x] Visual alinhado (`.pending-control` / `.pending-message` + tokens `--card` / `--border` / `--shadow-soft`)  
+- [x] API: `label`, `message`, `icon?` — parity Lovable  
+- [x] Client Component mínimo (`useState`); sem wiring de seções  
+
+#### Definition of Done
+
+Reviewer confirma fonte vs Lovable `PendingButton`, a11y do status, tokens/estilos, lint/build; sem inventar links; sem commit do Developer.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-04  
+- Arquivos alterados: `src/components/shared/pending-button.tsx`, `src/styles/pending-button.css`, `src/app/globals.css`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- Resumo: Extraiu `PendingButton` do Lovable (`sections.tsx` @ `91ca9ee…`) para `components/shared/`, com toggle de mensagem `role="status"` e CSS intrínseco; sem wiring de Hero/About/Contact e sem URLs inventadas.  
+- Decisões técnicas: Client Component só pelo `useState`; `Button` ghost + ícones lucide (default `FileText`); `aria-expanded` no trigger (a11y sem impacto visual); `className` via `cn` no wrapper; estilos de contexto (hero/about) ficam para as tasks de seção.  
+- Verificações executadas: Lovable MCP `grep_files`/`read_file` @ `91ca9ee…`; CSS SSOT `.pending-control`/`.pending-message`; `yarn lint`; `yarn build`  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK)  
+- Evidências: API `label`/`message`/`icon?`; markup `.pending-control` > `Button` + `.pending-message[role=status]`; tokens `--card`/`--muted-foreground`/`--border`/`--shadow-soft`; `profile.github|linkedin|resume` permanecem `null`  
+- Limitações: sem demo na página; overrides hero/about/contact fora do escopo; sem comparação pixel-perfect em browser neste ciclo; sem commit  
+- Revisão ou commit de referência: `c7555155eca6b5df701d499622b81755a076c735`  
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)  
+- Data: 2026-12-04  
+- Tentativa de revisão: 1  
+- Resultado: DONE  
+- Relatório: docs/development/reviews/TASK-013.md  
+- Revisão ou commit validado: `c7555155eca6b5df701d499622b81755a076c735` (feat); docs hash no commit de aprovação  
+- Pendências: Nenhuma  
 
 ---
 
@@ -2088,6 +2142,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-012 DONE (tentativa 1); parity Lovable Container/Section/Heading @ 91ca9ee…; tokens TASK-034; lint/build/CDP 320–1920 OK; reviews/TASK-012.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-015 Header responsivo (sticky/nav/Sheet/skip/observer + PreferencesSlot); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-015 DONE (tentativa 1); parity Header vs Lovable @ 91ca9ee…; tokens 73/88; Sheet/skip/observer; lint/build/CDP 320–1440 OK; reviews/TASK-015.md; `/gcp` |
+| 2026-12-04 | Developer: TASK-013 PendingButton compartilhado (toggle `role=status`, CSS intrínseco); status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-013 DONE (tentativa 1); parity PendingButton vs Lovable @ 91ca9ee…; role=status/a11y/tokens; lint/build OK; reviews/TASK-013.md; `/gcp` |
 
 ---
 
