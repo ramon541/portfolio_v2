@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 29 |
+| PENDING | 28 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 6 |
-| Conclusão | **17%** |
+| DONE | 7 |
+| Conclusão | **20%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -68,7 +68,7 @@
 | TASK-004 | Migrar estrutura Feature-Based `src/` | 1 | P0 | TASK-001 | DONE |
 | TASK-005 | Inicializar shadcn/ui (CSS variables) | 1 | P0 | TASK-004 | DONE |
 | TASK-006 | Extrair Design Tokens do Lovable | 2 | P0 | TASK-005 | DONE |
-| TASK-007 | Configurar fontes oficiais (`next/font`) | 2 | P0 | TASK-004 | PENDING |
+| TASK-007 | Configurar fontes oficiais (`next/font`) | 2 | P0 | TASK-004 | DONE |
 | TASK-008 | ThemeProvider light/dark + anti-FOUC | 2 | P0 | TASK-006 | PENDING |
 | TASK-009 | Primitivos `Button` + `Sheet` + `cn` | 3 | P0 | TASK-005, TASK-006 | PENDING |
 | TASK-010 | Brand + favicon com assets oficiais | 3 | P0 | TASK-002, TASK-006 | PENDING |
@@ -678,7 +678,7 @@ Reviewer confere amostra de tokens vs auditoria/CSS Lovable.
 
 ### TASK-007 — Fontes oficiais com `next/font`
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 2  
 **Prioridade:** P0  
 **Complexidade:** S  
@@ -698,9 +698,51 @@ Inter, Space Grotesk, JetBrains Mono via `next/font` + CSS variables (`font-sans
 
 `15-design-tokens.mdc`, `09-performance.mdc`, `18-lovable-design-fidelity.mdc`
 
+#### Checklist de implementação
+
+- [x] `src/config/fonts.ts` SSOT com Inter / Space Grotesk / JetBrains Mono  
+- [x] CSS variables `--font-sans` / `--font-display` / `--font-mono` no `<html>`  
+- [x] `theme.css` mapeia utilitários Tailwind para as vars do `next/font`  
+- [x] Geist removido do root layout  
+- [x] Sem `<link>` Google Fonts externo  
+- [x] `yarn lint` + `yarn build` OK  
+
 #### Critérios visuais
 
-- [ ] Famílias corretas em heading/body/mono  
+- [x] Famílias corretas em heading/body/mono (tokens + next/font; revisão visual pixel-perfect fica para seções)
+
+#### Critérios de aceite técnicos
+
+- [x] `src/config/fonts.ts` existe e é a SSOT tipográfica  
+- [x] Layout aplica variáveis; sem Geist  
+- [x] Body/base usam `font-sans` / `font-display` tokenizados  
+
+#### Definition of Done
+
+Reviewer confirma fontes oficiais via `next/font`, sem Geist/CDN, lint/build OK.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-04  
+- Arquivos alterados: `src/config/fonts.ts`, `src/app/layout.tsx`, `src/styles/theme.css`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`; removido `src/config/.gitkeep`  
+- Resumo: Configurou Inter, Space Grotesk e JetBrains Mono via `next/font/google` em `src/config/fonts.ts`; aplicou CSS variables no `<html>`; alinhou `@theme` ao next/font; removeu Geist do layout.  
+- Decisões técnicas: Variáveis semânticas `--font-sans` / `--font-display` / `--font-mono` (LOV-TOKEN-010–012); fontes variáveis Google com `display: "swap"` e fallbacks de sistema; `theme.css` usa `var(--font-*)` para utilitários Tailwind; body/headings já consumiam tokens em `base.css` (inalterados); sem pacote Geist a remover (vinha só de `next/font/google`); sem Google Fonts `<link>`.  
+- Verificações executadas: `yarn lint`; `yarn build`; grep `Geist|googleapis` em `src/`  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK); zero matches Geist/Google CSS em `src/`  
+- Evidências: `fonts.ts` exporta `fontSans`, `fontDisplay`, `fontMono`, `fontVariables`; layout importa `@/config/fonts`; `theme.css` mapeia `--font-sans|display|mono`  
+- Limitações: pesos exatos Lovable cobertos pelo eixo variável (não subset discreto 400/500/600); sem comparação visual pixel-perfect de tipografia vs Lovable neste ciclo; ThemeProvider/layout global (TASK-008/018) fora do escopo; TECH-004 na auditoria permanece DIVERGENT até Reviewer/DONE  
+- Revisão ou commit de referência: (sem commit — ciclo automático; `/gcp` após DONE do Reviewer)  
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)  
+- Data: 2026-12-04  
+- Tentativa de revisão: 1  
+- Resultado: DONE  
+- Relatório: docs/development/reviews/TASK-007.md  
+- Revisão ou commit validado: (hashes via `/gcp` nesta sessão)  
+- Pendências: Nenhuma  
 
 ---
 
@@ -1719,6 +1761,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-004 DONE (tentativa 1); estrutura + lint/build OK; reviews/TASK-004.md; TECH-001 → RESOLVED; `/gcp` |
 | 2026-12-04 | Developer: TASK-005 inicializou shadcn/ui (new-york, CSS vars, `cn()`); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-005 DONE (tentativa 1); components.json/cn/lint/build OK; sem UI prematura; reviews/TASK-005.md; TECH-002 parcial; `/gcp` |
+| 2026-12-04 | Developer: TASK-007 fontes oficiais via `next/font` (Inter / Space Grotesk / JetBrains Mono); Geist removido; status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-007 DONE (tentativa 1); fonts.ts SSOT + layout/theme; Geist/CDN ausentes; LOV-TOKEN-010–014 OK; lint/build OK; reviews/TASK-007.md; TECH-004 → RESOLVED; `/gcp` |
 
 ---
 

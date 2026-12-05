@@ -252,7 +252,7 @@ Mapeamento às resoluções de referência do plano:
 | shadcn / `components.json` | **Presente** (TASK-005 DONE) — style `new-york`, RSC, CSS variables, TW4; `cn()` em `src/lib/utils.ts`; Button/Sheet pendentes (TASK-009) |
 | Zod | Transitivo ESLint apenas — não é dep direta |
 | Tokens | **Presentes** (TASK-006 DONE) — `src/styles/{tokens,theme,base}.css` do Lovable @ `91ca9ee…`; `globals.css` só importa; dark via `.dark` |
-| Fontes | Geist (≠ Inter / Space Grotesk / JetBrains Mono) |
+| Fontes | **RESOLVED** (TASK-007 DONE) — Inter / Space Grotesk / JetBrains Mono via `next/font` em `src/config/fonts.ts`; Geist removido |
 | i18n / temas manuais | Ausentes |
 | Testes / Playwright | Ausentes |
 | Cursor Rules | `00`–`18` presentes; `19` workflow a criar com o plano |
@@ -267,7 +267,7 @@ Mapeamento às resoluções de referência do plano:
 | TECH-001 | Feature-Based `src/` | **RESOLVED** (TASK-004 DONE) — App Router em `src/app`; pastas `components/*`, `features`, `styles`, `config`, `lib`, `hooks`, `types`; alias `@/*` → `./src/*` |
 | TECH-002 | shadcn init + Button/Sheet | **PARTIAL** (TASK-005 DONE) — `components.json` + `cn()` + prep CSS; Button/Sheet restantes em TASK-009 |
 | TECH-003 | Design tokens Lovable | **RESOLVED** (TASK-006 DONE) — tokens light/dark + `@theme inline` + motion/layout desktop; fontes `next/font` → TASK-007; responsive → TASK-034 |
-| TECH-004 | Fontes oficiais | DIVERGENT (Geist) |
+| TECH-004 | Fontes oficiais | **RESOLVED** (TASK-007 DONE) — Inter / Space Grotesk / JetBrains Mono via `next/font`; CSS vars no layout; sem Geist/CDN |
 | TECH-005 | Theme class `.dark` + toggle | **PARTIAL** — tokens `.dark` + `@custom-variant` (TASK-006); ThemeProvider/toggle → TASK-008/016 |
 | TECH-006 | i18n rotas PT/EN | MISSING |
 | TECH-007 | Conteúdo/portfolio data | MISSING |
