@@ -431,7 +431,7 @@ Completar mapeamento estrutural de breakpoints/problemas em TASK-033.
 - Resultados: 6 PNGs viewport + hero MCP; hashes em `baselines/README.md`.  
 - Evidências: paths e hashes acima; URL https://bilingual-work-and-wonder.lovable.app/  
 - Limitações: ideais 320/390/800/1100/1600/1920 ainda não capturados; viewports são hero/above-fold (height 900), não full-page.  
-- Revisão ou commit de referência: (sem commit — ciclo automático; aguarda Reviewer + `/gcp`)  
+- Revisão ou commit de referência: `d3736a1782d337bd2b9ea1be1308e98783dde790`, `5aa2b0039f692e71fef7c2648459d6f3e64dbab4`  
 
 #### Registro de revisão (ciclo 1)
 
@@ -450,8 +450,9 @@ Completar mapeamento estrutural de breakpoints/problemas em TASK-033.
 - Tentativa de revisão: 2  
 - Resultado: DONE  
 - Relatório: docs/development/reviews/TASK-003.md  
-- Revisão ou commit validado: working tree (baselines + docs; hashes via `/gcp` a seguir)  
+- Revisão ou commit validado: `d3736a1782d337bd2b9ea1be1308e98783dde790`, `5aa2b0039f692e71fef7c2648459d6f3e64dbab4`  
 - Disposition: REV-001 CLEARED (PNGs light 375/768/1440); REV-002 CLEARED (URL pública HTTP 200); DoD PASS  
+- Pendências: Nenhuma  
 
 ---
 
