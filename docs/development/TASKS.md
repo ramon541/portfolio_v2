@@ -5,24 +5,28 @@
 **Auditoria:** [LOVABLE-AUDIT.md](./LOVABLE-AUDIT.md)  
 **Reviews:** [reviews/](./reviews/)  
 **Workflow:** `.cursor/rules/19-task-workflow.mdc`  
-**Ciclo automático:** `.cursor/skills/task-cycle/SKILL.md` · handoff `.cursor/workflow/handoff.json`
+**Ciclo automático:** `.cursor/skills/task-cycle/SKILL.md` · comando `.cursor/commands/task-cycle.md` · handoff `.cursor/workflow/handoff.json` · run-state `.cursor/workflow/run-state.json`
 
 ---
 
 ## Instruções de utilização
 
-1. **Ciclo (`task-cycle`):** orquestrador lança Task Developer → `READY_FOR_REVIEW` (sem commit) → Task Reviewer independente → `DONE` ou `CHANGES_REQUESTED` (relança Developer). Max 5 ciclos.  
-2. **Aprovação:** só o Reviewer marca `DONE`; em seguida executa a skill `gcp` (commit atômico + push de código + review/docs). Developer não commitá no ciclo.  
-3. Não reutilizar IDs; não renumerar; não enfraquecer critérios.  
-4. Progresso = `DONE` / total de tarefas ativas (não canceladas).
+1. **Ciclo (`/task-cycle`):** Orchestrator delega Developer → `READY_FOR_REVIEW` (sem commit) → Reviewer independente → `DONE` ou `CHANGES_REQUESTED` (relança Developer). Max **3** ciclos de correção por tarefa.  
+2. **Modos:** `TASK-0XX` \| `next` \| `all` \| `batch N` \| `status` \| `resume` (ver skill). Default sem args = `next`. `batch`/`all` limitam a **5** tarefas por execução salvo teto explícito.  
+3. **Aprovação:** só o Reviewer marca `DONE`; em seguida executa a skill `gcp` (commit atômico + push de código + review/docs). Developer não commitá no ciclo.  
+4. Não reutilizar IDs; não renumerar; não enfraquecer critérios.  
+5. Progresso = `DONE` / total de tarefas ativas (não canceladas).  
+6. Não dispare `all`/`batch` só por existir o workflow — só sob invocação explícita.
 
 ### Papéis
 
 | Papel | Responsabilidade |
 |---|---|
+| Orchestrator | Seleção de TASK, limites, handoff/run-state, delegação |
 | Planner | Auditoria, backlog, dependências |
 | Developer | Implementação (Task/subagent; sem commit no ciclo) |
 | Reviewer | Aprovação independente + `/gcp` no `DONE` |
+| QA (opcional) | Validação especializada sob demanda; não aprova |
 
 ### Status permitidos
 
