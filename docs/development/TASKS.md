@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 25 |
+| PENDING | 24 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 10 |
-| Conclusão | **29%** |
+| DONE | 11 |
+| Conclusão | **31%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -72,7 +72,7 @@
 | TASK-008 | ThemeProvider light/dark + anti-FOUC | 2 | P0 | TASK-006 | DONE |
 | TASK-009 | Primitivos `Button` + `Sheet` + `cn` | 3 | P0 | TASK-005, TASK-006 | DONE |
 | TASK-010 | Brand + favicon com assets oficiais | 3 | P0 | TASK-002, TASK-006 | DONE |
-| TASK-011 | Camada de conteúdo bilíngue | 3 | P0 | TASK-004 | PENDING |
+| TASK-011 | Camada de conteúdo bilíngue | 3 | P0 | TASK-004 | DONE |
 | TASK-012 | Layout: Container, Section, Heading | 3 | P1 | TASK-006, TASK-007, TASK-034 | PENDING |
 | TASK-013 | PendingButton compartilhado | 3 | P1 | TASK-009 | PENDING |
 | TASK-014 | Rotas i18n App Router | 4 | P0 | TASK-004, TASK-011 | PENDING |
@@ -987,7 +987,7 @@ Reviewer confirma Brand vs Lovable (`brand.tsx` @ 91ca9ee…), logo-filter, favi
 
 ### TASK-011 — Camada de conteúdo bilíngue
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 3  
 **Prioridade:** P0  
 **Complexidade:** M  
@@ -1014,6 +1014,50 @@ UI; inventar links reais.
 #### Nota Zod
 
 Opcional nesta tarefa: schema Zod dos contents **somente** se agregar validação sem mudar dados — senão adiar.
+
+#### Checklist de implementação
+
+- [x] `src/content/portfolio.ts` com `Locale`, `profile`, `coreStack`, `complementary`, `tools`, `copy` PT/EN, `getLocale`  
+- [x] `src/content/projects.ts` com Pulse/Nexus `demo: true`, `getProject`, `demoLabel`  
+- [x] `src/content/metadata.ts` com `portfolioHead` (SSOT SEO; consumo em TASK-029)  
+- [x] Copy PT/EN idêntica ao Lovable @ `91ca9ee…` (sem reescrever marketing)  
+- [x] `profile.github` / `linkedin` / `resume` = `null` (LOV-FUNC-003)  
+- [x] Sem UI / rotas i18n / deps novas / schema Zod (adiado)  
+- [x] `yarn lint` + `yarn build` OK  
+
+#### Critérios de aceite técnicos
+
+- [x] Camada tipada sob `src/content/`  
+- [x] Helpers `getLocale` / `getProject` / `demoLabel` / `portfolioHead`  
+- [x] Projetos demo Pulse + Nexus com `demo: true`  
+- [x] Sem hardcode inventado de copy de seção fora da SSOT  
+
+#### Definition of Done
+
+Reviewer confirma parity de strings vs Lovable SSOT + lint/build; sem commit do Developer.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-04  
+- Arquivos alterados: `src/content/portfolio.ts`, `src/content/projects.ts`, `src/content/metadata.ts`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- Resumo: Portou a camada de conteúdo bilíngue do Lovable (`91ca9ee…`) para `src/content/` sem alterar textos; incluiu profile, stack lists, copy PT/EN, demos Pulse/Nexus e `portfolioHead`.  
+- Decisões técnicas: Path `src/content/` alinhado ao Lovable e à auditoria (LOV-FUNC-001); `metadata.ts` incluído como SSOT de head (TASK-029); Zod adiado (sem ganho de validação sobre dados estáticos); sem barrel; tipos `Locale` co-localizados em `portfolio.ts`.  
+- Verificações executadas: MCP `read_file` @ SSOT; comparação de string literals (294/74/24 = 0 diffs); `yarn lint`; `yarn build`  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK); parity PT/EN 100% nos três módulos  
+- Evidências: `profile.email` + links `null`; demos `mobile`/`engineering` com `demo: true`; `getLocale`/`getProject`/`demoLabel`/`portfolioHead` exportados; apostrophe tipográfica U+2019 e `résumé` preservados  
+- Limitações: sem wiring UI/rotas (TASK-014+); SEO Metadata API Next ainda não consome `portfolioHead` (TASK-029); TECH-007 na auditoria permanece MISSING até Reviewer/DONE
+- Revisão ou commit de referência: working tree (sem commit — ciclo automático)
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-04
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-011.md
+- Revisão ou commit validado: (preenchido após `/gcp`)
+- Pendências: Nenhuma
 
 ---
 
@@ -1934,6 +1978,7 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-009 DONE (tentativa 1); parity Lovable Button/Sheet @ 91ca9ee…; tokens/a11y/lint/build OK; reviews/TASK-009.md; TECH-002 → RESOLVED; `/gcp` |
 | 2026-12-04 | Developer: TASK-010 Brand + favicon oficiais (`--logo-filter`, metadata SVG); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-010 DONE (tentativa 1); parity Brand/favicon vs Lovable @ 91ca9ee…; logo-filter + lint/build OK; reviews/TASK-010.md; `/gcp` |
+| 2026-12-04 | Developer: TASK-011 camada de conteúdo bilíngue (`src/content` portfolio/projects/metadata); parity Lovable SSOT; status READY_FOR_REVIEW; sem commit |
 
 ---
 

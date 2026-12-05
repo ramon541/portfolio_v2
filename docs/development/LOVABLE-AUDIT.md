@@ -270,7 +270,7 @@ Mapeamento às resoluções de referência do plano:
 | TECH-004 | Fontes oficiais | **RESOLVED** (TASK-007 DONE) — Inter / Space Grotesk / JetBrains Mono via `next/font`; CSS vars no layout; sem Geist/CDN |
 | TECH-005 | Theme class `.dark` + toggle | **PARTIAL** — tokens `.dark` + ThemeProvider/`ramon-theme`/anti-FOUC (TASK-006/008 DONE); Preferences toggle UI → TASK-016 |
 | TECH-006 | i18n rotas PT/EN | MISSING |
-| TECH-007 | Conteúdo/portfolio data | MISSING |
+| TECH-007 | Conteúdo/portfolio data | **RESOLVED** (TASK-011 DONE) — `src/content/{portfolio,projects,metadata}.ts` com copy PT/EN parity Lovable @ `91ca9ee…`; demos Pulse/Nexus; links profissionais `null` |
 | TECH-008 | Assets marca/tech | RESOLVED (TASK-002 DONE); consumo UI em TASK-010/022 |
 | TECH-009 | Todas as seções UI | MISSING |
 | TECH-010 | Case pages | MISSING |
