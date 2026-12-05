@@ -1,0 +1,26 @@
+/*
+ * Brand component styles — Lovable `.brand` / `.brand-wordmark` / `.brand-mark`
+ * @ 91ca9ee… (widths via tokens from TASK-006).
+ */
+
+.brand {
+  object-fit: contain;
+  filter: var(--logo-filter);
+  height: auto;
+}
+
+.brand-wordmark {
+  width: var(--brand-wordmark-width);
+  display: block;
+}
+
+.brand-mark {
+  width: var(--brand-mark-width);
+}
+
+/* Lovable ≤600px wordmark compact width */
+@media (max-width: 600px) {
+  .brand-wordmark {
+    width: 103px;
+  }
+}
