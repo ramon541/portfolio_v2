@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 17 |
+| PENDING | 16 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 18 |
-| Conclusão | **51%** |
+| DONE | 19 |
+| Conclusão | **54%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -78,7 +78,7 @@
 | TASK-014 | Rotas i18n App Router | 4 | P0 | TASK-004, TASK-011 | DONE |
 | TASK-015 | Header + nav + skip link + Sheet mobile | 4 | P0 | TASK-009–014, TASK-010 | DONE |
 | TASK-016 | Preferences (locale + tema) | 4 | P0 | TASK-008, TASK-014, TASK-009 | DONE |
-| TASK-017 | Footer | 4 | P1 | TASK-010, TASK-009, TASK-011 | PENDING |
+| TASK-017 | Footer | 4 | P1 | TASK-010, TASK-009, TASK-011 | DONE |
 | TASK-018 | Root Layout composição global | 4 | P0 | TASK-007, TASK-008, TASK-015–017 | PENDING |
 | TASK-019 | Hero Section | 5 | P0 | TASK-012, TASK-013, TASK-018 | PENDING |
 | TASK-020 | Projects Section | 5 | P0 | TASK-012, TASK-018, TASK-011 | PENDING |
@@ -1373,13 +1373,77 @@ Reviewer confirma parity Lovable Preferences @ `91ca9ee…`, persistência local
 
 ### TASK-017 — Footer
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 4  
 **Prioridade:** P1  
 **Complexidade:** S  
 **Tipo:** UI  
 **Dependências:** TASK-010, TASK-009, TASK-011  
 **Requisitos relacionados:** LOV-UI-022, LOV-UX-012
+
+#### Objetivo
+
+Footer com Brand, copyright/copy do content e “voltar ao topo” para `#main` — parity visual/responsiva com o Lovable.
+
+#### Escopo
+
+- Componente `Footer` em `components/layout/`
+- Integração no `PortfolioShell` e nas páginas de case (junto ao Header)
+- Back-to-top → `#main` (LOV-UX-012)
+- Wrap responsivo ≤600 conforme auditoria (copyright `order:3` full-width)
+- Brand + tokens; bilíngue via `copy[locale].rights` / `copy[locale].top`
+
+#### Fora do escopo
+
+Polish completo do root layout (TASK-018); inventar copy; seções de conteúdo (Fase 5).
+
+#### Cursor Rules aplicáveis
+
+`06-components.mdc`, `18-lovable-design-fidelity.mdc`, `21-responsive-design.mdc`, `11-accessibility.mdc`, `19-task-workflow.mdc`
+
+#### Checklist de implementação
+
+- [x] `src/components/layout/footer.tsx` — Brand + copyright + rights + CTA topo  
+- [x] `src/styles/footer.css` — parity Lovable + wrap ≤600 mobile-first  
+- [x] Wired em `PortfolioShell` e `/[locale]/projects/[slug]`  
+- [x] Back-to-top `href="#main"` com `aria-label`/`title` de `copy[locale].top`  
+- [x] Ano via `use cache` + `cacheLife("max")` (Cache Components / Next 16)  
+- [x] `yarn lint` + `yarn build` OK  
+
+#### Critérios de aceite técnicos
+
+- [x] Footer presente nas páginas de locale e cases  
+- [x] “Voltar ao topo” aponta para `#main`  
+- [x] Copy `rights` / `top` bilíngue do content (sem inventar textos)  
+- [x] Subtítulo “Mobile Developer / Software Engineering” idêntico ao Lovable SSOT  
+- [x] Wrap ≤600: copyright `order:3` full-width; CTA `margin-left: auto`  
+
+#### Definition of Done
+
+Reviewer confirma parity Lovable Footer @ `91ca9ee…`, back-to-top `#main`, responsivo ≤600, a11y do CTA, lint/build; sem commit do Developer.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-04
+- Arquivos alterados: `src/components/layout/footer.tsx`, `src/styles/footer.css`, `src/components/layout/portfolio-shell.tsx`, `src/app/[locale]/projects/[slug]/page.tsx`, `src/app/globals.css`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou Footer alinhado ao Lovable (`portfolio.tsx` @ `91ca9ee…`) com Brand, copyright, `rights`/`top` bilíngues e botão outline “voltar ao topo” para `#main`; CSS mobile-first com wrap ≤600.
+- Decisões técnicas: `Container as="footer"` (`layout-container` + `.footer`); ano com `getCopyrightYear` + `"use cache"`/`cacheLife("max")` (Next 16 Cache Components bloqueia `new Date()` no prerender); subtítulo EN hardcoded como no SSOT Lovable; Server Component async.
+- Verificações executadas: Lovable MCP `read_file`/`grep_files` Footer + CSS @ `91ca9ee…`; `yarn lint`; `yarn build`; CDP smoke footer 320/599/600/1440 + click `#main`
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK)
+- Evidências: CDP — 320 wrap/`order:3`/brand 99/no overflow; 599 wrap/`order:3`; 600 nowrap (boundary min-width 37.5rem); 1440 nowrap/gap 24/pad 36/`margin-right` 35; click “Voltar ao topo” → `/pt#main`
+- Limitações: sem pixel-perfect vs baselines PNG; boundary 1px @600 (Lovable `max-width:600` wrap vs nosso `min-width:37.5rem` desktop) herdado do ladder TASK-034; polish root layout = TASK-018
+- Revisão ou commit de referência: —
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-04
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-017.md
+- Revisão ou commit validado: (via `/gcp` após DONE)
+- Pendências: Nenhuma
 
 ---
 
@@ -2215,6 +2279,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-013 DONE (tentativa 1); parity PendingButton vs Lovable @ 91ca9ee…; role=status/a11y/tokens; lint/build OK; reviews/TASK-013.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-016 Preferences (PT/EN + tema sol/lua; ramon-locale + ThemeProvider); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-016 DONE (tentativa 1); parity Preferences vs Lovable @ 91ca9ee…; ramon-locale/theme; lint/build/smoke OK; reviews/TASK-016.md; TECH-005 → RESOLVED; `/gcp` |
+| 2026-12-04 | Developer: TASK-017 Footer (Brand + rights/top bilíngue + `#main`; wrap ≤600; shell/cases); status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-017 DONE (tentativa 1); parity Footer vs Lovable @ 91ca9ee…; LOV-UI-022/UX-012; lint/build/CDP 320–1440 OK; reviews/TASK-017.md; `/gcp` |
 
 ---
 
