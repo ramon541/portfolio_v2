@@ -1791,7 +1791,7 @@ Review com comparação visual da seção.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-022.md
-- Commits: `423764b` (feat), `e202c91` (docs review)
+- Commits: `423764b` (feat), `e202c91` (docs review), `9f5368a` (docs hashes)
 - Pendências: nenhuma
 
 ---
