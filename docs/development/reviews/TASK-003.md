@@ -75,4 +75,14 @@ Nenhum **REV-*** novo aberto nesta tentativa.
 
 ## Veredito
 
-**DONE** — Critérios de aceite e DoD PASS com evidência independente (HTTP 200, PNGs reais light+dark, inspeção visual, docs alinhados). REV-001/REV-002 cleared. Prosseguir com skill `gcp` (baselines + docs + review).
+**DONE** — Critérios de aceite e DoD PASS com evidência independente (HTTP 200, PNGs reais light+dark, inspeção visual, docs alinhados). REV-001/REV-002 cleared.
+
+## `/gcp` (pós-aprovação)
+
+| Hash | Mensagem |
+|---|---|
+| `d3736a1782d337bd2b9ea1be1308e98783dde790` | `:bento: assets: Adiciona as baselines visuais light e dark do Lovable` |
+| `5aa2b0039f692e71fef7c2648459d6f3e64dbab4` | `:memo: docs: Registra a aprovação da TASK-003` |
+| `883f146f1a20f4b5f953b54ef6251e8eb7263da0` | `:memo: docs: Registra os hashes da TASK-003` |
+
+Push: `origin/rewrite` (`3cfb31d..883f146`). Trailers de coautoria de IA removidos antes do push.
