@@ -365,7 +365,7 @@ Método: inventário CSS completo + CDP `Emulation.setDeviceMetricsOverride` + `
 | TECH-008 | Assets marca/tech | RESOLVED (TASK-002 DONE); consumo UI em TASK-010/022 |
 | TECH-009 | Todas as seções UI | MISSING |
 | TECH-010 | Case pages | MISSING |
-| TECH-011 | SEO metadata bilíngue | MISSING / DIVERGENT |
+| TECH-011 | SEO metadata bilíngue | **RESOLVED** (TASK-029 DONE) — Metadata API consome `portfolioHead` em `/` `/pt` `/en` + cases `noindex, follow`; sem OG images inventadas |
 | TECH-012 | Zod direto | MISSING (sem form Lovable; usar para deps/conteúdo tipado se autorizado) |
 | TECH-013 | Preview visual autenticado / baselines | **MITIGADO** (TASK-003 ciclo 2) — URL pública + PNGs 375/768/1440 light+dark + hero MCP; preview `id-preview` segue 401 |
 | TECH-014 | Cursor Rules vs form de contato | N/A no Lovable — **não** implementar form sem aprovação (fidelidade prevalece) |

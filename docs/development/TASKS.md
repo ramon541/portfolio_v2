@@ -2232,7 +2232,7 @@ Review inspeciona head das rotas.
   - `/en/projects/engineering` — title `Nexus — Ramon Dias`; description Nexus EN; `robots=noindex, follow`; `og:locale=en_US`  
   - Todos: `og:type=website`, `twitter:card=summary_large_image`; sem og/twitter image  
 - Limitações: sitemap/robots.txt fora do escopo; sem comparação HTTP vs preview Lovable autenticado; root `/` description = portfolioHead PT (como Lovable index), não o scaffold `__root`
-- Revisão ou commit de referência: `docs/development/reviews/TASK-029.md` (DONE) — `0b6103e`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-029.md` (DONE) — `0b6103e`, `7e17967`
 
 #### Registro de revisão
 
@@ -2241,7 +2241,7 @@ Review inspeciona head das rotas.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-029.md
-- Revisão ou commit validado: `0b6103e` (seo)
+- Revisão ou commit validado: `0b6103e` (seo), `7e17967` (docs review)
 - Pendências: Nenhuma
 
 ---
