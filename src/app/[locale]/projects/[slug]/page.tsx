@@ -6,6 +6,7 @@ import { isLocale, isProjectSlug, LOCALES, PROJECT_SLUGS } from "@/config/locale
 import { getLocale } from "@/content/portfolio";
 import { getProject } from "@/content/projects";
 import { CaseStudy } from "@/features/projects/components/case-study";
+import { createPortfolioMetadata } from "@/lib/portfolio-metadata";
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
@@ -15,9 +16,8 @@ export function generateStaticParams() {
 
 /**
  * Case routes — LOV-UI-004 / LOV-UI-005 / LOV-UX-011.
- * Metadata: title/description from project + robots noindex,follow (Lovable
- * `portfolioHead(..., true)` + head override @ 91ca9ee…). Full bilingual SEO
- * parity remains TASK-029; cases need noindex now.
+ * SEO: `portfolioHead(locale, true)` + title/description overrides
+ * (Lovable `$locale.projects.$slug.tsx` @ `91ca9ee…`).
  */
 export async function generateMetadata({
   params,
@@ -39,28 +39,11 @@ export async function generateMetadata({
     return { robots: { index: false, follow: true } };
   }
 
-  const description = project[locale].description;
-  const title = `${project.name} — Ramon Dias`;
-
-  return {
-    title,
-    description,
-    robots: {
-      index: false,
-      follow: true,
-    },
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      locale: locale === "pt" ? "pt_BR" : "en_US",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+  return createPortfolioMetadata(locale, {
+    casePage: true,
+    title: `${project.name} — Ramon Dias`,
+    description: project[locale].description,
+  });
 }
 
 /**

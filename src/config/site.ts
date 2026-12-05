@@ -1,6 +1,6 @@
 /**
  * Root document scaffold — Lovable `src/routes/__root.tsx` head @ `91ca9ee…`.
- * Full bilingual SEO per route = TASK-029 (`portfolioHead`).
+ * Per-route bilingual SEO: `createPortfolioMetadata` / `portfolioHead` (TASK-029).
  */
 export const siteConfig = {
   title: "Ramon Dias — Mobile Developer",

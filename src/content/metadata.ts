@@ -1,5 +1,9 @@
 import { type Locale } from "./portfolio";
 
+/**
+ * Lovable SEO SSOT — `src/content/metadata.ts` @ `91ca9ee…`.
+ * Next Metadata API adapter: `createPortfolioMetadata` in `@/lib/portfolio-metadata`.
+ */
 export function portfolioHead(locale: Locale, casePage = false) {
   const title = `${casePage ? (locale === "pt" ? "Estrutura do case — " : "Case study structure — ") : ""}Ramon Dias — ${locale === "pt" ? "Desenvolvimento Mobile e Engenharia de Software" : "Mobile Developer & Software Engineering"}`;
   const description =
