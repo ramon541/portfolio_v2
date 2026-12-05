@@ -1954,7 +1954,7 @@ Review independente dos valores vs auditoria + namespaces Tailwind.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-034.md
-- Revisão ou commit validado: `96d8fec` + `3d17978` + `b10cf4a` (valores §8.2 + CSS Lovable `91ca9ee…` + `@theme`; lint/build/smoke CDP 320–1920)
+- Revisão ou commit validado: `96d8fec` + `3d17978` + `3159145` (valores §8.2 + CSS Lovable `91ca9ee…` + `@theme`; lint/build/smoke CDP 320–1920)
 - Pendências: nenhuma (obs. 1px boundary @360; TECH-015 permanece PARTIAL até UI/DoD)
 
 ---

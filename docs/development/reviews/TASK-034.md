@@ -106,5 +106,6 @@ Nenhum **REV-*** aberto.
 |---|---|
 | `96d8fec397057b4b273e83bdc8ea3805e6230a80` | `:iphone: responsive: Centraliza os tokens e breakpoints do Lovable` |
 | `3d1797889ac0f743de731a8a41fbda2688b4ae74` | `:memo: docs: Registra a aprovação da TASK-034` |
+| `3159145fbe33c1edc1f28bb0e638393cab3f32e1` | `:memo: docs: Corrige o hash do gcp da TASK-034` |
 
-Push: `origin/rewrite`. Trailers de coautoria de IA removidos antes do push.
+Push: `origin/rewrite` (`937c1ca..3159145`). Sem trailers de coautoria de IA.
