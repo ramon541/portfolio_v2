@@ -4,10 +4,11 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { sectionIds } from "@/config/nav";
 import { copy, type Locale } from "@/content/portfolio";
+import { Hero } from "@/features/home/components/hero";
 
 /**
- * Portfolio page chrome: Header + main#main + section stubs + Footer.
- * Document shell (html/body/fonts/theme/lang) = root layout; sections = Fase 5.
+ * Portfolio page chrome: Header + main#main + Hero + section stubs + Footer.
+ * Document shell (html/body/fonts/theme/lang) = root layout; remaining sections = Fase 5.
  */
 export function PortfolioShell({ locale }: { locale: Locale }) {
   const labels = copy[locale].nav;
@@ -17,9 +18,10 @@ export function PortfolioShell({ locale }: { locale: Locale }) {
       <Header locale={locale} />
       <main
         id="main"
-        className="flex flex-1 flex-col bg-background text-foreground"
+        className="flex flex-1 flex-col overflow-x-clip bg-background text-foreground"
         tabIndex={-1}
       >
+        <Hero locale={locale} />
         {sectionIds.map((id, i) => (
           <Section key={id} id={id} aria-label={labels[i]}>
             <Container>

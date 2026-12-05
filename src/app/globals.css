@@ -10,6 +10,7 @@
 @import "../styles/header.css";
 @import "../styles/footer.css";
 @import "../styles/pending-button.css";
+@import "../styles/hero.css";
 
 /* Class-based dark theme (Lovable + next-themes). No prefers-color-scheme identity. */
 @custom-variant dark (&:where(.dark, .dark *));

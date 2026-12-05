@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, FileText, type LucideIcon } from "lucide-react";
+import { useState, type ComponentType, type SVGProps } from "react";
+import { ArrowUpRight, FileText } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+
+type PendingIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
 export interface PendingButtonProps {
   /** Visible button label (e.g. resume / GitHub / LinkedIn). */
@@ -12,7 +14,7 @@ export interface PendingButtonProps {
   /** Inline status message shown when the control is toggled open. */
   message: string;
   /** Leading icon; defaults to FileText (currículo). */
-  icon?: LucideIcon;
+  icon?: PendingIcon;
   className?: string;
 }
 
