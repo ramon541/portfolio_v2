@@ -897,7 +897,7 @@ Reviewer confirma fontes vs Lovable Button/Sheet, tokens/radius/altura CTA, a11y
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK)  
 - Evidências: Button variants default/outline/ghost + sizes lg/icon; Sheet exports Content/Trigger/Title/Description; tokens `--hero-action-height` / `--radius-md` já em `src/styles/`; package.json sem `cn`/`radix-ui`; next@16.5.0 / react@19.3.1 / tailwindcss@4.3.3 inalterados  
 - Limitações: sem demo visual na página; altura 46px em ≤600px e overrides de nav/mobile ficam nas TASK-015/019/034; PendingButton fora do escopo; comparação pixel-perfect em browser não executada nesta tarefa  
-- Revisão ou commit de referência: (pendente Reviewer + `/gcp`)  
+- Revisão ou commit de referência: `8e6d2fe23e99bdbd5617c89b8a017ccfddc656d6`  
 
 #### Registro de revisão
 
@@ -906,7 +906,7 @@ Reviewer confirma fontes vs Lovable Button/Sheet, tokens/radius/altura CTA, a11y
 - Tentativa de revisão: 1  
 - Resultado: DONE  
 - Relatório: docs/development/reviews/TASK-009.md  
-- Revisão ou commit validado: (hashes via `/gcp`)  
+- Revisão ou commit validado: `8e6d2fe23e99bdbd5617c89b8a017ccfddc656d6`, `a867d8a00f01e4b3ffc5a65b1bd9d41bf1b54937`  
 - Pendências: Nenhuma  
 
 ---
