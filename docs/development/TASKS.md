@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 31 |
+| PENDING | 30 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 4 |
-| Conclusão | **11%** |
+| DONE | 5 |
+| Conclusão | **14%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -66,7 +66,7 @@
 | TASK-002 | Exportar assets oficiais do Lovable | 0 | P0 | NONE | DONE |
 | TASK-003 | Desbloquear preview autenticado / evidências | 0 | P1 | NONE | DONE |
 | TASK-004 | Migrar estrutura Feature-Based `src/` | 1 | P0 | TASK-001 | DONE |
-| TASK-005 | Inicializar shadcn/ui (CSS variables) | 1 | P0 | TASK-004 | PENDING |
+| TASK-005 | Inicializar shadcn/ui (CSS variables) | 1 | P0 | TASK-004 | DONE |
 | TASK-006 | Extrair Design Tokens do Lovable | 2 | P0 | TASK-005 | PENDING |
 | TASK-007 | Configurar fontes oficiais (`next/font`) | 2 | P0 | TASK-004 | PENDING |
 | TASK-008 | ThemeProvider light/dark + anti-FOUC | 2 | P0 | TASK-006 | PENDING |
@@ -535,7 +535,7 @@ Reviewer valida estrutura + build.
 
 ### TASK-005 — Inicializar shadcn/ui
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 1  
 **Prioridade:** P0  
 **Complexidade:** M  
@@ -561,9 +561,32 @@ Custom visual final; todos os primitives.
 
 #### Critérios de aceite
 
-- [ ] `components.json` compatível App Router/RSC/TW4  
-- [ ] `cn()` disponível  
-- [ ] Build OK  
+- [x] `components.json` compatível App Router/RSC/TW4  
+- [x] `cn()` disponível  
+- [x] Build OK  
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-04  
+- Arquivos alterados: `components.json`, `src/lib/utils.ts`, `src/app/globals.css`, `package.json`, `yarn.lock`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`; removido `src/lib/.gitkeep`  
+- Resumo: Inicializou shadcn/ui (style new-york, RSC, CSS variables, Tailwind v4) sob `src/`; implementou `cn()` com clsx + tailwind-merge; preparou scaffold de CSS variables neutras + imports `tw-animate-css` / `shadcn/tailwind.css`. Sem primitivos UI (Button/Sheet ficam na TASK-009).  
+- Decisões técnicas: Init manual (CLI `init` atual força presets Nova/Vega etc. em modo interativo); style `new-york` alinhado ao Lovable (LOV-UI-040 / audit); `baseColor` neutral como scaffold temporário; `cn()` clássico (não pacote `cn`); deps de init `shadcn` + `tw-animate-css` como devDependencies; Next/React/TW inalterados; sem catálogo de componentes.  
+- Verificações executadas: `npx shadcn@latest info`; `yarn lint`; `yarn build`  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK); CLI reconhece style new-york, RSC, aliases `@/*` → `src/`  
+- Evidências: `components.json` (style new-york, rsc true, cssVariables true, css `src/app/globals.css`); `src/lib/utils.ts` exporta `cn`; `shadcn info` → framework Next.js 16.5.0, TW v4, aliases resolvidos; package.json mantém next@16.5.0 / react@19.3.1 / tailwindcss@4.3.3  
+- Limitações: tokens shadcn default (neutral/oklch) são temporários até TASK-006; dark via classe `.dark` (ThemeProvider na TASK-008); CLI `add button` atual pode sugerir deps `cn`/`radix-ui` unificadas — fora do escopo; estética default não é a identidade Lovable (esperado).  
+- Revisão ou commit de referência: `5cfeec6474440f7ef79ea83951bbd4e86650c4bb`  
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)  
+- Data: 2026-12-04  
+- Tentativa de revisão: 1  
+- Resultado: DONE  
+- Relatório: docs/development/reviews/TASK-005.md  
+- Revisão ou commit validado: `5cfeec6474440f7ef79ea83951bbd4e86650c4bb` (docs no mesmo `/gcp`)  
+- Pendências: Nenhuma  
 
 ---
 
@@ -1654,6 +1677,8 @@ Template ao final.
 | 2026-12-05 | Reviewer: TASK-003 DONE (tentativa 2); REV-001/002 cleared; DoD PASS; reviews/TASK-003.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-004 migrou App Router para `src/` + pastas Feature-Based + alias `@/*`; status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-004 DONE (tentativa 1); estrutura + lint/build OK; reviews/TASK-004.md; TECH-001 → RESOLVED; `/gcp` |
+| 2026-12-04 | Developer: TASK-005 inicializou shadcn/ui (new-york, CSS vars, `cn()`); status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-005 DONE (tentativa 1); components.json/cn/lint/build OK; sem UI prematura; reviews/TASK-005.md; TECH-002 parcial; `/gcp` |
 
 ---
 

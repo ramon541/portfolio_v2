@@ -249,7 +249,7 @@ Mapeamento às resoluções de referência do plano:
 | Next / React / Tailwind | 16.5.0 / 19.3.1 / 4.3.3 — OK |
 | Estrutura | Scaffold Create Next App (`app/` na raiz) — **sem** `src/`, features, DS |
 | UI | Página default Next — **DIVERGENT** vs Lovable |
-| shadcn / `components.json` | Ausente |
+| shadcn / `components.json` | **Presente** (TASK-005 DONE) — style `new-york`, RSC, CSS variables, TW4; `cn()` em `src/lib/utils.ts`; Button/Sheet pendentes (TASK-009) |
 | Zod | Transitivo ESLint apenas — não é dep direta |
 | Tokens | Apenas `--background`/`--foreground` hex + `prefers-color-scheme` |
 | Fontes | Geist (≠ Inter / Space Grotesk / JetBrains Mono) |
@@ -265,7 +265,7 @@ Mapeamento às resoluções de referência do plano:
 | ID | Item | Gap |
 |---|---|---|
 | TECH-001 | Feature-Based `src/` | **RESOLVED** (TASK-004 DONE) — App Router em `src/app`; pastas `components/*`, `features`, `styles`, `config`, `lib`, `hooks`, `types`; alias `@/*` → `./src/*` |
-| TECH-002 | shadcn init + Button/Sheet | MISSING |
+| TECH-002 | shadcn init + Button/Sheet | **PARTIAL** (TASK-005 DONE) — `components.json` + `cn()` + prep CSS; Button/Sheet restantes em TASK-009 |
 | TECH-003 | Design tokens Lovable | MISSING |
 | TECH-004 | Fontes oficiais | DIVERGENT (Geist) |
 | TECH-005 | Theme class `.dark` + toggle | DIVERGENT (media query) |
