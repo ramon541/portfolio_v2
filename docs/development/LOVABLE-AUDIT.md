@@ -359,7 +359,7 @@ Método: inventário CSS completo + CDP `Emulation.setDeviceMetricsOverride` + `
 | TECH-002 | shadcn init + Button/Sheet | **RESOLVED** (TASK-005 + TASK-009 DONE) — `components.json` + `cn()` + Button/Sheet sob `src/components/ui/` alinhados ao Lovable (CTA 48px / radius 6px) |
 | TECH-003 | Design tokens Lovable | **RESOLVED** (TASK-006 DONE) — tokens light/dark + `@theme inline` + motion/layout desktop; fontes `next/font` → TASK-007; responsive → TASK-034 |
 | TECH-004 | Fontes oficiais | **RESOLVED** (TASK-007 DONE) — Inter / Space Grotesk / JetBrains Mono via `next/font`; CSS vars no layout; sem Geist/CDN |
-| TECH-005 | Theme class `.dark` + toggle | **PARTIAL** — tokens `.dark` + ThemeProvider/`ramon-theme`/anti-FOUC (TASK-006/008 DONE); Preferences toggle UI → TASK-016 |
+| TECH-005 | Theme class `.dark` + toggle | **RESOLVED** (TASK-006/008/016 DONE) — tokens `.dark` + ThemeProvider/`ramon-theme`/anti-FOUC + Preferences Moon/Sun toggle UI |
 | TECH-006 | i18n rotas PT/EN | MISSING |
 | TECH-007 | Conteúdo/portfolio data | **RESOLVED** (TASK-011 DONE) — `src/content/{portfolio,projects,metadata}.ts` com copy PT/EN parity Lovable @ `91ca9ee…`; demos Pulse/Nexus; links profissionais `null` |
 | TECH-008 | Assets marca/tech | RESOLVED (TASK-002 DONE); consumo UI em TASK-010/022 |

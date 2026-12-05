@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 18 |
+| PENDING | 17 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 17 |
-| Conclusão | **49%** |
+| DONE | 18 |
+| Conclusão | **51%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -77,7 +77,7 @@
 | TASK-013 | PendingButton compartilhado | 3 | P1 | TASK-009 | DONE |
 | TASK-014 | Rotas i18n App Router | 4 | P0 | TASK-004, TASK-011 | DONE |
 | TASK-015 | Header + nav + skip link + Sheet mobile | 4 | P0 | TASK-009–014, TASK-010 | DONE |
-| TASK-016 | Preferences (locale + tema) | 4 | P0 | TASK-008, TASK-014, TASK-009 | PENDING |
+| TASK-016 | Preferences (locale + tema) | 4 | P0 | TASK-008, TASK-014, TASK-009 | DONE |
 | TASK-017 | Footer | 4 | P1 | TASK-010, TASK-009, TASK-011 | PENDING |
 | TASK-018 | Root Layout composição global | 4 | P0 | TASK-007, TASK-008, TASK-015–017 | PENDING |
 | TASK-019 | Hero Section | 5 | P0 | TASK-012, TASK-013, TASK-018 | PENDING |
@@ -1288,7 +1288,7 @@ Header sticky, nav desktop, Sheet mobile, skip link, active section observer —
 
 ### TASK-016 — Preferences (PT/EN + tema)
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 4  
 **Prioridade:** P0  
 **Complexidade:** S  
@@ -1299,6 +1299,75 @@ Header sticky, nav desktop, Sheet mobile, skip link, active section observer —
 #### Objetivo
 
 Switcher PT/EN + toggle sol/lua como no Lovable.
+
+#### Escopo
+
+- Componente client `Preferences` em `shared/`
+- Locale: navegar `/pt` ↔ `/en` preservando path quando possível; persistir `localStorage ramon-locale`
+- Tema: toggle light/dark via `setTheme` (storage `ramon-theme` do ThemeProvider)
+- Preencher `PreferencesSlot` no Header; parity visual (ícones, layout)
+- Labels a11y
+
+#### Fora do escopo
+
+Inventar terceira opção de tema na UI; Footer; seções completas.
+
+#### Cursor Rules aplicáveis
+
+`17-theming.mdc`, `18-lovable-design-fidelity.mdc`, `11-accessibility.mdc`, `06-components.mdc`, `05-react.mdc`, `19-task-workflow.mdc`
+
+#### Checklist de implementação
+
+- [x] `src/components/shared/preferences.tsx` (client) — PT/EN + Moon/Sun  
+- [x] Persistência `ramon-locale` + `document.documentElement.lang`  
+- [x] Tema via `useTheme` / `setTheme` (sem terceira opção de UI)  
+- [x] `PreferencesSlot` no Header preenchido com `locale`  
+- [x] CSS header (`.preferences` / `.language-switch` / `.control-divider`)  
+- [x] a11y: `aria-label` idioma + tema (`copy[locale].theme`)  
+- [x] `yarn lint` + `yarn build` OK  
+
+#### Critérios de aceite técnicos
+
+- [x] Switcher PT/EN navega entre locales e escreve `ramon-locale`  
+- [x] Path preservado quando o 1º segmento é locale (ex. cases)  
+- [x] Toggle sol/lua altera light/dark via ThemeProvider (`ramon-theme`)  
+- [x] Sem UI de tema “system” como terceira opção  
+- [x] Integrado no Header via PreferencesSlot  
+
+#### Definition of Done
+
+Reviewer confirma parity Lovable Preferences @ `91ca9ee…`, persistência locale/tema, a11y labels, lint/build; sem commit do Developer.
+
+#### Como verificar (manual)
+
+1. Em `/pt` ou `/en`: DevTools → Application → Local Storage → `ramon-locale` = locale atual após mount.  
+2. Clicar EN/PT: URL troca locale; em `/pt/projects/mobile` → `/en/projects/mobile` (path preservado); `ramon-locale` atualiza.  
+3. Reload em `/` com `ramon-locale=en` → `LocaleRootRedirect` leva a `/en`.  
+4. Toggle sol/lua: `<html>` ganha/perde `.dark`; `ramon-theme` = `light`|`dark`; reload mantém tema (anti-FOUC TASK-008).  
+5. Ícone: Moon em light, Sun em dark; `aria-label` = “Alternar tema” / “Switch theme”.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-04
+- Arquivos alterados: `src/components/shared/preferences.tsx`, `src/components/shared/preferences-slot.tsx`, `src/components/layout/header.tsx`, `src/styles/header.css`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou Preferences (PT/EN + toggle sol/lua) alinhado ao Lovable @ `91ca9ee…`; preencheu PreferencesSlot no Header; persiste `ramon-locale` e usa ThemeProvider para `ramon-theme`.
+- Decisões técnicas: `next/link` + `usePathname` com `localeHref` para preservar path; tema via `useTheme`/`setTheme` (não manipula `.dark` direto); ícone Moon/Sun pós-mount para evitar mismatch de hidratação; sem opção “system” na UI.
+- Verificações executadas: Lovable MCP `read_file` `preferences.tsx` @ `91ca9ee…`; `yarn lint`; `yarn build`
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/`, `/pt`, `/en`, cases OK)
+- Evidências: Preferences no Header via PreferencesSlot; CSS `.language-switch`/`.control-divider` em `header.css`; `localeHref` preserva path; ícones Moon/Sun via `dark:`; persistência `ramon-locale` + `setTheme`
+- Limitações: comparação pixel-perfect vs baselines PNG não executada; em `/` o switcher aponta para `/pt`|`/en` (não permanece em `/`); sem claim de regressão visual multi-viewport desta tarefa
+- Revisão ou commit de referência: `docs/development/reviews/TASK-016.md` (DONE)
+
+#### Registro de revisão
+
+- Agente: Reviewer Agent (task-cycle)
+- Data: 2026-12-04
+- Tentativa: 1
+- Resultado: DONE
+- Relatório: `docs/development/reviews/TASK-016.md`
+- Resumo: Parity Lovable Preferences @ `91ca9ee…`; `ramon-locale` + ThemeProvider `ramon-theme`; path preserve; a11y; sem UI system; lint/build/smoke CDP OK; TECH-005 → RESOLVED
+- Commits `/gcp`: (preenchidos após push)
 
 ---
 
@@ -2144,6 +2213,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-015 DONE (tentativa 1); parity Header vs Lovable @ 91ca9ee…; tokens 73/88; Sheet/skip/observer; lint/build/CDP 320–1440 OK; reviews/TASK-015.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-013 PendingButton compartilhado (toggle `role=status`, CSS intrínseco); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-013 DONE (tentativa 1); parity PendingButton vs Lovable @ 91ca9ee…; role=status/a11y/tokens; lint/build OK; reviews/TASK-013.md; `/gcp` |
+| 2026-12-04 | Developer: TASK-016 Preferences (PT/EN + tema sol/lua; ramon-locale + ThemeProvider); status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-016 DONE (tentativa 1); parity Preferences vs Lovable @ 91ca9ee…; ramon-locale/theme; lint/build/smoke OK; reviews/TASK-016.md; TECH-005 → RESOLVED; `/gcp` |
 
 ---
 
