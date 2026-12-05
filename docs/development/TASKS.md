@@ -1433,7 +1433,7 @@ Reviewer confirma parity Lovable Footer @ `91ca9ee…`, back-to-top `#main`, res
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK)
 - Evidências: CDP — 320 wrap/`order:3`/brand 99/no overflow; 599 wrap/`order:3`; 600 nowrap (boundary min-width 37.5rem); 1440 nowrap/gap 24/pad 36/`margin-right` 35; click “Voltar ao topo” → `/pt#main`
 - Limitações: sem pixel-perfect vs baselines PNG; boundary 1px @600 (Lovable `max-width:600` wrap vs nosso `min-width:37.5rem` desktop) herdado do ladder TASK-034; polish root layout = TASK-018
-- Revisão ou commit de referência: —
+- Revisão ou commit de referência: `bde16987b1954161ba4ced0837b7d8263126d3f0`
 
 #### Registro de revisão
 
@@ -1442,7 +1442,7 @@ Reviewer confirma parity Lovable Footer @ `91ca9ee…`, back-to-top `#main`, res
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-017.md
-- Revisão ou commit validado: (via `/gcp` após DONE)
+- Revisão ou commit validado: `bde16987b1954161ba4ced0837b7d8263126d3f0`, `ba539c45014c12d05632b3821c9428b7ae238984`
 - Pendências: Nenhuma
 
 ---
