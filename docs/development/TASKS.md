@@ -2104,7 +2104,7 @@ Review de ambas as rotas PT/EN.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-027.md
-- Commits: (preenchido após `/gcp`)
+- Commits: `3ea2f35` (feat), `22fa57a` (docs review)
 - Pendências: nenhuma
 
 ---
