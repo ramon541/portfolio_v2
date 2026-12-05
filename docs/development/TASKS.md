@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 32 |
+| PENDING | 31 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 3 |
-| Conclusão | **9%** |
+| DONE | 4 |
+| Conclusão | **11%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -65,7 +65,7 @@
 | TASK-001 | Autorizar e instalar dependências de fundação | 0 | P0 | NONE | DONE |
 | TASK-002 | Exportar assets oficiais do Lovable | 0 | P0 | NONE | DONE |
 | TASK-003 | Desbloquear preview autenticado / evidências | 0 | P1 | NONE | DONE |
-| TASK-004 | Migrar estrutura Feature-Based `src/` | 1 | P0 | TASK-001 | PENDING |
+| TASK-004 | Migrar estrutura Feature-Based `src/` | 1 | P0 | TASK-001 | DONE |
 | TASK-005 | Inicializar shadcn/ui (CSS variables) | 1 | P0 | TASK-004 | PENDING |
 | TASK-006 | Extrair Design Tokens do Lovable | 2 | P0 | TASK-005 | PENDING |
 | TASK-007 | Configurar fontes oficiais (`next/font`) | 2 | P0 | TASK-004 | PENDING |
@@ -460,7 +460,7 @@ Completar mapeamento estrutural de breakpoints/problemas em TASK-033.
 
 ### TASK-004 — Migrar estrutura Feature-Based `src/`
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 1  
 **Prioridade:** P0  
 **Complexidade:** M  
@@ -491,15 +491,45 @@ Design System completo; features visuais Lovable.
 
 `src/**`, `tsconfig.json`, possivelmente `next.config.ts`
 
+#### Checklist de implementação
+
+- [x] App Router em `src/app` (raiz `app/` removida)  
+- [x] Pastas-alvo da arquitetura criadas (`components/*`, `features`, `styles`, `config`, `lib`, `hooks`, `types`)  
+- [x] Alias `@/*` → `./src/*`  
+- [x] Scaffold funcional preservado  
+
 #### Critérios de aceite técnicos
 
-- [ ] Estrutura alinhada às rules  
-- [ ] `@/` resolve para `src`  
-- [ ] `yarn build` / `lint` OK  
+- [x] Estrutura alinhada às rules  
+- [x] `@/` resolve para `src`  
+- [x] `yarn build` / `lint` OK  
 
 #### Definition of Done
 
 Reviewer valida estrutura + build.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-04  
+- Arquivos alterados: `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `src/app/favicon.ico` (movidos de `app/`); `src/components/{ui,shared,layout,providers}/.gitkeep`; `src/{features,styles,config,lib,hooks,types}/.gitkeep`; `tsconfig.json`; `docs/development/TASKS.md`; `.cursor/workflow/handoff.json`  
+- Resumo: Migrou o App Router para `src/app`, criou a árvore Feature-Based mínima com `.gitkeep`, e atualizou o alias `@/*` para `./src/*`. Scaffold Create Next App permanece funcional; sem DS/shadcn/UI Lovable.  
+- Decisões técnicas: `globals.css` permanece em `src/app` (entry) até TASK-006; `styles/` vazio com `.gitkeep` (YAGNI de tokens); `hooks/` incluído conforme regra `01`; `public/` e configs na raiz (docs Next `src-folder`); `next.config.ts` sem alteração; pastas `components/*` só com placeholders.  
+- Verificações executadas: inspeção de `node_modules/next/dist/docs/app/api-reference/file-conventions/src-folder.md`; `yarn lint`; `yarn build`  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK, Cache Components + Partial Prefetching)  
+- Evidências: `tsconfig.json` paths `@/*` → `./src/*`; árvore `src/` presente; raiz sem `app/`; build reportou `Route (app) ○ /` e `○ /_not-found`  
+- Limitações: rules `00`/`01` ainda mencionam estado pré-migração (docs de regras fora do escopo); TECH-001 na auditoria permanece MISSING até Reviewer/DONE; sem imports `@/` no scaffold ainda (alias pronto para TASK-005+)  
+- Revisão ou commit de referência: `62d414907ff70b456d76d3f6826b8d0da8ffa202`  
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)  
+- Data: 2026-12-04  
+- Tentativa de revisão: 1  
+- Resultado: DONE  
+- Relatório: docs/development/reviews/TASK-004.md  
+- Revisão ou commit validado: `62d414907ff70b456d76d3f6826b8d0da8ffa202` (arch); docs via `/gcp`  
+- Pendências: Nenhuma  
 
 ---
 
@@ -1622,6 +1652,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-003 BLOCKED (DoD: regressão multi-viewport não viável sem PNGs 375/768/1440); relatório reviews/TASK-003.md; sem `/gcp` |
 | 2026-12-05 | Developer: TASK-003 ciclo 2 — URL pública + PNGs light/dark 375/768/1440; IMP-003 resolvido; status READY_FOR_REVIEW; sem commit |
 | 2026-12-05 | Reviewer: TASK-003 DONE (tentativa 2); REV-001/002 cleared; DoD PASS; reviews/TASK-003.md; `/gcp` |
+| 2026-12-04 | Developer: TASK-004 migrou App Router para `src/` + pastas Feature-Based + alias `@/*`; status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-004 DONE (tentativa 1); estrutura + lint/build OK; reviews/TASK-004.md; TECH-001 → RESOLVED; `/gcp` |
 
 ---
 

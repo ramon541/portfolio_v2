@@ -264,7 +264,7 @@ Mapeamento às resoluções de referência do plano:
 
 | ID | Item | Gap |
 |---|---|---|
-| TECH-001 | Feature-Based `src/` | MISSING |
+| TECH-001 | Feature-Based `src/` | **RESOLVED** (TASK-004 DONE) — App Router em `src/app`; pastas `components/*`, `features`, `styles`, `config`, `lib`, `hooks`, `types`; alias `@/*` → `./src/*` |
 | TECH-002 | shadcn init + Button/Sheet | MISSING |
 | TECH-003 | Design tokens Lovable | MISSING |
 | TECH-004 | Fontes oficiais | DIVERGENT (Geist) |
