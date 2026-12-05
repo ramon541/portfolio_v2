@@ -7,10 +7,12 @@ import { copy, type Locale } from "@/content/portfolio";
 import { Experience } from "@/features/home/components/experience";
 import { Hero } from "@/features/home/components/hero";
 import { Projects } from "@/features/home/components/projects";
+import { Stack } from "@/features/home/components/stack";
 
 /**
- * Portfolio page chrome: Header + main#main + Hero + Projects + Experience + remaining stubs + Footer.
+ * Portfolio page chrome: Header + main#main + Hero + Projects + Experience + Stack + remaining stubs + Footer.
  * Document shell (html/body/fonts/theme/lang) = root layout; remaining sections = Fase 5.
+ * `#stack` is not in nav `sectionIds` (LOV-UI-013) but exists in Lovable page order.
  */
 export function PortfolioShell({ locale }: { locale: Locale }) {
   const labels = copy[locale].nav;
@@ -29,6 +31,7 @@ export function PortfolioShell({ locale }: { locale: Locale }) {
         <Hero locale={locale} />
         <Projects locale={locale} />
         <Experience locale={locale} />
+        <Stack locale={locale} />
         {stubIds.map((id) => {
           const labelIndex = sectionIds.indexOf(id);
           return (
