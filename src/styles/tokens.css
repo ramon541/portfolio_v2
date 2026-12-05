@@ -1,0 +1,130 @@
+/*
+ * Design tokens extracted from Lovable "Portfólio, Ramon Dias"
+ * Source: src/styles.css @ 91ca9ee99589a10381055b6a6aaf906457c3f0ae
+ * Do not invent brand values — update from Lovable CSS when the SSOT drifts.
+ */
+
+:root {
+  /* Semantic colors (LOV-TOKEN-020+) */
+  --background: oklch(0.981 0.004 258);
+  --foreground: oklch(0.208 0.042 266);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.208 0.042 266);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.208 0.042 266);
+  --secondary: oklch(0.959 0.012 262);
+  --secondary-foreground: oklch(0.208 0.042 266);
+  --muted: oklch(0.959 0.012 262);
+  --muted-foreground: oklch(0.446 0.043 257);
+  --accent: oklch(0.959 0.012 262);
+  --accent-foreground: oklch(0.208 0.042 266);
+  --border: oklch(0.922 0.014 261);
+  --input: oklch(0.922 0.014 261);
+  --primary: oklch(0.488 0.202 268);
+  --primary-foreground: oklch(1 0 0);
+  --link: var(--primary);
+  --ring: var(--link);
+  --destructive: oklch(0.577 0.245 27);
+
+  /* Brand / scene (LOV-TOKEN-030) */
+  --grid-line: oklch(0.75 0.025 259 / 0.16);
+  --scene-blue: oklch(0.67 0.18 264 / 0.09);
+  --art-background: oklch(0.947 0.017 257);
+  --art-secondary: oklch(0.913 0.026 257);
+  --art-ink: oklch(0.3 0.035 266);
+  --tech-blue: oklch(0.62 0.14 241);
+  --logo-filter: brightness(0) saturate(100%);
+  --official-icon-filter: none;
+
+  /* Demo project accent (Pulse) — Lovable scoped tokens */
+  --pulse: oklch(0.55 0.1 177);
+  --pulse-soft: oklch(0.94 0.024 177);
+
+  /* Shadows */
+  --shadow-device: 0 25px 40px oklch(0.3 0.04 260 / 0.12);
+  --shadow-soft: 0 4px 18px oklch(0.3 0.04 260 / 0.03);
+
+  /* Radius (LOV-TOKEN-050) */
+  --radius: 8px;
+
+  /* Typography contracts (LOV-TOKEN-013–014) — families live in theme.css / TASK-007 */
+  --text-body: 16px;
+  --leading-body: 1.65;
+  --font-weight-heading: 500;
+
+  /* Layout / component tokens — desktop defaults; responsive overrides → TASK-034 */
+  --container-max: 1200px;
+  --layout-gutter: 48px;
+  --header-height: 88px;
+  --section-spacing: 86px;
+  --hero-action-height: 48px;
+  --brand-wordmark-width: 119px;
+  --brand-mark-width: 100px;
+  --scroll-padding-top: 100px;
+
+  /* Motion (LOV-TOKEN-060+) */
+  --reveal-distance: 64px;
+  --reveal-duration: 850ms;
+  --reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-stagger: 110ms;
+
+  /*
+   * shadcn chart/sidebar — not in Lovable SSOT.
+   * Aliased to brand semantics so primitives stay themed without inventing palette.
+   */
+  --chart-1: var(--primary);
+  --chart-2: var(--muted-foreground);
+  --chart-3: var(--tech-blue);
+  --chart-4: var(--foreground);
+  --chart-5: var(--art-ink);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--link);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Semantic colors (LOV-TOKEN-040+) */
+  --background: oklch(0.17 0.025 264);
+  --foreground: oklch(0.976 0.006 264);
+  --card: oklch(0.21 0.034 265);
+  --card-foreground: oklch(0.976 0.006 264);
+  --popover: oklch(0.21 0.034 265);
+  --popover-foreground: oklch(0.976 0.006 264);
+  --secondary: oklch(0.247 0.039 263);
+  --secondary-foreground: oklch(0.976 0.006 264);
+  --muted: oklch(0.247 0.039 263);
+  --muted-foreground: oklch(0.751 0.04 259);
+  --accent: oklch(0.247 0.039 263);
+  --accent-foreground: oklch(0.976 0.006 264);
+  --border: oklch(0.307 0.043 264);
+  --input: oklch(0.307 0.043 264);
+  --primary: oklch(0.622 0.2 265);
+  --primary-foreground: oklch(0.17 0.025 264);
+  --link: oklch(0.785 0.106 265);
+  --ring: var(--link);
+
+  /* Brand / scene */
+  --grid-line: oklch(0.5 0.04 260 / 0.13);
+  --scene-blue: oklch(0.6 0.19 265 / 0.12);
+  --art-background: oklch(0.215 0.027 264);
+  --art-secondary: oklch(0.26 0.045 264);
+  --art-ink: oklch(0.84 0.035 261);
+  --logo-filter: none;
+  --official-icon-filter: invert(1);
+
+  /* Demo project accent */
+  --pulse: oklch(0.76 0.105 177);
+  --pulse-soft: oklch(0.28 0.03 177);
+
+  /* Shadows — soft inherits light; device overridden in Lovable .dark */
+  --shadow-device: 0 25px 40px oklch(0.1 0.02 260 / 0.4);
+
+  /* chart/sidebar stay aliased via :root var() chains */
+}
