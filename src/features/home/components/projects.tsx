@@ -15,7 +15,7 @@ import { demoLabel, demoProjects } from "@/content/projects";
 /**
  * Projects organism — parity with Lovable `Projects` @ 91ca9ee… (LOV-UI-011 / LOV-UI-028 / LOV-FUNC-002).
  * Pulse/Nexus illustrations are CSS+markup (no image assets). Scroll reveal = TASK-028.
- * Case pages remain stubs until TASK-027.
+ * Case pages: TASK-027 (`features/projects`).
  */
 export function Projects({ locale }: { locale: Locale }) {
   const p = copy[locale].projects;

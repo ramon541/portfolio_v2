@@ -18,6 +18,7 @@
 @import "../styles/skills.css";
 @import "../styles/about.css";
 @import "../styles/contact.css";
+@import "../styles/case-study.css";
 
 /* Class-based dark theme (Lovable + next-themes). No prefers-color-scheme identity. */
 @custom-variant dark (&:where(.dark, .dark *));

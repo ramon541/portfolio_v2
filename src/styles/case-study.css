@@ -1,0 +1,60 @@
+/*
+ * Case study pages — Lovable `.case-page` / `.case-sections` @ 91ca9ee…
+ * Mobile-first inversion of Lovable desktop-first max-width ladder (rule 21).
+ * `.tech-tags` / `.text-link` shared with stack/projects styles.
+ */
+
+/* ——— Base: ≤600 (covers 320 by derivation) ——— */
+
+.case-page {
+  padding-block: 30px;
+  min-width: 0;
+}
+
+.case-page > .section-heading {
+  margin-top: 55px;
+}
+
+.case-sections {
+  margin-top: 50px;
+}
+
+.case-sections section {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  padding-block: 30px;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+
+.case-sections h2 {
+  font-size: 22px;
+}
+
+.case-sections p {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  margin-top: 14px;
+  overflow-wrap: break-word;
+}
+
+.case-page > .tech-tags {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ——— ≥601: desktop case layout (Lovable default / ≤600 override inverted) ——— */
+
+@media (min-width: 601px) {
+  .case-page {
+    padding-block: 60px;
+  }
+
+  .case-sections section {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+
+  .case-sections h2 {
+    font-size: 25px;
+  }
+}
