@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 16 |
+| PENDING | 15 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 19 |
-| Conclusão | **54%** |
+| DONE | 20 |
+| Conclusão | **57%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -79,7 +79,7 @@
 | TASK-015 | Header + nav + skip link + Sheet mobile | 4 | P0 | TASK-009–014, TASK-010 | DONE |
 | TASK-016 | Preferences (locale + tema) | 4 | P0 | TASK-008, TASK-014, TASK-009 | DONE |
 | TASK-017 | Footer | 4 | P1 | TASK-010, TASK-009, TASK-011 | DONE |
-| TASK-018 | Root Layout composição global | 4 | P0 | TASK-007, TASK-008, TASK-015–017 | PENDING |
+| TASK-018 | Root Layout composição global | 4 | P0 | TASK-007, TASK-008, TASK-015–017 | DONE |
 | TASK-019 | Hero Section | 5 | P0 | TASK-012, TASK-013, TASK-018 | PENDING |
 | TASK-020 | Projects Section | 5 | P0 | TASK-012, TASK-018, TASK-011 | PENDING |
 | TASK-021 | Experience Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
@@ -1449,7 +1449,7 @@ Reviewer confirma parity Lovable Footer @ `91ca9ee…`, back-to-top `#main`, res
 
 ### TASK-018 — Root Layout composição global
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 4  
 **Prioridade:** P0  
 **Complexidade:** M  
@@ -1461,9 +1461,69 @@ Reviewer confirma parity Lovable Footer @ `91ca9ee…`, back-to-top `#main`, res
 
 Layout Next com fontes, tema, header/footer slots, `lang`, estrutura pronta para pages de locale.
 
-#### Critérios técnicos
+#### Contexto
 
-- [ ] Layout permanece Server Component com boundary client só onde necessário  
+Document shell Lovable = `src/routes/__root.tsx` @ `91ca9ee…`. Header/Footer já compostos em `PortfolioShell` e pages de case (TASK-015/017). Full SEO bilíngue = TASK-029 (`portfolioHead`).
+
+#### Escopo
+
+- Root layout Server Component + `ThemeProvider` client boundary
+- `html`/`body` classes, `lang` (default + script), `data-scroll-behavior`, fontes, anti-FOUC
+- Metadata scaffold do `__root` head (sem inventar copy; sem `portfolioHead` por rota)
+- Estrutura pronta para pages de locale (slots Header/main/Footer nas pages)
+
+#### Fora do escopo
+
+Seções Fase 5; SEO bilíngue completo (TASK-029); `not-found` custom; redesign.
+
+#### Cursor Rules aplicáveis
+
+`00`, `01`, `02`, `04`, `14`, `17`, `18`, `19`
+
+#### Checklist de implementação
+
+- [x] `src/app/layout.tsx` Server Component; client só `ThemeProvider`
+- [x] Fontes via `fontVariables`; anti-FOUC `ramon-theme` + lang script parity `__root`
+- [x] `lang="pt-BR"` default + script `en`/`pt-BR`; `data-scroll-behavior="smooth"`
+- [x] `body` flex column (`min-h-full`) para slots Header/main/Footer
+- [x] Metadata scaffold Lovable `__root` via `src/config/site.ts` (title/description/author/og/twitter/favicon)
+- [x] Header/Footer via PortfolioShell + case pages (sem Header no root)
+- [x] Instant Navigations: Suspense+params nas locale/case pages; sem await params no root layout
+- [x] `yarn lint` + `yarn build` OK
+
+#### Critérios de aceite técnicos
+
+- [x] Layout permanece Server Component com boundary client só onde necessário
+- [x] Document shell alinhado ao Lovable `__root` (lang/theme/favicon/meta scaffold)
+- [x] Estrutura pronta para `/`, `/pt`, `/en` e cases com Header/main#main/Footer
+- [x] Sem seções Fase 5; sem inventar SEO bilíngue
+
+#### Definition of Done
+
+Reviewer confirma Server Component root, parity `__root` @ `91ca9ee…`, metadata scaffold, lang/theme scripts, Instant Nav patterns, lint/build; sem commit do Developer.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-04
+- Arquivos alterados: `src/app/layout.tsx`, `src/config/site.ts`, `src/components/layout/portfolio-shell.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Poliu o document shell Next vs Lovable `__root.tsx` @ `91ca9ee…`: metadata scaffold oficial, composição Server + ThemeProvider, slots Header/Footer nas pages, lang/scroll/anti-FOUC preservados.
+- Decisões técnicas: strings de meta do `__root` head (não `portfolioHead` — TASK-029); Header/Footer fora do root (parity Lovable — chrome nas routes); lang via script (sem await params no layout — Instant Navigations).
+- Verificações executadas: Lovable MCP `get_project` + `read_file` `__root.tsx` @ `91ca9ee…`; docs Next layout/metadata/scroll-behavior; `yarn lint`; `yarn build`; CDP/curl smoke document shell
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK)
+- Evidências: title/description/author/og/twitter/favicon = Lovable `__root`; CDP `/en` → `lang=en`, `/pt` → `lang=pt-BR`; `data-scroll-behavior=smooth`; `.dark` + font vars no `<html>`; Header+main#main+Footer presentes; HTTP 200 em `/` `/pt` `/en` `/pt/projects/mobile`
+- Limitações: SEO bilíngue por rota = TASK-029; sem pixel-perfect vs baselines PNG (sem mudança visual de seções); 404 default Next (sem `not-found` custom)
+- Revisão ou commit de referência: `d7c252e17d38eaf8447219b6a6aa7f3355a1bbc7` (base pré-review; sem commit Developer)
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-04
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-018.md
+- Revisão ou commit validado: `29ed2390403cb5fb339d875f1aad26144d36c84b` (feat; docs hash no commit de aprovação)
+- Pendências: Nenhuma
 
 ---
 
@@ -2281,6 +2341,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-016 DONE (tentativa 1); parity Preferences vs Lovable @ 91ca9ee…; ramon-locale/theme; lint/build/smoke OK; reviews/TASK-016.md; TECH-005 → RESOLVED; `/gcp` |
 | 2026-12-04 | Developer: TASK-017 Footer (Brand + rights/top bilíngue + `#main`; wrap ≤600; shell/cases); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-017 DONE (tentativa 1); parity Footer vs Lovable @ 91ca9ee…; LOV-UI-022/UX-012; lint/build/CDP 320–1440 OK; reviews/TASK-017.md; `/gcp` |
+| 2026-12-04 | Developer: TASK-018 root layout composição global (document shell vs `__root`; metadata scaffold; Server+ThemeProvider); status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-018 DONE (tentativa 1); parity `__root` @ 91ca9ee…; Server+ThemeProvider; metadata scaffold; Instant Nav; lint/build/CDP OK; reviews/TASK-018.md; `/gcp` |
 
 ---
 
