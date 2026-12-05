@@ -369,7 +369,7 @@ Método: inventário CSS completo + CDP `Emulation.setDeviceMetricsOverride` + `
 | TECH-012 | Zod direto | MISSING (sem form Lovable; usar para deps/conteúdo tipado se autorizado) |
 | TECH-013 | Preview visual autenticado / baselines | **MITIGADO** (TASK-003 ciclo 2) — URL pública + PNGs 375/768/1440 light+dark + hero MCP; preview `id-preview` segue 401 |
 | TECH-014 | Cursor Rules vs form de contato | N/A no Lovable — **não** implementar form sem aprovação (fidelidade prevalece) |
-| TECH-015 | Arquitetura responsiva (breakpoints Lovable, tokens, DoD 320–4K) | PARTIAL — regra `21` + **auditoria SSOT TASK-033** (§8); tokens TASK-034; UI/DoD TASK-012/015/032 |
+| TECH-015 | Arquitetura responsiva (breakpoints Lovable, tokens, DoD 320–4K) | PARTIAL — regra `21` + auditoria SSOT TASK-033 (§8) + **tokens/breakpoints TASK-034 DONE**; UI/DoD TASK-012/015/032/035 |
 
 MATCH: stack Next/React/TW versões alinhadas às rules; ESLint presente; strict TS.
 

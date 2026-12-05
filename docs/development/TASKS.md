@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 22 |
+| PENDING | 21 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 13 |
-| Conclusão | **37%** |
+| DONE | 14 |
+| Conclusão | **40%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -95,7 +95,7 @@
 | TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-010, TASK-007, TASK-019–022 | PENDING |
 | TASK-032 | Validação visual + responsiva final vs Lovable | 8 | P0 | TASK-028–031, TASK-033, TASK-034 | PENDING |
 | TASK-033 | Auditoria responsiva do Lovable | 0 | P0 | NONE | DONE |
-| TASK-034 | Responsive Design Tokens + breakpoints | 2 | P0 | TASK-006, TASK-033 | PENDING |
+| TASK-034 | Responsive Design Tokens + breakpoints | 2 | P0 | TASK-006, TASK-033 | DONE |
 | TASK-035 | Infraestrutura de testes responsivos | 7 | P2 | TASK-001 | PENDING |
 
 ### Paralelismo (após deps)
@@ -1896,7 +1896,7 @@ Reviewer confirma que a auditoria é utilizável como SSOT responsivo para TASK-
 
 ### TASK-034 — Responsive Design Tokens e breakpoints
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 2 — Design System  
 **Prioridade:** P0  
 **Complexidade:** M  
@@ -1925,10 +1925,10 @@ Componentes de seção; mudar identidade; instalar deps.
 
 #### Critérios de aceite
 
-- [ ] Breakpoints Lovable centralizados (sem MQ arbitrárias espalhadas)  
-- [ ] Tokens de layout consumíveis por Container/Section  
-- [ ] Valores = Lovable ou derivados documentados na TASK-033  
-- [ ] Smoke: página mínima em 320 e 1920 sem overflow  
+- [x] Breakpoints Lovable centralizados (sem MQ arbitrárias espalhadas)  
+- [x] Tokens de layout consumíveis por Container/Section  
+- [x] Valores = Lovable ou derivados documentados na TASK-033  
+- [x] Smoke: página mínima em 320 e 1920 sem overflow  
 
 #### Definition of Done
 
@@ -1936,7 +1936,26 @@ Review independente dos valores vs auditoria + namespaces Tailwind.
 
 #### Registros
 
-Template ao final.
+### Registro de implementação
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-04
+- Arquivos alterados: `src/styles/tokens/responsive.css` (novo), `src/styles/tokens.css`, `src/styles/theme.css`, `src/styles/brand.css`, `src/app/globals.css`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Centralizou `--breakpoint-xs|sm|md|lg|xl` (360/600/800/1100/1600) e tokens de layout responsivos mobile-first; expôs utilitários `@theme` (`px-gutter`, `py-section`, `gap-grid`, `gap-split`, `gap-nav`, `h-header`); documentou fixed vs fluid (sem clamp — Lovable stepped).
+- Decisões técnicas: SSOT §8.5 — **não** aliasar defaults TW 768/1024; overrides via `min-width` rem; ownership dos layout steps em `tokens/responsive.css` (sem duplicar tipografia/spacing de `tokens.css`); wordmark compact via token (removida MQ local de `brand.css`); `--grid-gap` = `.project-grid`, `--split-gap` = `.split-section`, `--nav-gap` = `.desktop-nav`.
+- Verificações executadas: `yarn lint`; `yarn build`; smoke CDP `/pt` em 320/601/801/1101/1920 (tokens + overflow).
+- Resultados: lint OK; build OK; overflow=false em 320 e 1920; tokens batem com §8.2 (ex.: 320→gutter 18/header 73/section 55; 1920→48/88/86/split 90/nav 30).
+- Evidências: CDP `scrollWidth === clientWidth` (320, 1920); ladder 601→24/73/64; 801→48/88/86/nav 20/split 45; 1101→nav 30/split 90.
+- Limitações: tipografia hero/section h1–h2 ainda não tokenizada (escopo de seções TASK-012/019); smoke na página stub i18n (sem Container/Section reais); `2xl` TW default permanece sem uso estrutural; sem Playwright (TASK-035).
+- Revisão ou commit de referência: sem commit (ciclo automático — Reviewer `/gcp` após DONE)
+
+### Registro de revisão
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-04
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-034.md
+- Revisão ou commit validado: valores §8.2 + CSS Lovable `91ca9ee…` + `@theme` namespaces; lint/build/smoke CDP 320–1920 reexecutados
+- Pendências: nenhuma (obs. 1px boundary @360; TECH-015 permanece PARTIAL até UI/DoD)
 
 ---
 
@@ -2016,6 +2035,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-014 DONE (tentativa 1); rotas LOV-UI-001–005 + ramon-locale; notFound; lint/build/smoke OK; reviews/TASK-014.md; `/gcp` |
 | 2026-12-05 | Developer: TASK-033 auditoria responsiva Lovable (§8 SSOT, MQs 360/600/800/1100/1600, CDP, mapeamento `--breakpoint-*`); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-033 DONE (tentativa 1); MQ CSS MCP + CDP URL pública reexecutados; SSOT §8 OK para TASK-034+; reviews/TASK-033.md; `/gcp` |
+| 2026-12-04 | Developer: TASK-034 responsive tokens + breakpoints (`tokens/responsive.css`, `@theme` xs–xl Lovable); status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-034 DONE (tentativa 1); breakpoints 360/600/800/1100/1600 + tokens layout vs §8; lint/build/smoke OK; reviews/TASK-034.md; `/gcp` |
 
 ---
 
