@@ -241,7 +241,7 @@ Reviewer confirma deps + build/lint sem regressão de scaffold.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK)  
 - Evidências: `package.json` dependencies listam as 8 libs + stack pinada; `yarn.lock` atualizado; versões resolvidas: class-variance-authority@0.7.1, clsx@2.1.1, tailwind-merge@3.7.3, @radix-ui/react-dialog@1.3.2, @radix-ui/react-slot@1.5.1, lucide-react@1.87.0, zod@4.6.7, next-themes@0.4.6; next@16.5.0, react@19.3.1, react-dom@19.3.1, tailwindcss@4.3.3  
 - Limitações: warning yarn sobre padrão zod unpack (transitivo ESLint vs direto 4.x) — não bloqueante; lucide-react resolveu 1.x (Lovable usava 0.575.x) — API de ícones permanece compatível para uso futuro; shadcn init / UI fora do escopo (TASK-005+)  
-- Revisão ou commit de referência: _(pendente hashes do /gcp)_  
+- Revisão ou commit de referência: `ca8fb2ddbf062f19e5bd3e974d6f894db2843650` (deps), `1932a1ce7c1f3ef2c797b10c93b35b985b600b25` (docs review)  
 
 #### Registro de revisão
 
@@ -250,7 +250,7 @@ Reviewer confirma deps + build/lint sem regressão de scaffold.
 - Tentativa de revisão: 1  
 - Resultado: DONE  
 - Relatório: docs/development/reviews/TASK-001.md  
-- Revisão ou commit validado: Critérios PASS; lint/build reexecutados (exit 0); deps DEC-001 + zod direto; Next/React/TW inalterados  
+- Revisão ou commit validado: `ca8fb2ddbf062f19e5bd3e974d6f894db2843650`, `1932a1ce7c1f3ef2c797b10c93b35b985b600b25`  
 - Pendências: Nenhuma  
 
 ---
