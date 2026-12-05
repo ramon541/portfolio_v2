@@ -1152,7 +1152,7 @@ Conteúdo visual das pages (stubs OK até features).
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-014.md
-- Revisão ou commit validado: (hashes após `/gcp`)
+- Revisão ou commit validado: `45c2e44efd1e572f2aa925b66ac63313e2d23376`, `081450caf7cc1e9c496de3a61ecec8ea690978fe`
 - Pendências: Nenhuma
 
 ---
