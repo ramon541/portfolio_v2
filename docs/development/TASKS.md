@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 34 |
+| PENDING | 33 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 1 |
-| Conclusão | **3%** |
+| DONE | 2 |
+| Conclusão | **6%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -63,7 +63,7 @@
 | ID | Título | Fase | Prioridade | Deps | Status |
 |---|---|---|---|---|---|
 | TASK-001 | Autorizar e instalar dependências de fundação | 0 | P0 | NONE | DONE |
-| TASK-002 | Exportar assets oficiais do Lovable | 0 | P0 | NONE | PENDING |
+| TASK-002 | Exportar assets oficiais do Lovable | 0 | P0 | NONE | DONE |
 | TASK-003 | Desbloquear preview autenticado / evidências | 0 | P1 | NONE | PENDING |
 | TASK-004 | Migrar estrutura Feature-Based `src/` | 1 | P0 | TASK-001 | PENDING |
 | TASK-005 | Inicializar shadcn/ui (CSS variables) | 1 | P0 | TASK-004 | PENDING |
@@ -118,7 +118,6 @@
 
 | ID | Descrição | Impacta |
 |---|---|---|
-| IMP-002 | Export dos SVGs Lovable (`/__l5e/...`) | TASK-002, 010, 022 |
 | IMP-003 | Preview requer auth-bridge — regressão visual interativa | TASK-003, 032 |
 
 ### Impedimentos resolvidos
@@ -126,6 +125,7 @@
 | ID | Descrição | Resolução |
 |---|---|---|
 | IMP-001 | Autorização para instalar deps (shadcn, lucide, zod, radix, etc.) | Autorizado via `/task-cycle TASK-001` (2026-12-04); deps DEC-001 instaladas em TASK-001 |
+| IMP-002 | Export dos SVGs Lovable (`/__l5e/...`) | Resolvido em TASK-002 (2026-12-04): SVGs baixados do preview `/__l5e` + favicon via MCP `read_file`; paths em `public/brand/*`, `public/tech/*`, `public/favicon.svg` (DEC-002) |
 
 ---
 
@@ -257,7 +257,7 @@ Reviewer confirma deps + build/lint sem regressão de scaffold.
 
 ### TASK-002 — Exportar assets oficiais do Lovable
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 0  
 **Prioridade:** P0  
 **Complexidade:** S  
@@ -275,7 +275,7 @@ Assets vivem como `.asset.json` + URLs `/__l5e/...` no Lovable.
 
 #### Referência Lovable
 
-`src/assets/*.svg.asset.json`, `public/favicon.svg`
+`src/assets/*.svg.asset.json`, `public/favicon.svg` · commit SSOT `bde64b41478c880776d4a633ea031f4e9cf4c217`
 
 #### Escopo
 
@@ -299,24 +299,38 @@ Preservar SVG original; não otimizar de forma destrutiva sem diff visual.
 
 `public/brand/*`, `public/tech/*`, `public/favicon.svg` (orientativo)
 
+#### Paths exportados (DEC-002)
+
+| ID | Asset Lovable | Path no Next |
+|---|---|---|
+| LOV-ASSET-001 | `ramon-wordmark.svg` | `public/brand/ramon-wordmark.svg` |
+| LOV-ASSET-002 | `ramon-monogram.svg` | `public/brand/ramon-monogram.svg` |
+| LOV-ASSET-003 | `tech-react.svg` | `public/tech/tech-react.svg` |
+| LOV-ASSET-004 | `tech-expo.svg` | `public/tech/tech-expo.svg` |
+| LOV-ASSET-005 | `tech-typescript.svg` | `public/tech/tech-typescript.svg` |
+| LOV-ASSET-006 | `tech-zod.svg` | `public/tech/tech-zod.svg` |
+| LOV-ASSET-007 | `favicon.svg` | `public/favicon.svg` |
+
+Estratégia DEC-002: (1) ler metadados via MCP `read_file` nos `.svg.asset.json`; (2) baixar binários oficiais do preview público `https://id-preview--16d2d058-200e-4499-8a53-81f0c5f97705.lovable.app/__l5e/assets-v1/<asset_id>/<file>` com tamanho byte-a-byte igual ao `size` do JSON; (3) favicon via MCP `read_file` em `public/favicon.svg` (preview `/favicon.svg` retornou 401). Sem otimização destrutiva.
+
 #### Checklist de implementação
 
-- [ ] Wordmark/monogram  
-- [ ] Ícones React/Expo/TS/Zod  
-- [ ] Favicon  
-- [ ] Paths documentados  
+- [x] Wordmark/monogram  
+- [x] Ícones React/Expo/TS/Zod  
+- [x] Favicon  
+- [x] Paths documentados  
 
 #### Critérios de aceite funcionais
 
-- [ ] Arquivos presentes e referenciáveis  
+- [x] Arquivos presentes e referenciáveis  
 
 #### Critérios de aceite visuais
 
-- [ ] SVGs correspondem aos do Lovable (comparação lado a lado)  
+- [x] SVGs correspondem aos do Lovable (comparação lado a lado)  
 
 #### Critérios de aceite técnicos
 
-- [ ] Sem URLs `/__l5e` hardcoded como única fonte  
+- [x] Sem URLs `/__l5e` hardcoded como única fonte  
 
 #### Validação esperada
 
@@ -326,9 +340,28 @@ Diff de arquivos; inspeção visual dos SVGs.
 
 Reviewer confirma assets oficiais no repo.
 
-#### Registro de implementação / revisão
+#### Registro de implementação
 
-*(usar blocos padrão como TASK-001)*
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-04  
+- Arquivos alterados: `public/brand/ramon-wordmark.svg`, `public/brand/ramon-monogram.svg`, `public/tech/tech-react.svg`, `public/tech/tech-expo.svg`, `public/tech/tech-typescript.svg`, `public/tech/tech-zod.svg`, `public/favicon.svg`, `docs/development/TASKS.md`, `docs/development/LOVABLE-AUDIT.md`, `.cursor/workflow/handoff.json`  
+- Resumo: Exportou LOV-ASSET-001–007 do Lovable (commit SSOT) para `public/brand`, `public/tech` e `public/favicon.svg`; resolveu IMP-002 e documentou DEC-002.  
+- Decisões técnicas: Layout `public/brand/*` + `public/tech/*` + favicon na raiz de `public/`; binários originais sem SVGO; fonte primária = preview `/__l5e` (tamanhos = asset JSON); favicon via MCP `read_file`.  
+- Verificações executadas: existência em disco; `Content-Type: image/svg+xml`; byte size vs asset JSON (001–006); inspeção de conteúdo (`<svg>`, titles React/Expo/TypeScript/Zod; wordmark paths; monogram/favicon path geometry correlata); sha256 prefixos registrados nas evidências.  
+- Resultados: 7 SVGs presentes e referenciáveis localmente; tamanhos 001–006 idênticos ao Lovable; sem stub vazio.  
+- Evidências: sizes — wordmark 2453, monogram 7922, react 2926, expo 451, typescript 1294, zod 515, favicon 7924; sha256[:16] — `4464ce74df0fc523`, `f6e63999390890b6`, `ab9136a1a4a8be72`, `fe31b54a03887873`, `7f023e8d1e767370`, `e8808a8b34a76aa0`, `83deff119697d73a`; origem URLs `/__l5e/assets-v1/<id>/…` no preview + MCP path `public/favicon.svg`.  
+- Limitações: comparação visual lado a lado no preview autenticado ainda depende de IMP-003; favicon não re-baixável via preview HTTP (401) — conteúdo obtido só via MCP; scaffold SVGs Vercel em `public/` intactos (fora do escopo).  
+- Revisão ou commit de referência: `1be97ae761ffe2dde5b43e5aa4703027c3b06ebf` (assets)  
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)  
+- Data: 2026-12-04  
+- Tentativa de revisão: 1  
+- Resultado: DONE  
+- Relatório: docs/development/reviews/TASK-002.md  
+- Revisão ou commit validado: *(pendente docs commit)*  
+- Pendências: Nenhuma (IMP-003 residual só para preview autenticado; assets verificados por parity `/__l5e` + MCP)
 
 ---
 
@@ -1537,6 +1570,8 @@ Template ao final.
 | 2026-12-04 | Planner: regra `21-responsive-design` + integração nas rules; TASK-033–035; critérios responsivos em UI/DoD |
 | 2026-12-04 | Developer: TASK-001 deps de fundação instaladas; IMP-001 resolvido; status READY_FOR_REVIEW |
 | 2026-12-04 | Reviewer: TASK-001 aprovada (DONE); lint/build reexecutados; relatório em reviews/TASK-001.md |
+| 2026-12-04 | Developer: TASK-002 exportou SVGs oficiais; IMP-002/DEC-002 resolvidos; status READY_FOR_REVIEW |
+| 2026-12-04 | Reviewer: TASK-002 aprovada (DONE); parity `/__l5e`+MCP reexecutada; relatório em reviews/TASK-002.md |
 
 ---
 

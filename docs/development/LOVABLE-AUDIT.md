@@ -171,19 +171,19 @@ Reveal: `--reveal-distance: 64px`, duration 850ms, stagger 110ms; hero keyframes
 
 ## 6. Inventário de assets
 
-| ID | Asset | Origem Lovable | Notas |
-|---|---|---|---|
-| LOV-ASSET-001 | `ramon-wordmark.svg` | `src/assets/ramon-wordmark.svg.asset.json` | Logo header/footer; URL interna `/__l5e/assets-v1/...` |
-| LOV-ASSET-002 | `ramon-monogram.svg` | asset JSON | Hero + About |
-| LOV-ASSET-003 | `tech-react.svg` | asset JSON | Stack |
-| LOV-ASSET-004 | `tech-expo.svg` | asset JSON | Stack |
-| LOV-ASSET-005 | `tech-typescript.svg` | asset JSON | Stack |
-| LOV-ASSET-006 | `tech-zod.svg` | asset JSON | Stack |
-| LOV-ASSET-007 | `public/favicon.svg` | binary | Favicon |
-| LOV-ASSET-008 | Lucide icons | npm | UI icons |
-| LOV-ASSET-009 | Google Fonts | CDN | Substituir por `next/font` no Next |
+| ID | Asset | Origem Lovable | Path Next (TASK-002) | Notas |
+|---|---|---|---|---|
+| LOV-ASSET-001 | `ramon-wordmark.svg` | `src/assets/ramon-wordmark.svg.asset.json` | `public/brand/ramon-wordmark.svg` | Logo header/footer; exportado 2026-12-04 |
+| LOV-ASSET-002 | `ramon-monogram.svg` | asset JSON | `public/brand/ramon-monogram.svg` | Hero + About |
+| LOV-ASSET-003 | `tech-react.svg` | asset JSON | `public/tech/tech-react.svg` | Stack |
+| LOV-ASSET-004 | `tech-expo.svg` | asset JSON | `public/tech/tech-expo.svg` | Stack |
+| LOV-ASSET-005 | `tech-typescript.svg` | asset JSON | `public/tech/tech-typescript.svg` | Stack |
+| LOV-ASSET-006 | `tech-zod.svg` | asset JSON | `public/tech/tech-zod.svg` | Stack |
+| LOV-ASSET-007 | `public/favicon.svg` | binary | `public/favicon.svg` | Favicon (MCP `read_file`) |
+| LOV-ASSET-008 | Lucide icons | npm | — | UI icons |
+| LOV-ASSET-009 | Google Fonts | CDN | — | Substituir por `next/font` no Next |
 
-**Impedimento:** assets SVG servidos via URLs internas Lovable — precisam ser **exportados/baixados** para `public/` ou `src/assets` do Next (TASK dedicada). Não substituir por placeholders se originais forem obtidos.
+**IMP-002 resolvido (TASK-002 / DEC-002):** SVGs oficiais copiados para o Next. Estratégia: metadados MCP `read_file` nos `.asset.json` → download HTTP do preview `…lovable.app/__l5e/assets-v1/<asset_id>/<file>` (tamanhos = JSON); favicon via MCP `read_file` (`public/favicon.svg`). Sem placeholders; sem otimização destrutiva.
 
 ---
 
@@ -253,7 +253,7 @@ Mapeamento às resoluções de referência do plano:
 | i18n / temas manuais | Ausentes |
 | Testes / Playwright | Ausentes |
 | Cursor Rules | `00`–`18` presentes; `19` workflow a criar com o plano |
-| Assets marca | Ausentes (só SVGs Next/Vercel) |
+| Assets marca | Presentes em `public/brand/*`, `public/tech/*`, `public/favicon.svg` (TASK-002); scaffold Vercel residual ainda em `public/` |
 
 ---
 
@@ -268,7 +268,7 @@ Mapeamento às resoluções de referência do plano:
 | TECH-005 | Theme class `.dark` + toggle | DIVERGENT (media query) |
 | TECH-006 | i18n rotas PT/EN | MISSING |
 | TECH-007 | Conteúdo/portfolio data | MISSING |
-| TECH-008 | Assets marca/tech | MISSING / BLOCKED até export |
+| TECH-008 | Assets marca/tech | RESOLVED (TASK-002 DONE); consumo UI em TASK-010/022 |
 | TECH-009 | Todas as seções UI | MISSING |
 | TECH-010 | Case pages | MISSING |
 | TECH-011 | SEO metadata bilíngue | MISSING / DIVERGENT |
@@ -286,7 +286,7 @@ MATCH: stack Next/React/TW versões alinhadas às rules; ESLint presente; strict
 | ID | Decisão |
 |---|---|
 | DEC-001 | Autorizar instalação: shadcn CLI deps (`class-variance-authority`, `clsx`, `tailwind-merge`, Radix Sheet/Slot, `lucide-react`), `zod` direto, opcional `next-themes` **ou** parity com script Lovable |
-| DEC-002 | Estratégia de export dos SVGs Lovable (`/__l5e/...`) para o repo |
+| DEC-002 | **Resolvida (TASK-002):** export via preview `/__l5e` + MCP `read_file` (favicon) → `public/brand|tech|favicon.svg` |
 | DEC-003 | Acesso autenticado ao preview para regressão visual |
 | DEC-004 | Quando GitHub/LinkedIn/currículo reais estiverem disponíveis, substituir `PendingButton` |
 | DEC-005 | Formulário de contato (mencionado em rules antigas de portfólio) **fora** do Lovable — requer aprovação explícita |
@@ -295,10 +295,11 @@ MATCH: stack Next/React/TW versões alinhadas às rules; ESLint presente; strict
 
 ## 12. Limitações
 
-1. Preview interativo não autenticado no browser do agente.  
-2. Binários SVG não lidos byte-a-byte via MCP (apenas JSON de asset + paths).  
+1. Preview interativo não autenticado no browser do agente (IMP-003).  
+2. ~~Binários SVG não lidos byte-a-byte via MCP~~ — **mitigado em TASK-002:** 001–006 baixados do preview `/__l5e` com parity de `size`; 007 via MCP `read_file` (preview `/favicon.svg` → 401).  
 3. Não houve screenshots dark mode / mobile capturados nesta auditoria (apenas hero light oficial).  
-4. Lovable usa TanStack Start — arquitetura de código **não** deve ser copiada; apenas UI/UX/conteúdo/tokens.
+4. Lovable usa TanStack Start — arquitetura de código **não** deve ser copiada; apenas UI/UX/conteúdo/tokens.  
+5. Comparação visual lado a lado dos SVGs no preview autenticado permanece limitada por IMP-003; validação TASK-002 usou parity de bytes + inspeção de markup/títulos.
 
 ---
 
