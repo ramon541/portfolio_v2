@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 20 |
+| PENDING | 19 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 15 |
-| Conclusão | **43%** |
+| DONE | 16 |
+| Conclusão | **46%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -76,7 +76,7 @@
 | TASK-012 | Layout: Container, Section, Heading | 3 | P1 | TASK-006, TASK-007, TASK-034 | DONE |
 | TASK-013 | PendingButton compartilhado | 3 | P1 | TASK-009 | PENDING |
 | TASK-014 | Rotas i18n App Router | 4 | P0 | TASK-004, TASK-011 | DONE |
-| TASK-015 | Header + nav + skip link + Sheet mobile | 4 | P0 | TASK-009–014, TASK-010 | PENDING |
+| TASK-015 | Header + nav + skip link + Sheet mobile | 4 | P0 | TASK-009–014, TASK-010 | DONE |
 | TASK-016 | Preferences (locale + tema) | 4 | P0 | TASK-008, TASK-014, TASK-009 | PENDING |
 | TASK-017 | Footer | 4 | P1 | TASK-010, TASK-009, TASK-011 | PENDING |
 | TASK-018 | Root Layout composição global | 4 | P0 | TASK-007, TASK-008, TASK-015–017 | PENDING |
@@ -1182,7 +1182,7 @@ Conteúdo visual das pages (stubs OK até features).
 
 ### TASK-015 — Header responsivo
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 4  
 **Prioridade:** P0  
 **Complexidade:** L  
@@ -1196,17 +1196,41 @@ Header sticky, nav desktop, Sheet mobile, skip link, active section observer —
 
 #### Critérios visuais
 
-- [ ] Fidelidade 1440 e ≤800 (menu)  
-- [ ] Altura 88/73 (tokens)  
-- [ ] Compactação ≤1100 conforme Lovable  
-- [ ] CTA/preferências acessíveis em 320+; Sheet sem overflow/overlap  
-- [ ] Teclado + foco no menu mobile  
+- [x] Fidelidade 1440 e ≤800 (menu)  
+- [x] Altura 88/73 (tokens)  
+- [x] Compactação ≤1100 conforme Lovable  
+- [x] CTA/preferências acessíveis em 320+; Sheet sem overflow/overlap  
+- [x] Teclado + foco no menu mobile  
 
 #### Cursor Rules aplicáveis
 
 `06-components.mdc`, `11-accessibility.mdc`, `18-lovable-design-fidelity.mdc`, `21-responsive-design.mdc`, `16-shadcn-ui.mdc`
 
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-04
+- Arquivos alterados: `src/components/layout/header.tsx`, `src/components/layout/portfolio-shell.tsx`, `src/components/shared/preferences-slot.tsx`, `src/config/nav.ts`, `src/styles/header.css`, `src/app/globals.css`, `src/app/page.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/projects/[slug]/page.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou Header sticky com nav desktop, Sheet mobile, skip link e IntersectionObserver de seção ativa; slot de Preferences (TASK-016); stubs de seções com ids nas páginas de locale; case pages com `casePage`.
+- Decisões técnicas: Header client em `components/layout/` (LOV-UI-021); `sectionIds` em `config/nav.ts` (server-safe; export de client module quebrou prerender); CSS mobile-first em `header.css` com `--header-height` / `--nav-gap`; `PreferencesSlot` só reserva espaço (aria-hidden); Brand via `next/link` para `/${locale}`; Sheet Radix (focus em Fechar + Escape).
+- Verificações executadas: Lovable MCP `read_file` header/preferences + CSS @ `91ca9ee…`; `yarn lint`; `yarn build`; CDP smoke 320/799/800/1100/1440 + Sheet open/Escape/skip focus
+- Resultados: lint exit 0; build exit 0 (rotas `/`, `/pt`, `/en`, cases); overflow=false em 320–1440; 320/799 Sheet + header 73px; ≥800 desktop 88px; compact nav gap 20@800 → 30@1100+
+- Evidências: CDP 320 sticky/Sheet/73px/no overflow; 800 desktop gap 20 / margin-right 15 / mobile none; 1100+ gap 30 / margin-right 40; Sheet dialog 240×900 fits viewport, foco inicial Fechar, Escape fecha; skip → `#main`
+- Limitações: Preferences UI completa = TASK-016 (slot vazio); seções são stubs; boundary 1px @800/@1100 herdado do ladder TASK-034 (Lovable `max-width` vs `min-width`); sem pixel-perfect vs baselines PNG; skip `:focus` top via Tab (CDP programmatic focus não reaplicou `top:12px` de forma confiável)
+- Revisão ou commit de referência: —
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-04
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-015.md
+- Revisão ou commit validado: `7d43897fa676928acd0a83b62951873cb57b0240` (feat; docs hash após commit)
+- Pendências: Nenhuma
+
 ---
+
 
 ### TASK-016 — Preferences (PT/EN + tema)
 
@@ -2062,8 +2086,11 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-034 DONE (tentativa 1); breakpoints 360/600/800/1100/1600 + tokens layout vs §8; lint/build/smoke OK; reviews/TASK-034.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-012 Container / Section / Heading + layout.css tokens; smoke CDP 320–1920; status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-012 DONE (tentativa 1); parity Lovable Container/Section/Heading @ 91ca9ee…; tokens TASK-034; lint/build/CDP 320–1920 OK; reviews/TASK-012.md; `/gcp` |
+| 2026-12-04 | Developer: TASK-015 Header responsivo (sticky/nav/Sheet/skip/observer + PreferencesSlot); status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-015 DONE (tentativa 1); parity Header vs Lovable @ 91ca9ee…; tokens 73/88; Sheet/skip/observer; lint/build/CDP 320–1440 OK; reviews/TASK-015.md; `/gcp` |
 
 ---
+
 
 ## Template de registro (obrigatório ao executar)
 
