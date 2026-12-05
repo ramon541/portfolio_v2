@@ -1,0 +1,83 @@
+/*
+ * Responsive layout tokens — Lovable SSOT §8 (TASK-033 / TASK-034)
+ * Commit: 91ca9ee99589a10381055b6a6aaf906457c3f0ae
+ *
+ * Strategy: mobile-first (rule 21). Base = ≤360 (also covers 320 by derivation).
+ * Stepped fixed px values — Lovable has no fluid clamp() for these tokens.
+ * Breakpoints intentionally diverge from Tailwind defaults (40/48/64/80rem).
+ *
+ * Fluid vs fixed:
+ * - FIXED (this file): gutter, header-height, section-spacing, grid/split/nav gaps,
+ *   brand-wordmark-width, reveal-distance, hero-action-height — discrete steps.
+ * - FIXED static (tokens.css): container-max 1200px, brand-mark-width, scroll-padding-top,
+ *   reveal duration/easing/stagger.
+ * - FLUID: none derived from Lovable for layout/type scales; introduce clamp() only if
+ *   a future DEC documents continuity between steps.
+ */
+
+:root {
+  /* Breakpoint lengths (rem) — mirror @theme; use literals in @media (no var() in MQ) */
+  --breakpoint-xs: 22.5rem; /* 360px — compact tipografia/CTA */
+  --breakpoint-sm: 37.5rem; /* 600px — stack estrutural */
+  --breakpoint-md: 50rem; /* 800px — nav desktop ↔ Sheet (NOT TW md 768) */
+  --breakpoint-lg: 68.75rem; /* 1100px — nav gap / principles */
+  --breakpoint-xl: 100rem; /* 1600px — hero large */
+
+  /* Layout — mobile base (≤360; 320 inherits — LOVABLE-AUDIT §8.4) */
+  --layout-gutter: 18px; /* LOV-TOKEN-051 */
+  --header-height: 73px; /* LOV-TOKEN-052 */
+  --section-spacing: 55px; /* LOV-TOKEN-053 */
+  --grid-gap: 35px; /* .project-grid @ ≤600 */
+  --split-gap: 32px; /* .split-section @ ≤600 */
+  --nav-gap: 20px; /* unused while Sheet; primed for ≥md */
+  --brand-wordmark-width: 103px;
+  --reveal-distance: 48px;
+  --hero-action-height: 46px;
+}
+
+/* ≥360 — faixa 361–600 */
+@media (min-width: 22.5rem) {
+  :root {
+    --layout-gutter: 20px;
+    /* header / section / wordmark / reveal / gaps: unchanged until sm */
+  }
+}
+
+/* ≥600 — faixa 601–800 */
+@media (min-width: 37.5rem) {
+  :root {
+    --layout-gutter: 24px;
+    --header-height: 73px;
+    --section-spacing: 64px;
+    --grid-gap: 20px; /* .project-grid @ ≤800 */
+    --split-gap: 30px;
+    --brand-wordmark-width: 119px;
+    --reveal-distance: 64px;
+    --hero-action-height: 48px;
+  }
+}
+
+/* ≥800 — faixa 801–1100 (nav desktop compacta) */
+@media (min-width: 50rem) {
+  :root {
+    --layout-gutter: 48px;
+    --header-height: 88px;
+    --section-spacing: 86px;
+    --grid-gap: 28px; /* .project-grid desktop */
+    --split-gap: 45px; /* .split-section @ ≤1100 */
+    --nav-gap: 20px;
+    --brand-wordmark-width: 119px;
+    --reveal-distance: 64px;
+    --hero-action-height: 48px;
+  }
+}
+
+/* ≥1100 — faixa 1101–1599 (desktop padrão) */
+@media (min-width: 68.75rem) {
+  :root {
+    --split-gap: 90px;
+    --nav-gap: 30px;
+  }
+}
+
+/* ≥1600 (--breakpoint-xl): hero scale only — component-scoped (TASK-019); layout tokens unchanged */

@@ -52,18 +52,17 @@
   --leading-body: 1.65;
   --font-weight-heading: 500;
 
-  /* Layout / component tokens — desktop defaults; responsive overrides → TASK-034 */
+  /*
+   * Layout — static contracts (do not step by viewport).
+   * Responsive layout vars (--layout-gutter, --header-height, --section-spacing,
+   * --grid-gap, --split-gap, --nav-gap, --brand-wordmark-width, --reveal-distance,
+   * --hero-action-height, --breakpoint-*) live in tokens/responsive.css (TASK-034).
+   */
   --container-max: 1200px;
-  --layout-gutter: 48px;
-  --header-height: 88px;
-  --section-spacing: 86px;
-  --hero-action-height: 48px;
-  --brand-wordmark-width: 119px;
   --brand-mark-width: 100px;
   --scroll-padding-top: 100px;
 
-  /* Motion (LOV-TOKEN-060+) */
-  --reveal-distance: 64px;
+  /* Motion timing (LOV-TOKEN-060+) — distance is responsive (responsive.css) */
   --reveal-duration: 850ms;
   --reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
   --reveal-stagger: 110ms;

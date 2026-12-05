@@ -64,9 +64,22 @@
 
   /* Shadows stay on :root as --shadow-device / --shadow-soft (Lovable; no @theme map) */
 
-  /* Layout spacing namespaces (desktop defaults; TASK-034 owns responsive) */
+  /*
+   * Breakpoints — Lovable §8.5 (replace Tailwind defaults; do NOT keep 768/1024 aliases).
+   * Enables xs:/sm:/md:/lg:/xl: at 360/600/800/1100/1600.
+   */
+  --breakpoint-xs: 22.5rem;
+  --breakpoint-sm: 37.5rem;
+  --breakpoint-md: 50rem;
+  --breakpoint-lg: 68.75rem;
+  --breakpoint-xl: 100rem;
+
+  /* Layout spacing namespaces → utilities: py-section, px-gutter, gap-grid, gap-split, gap-nav, h-header */
   --spacing-section: var(--section-spacing);
   --spacing-gutter: var(--layout-gutter);
   --spacing-header: var(--header-height);
+  --spacing-grid: var(--grid-gap);
+  --spacing-split: var(--split-gap);
+  --spacing-nav: var(--nav-gap);
   --container-max-width: var(--container-max);
 }

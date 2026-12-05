@@ -18,9 +18,4 @@
   width: var(--brand-mark-width);
 }
 
-/* Lovable ≤600px wordmark compact width */
-@media (max-width: 600px) {
-  .brand-wordmark {
-    width: 103px;
-  }
-}
+/* Wordmark width steps via --brand-wordmark-width (tokens/responsive.css) */
