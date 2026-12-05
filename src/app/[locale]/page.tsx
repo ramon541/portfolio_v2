@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
-import { copy, getLocale } from "@/content/portfolio";
+
+import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
+import { Heading } from "@/components/shared/heading";
 import { isLocale, LOCALES } from "@/config/locale";
+import { copy, getLocale } from "@/content/portfolio";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -8,6 +12,7 @@ export function generateStaticParams() {
 
 /**
  * LOV-UI-002 / LOV-UI-003 — `/pt` and `/en` portfolio stubs.
+ * TASK-012 smoke: Container / Section / Heading consume responsive tokens.
  */
 export default async function LocalePortfolioPage({
   params,
@@ -21,18 +26,23 @@ export default async function LocalePortfolioPage({
 
   const locale = getLocale(raw);
   const t = copy[locale];
+  const p = t.projects;
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-3 bg-background px-gutter py-section text-foreground">
-      <p className="font-mono text-sm text-muted-foreground">
-        i18n · TASK-014 · /{locale}
-      </p>
-      <h1 className="font-display text-4xl font-medium tracking-tight">
-        {t.hello}
-      </h1>
-      <p className="max-w-prose text-center text-muted-foreground">
-        {t.intro}
-      </p>
+    <main className="flex flex-1 flex-col bg-background text-foreground">
+      <Section>
+        <Container>
+          <Heading
+            number="01"
+            label={p.label}
+            title={p.title}
+            description={p.description}
+          />
+          <p className="section-description mt-4 font-mono text-sm">
+            i18n · TASK-012 · /{locale}
+          </p>
+        </Container>
+      </Section>
     </main>
   );
 }

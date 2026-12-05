@@ -6,6 +6,7 @@
 @import "../styles/theme.css";
 @import "../styles/base.css";
 @import "../styles/brand.css";
+@import "../styles/layout.css";
 
 /* Class-based dark theme (Lovable + next-themes). No prefers-color-scheme identity. */
 @custom-variant dark (&:where(.dark, .dark *));
