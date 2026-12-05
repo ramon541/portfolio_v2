@@ -1,3 +1,4 @@
+import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
@@ -5,8 +6,8 @@ import { sectionIds } from "@/config/nav";
 import { copy, type Locale } from "@/content/portfolio";
 
 /**
- * Portfolio page chrome for TASK-015: Header + main#main + section id stubs
- * so the active-section IntersectionObserver has targets. Full sections = Fase 5.
+ * Portfolio page chrome: Header + main#main + section stubs + Footer.
+ * Full sections = Fase 5; root layout polish = TASK-018.
  */
 export function PortfolioShell({ locale }: { locale: Locale }) {
   const labels = copy[locale].nav;
@@ -32,6 +33,7 @@ export function PortfolioShell({ locale }: { locale: Locale }) {
           </Section>
         ))}
       </main>
+      <Footer locale={locale} />
     </>
   );
 }

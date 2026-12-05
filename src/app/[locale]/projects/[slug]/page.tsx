@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { getLocale } from "@/content/portfolio";
 import { demoLabel, getProject } from "@/content/projects";
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 /**
  * LOV-UI-004 / LOV-UI-005 — `/[locale]/projects/[slug]` case stubs.
  * Invalid locale or slug → 404 (Lovable `beforeLoad` @ `91ca9ee…`).
- * TASK-015: Header in casePage mode (nav links to locale home + hash).
+ * Header (casePage) + Footer (LOV-UI-022 / LOV-UX-012).
  */
 export default async function ProjectCasePage({
   params,
@@ -60,6 +61,7 @@ export default async function ProjectCasePage({
           {content.description}
         </p>
       </main>
+      <Footer locale={locale} />
     </>
   );
 }
