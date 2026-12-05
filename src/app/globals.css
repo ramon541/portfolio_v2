@@ -16,6 +16,7 @@
 @import "../styles/stack.css";
 @import "../styles/ai.css";
 @import "../styles/skills.css";
+@import "../styles/about.css";
 
 /* Class-based dark theme (Lovable + next-themes). No prefers-color-scheme identity. */
 @custom-variant dark (&:where(.dark, .dark *));
