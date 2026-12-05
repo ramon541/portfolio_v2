@@ -528,7 +528,7 @@ Reviewer valida estrutura + build.
 - Tentativa de revisão: 1  
 - Resultado: DONE  
 - Relatório: docs/development/reviews/TASK-004.md  
-- Revisão ou commit validado: `62d414907ff70b456d76d3f6826b8d0da8ffa202` (arch); docs via `/gcp`  
+- Revisão ou commit validado: `62d414907ff70b456d76d3f6826b8d0da8ffa202`, `814391333b78a95715a499d257d72e577e0097b8`  
 - Pendências: Nenhuma  
 
 ---
