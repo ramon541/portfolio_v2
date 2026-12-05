@@ -80,7 +80,7 @@
 | TASK-016 | Preferences (locale + tema) | 4 | P0 | TASK-008, TASK-014, TASK-009 | DONE |
 | TASK-017 | Footer | 4 | P1 | TASK-010, TASK-009, TASK-011 | DONE |
 | TASK-018 | Root Layout composição global | 4 | P0 | TASK-007, TASK-008, TASK-015–017 | DONE |
-| TASK-019 | Hero Section | 5 | P0 | TASK-012, TASK-013, TASK-018 | PENDING |
+| TASK-019 | Hero Section | 5 | P0 | TASK-012, TASK-013, TASK-018 | DONE |
 | TASK-020 | Projects Section | 5 | P0 | TASK-012, TASK-018, TASK-011 | PENDING |
 | TASK-021 | Experience Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
 | TASK-022 | Stack Section | 5 | P1 | TASK-002, TASK-012, TASK-018 | PENDING |
@@ -1531,7 +1531,7 @@ Reviewer confirma Server Component root, parity `__root` @ `91ca9ee…`, metadat
 
 ### TASK-019 — Hero Section
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 5  
 **Prioridade:** P0  
 **Complexidade:** L  
@@ -1549,13 +1549,45 @@ Hero pixel-faithful: copy, CTAs, social pending, identity-scene, hero-bottom.
 
 #### Critérios responsivos
 
-- [ ] Sem overflow/corte de tipografia ou CTAs em 320  
-- [ ] Reorg de colunas conforme Lovable (≤600 / ≥1600)  
-- [ ] Identity-scene / hero-bottom sem overlap indevido  
+- [x] Sem overflow/corte de tipografia ou CTAs em 320  
+- [x] Reorg de colunas conforme Lovable (≤600 / ≥1600)  
+- [x] Identity-scene / hero-bottom sem overlap indevido  
 
 #### Cursor Rules aplicáveis
 
 `18`, `06`, `07`, `15`, `05`, `04`, `21`
+
+#### Checklist de implementação
+
+- [x] Hero organism em feature home  
+- [x] Copy/CTAs/social pending/identity-scene/hero-bottom  
+- [x] CSS/tokens alinhados ao Lovable  
+- [x] Wiring no PortfolioShell (Hero antes dos stubs de seção)  
+- [x] `yarn lint` + `yarn build`  
+- [x] Evidência responsiva nos breakpoints-chave  
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-04
+- Arquivos alterados: `src/features/home/components/hero.tsx`, `src/features/home/components/hero-social.tsx`, `src/components/shared/social-icons.tsx`, `src/components/shared/pending-button.tsx`, `src/styles/hero.css`, `src/app/globals.css`, `src/components/layout/portfolio-shell.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou Hero pixel-faithful ao Lovable (`sections.tsx` / `styles.css` @ `91ca9ee…`): copy bilíngue, CTAs, social PendingButton, identity-scene e hero-bottom; CSS mobile-first em `hero.css`; wiring no `PortfolioShell` mantendo stubs das demais seções.
+- Decisões técnicas: organism em `features/home`; `Container as="section"` (`layout-container` + `.hero`); animações de entrada adiadas (TASK-028); ícones GitHub/LinkedIn recriados (lucide-react 1.x removeu brand icons) com paths Lucide 0.x; `HeroSocial` client boundary para passar ícones ao PendingButton; `PendingButton.icon` tipado como `ComponentType<SVGProps>`; `main` com `overflow-x-clip` (parity Lovable).
+- Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` Hero + CSS @ `91ca9ee…`; preview público aberto; `yarn lint`; `yarn build`; CDP Emulation + Runtime.evaluate em 320/599/600/800/1100/1440/1600; smoke PendingButton (`role=status`).
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: sem `docOverflow` nos viewports testados; grid `block` @599 / `1.2fr 0.8fr` @600 / desktop @≥800; h1 38→43→44→52→64→72; scene 150→340→420→460; principles ocultos abaixo de 1100 e visíveis ≥1100; hero-large @1600 (pad 90 / gap 50 / scene 460 / bottom MT 70); sem overlap scene↔bottom.
+- Evidências: Pending CTA “Currículo ainda não disponibilizado.” com `role=status`; screenshot `hero-320.png` / `hero-1600.png` (browser); métricas CDP acima; Lovable preview `bilingual-work-and-wonder.lovable.app/pt` carregado para parity de copy/CTAs.
+- Limitações: sem comparação pixel-perfect lado a lado vs baselines PNG 375/768/1440 nem vs Lovable em todos os viewports da matriz (360, 375, 768, 1920 não medidos por CDP neste ciclo); boundary 1px herdado do ladder mobile-first (`min-width` vs Lovable `max-width`) em 600/800/1100/1600; animações hero = TASK-028; Stack/AI ainda ausentes do shell (stubs só nav sections).
+- Revisão ou commit de referência: — (sem commit; ciclo automático)
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-04
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-019.md
+- Revisão ou commit validado: (hashes após `/gcp`)
+- Pendências: Nenhuma
 
 ---
 
@@ -2343,6 +2375,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-017 DONE (tentativa 1); parity Footer vs Lovable @ 91ca9ee…; LOV-UI-022/UX-012; lint/build/CDP 320–1440 OK; reviews/TASK-017.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-018 root layout composição global (document shell vs `__root`; metadata scaffold; Server+ThemeProvider); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-018 DONE (tentativa 1); parity `__root` @ 91ca9ee…; Server+ThemeProvider; metadata scaffold; Instant Nav; lint/build/CDP OK; reviews/TASK-018.md; `/gcp` |
+| 2026-12-04 | Developer: TASK-019 Hero Section (feature home, identity-scene, CTAs/social pending, hero.css, shell wiring); status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-019 DONE (tentativa 1); parity Hero vs Lovable @ 91ca9ee…; CDP 320–1600; lint/build OK; reviews/TASK-019.md; `/gcp` |
 
 ---
 
