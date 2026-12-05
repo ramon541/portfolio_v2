@@ -26,7 +26,7 @@ export interface HeaderProps {
 
 /**
  * Sticky site header — parity with Lovable `header.tsx` @ 91ca9ee…
- * LOV-UI-021 / LOV-UX-001–003. Preferences UI deferred to TASK-016.
+ * LOV-UI-021 / LOV-UX-001–003. Preferences via PreferencesSlot (TASK-016).
  */
 export function Header({ locale, casePage = false }: HeaderProps) {
   const [open, setOpen] = useState(false);
@@ -86,7 +86,7 @@ export function Header({ locale, casePage = false }: HeaderProps) {
             {navigation}
           </nav>
           <div className="header-controls">
-            <PreferencesSlot />
+            <PreferencesSlot locale={locale} />
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <Button

@@ -1,19 +1,14 @@
-import { cn } from "@/lib/utils";
+import { Preferences } from "@/components/shared/preferences";
+import type { Locale } from "@/content/portfolio";
 
-/**
- * Layout slot for Preferences (PT/EN + theme) — TASK-016.
- * Reserves header chrome space without interactive controls.
- */
 export interface PreferencesSlotProps {
+  locale: Locale;
   className?: string;
 }
 
-export function PreferencesSlot({ className }: PreferencesSlotProps) {
-  return (
-    <div
-      className={cn("preferences preferences-slot", className)}
-      data-slot="preferences"
-      aria-hidden="true"
-    />
-  );
+/**
+ * Header slot filled by Preferences (TASK-016) — PT/EN + theme toggle.
+ */
+export function PreferencesSlot({ locale, className }: PreferencesSlotProps) {
+  return <Preferences locale={locale} className={className} />;
 }

@@ -62,12 +62,6 @@
   gap: 5px;
 }
 
-/* Slot reserves approximate Preferences chrome until TASK-016 */
-.preferences-slot {
-  min-width: 5.5rem;
-  min-height: 2.25rem;
-}
-
 .language-switch {
   display: flex;
   align-items: center;
