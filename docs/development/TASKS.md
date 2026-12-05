@@ -86,7 +86,7 @@
 | TASK-022 | Stack Section | 5 | P1 | TASK-002, TASK-012, TASK-018 | DONE |
 | TASK-023 | AI Section | 5 | P1 | TASK-012, TASK-018 | DONE |
 | TASK-024 | Skills Section | 5 | P1 | TASK-012, TASK-018 | DONE |
-| TASK-025 | About Section | 5 | P1 | TASK-010, TASK-012, TASK-013, TASK-018 | PENDING |
+| TASK-025 | About Section | 5 | P1 | TASK-010, TASK-012, TASK-013, TASK-018 | DONE |
 | TASK-026 | Contact Section (mailto) | 5 | P0 | TASK-012, TASK-013, TASK-018 | PENDING |
 | TASK-027 | Páginas de case study | 5 | P1 | TASK-014, TASK-015, TASK-017, TASK-011 | PENDING |
 | TASK-028 | Scroll reveal + animações hero | 6 | P1 | TASK-019–026 | PENDING |
@@ -1918,7 +1918,7 @@ Review independente.
 
 ### TASK-025 — About Section
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 5  
 **Prioridade:** P1  
 **Complexidade:** M  
@@ -1936,9 +1936,9 @@ Sobre mim com art panel (monogram) + parágrafos + PendingButton currículo.
 
 #### Critérios visuais
 
-- [ ] about-grid / about-art fiéis light e dark  
-- [ ] Brand mark correto  
-- [ ] Stack single-column ≤600; art panel sem overflow  
+- [x] about-grid / about-art fiéis light e dark  
+- [x] Brand mark correto  
+- [x] Stack single-column ≤600; art panel sem overflow  
 
 #### Cursor Rules aplicáveis (extra)
 
@@ -1948,9 +1948,28 @@ Sobre mim com art panel (monogram) + parágrafos + PendingButton currículo.
 
 Review visual.
 
-#### Registros
+#### Registro de implementação
 
-Template ao final.
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-05
+- Arquivos alterados: `src/features/home/components/about.tsx`, `src/styles/about.css`, `src/app/globals.css`, `src/components/layout/portfolio-shell.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou a seção About fiel ao Lovable (`About` + CSS `#about`/`.about-grid`/`.about-art`/`.about-text` @ `91ca9ee…`): heading 06, art panel com Brand mark + labels + plus, 4 parágrafos bilíngues e PendingButton de currículo.
+- Decisões técnicas: organism Server em `features/home`; reuso Brand (TASK-010) + PendingButton (TASK-013) + Heading; CSS mobile-first 1 col ≤600 → 2 cols `0.9fr 1.1fr` ≥601; gap/min-height/brand width por banda 601–800 / ≥801; `--art-background` / `--logo-filter` via tokens light/dark; scroll reveal adiado (TASK-028); stub `#contact` preservado.
+- Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` About + CSS @ `91ca9ee…`; `yarn lint`; `yarn build`; CDP Emulation + Runtime.evaluate em 320/600/601/800/801/1440 light+dark; smoke EN; PendingButton `role=status`.
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `cols=1` @320/600; `cols=2` @601+; gap 28→35 (601–800)→65 (≥801); artMinH 275→370→355; brand 130→170; `artOverflow`/`docOverflow`/`sectionOverflow` false; light artBg lab~93 / dark lab~8; brandFilter light `brightness(0)` / dark `none`; sideBySide @1440; 4 paragraphs + pending; contact stub intacto.
+- Evidências: métricas CDP acima; screenshots `about-320-light.png` / `about-320-dark.png` / `about-1440-light.png` / `about-1440-dark.png` (browser); SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`.
+- Limitações: scroll reveal = TASK-028; screenshot tool viewport ocasionalmente ≠ Emulation (métricas CDP são evidência primária); produção local `yarn start --port 3190` só para smoke.
+- Revisão ou commit de referência: `docs/development/reviews/TASK-025.md` — DONE (Reviewer); hashes via `/gcp`
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-05
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-025.md
+- Commits: (hashes via `/gcp`)
+- Pendências: nenhuma
 
 ---
 
