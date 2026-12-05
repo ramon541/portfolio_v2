@@ -155,9 +155,9 @@ Redefinições documentadas em `styles.css` (background ~0.17, primary ~0.622, l
 | ID | Valor |
 |---|---|
 | LOV-TOKEN-050 | `--radius: 8px`; sm 4 / md 6 / lg 8 / xl 14 |
-| LOV-TOKEN-051 | `.container`: `min(1200px, calc(100% - 96px))` |
-| LOV-TOKEN-052 | Header height desktop 88px; mobile 73px |
-| LOV-TOKEN-053 | Section padding ~86px (desktop); reduz em breakpoints |
+| LOV-TOKEN-051 | `.container`: desktop `min(1200px, calc(100% - 96px))` (gutter 48px/lado); `≤800` → `calc(100% - 48px)` (24px/lado); `≤600` → `calc(100% - 40px)` (20px/lado); `≤360` → `calc(100% - 36px)` (18px/lado) |
+| LOV-TOKEN-052 | Header `.header-inner` height: desktop **88px**; `≤800` → **73px** |
+| LOV-TOKEN-053 | Section padding-block: desktop **86px**; `≤800` → **64px**; `≤600` → **55px** |
 
 ### Motion (LOV-TOKEN-060+)
 
@@ -168,7 +168,7 @@ Reveal: `--reveal-distance: 64px`, duration 850ms, stagger 110ms; hero keyframes
 - **Primitive:** OKLCH brand/neutrals, font families, radius base, spacing scale derived.  
 - **Semantic:** primary/foreground/background/card/border/muted/link + art/scene tokens.  
 - **Component:** header-height, hero-action-height, container max, brand widths.  
-- **Responsive:** overrides em 1600 / 1100 / 800 / 600 / 360 (media queries Lovable).
+- **Responsive:** overrides oficiais em 1600 / 1100 / 800 / 600 / 360 — inventário completo em **§8** (TASK-033).
 
 ---
 
@@ -214,31 +214,122 @@ Reveal: `--reveal-distance: 64px`, duration 850ms, stagger 110ms; hero keyframes
 
 ---
 
-## 8. Responsividade
+## 8. Responsividade (SSOT — TASK-033)
 
-Breakpoints **extraídos do CSS** Lovable:
+**Fonte CSS:** `src/styles.css` @ commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`  
+**URL pública inspecionada:** https://bilingual-work-and-wonder.lovable.app/pt  
+**Atualizado:** 2026-12-05 (Developer Agent, TASK-033 ciclo 1)
 
-| Media | Comportamentos principais |
+O layout do portfólio **não** usa utilitários Tailwind `sm:`/`md:`/`lg:` para estrutura. Toda a responsividade de produto está em **media queries custom** em `styles.css`. Classes `sm:`/`md:`/`lg:` no repo Lovable existem só em primitivos shadcn não usados pelo layout (calendar, sidebar, dialog, etc.) — **ignorar** para tokens Next.
+
+Estratégia Lovable: **desktop-first** (defaults = desktop) + overrides `max-width`, com um único `min-width: 1600px` para hero large. Next (regra `21`) implementa **mobile-first** invertendo as faixas — valores = estes, não inventar breakpoints.
+
+### 8.1 Inventário de media queries
+
+| # | Query | Escopo | Linhas (~) |
+|---|---|---|---|
+| MQ-1 | `(min-width: 1600px)` | Hero: padding/gap/h1/scene/hero-bottom maiores | 1074–1089 |
+| MQ-2 | `(max-width: 1100px)` | Nav compacta; h1 52px; monogram↓; split gap↓; hide `.hero-principles`; project aspect 1.35 | 1091–1117 |
+| MQ-3 | `(max-width: 800px)` | Container gutter↓; **desktop-nav none / mobile-menu flex**; header 73px; tipografia/grids comprimidos; section 64px | 1119–1241 |
+| MQ-4 | `(max-width: 600px)` | Hero `display:block`; grids → 1 col (projects/skills/about/split/stack-lower); AI workflow vertical; core-grid 2 col; footer wrap; case cols | 1243–1491 |
+| MQ-5 | `(max-width: 360px)` | Container gutter mínimo; h1 38px; CTAs densos; header gaps↓; contact h2↓; architecture nodes↓ | 1493–1530 |
+| MQ-6 | `(prefers-reduced-motion: reduce)` | Desliga transitions/animations globais + scroll auto | 1532–1543 |
+| MQ-7 | `(max-width: 600px)` | `.contact-email` font 11px + svg flex-shrink | 1632–1639 |
+| MQ-8 | `(prefers-reduced-motion: no-preference)` | Animações de entrada do hero | 1752–1780 |
+| MQ-9 | `(max-width: 600px)` | Reveal: distance 48px; offsets about/timeline menores | 1782–1792 |
+| MQ-10 | `(prefers-reduced-motion: reduce)` | Reveal sempre visível, sem motion | 1794–1801 |
+
+**Breakpoints estruturais (CSS px):** `360` · `600` · `800` · `1100` · `1600`  
+Não há MQ em `320`, `768`, `1024`, `1280`, `1440`, `1920` — essas larguras herdam a faixa adjacente (ver §8.4).
+
+### 8.2 Tabela breakpoint → comportamentos
+
+Faixas efetivas (CSS px inclusivos nos extremos das MQs `max-width` / `min-width`):
+
+| Faixa | Container | Header / nav | Hero | Grids principais | Section pad | Notas |
+|---|---|---|---|---|---|---|
+| **≤360** | `100% - 36px` | 73px; mobile Sheet; gaps mínimos | h1 **38px**; CTAs padding 12px / 11px | Igual ≤600 | 55px | Compactação tipográfica |
+| **361–600** | `100% - 40px` | 73px; mobile Sheet | `hero-grid: block`; h1 **43px**; scene ~150px; brand wordmark 103px | projects/skills/about/split/stack-lower **1 col**; AI workflow **1 col** (timeline vertical); core-grid **2 col** | 55px | Mudança estrutural maior |
+| **601–800** | `100% - 48px` | 73px; mobile Sheet; desktop-nav hidden | grid **1.2fr 0.8fr** gap 0; h1 **44px**; scene 340px | projects **2 col**; AI **5 col** (apertado); about/skills/split **2 col**; core **3 col** | 64px | Nav mobile + grids desktop — faixa crítica |
+| **801–1100** | `min(1200px, 100% - 96px)` | **88px**; desktop-nav gap **20px**; mobile-menu none | h1 **52px**; monogram 200px; **`.hero-principles` hidden** | defaults desktop (com split gap 45px, project aspect 1.35) | 86px | Nav desktop compacta |
+| **1101–1599** | idem | 88px; nav gap **30px** | h1 **64px**; monogram 243px; principles **visíveis**; scene 420px; hero pad-top 73px | defaults: project 1.2/1, AI 5 col, skills 2, about 0.9/1.1, core 3, split gap 90px | 86px | Desktop “padrão” |
+| **≥1600** | max ainda **1200px** | idem | h1 **72px**; gap hero 50px; scene 460px; pad-top 90px; hero-bottom MT 70px | idem | 86px | Só hero “large”; container não cresce |
+
+**Defaults desktop (sem MQ):** `.container` max 1200 / gutter 48; header 88; section 86; hero h1 64; hero-grid `1.25fr 1fr` gap 26; `scroll-padding-top: 100px`; `main { overflow-x: clip }` (mitiga translate do reveal).
+
+### 8.3 Mapa viewport → mudança estrutural (por seção)
+
+| Área | Comportamento responsivo |
 |---|---|
-| `min-width: 1600px` | Hero tipografia/espaços maiores |
-| `max-width: 1100px` | Nav mais compacta; hero 52px; princípios do hero-bottom ocultos |
-| `max-width: 800px` | Nav desktop some; menu mobile; container `-48px`; grids comprimidos |
-| `max-width: 600px` | Hero single column; project grid 1 col; AI workflow vertical; about/skills 1 col |
-| `max-width: 360px` | Tipografia/CTAs ainda menores |
+| **Header** | ≤800: Sheet (`.mobile-menu`); >800: `.desktop-nav`. Altura 88→73. ≤1100: gap nav 30→20. ≤360: gaps controls/prefs mínimos |
+| **Hero** | ≥1600 scale up; ≤1100 h1↓ + hide principles; ≤800 tipografia/scene↓ + gap 0; ≤600 stack (`display:block`) + scene baixa; ≤360 h1/CTAs mínimos |
+| **Projects** | ≤800 gap/aspect↓; ≤600 **1 coluna** (visual sobre info) |
+| **Experience** | `.split-section` 2→1 col em ≤600; timeline padding↓ |
+| **Stack** | `.core-grid` 3→2 col em ≤600; `.stack-lower` 2→1 col |
+| **AI** | `.ai-workflow` 5 col → **1 col** + border-left em ≤600; entre 601–800 permanece 5 col (colunas ~100–147px) |
+| **Skills** | 2→1 col em ≤600 |
+| **About** | 2→1 col em ≤600; art min-height 355→275 |
+| **Contact** | h2 46→38 (≤800)→33 (≤600)→29 (≤360); actions/meta wrap ≤600; email font↓ |
+| **Footer** | ≤600: wrap; copyright `order:3` full-width |
+| **Case pages** | ≤600: grid índice 70→40px; h2↓; padding-block↓ |
+| **Motion** | reduced-motion global + reveal; ≤600 reveal-distance 64→48 |
 
-Mapeamento às resoluções de referência do plano:
+### 8.4 Larguras sem MQ Lovable — derivação documentada
 
-| Viewport plano | Verificação |
-|---|---|
-| 375 / 390 | CSS `≤600`/`≤360`; baseline **375** light+dark capturado (TASK-003); 390 ideal pendente |
-| 768 | Próximo de `≤800`; baseline **768** light+dark capturado (TASK-003) |
-| 1024 | Entre 800–1100 — CSS only |
-| 1440 | Baseline **1440** light+dark capturado (TASK-003); hero MCP ≈1920 também disponível |
-| 1920 | Hero light MCP 1920×1080 capturado (TASK-003); full-page / demais seções pendentes |
+| Largura alvo | Faixa Lovable aplicada | Derivação |
+|---|---|---|
+| **320** | ≤360 | Sem MQ própria; herda compactação ≤360 (h1 38, gutter 18). **Não inventar** breakpoint 320 |
+| **375 / 390** | 361–600 | Herdam layout mobile estrutural (hero block, grids 1 col). Baseline PNG **375** existe |
+| **768** | 601–800 | Nav mobile + hero 2-col + AI 5-col. Baseline PNG **768** existe |
+| **1024** | 801–1100 | Desktop nav compacta; principles hidden; h1 52 |
+| **1280 / 1440** | 1101–1599 | Desktop padrão; container cap 1200. Baseline **1440** existe |
+| **1920 / ultrawide / 4K** | ≥1600 (hero) + container 1200 | Hero large; **conteúdo não estica** além de 1200 — adequado para DoD ultrawide. Sem full-bleed extra |
 
-**LOV-UX-020:** Matriz mínima 375/768/1440 light+dark **capturada** (TASK-003 ciclo 2) via URL pública; ideais adicionais ainda pendentes. Ver `docs/development/baselines/README.md`.
+### 8.5 Recomendação Tailwind / `--breakpoint-*` (TASK-034)
 
-**Governança responsiva (Next):** regra `.cursor/rules/21-responsive-design.mdc`. Completar inventário estrutural e gaps em **TASK-033**; tokens/breakpoints em **TASK-034**; matriz final em **TASK-032**. Fidelidade não autoriza reproduzir overflow/a11y quebrados.
+Centralizar em tokens (ex. `src/styles/tokens/responsive.css`) e expor via `@theme`. **Não** aliasar aos defaults Tailwind quando o px diverge:
+
+| Token sugerido | Valor | Equiv. Tailwind nativo? | Uso |
+|---|---|---|---|
+| `--breakpoint-xs` | `22.5rem` (360px) | Não (`sm`=40rem) | Compact tipografia/CTA |
+| `--breakpoint-sm` | `37.5rem` (600px) | Não | Stack estrutural (hero/grids) |
+| `--breakpoint-md` | `50rem` (800px) | **Não** (`md`=48rem / 768) | Nav desktop ↔ Sheet |
+| `--breakpoint-lg` | `68.75rem` (1100px) | **Não** (`lg`=64rem / 1024) | Nav gap / principles / h1 |
+| `--breakpoint-xl` | `100rem` (1600px) | **Não** (`xl`=80rem / 1280) | Hero large |
+
+Implementação Next: **mobile-first** (`@media (min-width: …)`), valores idênticos às faixas §8.2. Tokens de layout responsivos (gutter, header-height, section-spacing, brand-wordmark, reveal-distance) sobrescrevem defaults desktop de `tokens.css` nessas faixas.
+
+**Proibido:** usar `md:` (768) como se fosse o corte de nav Lovable (800); usar `lg:` (1024) como se fosse 1100.
+
+### 8.6 Problemas / riscos no protótipo Lovable
+
+Método: inventário CSS completo + CDP `Emulation.setDeviceMetricsOverride` + `Runtime.evaluate` (overflow + computed styles) em 320/360/600/601/800/801/1100/1101/1440/1600/1920 + baselines PNG 375/768/1440 light+dark + hero MCP ~1920.
+
+| ID | Severidade | Achado | Orientação Next |
+|---|---|---|---|
+| LOV-RESP-001 | Baixa / UX | **AI workflow 5 colunas entre 601–800px** (~100–147px/col) — legibilidade apertada; sem overflow medido | Preservar fidelidade; não inventar breakpoint intermediário sem DEC. Opcional futuro: intrinsic/`minmax` sem mudar identidade |
+| LOV-RESP-002 | Info | `main { overflow-x: clip }` mascara translate horizontal do reveal | Manter equivalente ou ajustar reveal sem clip global cego |
+| LOV-RESP-003 | Info | `scroll-padding-top: 100px` fixo enquanto header ≤800 = 73px | Aceitável; token único ok |
+| LOV-RESP-004 | Info | Badge “Edit with Lovable” só no site publicado — não faz parte do produto Next | Ignorar em comparações |
+| — | — | **Overflow horizontal involuntário:** nenhum nas larguras CDP acima (`scrollWidth ≈ clientWidth`; `maxElementRight` ≤ viewport em 320) | — |
+| — | — | **A11y estrutural nav:** Sheet com `aria-label`, `SheetTitle`, skip-link presentes no Header Lovable | Replicar em TASK-015 |
+
+**Conclusão:** nenhum bug bloqueante de overflow/overlap encontrado no protótipo nas viewports inspecionadas. Riscos documentados (LOV-RESP-001–003) para implementação consciente — **não redesenhar**.
+
+### 8.7 Viewports efetivamente inspecionadas
+
+| Viewport (CSS px) | Método | Tema | Resultado |
+|---|---|---|---|
+| CSS MQ inventory | MCP `read_file` + `grep_files` `@media` @ `91ca9ee…` | — | 10 MQs catalogadas |
+| 320, 360, 600, 601, 800, 801, 1100, 1101, 1440, 1600, 1920 | Browser CDP em URL pública `/pt` | light (default) | Estrutura + overflow medidos |
+| 375, 768, 1440 | Baselines PNG TASK-003 | light + dark | Hero/above-fold confirmam nav/hero |
+| ~1920×1080 | MCP `latest_screenshot_url` | light | Hero desktop |
+| 390, 1024, 1280, 2560, 3840 | — | — | **Não** capturados em PNG; cobertos por derivação CSS §8.4 |
+| Orientação landscape / zoom / font-size SO | — | — | **Não** testados nesta tarefa (DoD TASK-032) |
+
+**LOV-UX-020:** Matriz mínima 375/768/1440 light+dark capturada (TASK-003). Esta TASK completa o inventário estrutural CSS + validação CDP dos cortes oficiais.
+
+**Governança Next:** regra `21` · tokens TASK-034 · layout TASK-012/015 · matriz final TASK-032. Fidelidade não autoriza reproduzir overflow/a11y quebrados.
 
 ---
 
@@ -278,7 +369,7 @@ Mapeamento às resoluções de referência do plano:
 | TECH-012 | Zod direto | MISSING (sem form Lovable; usar para deps/conteúdo tipado se autorizado) |
 | TECH-013 | Preview visual autenticado / baselines | **MITIGADO** (TASK-003 ciclo 2) — URL pública + PNGs 375/768/1440 light+dark + hero MCP; preview `id-preview` segue 401 |
 | TECH-014 | Cursor Rules vs form de contato | N/A no Lovable — **não** implementar form sem aprovação (fidelidade prevalece) |
-| TECH-015 | Arquitetura responsiva (breakpoints Lovable, tokens, DoD 320–4K) | PARTIAL — regra `21` + TASK-033/034/032; implementação UI ainda MISSING |
+| TECH-015 | Arquitetura responsiva (breakpoints Lovable, tokens, DoD 320–4K) | PARTIAL — regra `21` + **auditoria SSOT TASK-033** (§8); tokens TASK-034; UI/DoD TASK-012/015/032 |
 
 MATCH: stack Next/React/TW versões alinhadas às rules; ESLint presente; strict TS.
 
@@ -300,9 +391,10 @@ MATCH: stack Next/React/TW versões alinhadas às rules; ESLint presente; strict
 
 1. ~~Preview sem qualquer evidência visual~~ — **mitigado em TASK-003 ciclo 2 (IMP-003):** URL pública + matriz 375/768/1440 light/dark + hero MCP; `id-preview` HTML permanece 401 (não bloqueia baselines).
 2. ~~Binários SVG não lidos byte-a-byte via MCP~~ — **mitigado em TASK-002:** 001–006 baixados do preview `/__l5e` com parity de `size`; 007 via MCP `read_file` (preview `/favicon.svg` → 401).
-3. ~~Screenshots dark / multi-viewport mínimos~~ — **mitigado em TASK-003 ciclo 2;** ideais 320/390/800/1100/1600/1920 ainda pendentes no inventário.
+3. ~~Screenshots dark / multi-viewport mínimos~~ — **mitigado em TASK-003 ciclo 2;** ideais PNG 320/390/800/1100/1600/1920 ainda pendentes no inventário de baselines (comportamento CSS coberto em TASK-033 §8).
 4. Lovable usa TanStack Start — arquitetura de código **não** deve ser copiada; apenas UI/UX/conteúdo/tokens.
 5. Drift de commit SSOT: auditoria inicial `bde64b4…` → publicado `91ca9ee…` — preferir o commit atual documentado em `baselines/README.md`.
+6. TASK-033: inspeção CDP foi light-only na URL pública; dark estrutural assume parity CSS (temas só redefinem cor — confirmado em baselines dark 375/768/1440). Sem teste landscape/zoom/font-size SO.
 
 ---
 
