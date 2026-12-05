@@ -1522,7 +1522,7 @@ Reviewer confirma Server Component root, parity `__root` @ `91ca9ee…`, metadat
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-018.md
-- Revisão ou commit validado: `29ed2390403cb5fb339d875f1aad26144d36c84b` (feat; docs hash no commit de aprovação)
+- Revisão ou commit validado: `29ed2390403cb5fb339d875f1aad26144d36c84b`, `df32cc14c4d8bc7b65555eef494c9d709d33b35b`
 - Pendências: Nenhuma
 
 ---
