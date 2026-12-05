@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 35 |
+| PENDING | 34 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 0 |
-| Conclusão | **0%** |
+| DONE | 1 |
+| Conclusão | **3%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -62,7 +62,7 @@
 
 | ID | Título | Fase | Prioridade | Deps | Status |
 |---|---|---|---|---|---|
-| TASK-001 | Autorizar e instalar dependências de fundação | 0 | P0 | NONE | PENDING |
+| TASK-001 | Autorizar e instalar dependências de fundação | 0 | P0 | NONE | DONE |
 | TASK-002 | Exportar assets oficiais do Lovable | 0 | P0 | NONE | PENDING |
 | TASK-003 | Desbloquear preview autenticado / evidências | 0 | P1 | NONE | PENDING |
 | TASK-004 | Migrar estrutura Feature-Based `src/` | 1 | P0 | TASK-001 | PENDING |
@@ -118,9 +118,14 @@
 
 | ID | Descrição | Impacta |
 |---|---|---|
-| IMP-001 | Autorização para instalar deps (shadcn, lucide, zod, radix, etc.) | TASK-001+ |
 | IMP-002 | Export dos SVGs Lovable (`/__l5e/...`) | TASK-002, 010, 022 |
 | IMP-003 | Preview requer auth-bridge — regressão visual interativa | TASK-003, 032 |
+
+### Impedimentos resolvidos
+
+| ID | Descrição | Resolução |
+|---|---|---|
+| IMP-001 | Autorização para instalar deps (shadcn, lucide, zod, radix, etc.) | Autorizado via `/task-cycle TASK-001` (2026-12-04); deps DEC-001 instaladas em TASK-001 |
 
 ---
 
@@ -149,7 +154,7 @@
 
 ### TASK-001 — Autorizar e instalar dependências de fundação
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 0 — Preparação  
 **Prioridade:** P0  
 **Complexidade:** S  
@@ -194,28 +199,28 @@ Manter Next 16.5.0 / React 19.3.1 / Tailwind 4.3.3. Preferir parity funcional Lo
 
 #### Dependências e pré-condições
 
-Aprovação do responsável (IMP-001).
+Aprovação do responsável (IMP-001). **Autorizado** via `/task-cycle TASK-001` pelo responsável do projeto (2026-12-04) — IMP-001 resolvido.
 
 #### Checklist de implementação
 
-- [ ] Lista de deps proposta e aprovada  
-- [ ] Instalação executada  
-- [ ] Lockfile atualizado  
-- [ ] App ainda builda  
+- [x] Lista de deps proposta e aprovada  
+- [x] Instalação executada  
+- [x] Lockfile atualizado  
+- [x] App ainda builda  
 
 #### Critérios de aceite funcionais
 
-- [ ] Deps necessárias listadas no `package.json`  
-- [ ] `zod` é dependência direta  
+- [x] Deps necessárias listadas no `package.json`  
+- [x] `zod` é dependência direta  
 
 #### Critérios de aceite visuais
 
-- [ ] N/A (sem UI)  
+- [x] N/A (sem UI)  
 
 #### Critérios de aceite técnicos
 
-- [ ] Sem upgrade não autorizado de Next/React/TW  
-- [ ] Sem secrets no repo  
+- [x] Sem upgrade não autorizado de Next/React/TW  
+- [x] Sem secrets no repo  
 
 #### Validação esperada
 
@@ -227,26 +232,26 @@ Reviewer confirma deps + build/lint sem regressão de scaffold.
 
 #### Registro de implementação
 
-- Agente:  
-- Data:  
-- Arquivos alterados:  
-- Resumo:  
-- Decisões técnicas:  
-- Verificações executadas:  
-- Resultados:  
-- Evidências:  
-- Limitações:  
-- Revisão ou commit de referência:  
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-04  
+- Arquivos alterados: `package.json`, `yarn.lock`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- Resumo: Autorização IMP-001 registrada; instaladas deps de fundação DEC-001 via yarn (cva, clsx, tailwind-merge, Radix dialog/slot, lucide-react, zod 4.x, next-themes). Next/React/TW inalterados.  
+- Decisões técnicas: Radix mínimo = `@radix-ui/react-dialog` (Sheet shadcn) + `@radix-ui/react-slot` (Button asChild); sem catálogo Radix completo; `next-themes` incluído para TASK-008; Zod 4.6.7 como dep direta; sem TanStack/Query nem UI/shadcn init.  
+- Verificações executadas: `yarn add …`; `yarn lint`; `yarn build`  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK)  
+- Evidências: `package.json` dependencies listam as 8 libs + stack pinada; `yarn.lock` atualizado; versões resolvidas: class-variance-authority@0.7.1, clsx@2.1.1, tailwind-merge@3.7.3, @radix-ui/react-dialog@1.3.2, @radix-ui/react-slot@1.5.1, lucide-react@1.87.0, zod@4.6.7, next-themes@0.4.6; next@16.5.0, react@19.3.1, react-dom@19.3.1, tailwindcss@4.3.3  
+- Limitações: warning yarn sobre padrão zod unpack (transitivo ESLint vs direto 4.x) — não bloqueante; lucide-react resolveu 1.x (Lovable usava 0.575.x) — API de ícones permanece compatível para uso futuro; shadcn init / UI fora do escopo (TASK-005+)  
+- Revisão ou commit de referência: _(pendente hashes do /gcp)_  
 
 #### Registro de revisão
 
-- Agente revisor:  
-- Data:  
-- Tentativa de revisão:  
-- Resultado:  
-- Relatório:  
-- Revisão ou commit validado:  
-- Pendências:  
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)  
+- Data: 2026-12-04  
+- Tentativa de revisão: 1  
+- Resultado: DONE  
+- Relatório: docs/development/reviews/TASK-001.md  
+- Revisão ou commit validado: Critérios PASS; lint/build reexecutados (exit 0); deps DEC-001 + zod direto; Next/React/TW inalterados  
+- Pendências: Nenhuma  
 
 ---
 
@@ -1530,6 +1535,8 @@ Template ao final.
 |---|---|
 | 2026-12-04 | Planner criou auditoria + backlog inicial (32 tarefas) + regra `19-task-workflow` |
 | 2026-12-04 | Planner: regra `21-responsive-design` + integração nas rules; TASK-033–035; critérios responsivos em UI/DoD |
+| 2026-12-04 | Developer: TASK-001 deps de fundação instaladas; IMP-001 resolvido; status READY_FOR_REVIEW |
+| 2026-12-04 | Reviewer: TASK-001 aprovada (DONE); lint/build reexecutados; relatório em reviews/TASK-001.md |
 
 ---
 
