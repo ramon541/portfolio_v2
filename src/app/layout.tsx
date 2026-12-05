@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { fontVariables } from "@/config/fonts";
+import { getHtmlLangInitScript } from "@/config/locale";
 import {
   THEME_STORAGE_KEY,
   getThemeInitScript,
@@ -18,15 +19,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="pt-BR"
       className={`${fontVariables} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
-        {/* Lovable-parity anti-FOUC: runs before paint (see `__root.tsx` @ 91ca9ee…) */}
+        {/* Lovable-parity anti-FOUC + html lang (see `__root.tsx` @ 91ca9ee…) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: getThemeInitScript(THEME_STORAGE_KEY),
+            __html:
+              getThemeInitScript(THEME_STORAGE_KEY) + getHtmlLangInitScript(),
           }}
         />
       </head>
