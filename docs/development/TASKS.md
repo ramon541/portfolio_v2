@@ -1226,7 +1226,7 @@ Header sticky, nav desktop, Sheet mobile, skip link, active section observer —
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-015.md
-- Revisão ou commit validado: `7d43897fa676928acd0a83b62951873cb57b0240` (feat; docs hash após commit)
+- Revisão ou commit validado: `7d43897fa676928acd0a83b62951873cb57b0240`, `e2d21f0740b541b2c1fa3e552457ea48def78bb8`
 - Pendências: Nenhuma
 
 ---
