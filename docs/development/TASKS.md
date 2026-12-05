@@ -1180,7 +1180,7 @@ Reviewer confirma fonte vs Lovable `PendingButton`, a11y do status, tokens/estil
 - Tentativa de revisão: 1  
 - Resultado: DONE  
 - Relatório: docs/development/reviews/TASK-013.md  
-- Revisão ou commit validado: `c7555155eca6b5df701d499622b81755a076c735` (feat); docs hash no commit de aprovação  
+- Revisão ou commit validado: `c7555155eca6b5df701d499622b81755a076c735`, `05ed178d7f48b95bcde7a01d7ebc26718bac5258`  
 - Pendências: Nenhuma  
 
 ---
