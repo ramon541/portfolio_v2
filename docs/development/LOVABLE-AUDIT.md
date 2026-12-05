@@ -14,11 +14,13 @@
 | Project ID | `16d2d058-200e-4499-8a53-81f0c5f97705` |
 | Workspace | Ramon's Lovable (`0hU3eYWwSMzCkk39Qfqq`) |
 | Editor | https://lovable.dev/projects/16d2d058-200e-4499-8a53-81f0c5f97705 |
-| Preview | https://id-preview--16d2d058-200e-4499-8a53-81f0c5f97705.lovable.app |
-| Screenshot | https://screenshot2.lovable.dev/lovp_5nwpcvxdqn9hdbwtd9j5m23mp6/65d035b6d234916a0a15b864f467cc09_1796412538480.png |
-| Commit analisado (SSOT) | `bde64b41478c880776d4a633ea031f4e9cf4c217` |
-| last_edited_at | 2026-12-04T19:28:39.028Z |
-| Publicado | Não (`is_published: false`) |
+| Preview | https://id-preview--16d2d058-200e-4499-8a53-81f0c5f97705.lovable.app (HTML 401 sem auth) |
+| URL pública | https://bilingual-work-and-wonder.lovable.app/ |
+| Screenshot | https://screenshot2.lovable.dev/lovp_5nwpcvxdqn9hdbwtd9j5m23mp6/36932623b5d88f7ee852a088c7fa21ef_1796432974627.png |
+| Commit SSOT atual (publicado) | `91ca9ee99589a10381055b6a6aaf906457c3f0ae` |
+| Commit auditoria inicial | `bde64b41478c880776d4a633ea031f4e9cf4c217` *(drift — preferir commit publicado)* |
+| last_edited_at | 2026-12-05T01:09:15.117Z |
+| Publicado | Sim (`is_published: true`, `publish_audience: public`) |
 | Stack Lovable | TanStack Start + Vite + React 19 + Tailwind 4 + shadcn (New York) |
 
 **Descrição oficial:** site bilíngue (PT/EN), dois temas, projetos demonstrativos substituíveis, contato por e-mail.
@@ -32,12 +34,13 @@
 | Lovable MCP `get_me` / `list_projects` / `get_project` | Acessado |
 | `list_files` (árvore completa) | Acessado |
 | `read_file` (styles, portfolio, sections, header, preferences, brand, routes, content, metadata, package.json, components.json, assets JSON, north-star) | Acessado |
-| Screenshot `latest_screenshot_url` (hero light) | Acessado |
-| Preview navegável no browser Cursor | **Bloqueado** — redirect para `lovable.dev/auth-bridge` (login necessário) |
-| Comparação visual multi-viewport interativa | **Não realizada** (preview autenticado) |
+| Screenshot `latest_screenshot_url` (hero light) | Acessado — armazenado em `docs/development/baselines/light/hero-mcp-official.png` (TASK-003) |
+| URL pública publicada | **Acessível** — https://bilingual-work-and-wonder.lovable.app/ (TASK-003 ciclo 2) |
+| Preview `id-preview` HTML | **Bloqueado sem login** — HTTP 401 + auth-bridge (evidência histórica em `baselines/evidence/auth-bridge-login.png`) |
+| Comparação visual multi-viewport | **Viável** — PNGs 375/768/1440 light+dark em `docs/development/baselines/` (DEC-003) |
 | Repositório Next local | Acessado |
 
-Developer/Reviewer devem usar o **mesmo commit** `bde64b41478c880776d4a633ea031f4e9cf4c217` até nova auditoria.
+Developer/Reviewer devem preferir o commit SSOT **publicado** `91ca9ee99589a10381055b6a6aaf906457c3f0ae` (drift vs auditoria `bde64b4…`).
 
 ---
 
@@ -227,13 +230,13 @@ Mapeamento às resoluções de referência do plano:
 
 | Viewport plano | Verificação |
 |---|---|
-| 375 / 390 | Coberto por regras `≤600` / `≤360` no CSS — **não** inspecionado interativamente |
-| 768 | Próximo de `≤800` — CSS only |
+| 375 / 390 | CSS `≤600`/`≤360`; baseline **375** light+dark capturado (TASK-003); 390 ideal pendente |
+| 768 | Próximo de `≤800`; baseline **768** light+dark capturado (TASK-003) |
 | 1024 | Entre 800–1100 — CSS only |
-| 1440 | Desktop default — screenshot hero light disponível |
-| 1920 | Parcialmente `≥1600` — CSS only |
+| 1440 | Baseline **1440** light+dark capturado (TASK-003); hero MCP ≈1920 também disponível |
+| 1920 | Hero light MCP 1920×1080 capturado (TASK-003); full-page / demais seções pendentes |
 
-**LOV-UX-020:** Validação visual interativa multi-viewport = **UNVERIFIED** (preview auth-bridge).
+**LOV-UX-020:** Matriz mínima 375/768/1440 light+dark **capturada** (TASK-003 ciclo 2) via URL pública; ideais adicionais ainda pendentes. Ver `docs/development/baselines/README.md`.
 
 **Governança responsiva (Next):** regra `.cursor/rules/21-responsive-design.mdc`. Completar inventário estrutural e gaps em **TASK-033**; tokens/breakpoints em **TASK-034**; matriz final em **TASK-032**. Fidelidade não autoriza reproduzir overflow/a11y quebrados.
 
@@ -273,7 +276,7 @@ Mapeamento às resoluções de referência do plano:
 | TECH-010 | Case pages | MISSING |
 | TECH-011 | SEO metadata bilíngue | MISSING / DIVERGENT |
 | TECH-012 | Zod direto | MISSING (sem form Lovable; usar para deps/conteúdo tipado se autorizado) |
-| TECH-013 | Preview visual autenticado | BLOCKED / UNVERIFIED |
+| TECH-013 | Preview visual autenticado / baselines | **MITIGADO** (TASK-003 ciclo 2) — URL pública + PNGs 375/768/1440 light+dark + hero MCP; preview `id-preview` segue 401 |
 | TECH-014 | Cursor Rules vs form de contato | N/A no Lovable — **não** implementar form sem aprovação (fidelidade prevalece) |
 | TECH-015 | Arquitetura responsiva (breakpoints Lovable, tokens, DoD 320–4K) | PARTIAL — regra `21` + TASK-033/034/032; implementação UI ainda MISSING |
 
@@ -287,7 +290,7 @@ MATCH: stack Next/React/TW versões alinhadas às rules; ESLint presente; strict
 |---|---|
 | DEC-001 | Autorizar instalação: shadcn CLI deps (`class-variance-authority`, `clsx`, `tailwind-merge`, Radix Sheet/Slot, `lucide-react`), `zod` direto, opcional `next-themes` **ou** parity com script Lovable |
 | DEC-002 | **Resolvida (TASK-002):** export via preview `/__l5e` + MCP `read_file` (favicon) → `public/brand|tech|favicon.svg` |
-| DEC-003 | Acesso autenticado ao preview para regressão visual |
+| DEC-003 | **Resolvida (TASK-003 ciclo 2):** URL pública `bilingual-work-and-wonder.lovable.app` + PNGs mínimos 375/768/1440 light **e** dark + hero MCP; inventário em `docs/development/baselines/README.md` |
 | DEC-004 | Quando GitHub/LinkedIn/currículo reais estiverem disponíveis, substituir `PendingButton` |
 | DEC-005 | Formulário de contato (mencionado em rules antigas de portfólio) **fora** do Lovable — requer aprovação explícita |
 
@@ -295,17 +298,18 @@ MATCH: stack Next/React/TW versões alinhadas às rules; ESLint presente; strict
 
 ## 12. Limitações
 
-1. Preview interativo não autenticado no browser do agente (IMP-003).  
-2. ~~Binários SVG não lidos byte-a-byte via MCP~~ — **mitigado em TASK-002:** 001–006 baixados do preview `/__l5e` com parity de `size`; 007 via MCP `read_file` (preview `/favicon.svg` → 401).  
-3. Não houve screenshots dark mode / mobile capturados nesta auditoria (apenas hero light oficial).  
-4. Lovable usa TanStack Start — arquitetura de código **não** deve ser copiada; apenas UI/UX/conteúdo/tokens.  
-5. Comparação visual lado a lado dos SVGs no preview autenticado permanece limitada por IMP-003; validação TASK-002 usou parity de bytes + inspeção de markup/títulos.
+1. ~~Preview sem qualquer evidência visual~~ — **mitigado em TASK-003 ciclo 2 (IMP-003):** URL pública + matriz 375/768/1440 light/dark + hero MCP; `id-preview` HTML permanece 401 (não bloqueia baselines).
+2. ~~Binários SVG não lidos byte-a-byte via MCP~~ — **mitigado em TASK-002:** 001–006 baixados do preview `/__l5e` com parity de `size`; 007 via MCP `read_file` (preview `/favicon.svg` → 401).
+3. ~~Screenshots dark / multi-viewport mínimos~~ — **mitigado em TASK-003 ciclo 2;** ideais 320/390/800/1100/1600/1920 ainda pendentes no inventário.
+4. Lovable usa TanStack Start — arquitetura de código **não** deve ser copiada; apenas UI/UX/conteúdo/tokens.
+5. Drift de commit SSOT: auditoria inicial `bde64b4…` → publicado `91ca9ee…` — preferir o commit atual documentado em `baselines/README.md`.
 
 ---
 
 ## 13. Referências para agentes
 
-- Commit SSOT: `bde64b41478c880776d4a633ea031f4e9cf4c217`  
+- Commit SSOT atual: `91ca9ee99589a10381055b6a6aaf906457c3f0ae` (auditoria inicial: `bde64b41478c880776d4a633ea031f4e9cf4c217`)
+- URL pública: https://bilingual-work-and-wonder.lovable.app/  
 - Arquivo visual principal: `src/styles.css`  
 - Composição: `src/components/portfolio/*`  
 - Conteúdo: `src/content/portfolio.ts`, `projects.ts`, `metadata.ts`  

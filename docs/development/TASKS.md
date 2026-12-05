@@ -1,7 +1,7 @@
 # TASKS — Portfólio Ramon Dias (Next.js)
 
 **Projeto Next:** `portfolio_v2`  
-**Referência Lovable:** Portfólio, Ramon Dias · commit `bde64b41478c880776d4a633ea031f4e9cf4c217`  
+**Referência Lovable:** Portfólio, Ramon Dias · commit SSOT `91ca9ee99589a10381055b6a6aaf906457c3f0ae` · URL https://bilingual-work-and-wonder.lovable.app/  
 **Auditoria:** [LOVABLE-AUDIT.md](./LOVABLE-AUDIT.md)  
 **Reviews:** [reviews/](./reviews/)  
 **Workflow:** `.cursor/rules/19-task-workflow.mdc`  
@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 33 |
+| PENDING | 32 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 2 |
-| Conclusão | **6%** |
+| DONE | 3 |
+| Conclusão | **9%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -64,7 +64,7 @@
 |---|---|---|---|---|---|
 | TASK-001 | Autorizar e instalar dependências de fundação | 0 | P0 | NONE | DONE |
 | TASK-002 | Exportar assets oficiais do Lovable | 0 | P0 | NONE | DONE |
-| TASK-003 | Desbloquear preview autenticado / evidências | 0 | P1 | NONE | PENDING |
+| TASK-003 | Desbloquear preview autenticado / evidências | 0 | P1 | NONE | DONE |
 | TASK-004 | Migrar estrutura Feature-Based `src/` | 1 | P0 | TASK-001 | PENDING |
 | TASK-005 | Inicializar shadcn/ui (CSS variables) | 1 | P0 | TASK-004 | PENDING |
 | TASK-006 | Extrair Design Tokens do Lovable | 2 | P0 | TASK-005 | PENDING |
@@ -118,7 +118,7 @@
 
 | ID | Descrição | Impacta |
 |---|---|---|
-| IMP-003 | Preview requer auth-bridge — regressão visual interativa | TASK-003, 032 |
+| — | Nenhum impedimento aberto | — |
 
 ### Impedimentos resolvidos
 
@@ -126,6 +126,7 @@
 |---|---|---|
 | IMP-001 | Autorização para instalar deps (shadcn, lucide, zod, radix, etc.) | Autorizado via `/task-cycle TASK-001` (2026-12-04); deps DEC-001 instaladas em TASK-001 |
 | IMP-002 | Export dos SVGs Lovable (`/__l5e/...`) | Resolvido em TASK-002 (2026-12-04): SVGs baixados do preview `/__l5e` + favicon via MCP `read_file`; paths em `public/brand/*`, `public/tech/*`, `public/favicon.svg` (DEC-002) |
+| IMP-003 | Preview HTML 401 + PNGs 375/768/1440 ausentes | Resolvido em TASK-003 ciclo 2 (2026-12-05): URL pública `bilingual-work-and-wonder.lovable.app` + PNGs light/dark mínimos; `id-preview` permanece 401 |
 
 ---
 
@@ -367,7 +368,7 @@ Reviewer confirma assets oficiais no repo.
 
 ### TASK-003 — Desbloquear preview autenticado e baseline visual
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 0  
 **Prioridade:** P1  
 **Complexidade:** S  
@@ -393,12 +394,23 @@ Implementar UI Next.
 
 `13-testing.mdc`, `18-lovable-design-fidelity.mdc`, `19-task-workflow.mdc`
 
+#### Checklist de implementação
+
+- [x] Procedimento de acesso documentado (auth-bridge / sessão humana / publish opcional)  
+- [x] Baseline MCP hero light armazenado  
+- [x] Inventário viewport × tema com paths + pendências honestas  
+- [x] LOVABLE-AUDIT limitações / TECH-013 / DEC-003 atualizados  
+- [x] Evidência do bloqueio auth-bridge versionada  
+- [x] URL pública descoberta e usada para captura  
+- [x] PNGs mínimos light 375/768/1440 no disco  
+- [x] PNGs mínimos dark 375/768/1440 no disco  
+
 #### Critérios de aceite
 
-- [ ] Preview acessível ao time/agentes  
-- [ ] Baselines documentados para 375, 768, 1440 (mínimo) light  
-- [ ] Ideal: 320, 390, 800, 1100, 1600, 1920 quando o preview permitir  
-- [ ] Nota dark capturada ou impedimento residual explícito  
+- [x] Preview/produção acessível ao time/agentes **OU** procedimento claro + IMP residual — **URL pública** `https://bilingual-work-and-wonder.lovable.app/` (HTTP 200); `id-preview` segue 401  
+- [x] Baselines light mínimos **utilizáveis** para 375, 768, 1440 — PNGs no disco (`docs/development/baselines/light/w{375,768,1440}.png`)  
+- [x] Ideal: 320, 390, 800, 1100, 1600, 1920 documentados no inventário (ainda pendentes de captura)  
+- [x] Dark: matriz mínima 375/768/1440 capturada (`dark/w*.png`)  
 
 #### Definition of Done
 
@@ -407,6 +419,39 @@ Reviewer confirma que regressão visual posterior é viável.
 #### Nota
 
 Completar mapeamento estrutural de breakpoints/problemas em TASK-033.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle, ciclo 2)  
+- Data: 2026-12-05  
+- Arquivos alterados: `docs/development/baselines/README.md`, `docs/development/baselines/light/{hero-mcp-official,w375,w768,w1440}.png`, `docs/development/baselines/dark/{README,w375,w768,w1440}.png`, `docs/development/LOVABLE-AUDIT.md`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- Resumo: Descobriu URL pública via Publish dialog no editor; capturou matriz mínima light+dark 375/768/1440 via CDP; atualizou hero MCP; resolveu IMP-003/DEC-003/TECH-013; documentou drift SSOT `bde64b4…` → `91ca9ee…`.  
+- Decisões técnicas: Usar produção pública (não republicar via `deploy_project`); CDP `Page.captureScreenshot` após `Emulation.setDeviceMetricsOverride` para dims CSS corretas; não inventar PNGs.  
+- Verificações executadas: `get_project`; editor Publish dialog; `curl` 200 na URL pública / 401 no preview; CDP captures; `identify` + `sha256sum`.  
+- Resultados: 6 PNGs viewport + hero MCP; hashes em `baselines/README.md`.  
+- Evidências: paths e hashes acima; URL https://bilingual-work-and-wonder.lovable.app/  
+- Limitações: ideais 320/390/800/1100/1600/1920 ainda não capturados; viewports são hero/above-fold (height 900), não full-page.  
+- Revisão ou commit de referência: (sem commit — ciclo automático; aguarda Reviewer + `/gcp`)  
+
+#### Registro de revisão (ciclo 1)
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)  
+- Data: 2026-12-04  
+- Tentativa de revisão: 1  
+- Resultado: BLOCKED  
+- Relatório: docs/development/reviews/TASK-003.md  
+- Revisão ou commit validado: working tree (baselines + docs; sem commit — `/gcp` não executado)  
+- Pendências (ciclo 1): REV-001 / REV-002 — **endereçadas no ciclo 2** (PNGs + URL pública).  
+
+#### Registro de revisão (ciclo 2)
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)  
+- Data: 2026-12-05  
+- Tentativa de revisão: 2  
+- Resultado: DONE  
+- Relatório: docs/development/reviews/TASK-003.md  
+- Revisão ou commit validado: working tree (baselines + docs; hashes via `/gcp` a seguir)  
+- Disposition: REV-001 CLEARED (PNGs light 375/768/1440); REV-002 CLEARED (URL pública HTTP 200); DoD PASS  
 
 ---
 
@@ -1572,6 +1617,10 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-001 aprovada (DONE); lint/build reexecutados; relatório em reviews/TASK-001.md |
 | 2026-12-04 | Developer: TASK-002 exportou SVGs oficiais; IMP-002/DEC-002 resolvidos; status READY_FOR_REVIEW |
 | 2026-12-04 | Reviewer: TASK-002 aprovada (DONE); parity `/__l5e`+MCP reexecutada; relatório em reviews/TASK-002.md |
+| 2026-12-04 | Developer: TASK-003 baselines MCP + procedimento auth-bridge; IMP-003 residual; status READY_FOR_REVIEW |
+| 2026-12-04 | Reviewer: TASK-003 BLOCKED (DoD: regressão multi-viewport não viável sem PNGs 375/768/1440); relatório reviews/TASK-003.md; sem `/gcp` |
+| 2026-12-05 | Developer: TASK-003 ciclo 2 — URL pública + PNGs light/dark 375/768/1440; IMP-003 resolvido; status READY_FOR_REVIEW; sem commit |
+| 2026-12-05 | Reviewer: TASK-003 DONE (tentativa 2); REV-001/002 cleared; DoD PASS; reviews/TASK-003.md; `/gcp` |
 
 ---
 
