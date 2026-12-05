@@ -1846,10 +1846,15 @@ Review visual + conteúdo.
 - Limitações: 601–800 permanece 5 col apertadas por fidelidade (LOV-RESP-001); scroll reveal = TASK-028; screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária).
 - Revisão ou commit de referência: `docs/development/reviews/TASK-023.md` — DONE (Reviewer); hashes via `/gcp`
 
-#### Registros
+#### Registro de revisão
 
-- Review: [TASK-023.md](./reviews/TASK-023.md) — DONE (2026-12-05)
-- Commits: `54c0201` (feat), `d5c9740` (docs review), _(hashes via próximo commit)_
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-05
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-023.md
+- Commits: `54c0201` (feat), `d5c9740` (docs review), `accd625` (docs hashes)
+- Pendências: nenhuma
 
 ---
 
