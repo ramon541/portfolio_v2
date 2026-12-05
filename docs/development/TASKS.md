@@ -51,12 +51,12 @@
 | Total ativas | 35 |
 | PENDING | 10 |
 | IN_PROGRESS | 0 |
-| READY_FOR_REVIEW | 1 |
+| READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 24 |
-| Conclusão | **69%** |
+| DONE | 25 |
+| Conclusão | **71%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
