@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 30 |
+| PENDING | 29 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 5 |
-| Conclusão | **14%** |
+| DONE | 6 |
+| Conclusão | **17%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -67,7 +67,7 @@
 | TASK-003 | Desbloquear preview autenticado / evidências | 0 | P1 | NONE | DONE |
 | TASK-004 | Migrar estrutura Feature-Based `src/` | 1 | P0 | TASK-001 | DONE |
 | TASK-005 | Inicializar shadcn/ui (CSS variables) | 1 | P0 | TASK-004 | DONE |
-| TASK-006 | Extrair Design Tokens do Lovable | 2 | P0 | TASK-005 | PENDING |
+| TASK-006 | Extrair Design Tokens do Lovable | 2 | P0 | TASK-005 | DONE |
 | TASK-007 | Configurar fontes oficiais (`next/font`) | 2 | P0 | TASK-004 | PENDING |
 | TASK-008 | ThemeProvider light/dark + anti-FOUC | 2 | P0 | TASK-006 | PENDING |
 | TASK-009 | Primitivos `Button` + `Sheet` + `cn` | 3 | P0 | TASK-005, TASK-006 | PENDING |
@@ -594,7 +594,7 @@ Custom visual final; todos os primitives.
 
 ### TASK-006 — Extrair Design Tokens do Lovable
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 2  
 **Prioridade:** P0  
 **Complexidade:** L  
@@ -626,6 +626,23 @@ Valores = Lovable. shadcn tokens semânticos alinhados. Agrupar arquivos CSS se 
 
 `15-design-tokens.mdc`, `07-tailwind-design-system.mdc`, `17-theming.mdc`, `18-lovable-design-fidelity.mdc`, `21-responsive-design.mdc`
 
+#### Checklist de implementação
+
+- [x] Tokens light/dark do Lovable em `src/styles/`  
+- [x] `@theme inline` mapeando namespaces Tailwind  
+- [x] Scaffold neutral / `prefers-color-scheme` removidos  
+- [x] `@custom-variant dark` com classe `.dark`  
+- [x] shadcn semantics alinhados aos valores Lovable  
+- [x] Layout/tipo/espaço/motion extraídos (defaults desktop; TASK-034 responsivo)  
+- [x] Página mínima com `bg-background text-foreground`  
+- [x] `yarn lint` + `yarn build` OK  
+
+#### Critérios de aceite técnicos
+
+- [x] Variáveis críticas batem com Lovable `styles.css` @ `91ca9ee…` / LOV-TOKEN-*  
+- [x] Sem duplicação de definições de token em `globals.css`  
+- [x] Sem inventar cores de marca  
+
 #### Validação
 
 Comparar variáveis críticas com Lovable; página mínima `bg-background text-foreground`.
@@ -633,6 +650,29 @@ Comparar variáveis críticas com Lovable; página mínima `bg-background text-f
 #### Definition of Done
 
 Reviewer confere amostra de tokens vs auditoria/CSS Lovable.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-04  
+- Arquivos alterados: `src/styles/tokens.css`, `src/styles/theme.css`, `src/styles/base.css`, `src/app/globals.css`, `src/app/page.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`; removido `src/styles/.gitkeep`  
+- Resumo: Extraiu Design Tokens do Lovable (`src/styles.css` @ `91ca9ee99589a10381055b6a6aaf906457c3f0ae`) para `src/styles/` (tokens + theme + base); `globals.css` só importa módulos; dark via classe `.dark`; scaffold neutral removido; página mínima prova `bg-background text-foreground`.  
+- Decisões técnicas: Valores OKLCH/radius/shadows/motion/layout copiados do Lovable; shadcn `card-foreground`/`muted`/`accent`/`input`/`ring`/`popover` alinhados ao mapeamento Lovable (`@theme`); chart/sidebar sem SSOT Lovable → aliases semânticos (não paleta inventada); fontes como nomes CSS (Inter/Space Grotesk/JetBrains Mono) sem `next/font` (TASK-007); gutters/section/header como CSS vars desktop (TASK-034); shadows só em `:root` como no Lovable.  
+- Verificações executadas: comparação amostral vs Lovable/auditoria; `yarn lint`; `yarn build`  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK)  
+- Evidências: light `--background: oklch(0.981 0.004 258)`, `--primary: oklch(0.488 0.202 268)`; dark `--background: oklch(0.17 0.025 264)`, `--primary: oklch(0.622 0.2 265)`, `--link: oklch(0.785 0.106 265)`; `--radius: 8px` + sm/md/lg/xl 4/6/8/14; `--reveal-distance: 64px`  
+- Limitações: fontes ainda não carregadas via `next/font` (Geist permanece no layout até TASK-007); breakpoints/`responsive.css` não centralizados (TASK-034); ThemeProvider/toggle (TASK-008/016); sem claim pixel-perfect de seções  
+- Revisão ou commit de referência: `e283297c47d64819178a9088ee14cadccba0415f`  
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)  
+- Data: 2026-12-04  
+- Tentativa de revisão: 1  
+- Resultado: DONE  
+- Relatório: docs/development/reviews/TASK-006.md  
+- Revisão ou commit validado: `e283297c47d64819178a9088ee14cadccba0415f`, `debdbf3bd783ae1304265c7f71048324494dba9d`  
+- Pendências: Nenhuma  
 
 ---
 
