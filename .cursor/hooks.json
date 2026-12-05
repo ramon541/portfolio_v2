@@ -4,7 +4,7 @@
     "stop": [
       {
         "command": ".cursor/hooks/task-cycle-stop.sh",
-        "loop_limit": 5
+        "loop_limit": 40
       }
     ]
   }

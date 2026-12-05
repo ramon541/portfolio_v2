@@ -8,21 +8,26 @@ alwaysApply: true
 ## Fontes oficiais
 
 - Progresso: `docs/development/TASKS.md`
-- Auditoria Lovable: `docs/development/LOVABLE-AUDIT.md`
+- Auditoria / SSOT visual do projeto: docs e regras de domínio (ex. `18` quando aplicável)
 - Reviews: `docs/development/reviews/TASK-XXX.md`
 - Handoff do ciclo: `.cursor/workflow/handoff.json`
+- Run state (multi-tarefa): `.cursor/workflow/run-state.json`
 - Skill orquestradora: `.cursor/skills/task-cycle/SKILL.md`
-- Visual SSOT: Lovable + regra `18`
+- Comando: `.cursor/commands/task-cycle.md`
+- Agentes: `.cursor/agents/task-*.md`
+- Hook: `.cursor/hooks/task-cycle-stop.sh`
 - Arquitetura/stack: regras `00`–`18`, `21` (responsividade)
-- Commits Git: regra `20` (formato Gitmoji + type + descrição; atomicidade; sem coautoria de IA)
+- Commits Git: regra `20` (Gitmoji + type + descrição; atomicidade; sem coautoria de IA)
 
 ## Papéis
 
 | Agente | Pode | Não pode |
 |---|---|---|
-| Planner | Auditar, criar/ajustar tarefas, dependências, impedimentos; commits `docs`/`config` quando autorizado | Implementar UI/código de produto |
+| Orchestrator | Selecionar TASK, delegar, controlar run-state/limites, retomar | Implementar produto; marcar `DONE` |
+| Planner | Auditar, criar/ajustar tarefas, deps, impedimentos; commits `docs`/`config` quando autorizado | Implementar UI/código de produto |
 | Developer | Uma tarefa elegível por vez; `PENDING`/`CHANGES_REQUESTED` → `IN_PROGRESS` → `READY_FOR_REVIEW` ou `BLOCKED` | Autoaprovar (`DONE`); commitár/push no ciclo automático |
-| Reviewer | Task/sessão independente; `READY_FOR_REVIEW` → `IN_REVIEW` → `DONE` / `CHANGES_REQUESTED` / `BLOCKED`; em `DONE` invocar skill `gcp` | Corrigir o código da tarefa |
+| Reviewer | Sessão independente; `READY_FOR_REVIEW` → `DONE` / `CHANGES_REQUESTED` / `BLOCKED`; em `DONE` invocar skill `gcp` | Corrigir o código da tarefa |
+| QA (opcional) | Validação especializada sob demanda; reportar evidências | Marcar `DONE`; editar produto |
 
 ## Status
 
@@ -30,9 +35,13 @@ alwaysApply: true
 
 Dependências só desbloqueiam com status **DONE**. Progresso = apenas `DONE` / total ativo.
 
-## Ciclo automático (obrigatório)
+## Ciclo automático
 
-Orquestração via skill `task-cycle` + Task/subagents `generalPurpose` + hook `stop`. Sessão independente = **novo** subagent por papel (nunca o mesmo subagent como Developer e Reviewer).
+Orquestração via skill `task-cycle` + Task/subagents + hook `stop`. Sessão independente = **novo** subagent por papel (nunca o mesmo subagent como Developer e Reviewer).
+
+### Modos (`/task-cycle`)
+
+`single` · `next` · `all` · `batch N` · `status` · `resume` — detalhes e parsing na skill.
 
 ### Handoff (`.cursor/workflow/handoff.json`)
 
@@ -47,42 +56,51 @@ Campos: `taskId`, `phase` (`idle` | `developing` | `awaiting_review` | `awaiting
 | `/gcp` concluído | `idle` + `gcpDone: true` | `DONE` |
 | Impedimento / limite de ciclos | `blocked` | `BLOCKED` |
 
-**Max ciclos = 5** (`cycle` e `loop_limit` do hook). Se `cycle > 5`: `BLOCKED`, reportar ao usuário, não continuar.
+### Run state (`.cursor/workflow/run-state.json`)
 
-### Sequência
+Controla execução multi-tarefa (`active`, `mode`, `maxTasks`, `maxCorrectionCycles`, `tasksCompletedThisRun`, `stopReason`, …). Não substitui `TASKS.md`.
 
-1. Orquestrador lança Task **Developer** (prompt completo; proibido commit/push).
-2. Developer: implementar → checks → `READY_FOR_REVIEW` → atualizar handoff → **parar sem commit**.
-3. Orquestrador/hook lança Task **Reviewer** nova.
-4. Reviewer: validar → gravar `reviews/TASK-XXX.md`.
-   - `CHANGES_REQUESTED` + `REV-*` → handoff `awaiting_fixes` → relançar Developer.
-   - `DONE` → handoff `approved` → **ler e executar** skill `gcp` (código + review/docs) → handoff `idle`.
-   - `BLOCKED` → parar e reportar.
+### Limites
+
+- **maxCorrectionCycles = 3** por tarefa (`cycle` no handoff). Se excedido → `BLOCKED`.
+- **maxTasks = 5** por execução `batch`/`all` (salvo teto explícito do usuário; `--max 0` = sem teto de tarefas).
+- Hook `stop` `loop_limit` cobre follow-ups mid-cycle **e** encadeamento multi-tarefa; não aborta se usuário `aborted`/`error`.
+- Sequencial por padrão.
+
+### Sequência (uma TASK)
+
+1. Orchestrator lança Task **Developer** (proibido commit/push).
+2. Developer: implementar → checks reais → `READY_FOR_REVIEW` → handoff → **parar sem commit**.
+3. Orchestrator/hook lança Task **Reviewer** nova.
+4. Reviewer: validar → `reviews/TASK-XXX.md`.
+   - `CHANGES_REQUESTED` → `awaiting_fixes` → relançar Developer.
+   - `DONE` → `approved` → skill `gcp` → `idle` + atualizar run-state.
+   - `BLOCKED` → parar run.
 5. Developer **não** marca `DONE`. Reviewer **não** altera código de produto.
+6. Em `batch`/`all`, após `gcpDone`, Orchestrator/hook seleciona a próxima elegível até limite/parada.
 
 ## Developer (resumo)
 
-1. Ler TASKS + tarefa + regras listadas + auditoria + Lovable.
-2. Implementar só o escopo; tokens/shadcn/fidelidade.
+1. Ler TASKS + tarefa + regras listadas + referências SSOT do projeto.
+2. Implementar só o escopo; tokens/DS/fidelidade conforme regras.
 3. Rodar checks reais; registrar evidências; `READY_FOR_REVIEW`.
-4. No ciclo automático: **não** commitár nem push; hashes ficam a cargo do Reviewer via `gcp` após `DONE`.
-5. Parar — não iniciar outra TASK; só reentrar no ciclo se `awaiting_fixes`. Commit ≠ aprovação (`DONE`).
+4. No ciclo automático: **não** commitár nem push.
+5. Parar — não iniciar outra TASK; só reentrar se `awaiting_fixes`.
 
 ## Reviewer (resumo)
 
-1. Diff + critérios + Lovable + rules — sem assumir correção.
+1. Diff + critérios + SSOT + rules — sem assumir correção.
 2. Arquitetura, DS, visual/responsivo (quando aplicável — `21`), funcional, qualidade.
-3. Relatório em `reviews/`; problemas `REV-*` com severidade; viewports/orientações realmente testadas.
-4. Só `DONE` se critérios obrigatórios PASS (não UNVERIFIED), inclusive DoD responsivo quando a tarefa for de UI.
-5. Sem alterar código da implementação. Em `DONE` no ciclo: invocar skill `gcp` (autorização explícita do workflow).
+3. Relatório em `reviews/`; `REV-*` com severidade; evidências reais.
+4. Só `DONE` se critérios obrigatórios PASS (não UNVERIFIED).
+5. Em `DONE` no ciclo: invocar skill `gcp`.
 
 ## Commits (ponte para a regra `20`)
 
-- Formato, Gitmoji, tags, descrição PT-BR, atomicidade, validação e proibição de coautoria de IA: **somente** `20-git-commits.mdc`.
-- No ciclo automático: commits + push **somente** via skill `gcp` após `DONE` do Reviewer.
-- Fora do ciclo: não criar commits automaticamente; não usar `--no-verify`; não reescrever histórico sem autorização.
-- Correções pós-review → novas alterações do Developer (ainda sem commit até novo `DONE` + `gcp`).
+- Formato e proibição de coautoria de IA: **somente** `20-git-commits.mdc`.
+- No ciclo automático: commits + push **somente** via skill `gcp` após `DONE`.
+- Fora do ciclo: não criar commits automaticamente; não usar `--no-verify`.
 
 ## Impedimentos
 
-Registrar em TASKS; não inventar UI/tokens/assets do Lovable. Critérios de aceite não podem ser enfraquecidos para aprovar.
+Registrar em TASKS; não inventar UI/tokens/assets fora do SSOT. Critérios de aceite não podem ser enfraquecidos para aprovar.

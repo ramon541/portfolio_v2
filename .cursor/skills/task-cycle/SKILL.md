@@ -1,10 +1,9 @@
 ---
 name: task-cycle
 description: >-
-  Orquestra o ciclo automático Developer ↔ Reviewer via Task/subagents e, no
-  DONE, a skill gcp (commit+push). Use when the user types /task-cycle, attaches
-  this skill, or asks to implementar/revisar uma TASK com ciclo automático no
-  portfolio_v2.
+  Orquestra Developer ↔ Reviewer (+ QA opcional) e /gcp no DONE, com modos
+  individual/next/all/batch/status/resume. Use when the user types /task-cycle,
+  attaches this skill, or asks to automatizar o backlog de TASKS.md.
 ---
 
 # Ciclo automático Developer ↔ Reviewer + /gcp
@@ -13,23 +12,80 @@ description: >-
 
 - Workflow: `.cursor/rules/19-task-workflow.mdc`
 - Commits: `.cursor/rules/20-git-commits.mdc` + skill `.cursor/skills/gcp/SKILL.md`
-- Backlog: `docs/development/TASKS.md`
-- Handoff: `.cursor/workflow/handoff.json`
-- Hook de continuidade: `.cursor/hooks/task-cycle-stop.sh` (`stop`, `loop_limit: 5`)
+- Backlog (SSOT): `docs/development/TASKS.md`
+- Handoff (tarefa atual): `.cursor/workflow/handoff.json`
+- Run state (execução multi-tarefa): `.cursor/workflow/run-state.json`
+- Hook: `.cursor/hooks/task-cycle-stop.sh` (`stop`)
+- Agentes: `.cursor/agents/task-*.md`
+- Comando: `.cursor/commands/task-cycle.md`
 
-**Invocar esta skill = autorização para orquestrar o ciclo** da tarefa indicada (ou a próxima elegível). Não equivale a `/gcp` por si só — o `/gcp` ocorre só após `DONE` do Reviewer.
+**Invocar esta skill = autorização para orquestrar** o modo pedido. `/gcp` só após `DONE` do Reviewer (skill `gcp`).
 
-## Limites
+O agente que recebe `/task-cycle` atua como **Orchestrator** (não implementa produto; não autoaprova).
 
-- Uma TASK por ciclo.
-- `maxCycles = 5` (campo `cycle` no handoff; alinhado ao `loop_limit` do hook).
-- Se `cycle > 5` ou status `BLOCKED`: parar, atualizar handoff/`TASKS.md`, reportar ao usuário.
-- Developer **nunca** marca `DONE`. Reviewer **nunca** altera código de produto.
-- Developer **não** commitá nem dá push no ciclo. Commits + push = skill `gcp` após `DONE`.
+## Modos
 
-## Handoff
+Parse o texto após `/task-cycle` (ou o pedido equivalente):
 
-Criar/atualizar `.cursor/workflow/handoff.json`:
+| Invocação | Modo | Comportamento |
+|---|---|---|
+| `/task-cycle TASK-0XX` ou `/task-cycle 26` | `single` | Só essa tarefa (deps devem estar `DONE`) |
+| `/task-cycle next` | `next` | Uma elegível (prioridade + caminho crítico) |
+| `/task-cycle all` | `all` | Loop até parar (default `maxTasks=5`; ver limites) |
+| `/task-cycle batch N` | `batch` | Até **N** tarefas concluídas com sucesso |
+| `/task-cycle status` | `status` | Relatório; **sem** alterar código/produto |
+| `/task-cycle resume` | `resume` | Reconciliar handoff/run-state/TASKS/git e continuar se seguro |
+
+Aliases de id: `24` → `TASK-024`, `TASK-024` → `TASK-024`.
+
+### Limites padrão
+
+| Limite | Default | Onde |
+|---|---|---|
+| Correções Developer↔Reviewer por tarefa | **3** (`cycle` / `maxCorrectionCycles`) | handoff + run-state |
+| Tarefas por execução `batch` / `all` | **5** (`maxTasks`) | run-state |
+| Follow-ups do hook `stop` | ver `hooks.json` `loop_limit` | não confundir com ciclos de correção |
+
+- `all` usa `maxTasks=5` salvo o usuário passar explicitamente um teto maior (ex.: `/task-cycle all --max 12`) ou autorizar execução sem teto de tarefas (`--max 0` = sem teto de tarefas; ainda respeita bloqueios e ciclos de correção).
+- Ao atingir `maxCorrectionCycles`: `BLOCKED`, registrar motivo, **não** enfraquecer critérios.
+- Sequencial por padrão. Paralelismo só com deps OK, arquivos sem conflito e coordenação de `TASKS.md` — **não** habilitar por padrão.
+
+## Elegibilidade (seleção)
+
+1. Preferir `CHANGES_REQUESTED` / handoff `awaiting_fixes` da tarefa atual.
+2. Depois `PENDING` com **todas** as deps `DONE`.
+3. Ordenar: prioridade `P0` antes de `P1`/`P2`; em empate, menor ID numérico (caminho crítico natural).
+4. Ignorar `DONE`, `BLOCKED` (salvo resume explícito), canceladas.
+5. Não iniciar nova TASK se handoff não estiver `idle` com `gcpDone=true` (exceto `resume` / continuidade mid-cycle).
+
+## Run state
+
+Arquivo: `.cursor/workflow/run-state.json` (exemplo: `run-state.example.json`).
+
+```json
+{
+  "active": true,
+  "runId": "2026-12-05T01:30:00Z",
+  "mode": "batch",
+  "maxTasks": 5,
+  "maxCorrectionCycles": 3,
+  "tasksCompletedThisRun": 0,
+  "tasksAttempted": ["TASK-026"],
+  "currentTaskId": "TASK-026",
+  "stopReason": null,
+  "startedAt": "...",
+  "updatedAt": "...",
+  "lastCompletedTaskId": null,
+  "nextExpected": "developing",
+  "notes": ""
+}
+```
+
+- `active=false` / `mode=idle` → hook **não** encadeia próxima tarefa.
+- Não duplicar o backlog: status oficial só em `TASKS.md`.
+- `status` e interrupções devem atualizar `stopReason` + `active=false` quando a execução termina.
+
+## Handoff (por tarefa)
 
 ```json
 {
@@ -45,41 +101,81 @@ Criar/atualizar `.cursor/workflow/handoff.json`:
 
 Phases: `idle` | `developing` | `awaiting_review` | `awaiting_fixes` | `approved` | `blocked`.
 
-## Fluxo do orquestrador
+`cycle` = tentativa de correção (1..maxCorrectionCycles). Se `cycle > maxCorrectionCycles` → `blocked`.
 
-1. Ler `TASKS.md` + handoff (se existir).
-2. Resolver `taskId`: a pedida pelo usuário, ou a elegível (`PENDING` / `CHANGES_REQUESTED`, deps `DONE`).
-3. Se `phase` já for `awaiting_review` / `awaiting_fixes` / `approved`, retomar do passo correspondente (não reiniciar do zero sem necessidade).
-4. **Developer (Task `generalPurpose`, nova):** prompt com escopo da TASK, regras listadas, auditoria/Lovable, proibição de commit/push, obrigação de atualizar `TASKS.md` + handoff (`developing` → `awaiting_review` ou `blocked`).
-5. Ao retornar com `awaiting_review` / `READY_FOR_REVIEW`: incrementar consciência de ciclo; lançar **Reviewer** (Task `generalPurpose` **nova**, nunca resume do Developer).
-6. **Reviewer:** validação independente; gravar `docs/development/reviews/TASK-XXX.md`; atualizar `TASKS.md` + handoff.
-   - `CHANGES_REQUESTED` → `phase=awaiting_fixes`, preencher `issues` com `REV-*`, `cycle += 1` se for nova rodada de correção; se `cycle > 5` → `blocked`.
-   - `DONE` → `phase=approved`, `gcpDone=false`; **ler e executar** skill `gcp` no escopo da tarefa (código + review/docs); depois `phase=idle`, `gcpDone=true`, registrar hashes no `TASKS.md` se ainda faltarem.
-   - `BLOCKED` → `phase=blocked`; parar.
-7. Se `awaiting_fixes` e `cycle <= 5`: relançar Developer com a lista `issues` / review path.
-8. Repetir até `idle`+`gcpDone`, `blocked`, ou limite.
-9. Relatar ao usuário: veredito, ciclos usados, hashes do `/gcp` (se houver), bloqueios.
+## Fluxo do Orchestrator (uma tarefa)
 
-## Prompts mínimos aos subagents
+1. Validar deps + limites do run.
+2. Handoff `developing`; TASK `IN_PROGRESS`.
+3. **Developer** — Task/subagent **nova** (`generalPurpose` ou agente `task-developer` se disponível). Proibido commit/push.
+4. Se `awaiting_review` → **Reviewer** nova (`task-reviewer` / `generalPurpose`). Nunca resume do Developer.
+5. Reviewer:
+   - `CHANGES_REQUESTED` → `awaiting_fixes`, `issues`, `cycle += 1` se nova rodada; se excedeu → `blocked`.
+   - `DONE` → `approved` → skill **gcp** → `idle` + `gcpDone=true`; incrementar `tasksCompletedThisRun`.
+   - `BLOCKED` → parar run (`active=false`, `stopReason`).
+6. QA (`task-qa`) só se o DoD da tarefa exigir validação especializada extra; QA **não** marca `DONE`.
+7. Evidência real obrigatória (lint/build/testes/visual quando aplicável). Relato verbal ≠ evidência.
+
+## Multi-tarefa (`next` / `batch` / `all`)
+
+Após `idle` + `gcpDone=true`:
+
+1. Se `mode=next` → encerrar run (`active=false`), reportar.
+2. Se `batch`/`all` e `tasksCompletedThisRun >= maxTasks` (e `maxTasks > 0`) → encerrar.
+3. Senão, selecionar próxima elegível; se nenhuma → encerrar (`stopReason=backlog_exhausted`).
+4. Continuar no mesmo turno **ou** deixar o hook `stop` emitir follow-up (quando `active=true`).
+
+**Não** executar o backlog automaticamente só por configurar o workflow — só quando o usuário invocar o modo.
+
+## status
+
+Ler `TASKS.md` (tabela de progresso + pendentes elegíveis), `handoff.json`, `run-state.json`, `git status -sb`. Reportar sem editar produto. Pode sugerir o próximo `taskId`.
+
+## resume
+
+1. Comparar handoff ↔ TASKS ↔ git (working tree / último gcp).
+2. Se inconsistente (ex.: TASK `DONE` mas handoff `developing`): corrigir estado operacional para o mais seguro (não marcar `DONE` sem review+gcp).
+3. Se mid-cycle (`awaiting_review` / `awaiting_fixes` / `approved` com `gcpDone=false`): retomar o passo correspondente.
+4. Se `run-state.active` e ainda há cota: continuar próxima elegível.
+5. Nunca presumir sucesso de operação abortada.
+
+## Condições de parada
+
+Parar e reportar motivo quando:
+
+- Sem elegíveis / backlog esgotado
+- `maxTasks` atingido
+- `maxCorrectionCycles` atingido / `BLOCKED`
+- Deps bloqueadas; refs SSOT indisponíveis; credenciais; deps não autorizadas
+- Conflito git / mudanças inesperadas fora do escopo
+- Decisão humana (visual/arquitetura)
+- Usuário abortou (`stop` com `status=aborted` → hook não continua)
+- Erro de infraestrutura
+
+## Git
+
+- Commits/push **somente** via skill `gcp` após `DONE` (autorização do ciclo).
+- Formato regra `20`; sem `Co-authored-by` de agentes; limpar antes do push.
+- Não incluir arquivos fora do escopo; não sobrescrever trabalho alheio do usuário.
+- Push não é ad hoc: só pelo caminho `gcp` autorizado.
+
+## Prompts mínimos
 
 ### Developer
 
-- Papel: Developer Agent (regra `19`).
-- TASK id, objetivo, critérios, DoD, deps.
-- Atualizar handoff e `TASKS.md`; **não** git commit/push.
-- Retorno estruturado: status final, arquivos tocados, evidências, limitações.
+Papel Developer; TASK id, objetivo, critérios, DoD, deps; atualizar TASKS+handoff; sem commit/push; retorno estruturado.
 
 ### Reviewer
 
-- Papel: Reviewer Agent (regra `19`); sessão limpa; não assumir correção.
-- Diff + critérios + Lovable + rules (`21` se UI).
-- Escrever review; `REV-*` com severidade.
-- Em `DONE`: executar skill `gcp` e fechar handoff.
-- Em `CHANGES_REQUESTED`: só documentar e handoff; não corrigir código.
-- Retorno estruturado: veredito, issues, se `/gcp` rodou, hashes.
+Papel Reviewer; sessão limpa; diff+critérios+regras do projeto; review file; `REV-*`; em `DONE` executar `gcp`; sem editar produto para “passar”.
+
+### QA (opcional)
+
+Somente checks especializados; retorno para o Reviewer; read-only; não marca `DONE`.
 
 ## Segurança
 
-- Não incluir segredos no handoff.
-- `/gcp` respeita exclusão de `.env`/credenciais (skill `gcp` + regra `20`).
-- Não enfraquecer critérios de aceite para aprovar.
+- Sem segredos no handoff/run-state.
+- Hook não continua se `active=false`, abort, erro, bloqueio ou limite.
+- Não contornar confirmações do Cursor via hooks.
+- Não enfraquecer critérios de aceite.

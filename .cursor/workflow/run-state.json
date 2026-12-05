@@ -1,0 +1,16 @@
+{
+  "active": false,
+  "runId": "",
+  "mode": "idle",
+  "maxTasks": 5,
+  "maxCorrectionCycles": 3,
+  "tasksCompletedThisRun": 0,
+  "tasksAttempted": [],
+  "currentTaskId": null,
+  "stopReason": null,
+  "startedAt": null,
+  "updatedAt": null,
+  "lastCompletedTaskId": null,
+  "nextExpected": null,
+  "notes": ""
+}
