@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 15 |
+| PENDING | 14 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 20 |
-| Conclusão | **57%** |
+| DONE | 21 |
+| Conclusão | **60%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -82,7 +82,7 @@
 | TASK-018 | Root Layout composição global | 4 | P0 | TASK-007, TASK-008, TASK-015–017 | DONE |
 | TASK-019 | Hero Section | 5 | P0 | TASK-012, TASK-013, TASK-018 | DONE |
 | TASK-020 | Projects Section | 5 | P0 | TASK-012, TASK-018, TASK-011 | DONE |
-| TASK-021 | Experience Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
+| TASK-021 | Experience Section | 5 | P1 | TASK-012, TASK-018 | DONE |
 | TASK-022 | Stack Section | 5 | P1 | TASK-002, TASK-012, TASK-018 | PENDING |
 | TASK-023 | AI Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
 | TASK-024 | Skills Section | 5 | P1 | TASK-012, TASK-018 | PENDING |
@@ -1652,7 +1652,7 @@ Grid de projetos demo com ilustrações Pulse/Nexus e links para cases.
 
 ### TASK-021 — Experience Section
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 5  
 **Prioridade:** P1  
 **Complexidade:** M  
@@ -1686,11 +1686,11 @@ Dados profissionais reais além do copy atual; outras seções.
 
 #### Checklist / aceite
 
-- [ ] Estrutura e tipografia fiéis  
-- [ ] Expand/collapse funcional  
-- [ ] Tokens semânticos  
-- [ ] Bilíngue  
-- [ ] Split → stack nos breakpoints Lovable; sem overflow em 320  
+- [x] Estrutura e tipografia fiéis  
+- [x] Expand/collapse funcional  
+- [x] Tokens semânticos  
+- [x] Bilíngue  
+- [x] Split → stack nos breakpoints Lovable; sem overflow em 320  
 
 #### Validação
 
@@ -1700,9 +1700,30 @@ Comparar desktop/mobile/intermediários; teclado no summary.
 
 Review independente com evidências visuais.
 
-#### Registros
+#### Registro de implementação
 
-Usar template de registro ao final deste arquivo.
+- Agente: Developer Agent (task-cycle)
+- Data: 2026-12-04
+- Arquivos alterados: `src/features/home/components/experience.tsx`, `src/styles/experience.css`, `src/app/globals.css`, `src/components/layout/portfolio-shell.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- Resumo: Implementou a seção Experience fiel ao Lovable (`Experience` em `sections.tsx` + CSS `.split-section`/`.timeline`/`#experience` @ `91ca9ee…`): heading 02, timeline pendente, `<details>`/`<summary>` nativo, bilíngue via `src/content`.
+- Decisões técnicas: organism Server em `features/home` (sem client — details nativo); `Container as="section" id="experience"`; gap via `--split-gap`; breakpoints estruturais em `601px`/`801px` para honrar max-width inclusivo do Lovable (1 col ≤600; h2 split 36px ≥801); scroll reveal adiado (TASK-028).
+- Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` Experience + CSS @ `91ca9ee…`; `yarn lint`; `yarn build`; CDP Emulation + Runtime.evaluate em 320/600/601/800/801/1100/1101/1440/1920; smoke EN copy; focus/toggle no summary; screenshots `experience-320.png` / `experience-1920.png` / `experience-1440.png`.
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `colCount=1` @320/600; `colCount=2` @601+; heading left of timeline; h2 29→30→36; sem `docOverflow`/`sectionOverflow`/`visualOverflow`; details open/close + summary focus (`tabIndex=0`); stubs skills/about/contact intactos; Hero/Projects intactos.
+- Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy no snapshot.
+- Limitações: dados profissionais reais fora do escopo (copy pendente Lovable); scroll reveal = TASK-028; gap `--split-gap` herda off-by-one dos tokens TASK-034 nos limites exatos 600/800/1100 (estrutura/tipografia da seção usam 601/801); screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária); light/dark visual smoke parcial.
+- Revisão ou commit de referência: pendente `/gcp` (hashes abaixo após push)
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-05
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-021.md
+- Revisão ou commit validado: implementação uncommitted revisada; commits via `/gcp` (hashes no histórico abaixo)
+- Pendências: nenhuma
+
+---
 
 ---
 
@@ -2412,6 +2433,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-019 DONE (tentativa 1); parity Hero vs Lovable @ 91ca9ee…; CDP 320–1600; lint/build OK; reviews/TASK-019.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-020 Projects Section (grid Pulse/Nexus, CSS illustrations, shell wiring); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-020 DONE (tentativa 1); parity Projects vs Lovable @ 91ca9ee…; CDP 320/600/800/1440/1920; lint/build OK; reviews/TASK-020.md; `/gcp` |
+| 2026-12-04 | Developer: TASK-021 Experience Section (split/timeline/details, experience.css, shell wiring); status READY_FOR_REVIEW; sem commit |
+| 2026-12-05 | Reviewer: TASK-021 DONE — Experience fiel ao Lovable @ 91ca9ee…; lint/build/CDP OK; review `docs/development/reviews/TASK-021.md`; `/gcp` |
 
 ---
 
