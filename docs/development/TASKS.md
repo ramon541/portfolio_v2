@@ -45,14 +45,14 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 26 |
+| PENDING | 25 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 9 |
-| Conclusão | **26%** |
+| DONE | 10 |
+| Conclusão | **29%** |
 
 *Atualizar esta tabela a cada mudança de status.*
 
@@ -71,7 +71,7 @@
 | TASK-007 | Configurar fontes oficiais (`next/font`) | 2 | P0 | TASK-004 | DONE |
 | TASK-008 | ThemeProvider light/dark + anti-FOUC | 2 | P0 | TASK-006 | DONE |
 | TASK-009 | Primitivos `Button` + `Sheet` + `cn` | 3 | P0 | TASK-005, TASK-006 | DONE |
-| TASK-010 | Brand + favicon com assets oficiais | 3 | P0 | TASK-002, TASK-006 | PENDING |
+| TASK-010 | Brand + favicon com assets oficiais | 3 | P0 | TASK-002, TASK-006 | DONE |
 | TASK-011 | Camada de conteúdo bilíngue | 3 | P0 | TASK-004 | PENDING |
 | TASK-012 | Layout: Container, Section, Heading | 3 | P1 | TASK-006, TASK-007, TASK-034 | PENDING |
 | TASK-013 | PendingButton compartilhado | 3 | P1 | TASK-009 | PENDING |
@@ -913,7 +913,7 @@ Reviewer confirma fontes vs Lovable Button/Sheet, tokens/radius/altura CTA, a11y
 
 ### TASK-010 — Brand e favicon
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 3  
 **Prioridade:** P0  
 **Complexidade:** S  
@@ -925,9 +925,63 @@ Reviewer confirma fontes vs Lovable Button/Sheet, tokens/radius/altura CTA, a11y
 
 Componente `Brand` (wordmark/mark) + favicon; filtro `--logo-filter` light/dark.
 
+#### Escopo
+
+`Brand` em `src/components/shared/`; variantes wordmark/mark; `filter: var(--logo-filter)`; favicon oficial em metadata; assets TASK-002 apenas.
+
+#### Fora do escopo
+
+Header/Footer composition (TASK-015/017); tech stack icons (TASK-022); SEO title/description bilíngue (TASK-029); `next/image` optimization (TASK-031).
+
 #### Cursor Rules aplicáveis
 
-`06-components.mdc`, `18-lovable-design-fidelity.mdc`
+`06-components.mdc`, `18-lovable-design-fidelity.mdc`, `01-architecture.mdc`, `09-performance.mdc`
+
+#### Checklist de implementação
+
+- [x] `src/components/shared/brand.tsx` com API `mark` / `className` (parity Lovable)  
+- [x] Paths oficiais `/brand/ramon-wordmark.svg` e `/brand/ramon-monogram.svg`  
+- [x] CSS `.brand` aplica `filter: var(--logo-filter)` (light/dark via tokens TASK-006)  
+- [x] Larguras via `--brand-wordmark-width` / `--brand-mark-width`  
+- [x] Metadata `icons` aponta para `/favicon.svg` (`image/svg+xml`)  
+- [x] Scaffold `src/app/favicon.ico` removido  
+- [x] Sem Header/Footer wiring; sem inventar SVG  
+- [x] `yarn lint` + `yarn build` OK  
+
+#### Critérios de aceite técnicos
+
+- [x] Brand em `components/shared/` (LOV-UI-023)  
+- [x] Variantes wordmark (default) e mark (`mark`)  
+- [x] `--logo-filter` aplicado (não hex/JS de tema)  
+- [x] Favicon metadata → `public/favicon.svg`  
+- [x] Assets oficiais apenas (LOV-ASSET-001/002/007)  
+
+#### Definition of Done
+
+Reviewer confirma Brand vs Lovable (`brand.tsx` @ 91ca9ee…), logo-filter, favicon SVG, lint/build; sem commit do Developer.
+
+#### Registro de implementação
+
+- Agente: Developer Agent (task-cycle)  
+- Data: 2026-12-04  
+- Arquivos alterados: `src/components/shared/brand.tsx`, `src/styles/brand.css`, `src/app/globals.css`, `src/app/layout.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`; removidos `src/app/favicon.ico`, `src/components/shared/.gitkeep`  
+- Resumo: Implementou `Brand` (wordmark/mark) com assets oficiais e `--logo-filter`; wireou favicon SVG no root metadata; removeu scaffold `favicon.ico`.  
+- Decisões técnicas: API boolean `mark` + `className` idêntica ao Lovable; `<img>` nativo (filter CSS + SVG; `next/image` → TASK-031); classes `.brand` / `.brand-wordmark` / `.brand-mark` para overrides futuros (Header/Footer/About); larguras tokenizadas; compact 103px ≤600px do Lovable; metadata `icons` só (title/SEO → TASK-029).  
+- Verificações executadas: Lovable MCP `get_project` + `read_file` `brand.tsx` / `__root.tsx` + CSS `.brand*` @ `91ca9ee…`; `yarn lint`; `yarn build`; grep paths/`logo-filter`/`favicon.svg`  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK)  
+- Evidências: Brand src `/brand/ramon-*.svg`; `brand.css` `filter: var(--logo-filter)`; layout `icons.icon` → `/favicon.svg`; tokens light `brightness(0) saturate(100%)` / dark `none`  
+- Limitações: sem montagem em Header/Footer (TASK-015/017); sem comparação visual pixel-perfect light/dark no browser neste ciclo; title/description scaffold intactos (TASK-029); overrides contextuais (`.footer .brand`, `.about-art > .brand`, `.hero-monogram`) ficam nas features  
+- Revisão ou commit de referência: pendente `/gcp`
+
+#### Registro de revisão
+
+- Agente revisor: Reviewer Agent (task-cycle, sessão independente)
+- Data: 2026-12-04
+- Tentativa de revisão: 1
+- Resultado: DONE
+- Relatório: docs/development/reviews/TASK-010.md
+- Revisão ou commit validado: pendente `/gcp`
+- Pendências: Nenhuma
 
 ---
 
@@ -1878,6 +1932,8 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-008 DONE (tentativa 1); parity LOV-UX-004 vs Lovable SSOT; layout Server; lint/build OK; reviews/TASK-008.md; TECH-005 parcial (toggle → TASK-016); `/gcp` |
 | 2026-12-04 | Developer: TASK-009 Button + Sheet (CVA/Slot/Dialog; CTA lg 48px; radius md 6px); deps cn/radix-ui CLI revertidas; status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-009 DONE (tentativa 1); parity Lovable Button/Sheet @ 91ca9ee…; tokens/a11y/lint/build OK; reviews/TASK-009.md; TECH-002 → RESOLVED; `/gcp` |
+| 2026-12-04 | Developer: TASK-010 Brand + favicon oficiais (`--logo-filter`, metadata SVG); status READY_FOR_REVIEW; sem commit |
+| 2026-12-04 | Reviewer: TASK-010 DONE (tentativa 1); parity Brand/favicon vs Lovable @ 91ca9ee…; logo-filter + lint/build OK; reviews/TASK-010.md; `/gcp` |
 
 ---
 
