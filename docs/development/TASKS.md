@@ -2029,7 +2029,7 @@ Review funcional + visual.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: h2 29@≤360 / 33@600 / 38@601–800 / 46@≥801; actions/meta wrap@≤600 nowrap@≥601; mailto `mailto:ramondiasmonteiro@gmail.com`; CTA h=48; forms=0; pending=2; `docOverflow`/`sectionOverflow`/`visualOverflow` false; light bandBg lab~100 / dark lab~8; EN “Get in touch” / “View LinkedIn”.
 - Evidências: métricas CDP acima; screenshots `contact-320-light.png` / `contact-320-dark.png` / `contact-1440-light.png` / `contact-1440-dark.png` (browser); SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`.
 - Limitações: scroll reveal = TASK-028; screenshot tool viewport ocasionalmente ≠ Emulation (métricas CDP são evidência primária); produção local `yarn start --port 3220` só para smoke; LinkedIn/GitHub continuam pending (DEC-004).
-- Revisão ou commit de referência: docs/development/reviews/TASK-026.md (DONE) + `/gcp` hashes abaixo
+- Revisão ou commit de referência: `docs/development/reviews/TASK-026.md` — DONE (Reviewer); hashes via `/gcp`
 
 #### Registro de revisão
 
@@ -2038,7 +2038,7 @@ Review funcional + visual.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-026.md
-- Commits: `5e32734` (feat); docs review/hashes a seguir no `/gcp`
+- Commits: `5e32734` (feat), `e610b4e` (docs review), (docs hashes a seguir)
 - Pendências: nenhuma
 
 ---
