@@ -351,7 +351,7 @@ Reviewer confirma assets oficiais no repo.
 - Resultados: 7 SVGs presentes e referenciáveis localmente; tamanhos 001–006 idênticos ao Lovable; sem stub vazio.  
 - Evidências: sizes — wordmark 2453, monogram 7922, react 2926, expo 451, typescript 1294, zod 515, favicon 7924; sha256[:16] — `4464ce74df0fc523`, `f6e63999390890b6`, `ab9136a1a4a8be72`, `fe31b54a03887873`, `7f023e8d1e767370`, `e8808a8b34a76aa0`, `83deff119697d73a`; origem URLs `/__l5e/assets-v1/<id>/…` no preview + MCP path `public/favicon.svg`.  
 - Limitações: comparação visual lado a lado no preview autenticado ainda depende de IMP-003; favicon não re-baixável via preview HTTP (401) — conteúdo obtido só via MCP; scaffold SVGs Vercel em `public/` intactos (fora do escopo).  
-- Revisão ou commit de referência: `1be97ae761ffe2dde5b43e5aa4703027c3b06ebf` (assets)  
+- Revisão ou commit de referência: `1be97ae761ffe2dde5b43e5aa4703027c3b06ebf` (assets), `ab5b273ff378b55d05d5e2093832f285aefd647a` (docs review)  
 
 #### Registro de revisão
 
@@ -360,7 +360,7 @@ Reviewer confirma assets oficiais no repo.
 - Tentativa de revisão: 1  
 - Resultado: DONE  
 - Relatório: docs/development/reviews/TASK-002.md  
-- Revisão ou commit validado: *(pendente docs commit)*  
+- Revisão ou commit validado: `1be97ae761ffe2dde5b43e5aa4703027c3b06ebf`, `ab5b273ff378b55d05d5e2093832f285aefd647a`  
 - Pendências: Nenhuma (IMP-003 residual só para preview autenticado; assets verificados por parity `/__l5e` + MCP)
 
 ---
