@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 
 import { PortfolioShell } from "@/components/layout/portfolio-shell";
@@ -11,8 +12,21 @@ export function generateStaticParams() {
 /**
  * LOV-UI-002 / LOV-UI-003 — `/pt` and `/en` portfolio stubs.
  * TASK-015: Header + section id stubs for nav observer.
+ * Instant Navigations: await `params` only inside Suspense (URL data).
  */
-export default async function LocalePortfolioPage({
+export default function LocalePortfolioPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <LocalePortfolioContent params={params} />
+    </Suspense>
+  );
+}
+
+async function LocalePortfolioContent({
   params,
 }: {
   params: Promise<{ locale: string }>;

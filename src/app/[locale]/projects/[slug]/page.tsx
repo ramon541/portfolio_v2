@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 
 import { Footer } from "@/components/layout/footer";
@@ -16,8 +17,21 @@ export function generateStaticParams() {
  * LOV-UI-004 / LOV-UI-005 — `/[locale]/projects/[slug]` case stubs.
  * Invalid locale or slug → 404 (Lovable `beforeLoad` @ `91ca9ee…`).
  * Header (casePage) + Footer (LOV-UI-022 / LOV-UX-012).
+ * Instant Navigations: await `params` only inside Suspense (URL data).
  */
-export default async function ProjectCasePage({
+export default function ProjectCasePage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <ProjectCaseContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectCaseContent({
   params,
 }: {
   params: Promise<{ locale: string; slug: string }>;
