@@ -2104,7 +2104,7 @@ Review de ambas as rotas PT/EN.
 - Tentativa de revisão: 1
 - Resultado: DONE
 - Relatório: docs/development/reviews/TASK-027.md
-- Commits: `3ea2f35` (feat), `22fa57a` (docs review)
+- Commits: `3ea2f35` (feat), `22fa57a` (docs review), `04783b0` (docs hashes), `6cf2659` (docs progresso)
 - Pendências: nenhuma
 
 ---
@@ -2559,7 +2559,6 @@ Template ao final.
 | 2026-12-05 | Reviewer: TASK-026 DONE (tentativa 1); Contact fiel ao Lovable @ 91ca9ee… (mailto, contact-band, pending socials, sem form); lint/build/CDP 320–1440 OK; reviews/TASK-026.md; `/gcp` |
 | 2026-12-05 | Developer: TASK-027 páginas de case study Pulse/Nexus (seções, stack tags, voltar, noindex); status READY_FOR_REVIEW; sem commit |
 | 2026-12-05 | Reviewer: TASK-027 DONE (tentativa 1); cases Pulse/Nexus fiéis ao Lovable @ 91ca9ee… (seções, stack, back, casePage, noindex, 404); lint/build/CDP 320–1920 OK; reviews/TASK-027.md; `/gcp` |
-| 2026-12-05 | Reviewer: TASK-027 DONE (tentativa 1); Cases Pulse/Nexus fiéis ao Lovable @ 91ca9ee… (seções, stack, back, casePage, noindex, 404); lint/build/CDP 320–1920 OK; reviews/TASK-027.md; `/gcp` |
 
 ---
 
