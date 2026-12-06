@@ -1,7 +1,7 @@
 {
-  "active": true,
+  "active": false,
   "runId": "2026-12-05T01:33:00-03:00",
-  "mode": "all",
+  "mode": "idle",
   "maxTasks": 5,
   "maxCorrectionCycles": 3,
   "tasksCompletedThisRun": 4,
@@ -9,13 +9,14 @@
     "TASK-026",
     "TASK-027",
     "TASK-028",
-    "TASK-029"
+    "TASK-029",
+    "TASK-030"
   ],
-  "currentTaskId": null,
-  "stopReason": null,
+  "currentTaskId": "TASK-030",
+  "stopReason": "user_aborted",
   "startedAt": "2026-12-05T01:33:00-03:00",
   "updatedAt": "2026-12-05T02:10:00-03:00",
   "lastCompletedTaskId": "TASK-029",
-  "nextExpected": "select_next",
-  "notes": "all: TASK-029 DONE + gcp; 4/5 completed; select next eligible"
+  "nextExpected": null,
+  "notes": "Stopped by user. TASK-030 left IN_PROGRESS/developing."
 }
