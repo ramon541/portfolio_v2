@@ -16,7 +16,7 @@ export function Hero({ locale }: { locale: Locale }) {
   const t = copy[locale];
 
   return (
-    <Container as="section" className="hero" aria-label="Hero">
+    <Container as="section" className="hero">
       <div className="hero-grid">
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow">
@@ -43,7 +43,7 @@ export function Hero({ locale }: { locale: Locale }) {
           </div>
           <HeroSocial linksPending={t.linksPending} />
         </div>
-        <div className="identity-scene" aria-label="Android + iOS">
+        <div className="identity-scene" role="img" aria-label="Android + iOS">
           <span className="scene-index">RD / 001</span>
           <div className="scene-axis axis-top" />
           <div className="scene-axis axis-bottom" />

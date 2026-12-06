@@ -70,6 +70,8 @@
   cursor: pointer;
   padding-top: 15px;
   border-top: 1px solid var(--border);
+  /* Touch/keyboard target ≥44px tall without changing type size */
+  min-height: 44px;
 }
 
 .timeline details li {

@@ -48,6 +48,18 @@
     outline-offset: 5px;
   }
 
+  /*
+   * Ensure interactive controls keep a visible focus ring even when
+   * component utilities try to suppress the default outline.
+   */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 5px;
+  }
+
   ::selection {
     background: var(--primary);
     color: var(--primary-foreground);

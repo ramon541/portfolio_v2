@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { fontVariables } from "@/config/fonts";
 import { getHtmlLangInitScript } from "@/config/locale";
@@ -17,7 +17,15 @@ import "./globals.css";
  * Header/Footer compose on locale/home/case pages (PortfolioShell / case page).
  * Instant Navigations: lang via blocking script (no await params here);
  * `data-scroll-behavior` for smooth scroll + router history.
+ *
+ * Viewport: width + initialScale only — never maximumScale / userScalable=false
+ * (WCAG 2.2 AA / rule 11: user zoom must remain enabled).
  */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,

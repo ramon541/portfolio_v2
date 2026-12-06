@@ -32,6 +32,11 @@
 
 .footer > a {
   margin-left: auto;
+  /* Back-to-top icon control — ~44×44 touch target (overrides Button size=icon h-9) */
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 /* ≥600 — Lovable desktop footer (no wrap; copyright between brand and CTA) */

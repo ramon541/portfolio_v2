@@ -254,6 +254,9 @@
   gap: 7px;
   font-size: 8px;
   color: var(--muted-foreground);
+  min-height: 44px;
+  padding-inline: 4px;
+  margin-block: -10px;
 }
 
 .hero-principles {

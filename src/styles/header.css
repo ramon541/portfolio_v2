@@ -33,6 +33,16 @@
   color: var(--muted-foreground);
   position: relative;
   transition: color 0.2s;
+  /* WCAG 2.2 AA target ≥24px (rule 11) — hit area only, type unchanged */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.header-inner > a[aria-label="Ramon Dias"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .desktop-nav a:hover,
@@ -48,7 +58,8 @@
   background: var(--primary);
   border-radius: 50%;
   left: calc(50% - 2px);
-  bottom: -13px;
+  /* Anchored to taller hit box (min-height 44); keeps dot under the label */
+  bottom: 6px;
 }
 
 .header-controls,
@@ -77,7 +88,15 @@
 
 .language-switch a {
   color: var(--muted-foreground);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding-block: 14px;
+  /* Widen PT/EN hit area ≥24×24 without changing type size */
+  padding-inline: 10px;
+  margin-inline: -4px;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .control-divider {
@@ -88,6 +107,18 @@
 
 .mobile-menu {
   display: inline-flex;
+  /* Icon control: pragmatic ~44×44 touch target (rule 11; overrides Button h-9) */
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.preferences > button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .mobile-nav {
@@ -100,6 +131,9 @@
 .mobile-nav a {
   color: var(--foreground);
   font: 24px var(--font-display);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .skip-link {
@@ -112,7 +146,8 @@
   padding: 12px 20px;
 }
 
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
   top: 12px;
 }
 

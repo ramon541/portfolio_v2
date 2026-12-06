@@ -202,7 +202,9 @@
   gap: 12px;
   font-size: 12px;
   color: var(--link);
-  margin-top: 20px;
+  margin-top: 14px;
+  /* Hit area ≥44px tall (WCAG 2.2 / rule 11); type size unchanged */
+  min-height: 44px;
 }
 
 .text-link:hover {

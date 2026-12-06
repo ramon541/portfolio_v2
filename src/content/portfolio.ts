@@ -86,6 +86,7 @@ export const copy = {
     menu: "Navegação",
     theme: "Alternar tema",
     skip: "Pular para o conteúdo",
+    close: "Fechar",
     hello: "Olá, eu sou Ramon Dias.",
     headline: ["Engenharia mobile", "com visão de", "produto."],
     intro:
@@ -223,6 +224,7 @@ export const copy = {
     menu: "Navigation",
     theme: "Switch theme",
     skip: "Skip to content",
+    close: "Close",
     hello: "Hello, I’m Ramon Dias.",
     headline: ["Mobile engineering", "with a product", "mindset."],
     intro:

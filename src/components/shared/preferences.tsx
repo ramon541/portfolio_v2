@@ -62,6 +62,7 @@ export function Preferences({ locale, className }: PreferencesProps) {
     <div className={cn("preferences", className)} data-slot="preferences">
       <div
         className="language-switch"
+        role="group"
         aria-label={locale === "pt" ? "Idioma" : "Language"}
       >
         <Link

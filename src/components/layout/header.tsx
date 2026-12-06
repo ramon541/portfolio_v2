@@ -98,7 +98,7 @@ export function Header({ locale, casePage = false }: HeaderProps) {
                   <Menu />
                 </Button>
               </SheetTrigger>
-              <SheetContent>
+              <SheetContent closeLabel={t.close}>
                 <SheetTitle>{t.menu}</SheetTitle>
                 <SheetDescription className="sr-only">
                   Ramon Dias
