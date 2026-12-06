@@ -49,8 +49,8 @@
 | Métrica | Valor |
 |---|---|
 | Total ativas | 35 |
-| PENDING | 7 |
-| IN_PROGRESS | 0 |
+| PENDING | 6 |
+| IN_PROGRESS | 1 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
@@ -95,7 +95,7 @@
 | TASK-027 | Páginas de case study | 5 | P1 | TASK-014, TASK-015, TASK-017, TASK-011 | DONE |
 | TASK-028 | Scroll reveal + animações hero | 6 | P1 | TASK-019–026 | DONE |
 | TASK-029 | SEO metadata bilíngue + robots cases | 7 | P1 | TASK-014, TASK-027 | DONE |
-| TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-015–027 | PENDING |
+| TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-015–027 | IN_PROGRESS |
 | TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-010, TASK-007, TASK-019–022 | PENDING |
 | TASK-032 | Validação visual + responsiva final vs Lovable | 8 | P0 | TASK-028–031, TASK-033, TASK-034 | PENDING |
 | TASK-033 | Auditoria responsiva do Lovable | 0 | P0 | NONE | DONE |
@@ -2248,7 +2248,7 @@ Review inspeciona head das rotas.
 
 ### TASK-030 — Acessibilidade
 
-**Status:** PENDING  
+**Status:** IN_PROGRESS  
 **Fase:** 7  
 **Prioridade:** P1  
 **Complexidade:** M  
