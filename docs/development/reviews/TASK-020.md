@@ -3,20 +3,17 @@
 **Tarefa:** Hero Section  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
 **Data:** 2026-12-07  
-**Tentativa:** 1  
+**Tentativa:** 2  
 **Resultado:** DONE
 
 ---
 
 ## Escopo revisado
 
-- `HeroSection` + `PortfolioHome` (stubs `#projects`…`#contact` para CTAs/nav)
-- CSS `hero.css` mobile-first + art shell em `graphics.css` (TASK-014)
-- Montagem home `/` `/pt` `/en`; import em `globals.css`
-- Critérios: Copy PT/EN · Compactação mobile (~390×841, início projetos visível) · Tokens/marca
-- DoD: Baselines hero + CDP
-- Rules: `01`, `11`, `15`, `18`, `21`
-- SSOT Lovable MCP: project `cd23562f-…`, `latest_commit_sha` = `ba27f72172ee447ce09385c1d19ffcbc7da4e7be`; `home.tsx` hero + `styles.css` confirmados
+- Correção ciclo 2 / REV-001: artefato `docs/development/baselines/light/hero-1440.png`
+- Revalidação DoD baselines + smoke critérios já PASS na tentativa 1 (código Hero sem diff de produto nesta rodada)
+- Rules: `01`, `11`, `15`, `18`, `19`, `21`
+- SSOT Lovable: project `cd23562f-…`, commit `ba27f72172ee447ce09385c1d19ffcbc7da4e7be`
 
 ---
 
@@ -24,41 +21,34 @@
 
 | Critério | Resultado | Evidência |
 |---|---|---|
-| Copy PT/EN | PASS | CDP `/pt`: eyebrow/CTAs/scroll PT; CDP `/en`: `SOFTWARE ENGINEERING · MOBILE`, `Explore my work`, `Get in touch`, `Explore the work`; content.ts alinhado ao Lovable |
-| Compactação mobile (~390×841) | PASS | CDP 390×841: `projectsTop` 778.34 &lt; 841 (`projectsVisible=true`); art 128 / overflow hidden; lines 340×280; role 26px; sem overflow-x |
-| Tokens/marca | PASS | Dark: bg `rgb(16,16,16)`, `--primary`/`--accent-text` `#22d3ee`; Light: bg `rgb(247,247,247)`, primary/accent-text `#0369a1`; `name-period` / role / WA usam tokens semânticos |
-| Parity estrutural Lovable hero | PASS | MCP `home.tsx` @ SSOT: eyebrow+marker, `#hero-title`+period, role/specialty/description, CTAs editorial, WA/resume condicionais, EvolutionLines+signature, focus+scroll — espelhado em `hero-section.tsx` |
-| Responsivo 320 / 1440 | PASS | CDP 320: art 112, role 24px, CTA full-width, scroll span `none`; CDP 1440: grid `616px 440px` (~7/5), art 460, role 28px, lines+signature visíveis |
-| WhatsApp condicional | PASS | Com `NEXT_PUBLIC_WHATSAPP_E164`: link `wa.me/…`; código `{whatsAppHref ? … : null}` + `getContactHref` |
+| Copy PT/EN | PASS | CDP `:3530/` PT eyebrow/CTAs; `/en` eyebrow `SOFTWARE ENGINEERING · MOBILE`, CTAs `Explore my work` / `Get in touch`, scroll `Explore the work` |
+| Compactação mobile (~390×841) | PASS | CDP 390×841: `projectsTop` 778.34 (<841); art h=128 `overflow:hidden`; lines 340×280; role 26px |
+| Tokens/marca | PASS | Light: bg `rgb(247,247,247)`, `--primary`/`period` `#0369a1` / `rgb(3,105,161)`; signature + Evolution Lines presentes |
+| Parity estrutura Lovable hero | PASS | Mantida da tentativa 1 (sem alteração de produto no ciclo 2) |
+| Baselines hero (DoD) / **REV-001** | PASS | `file`/`identify`: `light/hero-1440.png` = **1440×900** (antes 566×834); `hero-390` light/dark = 566×834; visual 2 colunas + Evolution Lines à direita; `cmp` ≠ `hero-390.png` |
 | Lint/build | PASS | Reviewer: `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0) |
-| Baselines + DoD | PASS | `docs/development/baselines/{dark,light}/hero-390.png`, `light/hero-1440.png` presentes; CDP independente confirma métricas |
+| CDP 1440 layout | PASS | grid `616px 440px`, gap 48px, art 460×440, role 28px, min-height 520px |
 
 ---
 
-## Evidências (Reviewer)
+## Evidências (Reviewer — tentativa 2)
 
-- Lovable MCP `get_project` + `read_file` `src/components/portfolio/home.tsx` + `src/styles.css` hero @ `ba27f721…`.
-- Servidor Reviewer: `NEXT_PUBLIC_WHATSAPP_E164=… yarn start --port 3521`.
-- CDP 390×841 dark: projectsTop≈778, artH=128, lines 340×280, roleFs=26px, WA `wa.me`, eyebrow PT.
-- CDP light tokens: bg `#f7f7f7`, primary/accent-text `#0369a1`.
-- CDP 320: artH=112, roleFs=24px, ctaFullWidth=true, scrollDisplay=none.
-- CDP 1440: twoColumn, artH=460, roleFs=28px, linesVisible=true.
-- CDP `/en`: copy EN nos CTAs/eyebrow/specialty/description/scroll.
-- Arquitetura: feature `features/portfolio/components`; RSC (sem `"use client"`); tokens via CSS vars; EvolutionLines de TASK-014.
+- Disco: `file`/`identify` → `hero-1440.png` PNG 1440x900 RGB; análise de densidade: conteúdo à esquerda (~180–380) + art à direita (~840–1060); primary `#0369a1` presente.
+- Visual do artefato: hero light desktop 2 colunas, Evolution Lines + “Engineering evolution.” à direita.
+- Produção: `http://localhost:3530` HTTP 200.
+- CDP 1440 light: grid/art/tokens acima.
+- CDP 390×841: compactação mantida.
+- CDP `/en`: copy EN.
+- `yarn lint` / `yarn build` exit 0.
 
 ---
 
 ## Issues
 
-Nenhuma.
-
-### Observações (não bloqueantes)
-
-- Baseline `dark/hero-1440.png` ausente — cobertura desktop via CDP + baseline light 1440; regressão visual ampla fica em TASK-032.
-- `PortfolioHome` co-localizado em `hero-section.tsx` com stubs de seção — pragmático até TASK-021–025.
+Nenhuma aberta. **REV-001** resolvida (baseline desktop 1440×900 válida).
 
 ---
 
 ## Veredito
 
-**DONE** — Hero em parity com Lovable `PortfolioHome` @ ba27f721…: copy PT/EN, compactação mobile (projetos no viewport ~390×841), tokens light/dark da marca, Evolution Lines/CTAs/WhatsApp/scroll; lint/build e CDP/baselines OK.
+**DONE** — REV-001 corrigida; DoD de baselines hero atendido; critérios obrigatórios PASS com evidência. Prosseguir `/gcp` (escopo: baseline + docs/review/TASKS/workflow; código Hero já commitado no gcp prematuro `0cf918e`/`35777fe`/`7dffb8c` — não reescrever histórico).
