@@ -1,5 +1,6 @@
 /**
  * Presentation mode — Lovable `presentation.ts` @ ba27f721…
+ * DEC-V2-011: default `review` (parity Lovable); flip to `public` only for produção autorizada.
  * Not access control. Never put confidential data in frontend records.
  */
 
