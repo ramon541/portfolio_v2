@@ -8,7 +8,7 @@ alwaysApply: true
 ## Antes de implementar
 
 1. Ler regras aplicáveis e `AGENTS.md`.
-2. **UI:** analisar o equivalente no Lovable ("Portfólio, Ramon Dias") — código, preview, CSS, tema, assets (regra `18`). Sem acesso: parar e pedir recursos.
+2. **UI:** analisar o equivalente no Lovable ("Portfólio, Ramon Dias v2") — código, preview, CSS, tema, assets (regra `18`). Sem acesso: parar e pedir recursos.
 3. Inspecionar arquivos Next relacionados e padrões existentes.
 4. Consultar `node_modules/next/dist/docs/` antes de APIs Next.
 5. Buscar reuso; preferir a solução mais simples.
