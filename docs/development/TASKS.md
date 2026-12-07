@@ -79,7 +79,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | DONE |
 | TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | DONE |
 | TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | DONE |
-| TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
+| TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | IN_PROGRESS |
 | TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
 | TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | DONE |
 | TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | PENDING |
@@ -1012,7 +1012,7 @@ Visual experience-band.
 - **Arquivos:** `src/features/portfolio/components/experience-section.tsx`, `src/styles/components/experience.css`, `src/features/portfolio/components/hero-section.tsx`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/experience-{390,1440}.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`
 - **Decisões técnicas:** Feature em `features/portfolio/components` (parity Hero/Projects/Contact); banda full-bleed `.experience-band` + `Container` interno (parity Lovable); branch verified entries preservada sem popular `professionalExperience`; pending via `isReview()`.
 - **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium — ver evidências.
-- **Commits:** `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `899864b` (progresso)
+- **Commits:** `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `899864b` (progresso), `5b432fb` (run-state), `0a1c487` (hashes)
 - **Evidências:** Lovable MCP experience @ SSOT; live 1440 grid ~5/7, pad 96; 390 1-col pad 64; path + 3 contributions + pending (review); EN path/label; light `#0369a1` / dark `#22d3ee`; baselines 1440×900 + 390×844.
 - **Limitações:** Pixel-perfect vs preview Lovable = TASK-032 (IMP-V2-001); `professionalExperience` permanece `[]` (IMP-V2-004).
 - **Bloqueios:** nenhum
@@ -1024,13 +1024,13 @@ Visual experience-band.
 - **Review:** `docs/development/reviews/TASK-022.md`
 - **Evidências:** CDP `:3670` — grid ~5/7, path PT/EN, 3 contributions, pending review, stub removido; `professionalExperience=[]`; lint/build 0; baselines 1440×900 anti-tile + 390×844
 - **Issues:** nenhum
-- **Commits (gcp):** `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `899864b` (progresso)
+- **Commits (gcp):** `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `899864b` (progresso), `5b432fb` (run-state), `0a1c487` (hashes)
 
 ---
 
 ### TASK-023 — Expertise
 
-**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
+**Status:** IN_PROGRESS · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
 
 #### Objetivo
 Grid assimétrico: Mobile core + Full Stack + Infra.
