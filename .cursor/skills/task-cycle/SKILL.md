@@ -31,7 +31,7 @@ Parse o texto após `/task-cycle` (ou o pedido equivalente):
 |---|---|---|
 | `/task-cycle TASK-0XX` ou `/task-cycle 26` | `single` | Só essa tarefa (deps devem estar `DONE`) |
 | `/task-cycle next` | `next` | Uma elegível (prioridade + caminho crítico) |
-| `/task-cycle all` | `all` | Loop até parar (default `maxTasks=5`; ver limites) |
+| `/task-cycle all` | `all` | Loop sequencial até esgotar elegíveis (default `maxTasks=0` = sem teto) |
 | `/task-cycle batch N` | `batch` | Até **N** tarefas concluídas com sucesso |
 | `/task-cycle status` | `status` | Relatório; **sem** alterar código/produto |
 | `/task-cycle resume` | `resume` | Reconciliar handoff/run-state/TASKS/git e continuar se seguro |
@@ -43,10 +43,13 @@ Aliases de id: `24` → `TASK-024`, `TASK-024` → `TASK-024`.
 | Limite | Default | Onde |
 |---|---|---|
 | Correções Developer↔Reviewer por tarefa | **3** (`cycle` / `maxCorrectionCycles`) | handoff + run-state |
-| Tarefas por execução `batch` / `all` | **5** (`maxTasks`) | run-state |
+| Tarefas por execução `all` | **0** = sem teto (`maxTasks`) | run-state |
+| Tarefas por execução `batch N` | **N** (`maxTasks`) | run-state |
 | Follow-ups do hook `stop` | ver `hooks.json` `loop_limit` | não confundir com ciclos de correção |
 
-- `all` usa `maxTasks=5` salvo o usuário passar explicitamente um teto maior (ex.: `/task-cycle all --max 12`) ou autorizar execução sem teto de tarefas (`--max 0` = sem teto de tarefas; ainda respeita bloqueios e ciclos de correção).
+- `all` usa `maxTasks=0` (sem teto): processa **todas** as elegíveis em sequência até backlog esgotado, bloqueio ou abort. Ainda respeita `maxCorrectionCycles` e condições de parada.
+- Teto opcional em `all`: `/task-cycle all --max 12` limita a 12 tarefas nesta execução; `--max 0` reforça “sem teto”.
+- `batch N` sempre tem teto N (não confundir com `all`).
 - Ao atingir `maxCorrectionCycles`: `BLOCKED`, registrar motivo, **não** enfraquecer critérios.
 - Sequencial por padrão. Paralelismo só com deps OK, arquivos sem conflito e coordenação de `TASKS.md` — **não** habilitar por padrão.
 
@@ -66,8 +69,8 @@ Arquivo: `.cursor/workflow/run-state.json` (exemplo: `run-state.example.json`).
 {
   "active": true,
   "runId": "2026-12-05T01:30:00Z",
-  "mode": "batch",
-  "maxTasks": 5,
+  "mode": "all",
+  "maxTasks": 0,
   "maxCorrectionCycles": 3,
   "tasksCompletedThisRun": 0,
   "tasksAttempted": ["TASK-026"],
@@ -77,7 +80,7 @@ Arquivo: `.cursor/workflow/run-state.json` (exemplo: `run-state.example.json`).
   "updatedAt": "...",
   "lastCompletedTaskId": null,
   "nextExpected": "developing",
-  "notes": ""
+  "notes": "all: maxTasks=0 (sem teto); batch N usaria maxTasks=N"
 }
 ```
 
@@ -121,7 +124,7 @@ Phases: `idle` | `developing` | `awaiting_review` | `awaiting_fixes` | `approved
 Após `idle` + `gcpDone=true`:
 
 1. Se `mode=next` → encerrar run (`active=false`), reportar.
-2. Se `batch`/`all` e `tasksCompletedThisRun >= maxTasks` (e `maxTasks > 0`) → encerrar.
+2. Se `batch` (ou `all` com teto) e `maxTasks > 0` e `tasksCompletedThisRun >= maxTasks` → encerrar (`stopReason=max_tasks`). Com `maxTasks=0` (default de `all`) **não** encerrar por cota.
 3. Senão, selecionar próxima elegível; se nenhuma → encerrar (`stopReason=backlog_exhausted`).
 4. Continuar no mesmo turno **ou** deixar o hook `stop` emitir follow-up (quando `active=true`).
 
@@ -144,7 +147,7 @@ Ler `TASKS.md` (tabela de progresso + pendentes elegíveis), `handoff.json`, `ru
 Parar e reportar motivo quando:
 
 - Sem elegíveis / backlog esgotado
-- `maxTasks` atingido
+- `maxTasks` atingido (somente se `maxTasks > 0`)
 - `maxCorrectionCycles` atingido / `BLOCKED`
 - Deps bloqueadas; refs SSOT indisponíveis; credenciais; deps não autorizadas
 - Conflito git / mudanças inesperadas fora do escopo

@@ -8,11 +8,11 @@ Use exatamente um dos modos abaixo (o texto que o usuário digitou após `/task-
 
 - `TASK-0XX` ou `NN` — executa só essa tarefa (`single`)
 - `next` — próxima elegível (1 tarefa completa)
-- `all` — loop até esgotar elegíveis ou limites (default max 5 tarefas)
+- `all` — loop sequencial até esgotar elegíveis (default **sem teto** de tarefas)
 - `batch N` — até N tarefas concluídas
 - `status` — progresso apenas (sem implementar)
 - `resume` — reconciliar estado e retomar com segurança
-- `all --max N` — como `all` com teto N (`--max 0` = sem teto de tarefas)
+- `all --max N` — como `all` com teto opcional N (`--max 0` = sem teto, o default de `all`)
 
 Se nenhum argumento for passado, trate como `next`.
 

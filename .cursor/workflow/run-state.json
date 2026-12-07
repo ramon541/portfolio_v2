@@ -2,15 +2,15 @@
   "active": false,
   "runId": "",
   "mode": "idle",
-  "maxTasks": 5,
+  "maxTasks": 0,
   "maxCorrectionCycles": 3,
   "tasksCompletedThisRun": 0,
   "tasksAttempted": [],
   "currentTaskId": null,
   "stopReason": null,
   "startedAt": null,
-  "updatedAt": "2026-12-06T20:41:00-03:00",
+  "updatedAt": "2026-12-06T21:21:00-03:00",
   "lastCompletedTaskId": null,
   "nextExpected": null,
-  "notes": "rewrite-v2 SSOT reset — idle until Planner creates backlog from new Lovable"
+  "notes": "idle — all defaults to maxTasks=0 (no ceiling)"
 }

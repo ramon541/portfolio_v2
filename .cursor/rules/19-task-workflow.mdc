@@ -63,7 +63,8 @@ Controla execução multi-tarefa (`active`, `mode`, `maxTasks`, `maxCorrectionCy
 ### Limites
 
 - **maxCorrectionCycles = 3** por tarefa (`cycle` no handoff). Se excedido → `BLOCKED`.
-- **maxTasks = 5** por execução `batch`/`all` (salvo teto explícito do usuário; `--max 0` = sem teto de tarefas).
+- **`all`:** `maxTasks = 0` por padrão (sem teto — processa todas as elegíveis em sequência). Teto opcional: `/task-cycle all --max N`.
+- **`batch N`:** `maxTasks = N` (teto obrigatório do modo).
 - Hook `stop` `loop_limit` cobre follow-ups mid-cycle **e** encadeamento multi-tarefa; não aborta se usuário `aborted`/`error`.
 - Sequencial por padrão.
 

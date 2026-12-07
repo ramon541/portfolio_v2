@@ -1,16 +1,16 @@
 {
-  "active": false,
-  "runId": "",
-  "mode": "idle",
-  "maxTasks": 5,
+  "active": true,
+  "runId": "2026-12-06T21:00:00-03:00",
+  "mode": "all",
+  "maxTasks": 0,
   "maxCorrectionCycles": 3,
   "tasksCompletedThisRun": 0,
   "tasksAttempted": [],
   "currentTaskId": null,
   "stopReason": null,
-  "startedAt": null,
-  "updatedAt": null,
+  "startedAt": "2026-12-06T21:00:00-03:00",
+  "updatedAt": "2026-12-06T21:00:00-03:00",
   "lastCompletedTaskId": null,
-  "nextExpected": null,
-  "notes": ""
+  "nextExpected": "developing",
+  "notes": "all: maxTasks=0 = sem teto (todas as elegíveis em sequência). batch N → maxTasks=N."
 }

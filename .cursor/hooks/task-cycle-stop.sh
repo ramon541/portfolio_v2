@@ -43,15 +43,25 @@ summary="$(jq -r '.summary // empty' "${HANDOFF}")"
 max_correction=3
 run_active="false"
 run_mode="idle"
-max_tasks=5
+max_tasks=0
 tasks_done=0
 
 if [[ -f "${RUN_STATE}" ]] && jq -e . "${RUN_STATE}" >/dev/null 2>&1; then
   max_correction="$(jq -r '.maxCorrectionCycles // 3' "${RUN_STATE}")"
   run_active="$(jq -r '.active // false' "${RUN_STATE}")"
   run_mode="$(jq -r '.mode // "idle"' "${RUN_STATE}")"
-  max_tasks="$(jq -r '.maxTasks // 5' "${RUN_STATE}")"
   tasks_done="$(jq -r '.tasksCompletedThisRun // 0' "${RUN_STATE}")"
+  # all → default sem teto (0); batch/outros → fallback 5 se maxTasks ausente
+  raw_max="$(jq -r '.maxTasks' "${RUN_STATE}")"
+  if [[ "${raw_max}" == "null" || -z "${raw_max}" ]]; then
+    if [[ "${run_mode}" == "all" ]]; then
+      max_tasks=0
+    else
+      max_tasks=5
+    fi
+  else
+    max_tasks="${raw_max}"
+  fi
 fi
 
 # Mid-cycle: awaiting_review / awaiting_fixes / approved
@@ -96,7 +106,12 @@ if [[ "${gcp_done}" == "true" && "${run_active}" == "true" && ( "${phase}" == "i
   if [[ "${max_tasks}" -gt 0 && "${tasks_done}" -ge "${max_tasks}" ]]; then
     emit_followup "Ciclo automático (task-cycle): limite maxTasks=${max_tasks} atingido (completed=${tasks_done}). Atualize run-state active=false stopReason=max_tasks e reporte o resumo da execução ao usuário. Não inicie nova TASK."
   fi
-  emit_followup "Ciclo automático (task-cycle): run ativo (mode=${run_mode}, completed=${tasks_done}/${max_tasks}). Handoff idle+gcpDone. Leia .cursor/skills/task-cycle/SKILL.md, selecione a próxima TASK elegível em docs/development/TASKS.md, atualize run-state/handoff e execute o ciclo Developer→Reviewer→gcp. Se não houver elegível: active=false stopReason=backlog_exhausted e reporte. Se bloqueio/decisão humana: pare e reporte."
+  if [[ "${max_tasks}" -gt 0 ]]; then
+    quota_label="${tasks_done}/${max_tasks}"
+  else
+    quota_label="${tasks_done}/∞"
+  fi
+  emit_followup "Ciclo automático (task-cycle): run ativo (mode=${run_mode}, completed=${quota_label}). Handoff idle+gcpDone. Leia .cursor/skills/task-cycle/SKILL.md, selecione a próxima TASK elegível em docs/development/TASKS.md, atualize run-state/handoff e execute o ciclo Developer→Reviewer→gcp. Se não houver elegível: active=false stopReason=backlog_exhausted e reporte. Se bloqueio/decisão humana: pare e reporte."
 fi
 
 emit_followup ""
