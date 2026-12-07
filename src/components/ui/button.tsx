@@ -5,34 +5,29 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Button primitives aligned to Lovable `button.tsx` @ 91ca9ee…
- * + CTA metrics from Lovable CSS (`.hero-actions` / `.contact-actions`).
- *
- * - Radius: `rounded-md` → `--radius-md` (6px, LOV-TOKEN-050)
- * - CTA height: `size="lg"` → `--hero-action-height` (48px desktop)
- * - Variants used in portfolio: default / outline / ghost; size icon
+ * Technical Button primitive (shadcn base).
+ * Editorial variants from Lovable v2 land in TASK-010 — no legacy v1 metrics.
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--link)] disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--ring)] disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
           "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive:
-          "bg-destructive text-primary-foreground shadow-sm hover:bg-destructive/90",
+          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
         secondary:
           "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-accent-text underline-offset-4 hover:underline",
       },
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
-        /** Hero/contact CTAs — Lovable `--hero-action-height` + 6px radius */
-        lg: "h-[var(--hero-action-height)] rounded-md px-[23px] text-[13px] shadow-none",
+        lg: "h-12 rounded-md px-6 text-sm shadow-none",
         icon: "h-9 w-9",
       },
     },

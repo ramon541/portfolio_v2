@@ -3,7 +3,6 @@ import type { ComponentPropsWithoutRef, ElementType } from "react";
 import { cn } from "@/lib/utils";
 
 type ContainerOwnProps<T extends ElementType> = {
-  /** Polymorphic root — Lovable applies `.container` on `div` or `section`. */
   as?: T;
   className?: string;
 };
@@ -13,8 +12,8 @@ export type ContainerProps<T extends ElementType = "div"> =
     Omit<ComponentPropsWithoutRef<T>, keyof ContainerOwnProps<T>>;
 
 /**
- * Fluid content width — parity with Lovable `.container` (LOV-TOKEN-051).
- * Uses `--container-max` + `--layout-gutter` (not ad hoc px).
+ * Content width shell — max 1200px (Lovable v2 / brand layout).
+ * Fine-grained gutters/tokens arrive with TASK-009 / TASK-013.
  */
 export function Container<T extends ElementType = "div">({
   as,
@@ -25,7 +24,7 @@ export function Container<T extends ElementType = "div">({
 
   return (
     <Comp
-      className={cn("layout-container", className)}
+      className={cn("mx-auto w-full max-w-[1200px] px-6", className)}
       {...(props as ComponentPropsWithoutRef<typeof Comp>)}
     />
   );

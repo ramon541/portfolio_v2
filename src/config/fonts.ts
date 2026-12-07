@@ -1,33 +1,31 @@
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 
 /**
- * Official typefaces (LOV-TOKEN-010–012).
- * CSS variables on `<html>` feed Tailwind `@theme` + base heading styles.
- * Weights mirror Lovable Google Fonts load: Inter 400–600, Space Grotesk 400–700,
- * JetBrains Mono 400–500 — covered by variable axes.
+ * Official typefaces — brand kit ramon. v1 / Lovable Portfólio v2.
+ * CSS variables align with `ramon.tokens.css` (`--ramon-font-*`).
  */
-export const fontSans = Inter({
+export const fontSans = Geist({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--ramon-font-body",
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 export const fontDisplay = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--ramon-font-display",
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-export const fontMono = JetBrains_Mono({
+export const fontMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--ramon-font-mono",
   display: "swap",
   fallback: ["ui-monospace", "monospace"],
 });
 
-/** Apply on `<html>` so tokenized `font-sans` / `font-display` / `font-mono` resolve. */
+/** Apply on `<html>` so brand + Tailwind font tokens resolve. */
 export const fontVariables = [
   fontSans.variable,
   fontDisplay.variable,

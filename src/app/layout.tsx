@@ -11,16 +11,6 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 
 import "./globals.css";
 
-/**
- * Root document shell — parity Lovable `__root.tsx` @ `91ca9ee…`.
- * Server Component; client boundary only via ThemeProvider.
- * Header/Footer compose on locale/home/case pages (PortfolioShell / case page).
- * Instant Navigations: lang via blocking script (no await params here);
- * `data-scroll-behavior` for smooth scroll + router history.
- *
- * Viewport: width + initialScale only — never maximumScale / userScalable=false
- * (WCAG 2.2 AA / rule 11: user zoom must remain enabled).
- */
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -39,7 +29,18 @@ export const metadata: Metadata = {
     card: "summary_large_image",
   },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [
+      {
+        url: "/favicon-light.svg",
+        type: "image/svg+xml",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/favicon-dark.svg",
+        type: "image/svg+xml",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
   },
 };
 
@@ -52,7 +53,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Lovable-parity anti-FOUC + html lang (see `__root.tsx` @ 91ca9ee…) */}
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col bg-background text-foreground">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

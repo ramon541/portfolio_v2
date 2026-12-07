@@ -1,6 +1,6 @@
 /*
- * Minimal base layer aligned to Lovable styles.css.
- * Section/component rules stay out of scope (later TASKs).
+ * Minimal base layer for rewrite-v2 scaffold.
+ * Section/chrome styles land with Lovable v2 tasks — not legacy v1 UI.
  */
 
 @layer base {
@@ -11,27 +11,26 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: var(--scroll-padding-top);
   }
 
   body {
     margin: 0;
     @apply bg-background text-foreground font-sans;
-    font-size: var(--text-body);
-    line-height: var(--leading-body);
-    letter-spacing: 0;
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-line-height);
+    font-weight: var(--type-body-weight);
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-heading);
-    letter-spacing: 0;
+    font-family: var(--ramon-font-display), var(--font-display), sans-serif;
+    letter-spacing: -0.02em;
   }
 
   a {
     text-decoration: none;
+    color: var(--accent-text);
   }
 
   button,
@@ -44,19 +43,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--link);
-    outline-offset: 5px;
-  }
-
-  /*
-   * Ensure interactive controls keep a visible focus ring even when
-   * component utilities try to suppress the default outline.
-   */
-  a:focus-visible,
-  button:focus-visible,
-  summary:focus-visible,
-  [role="button"]:focus-visible {
-    outline: 2px solid var(--link);
+    outline: 2px solid var(--ring);
     outline-offset: 5px;
   }
 
@@ -69,12 +56,5 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
   }
 }

@@ -1,25 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "../styles/tokens.css";
-@import "../styles/tokens/responsive.css";
-@import "../styles/theme.css";
-@import "../styles/base.css";
-@import "../styles/motion.css";
-@import "../styles/brand.css";
-@import "../styles/layout.css";
-@import "../styles/header.css";
-@import "../styles/footer.css";
-@import "../styles/pending-button.css";
-@import "../styles/hero.css";
-@import "../styles/projects.css";
-@import "../styles/experience.css";
-@import "../styles/stack.css";
-@import "../styles/ai.css";
-@import "../styles/skills.css";
-@import "../styles/about.css";
-@import "../styles/contact.css";
-@import "../styles/case-study.css";
 
-/* Class-based dark theme (Lovable + next-themes). No prefers-color-scheme identity. */
-@custom-variant dark (&:where(.dark, .dark *));
+/* Brand kit SSOT — ramon. Cyber Cyan */
+@import "../../ramon-brand-kit-v1/tokens/ramon.tokens.css";
+@import "../../ramon-brand-kit-v1/tokens/ramon.tailwind.css";
+
+@import "../styles/base.css";

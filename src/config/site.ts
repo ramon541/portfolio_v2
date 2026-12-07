@@ -1,9 +1,10 @@
 /**
- * Root document scaffold — Lovable `src/routes/__root.tsx` head @ `91ca9ee…`.
- * Per-route bilingual SEO: `createPortfolioMetadata` / `portfolioHead` (TASK-029).
+ * Temporary document scaffold — rewrite-v2 after legacy UI removal.
+ * Full bilingual SEO lands with Lovable v2 tasks (TASK-012 / TASK-029).
  */
 export const siteConfig = {
-  title: "Ramon Dias — Mobile Developer",
-  description: "Engenharia mobile com visão de produto.",
+  title: "Ramon Dias — Software Engineer · ramon.",
+  description:
+    "Portfólio em reconstrução sobre a marca ramon. e o protótipo Lovable v2.",
   author: "Ramon Dias",
 } as const;
