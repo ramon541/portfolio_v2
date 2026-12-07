@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { BrandSmoke } from "@/components/shared/brand-smoke";
 import { EditorialPrimitivesSmoke } from "@/components/shared/editorial-primitives-smoke";
@@ -27,9 +28,17 @@ const copy = {
   },
 } as const;
 
-export function ScaffoldPlaceholder({ locale }: { locale: Locale }) {
+export function ScaffoldPlaceholder({
+  locale,
+  pathname,
+}: {
+  locale: Locale;
+  /** Explicit path for Footer home/back-to-top (DEC-V2-010 `/pt`). */
+  pathname?: string;
+}) {
   const t = copy[locale];
   const nav = content[locale].nav;
+  const path = pathname ?? homePath(locale);
 
   return (
     <div data-smoke="header">
@@ -85,6 +94,7 @@ export function ScaffoldPlaceholder({ locale }: { locale: Locale }) {
           </section>
         ))}
       </main>
+      <Footer locale={locale} pathname={path} />
     </div>
   );
 }

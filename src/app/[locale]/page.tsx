@@ -18,5 +18,5 @@ export default async function LocalePage({
   }
 
   const locale: Locale = raw;
-  return <ScaffoldPlaceholder locale={locale} />;
+  return <ScaffoldPlaceholder locale={locale} pathname={`/${locale}`} />;
 }
