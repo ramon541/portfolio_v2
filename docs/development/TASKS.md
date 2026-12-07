@@ -16,7 +16,7 @@
 ## Instruções de utilização
 
 1. **Ciclo (`/task-cycle`):** Orchestrator delega Developer → `READY_FOR_REVIEW` (sem commit) → Reviewer independente → `DONE` ou `CHANGES_REQUESTED`. Max **3** ciclos de correção por tarefa.  
-2. **Modos:** `TASK-0XX` \| `next` \| `all` \| `batch N` \| `status` \| `resume` (ver skill).  
+2. **Modos:** `TASK-0XX` \| `next` \| `all` (sem teto; todas em sequência) \| `batch N` \| `status` \| `resume` (ver skill).  
 3. **Aprovação:** só o Reviewer marca `DONE`; em seguida skill `gcp`.  
 4. Não reutilizar IDs; não renumerar; não enfraquecer critérios.  
 5. Progresso = `DONE` / total de tarefas ativas (não canceladas).  
