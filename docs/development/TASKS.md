@@ -1022,9 +1022,9 @@ Visual experience-band.
 
 - **Veredito:** DONE (ciclo 1)
 - **Review:** `docs/development/reviews/TASK-022.md`
-- **Evidências:** CDP `:3670` — grid ~5/7, path PT/EN, 3 contributions, pending review, stub removido; `professionalExperience=[]`; lint/build 0; baselines 1440×900 anti-tile + 390×844
+- **Evidências:** Revalidação Chromium `:3680` — grid ~5/7, path PT/EN, 3 contributions, pending review, stub removido; `professionalExperience=[]`; lint/build 0; baselines 1440×900 anti-tile (mse@566 578/491) + 390×844; Lovable MCP home/styles @ `ba27f721…`
 - **Issues:** nenhum
-- **Commits (gcp):** `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `899864b` (progresso), `5b432fb` (run-state), `0a1c487` (hashes)
+- **Commits (gcp):** `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `899864b` (progresso), `5b432fb` (run-state), `0a1c487` / `89b334a` (hashes)
 
 ---
 
