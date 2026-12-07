@@ -392,7 +392,7 @@ Smoke visual tokens; lint/build.
 - **Review:** `docs/development/reviews/TASK-006.md`
 - **Evidências:** kit↔tokens 0 diffs; theme↔`ramon.tailwind.css` 0 diffs; MCP Lovable OKLCH = AUDIT; CDP light/dark tokens; `yarn lint`/`yarn build` exit 0
 - **Issues:** nenhuma
-- **Commits:** (hashes após /gcp)
+- **Commits:** `6d1ea9d` (style tokens), `33416fc` (docs OKLCH), `c485701` (docs aprovação)
 
 ---
 
