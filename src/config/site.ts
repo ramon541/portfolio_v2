@@ -1,6 +1,6 @@
 /**
- * Site document defaults — titles/descriptions from Lovable `portfolioMeta` home (TASK-012).
- * Per-route Metadata API refinement: TASK-029.
+ * Site document defaults — titles/descriptions from Lovable `portfolioMeta` home PT.
+ * Per-route Metadata API: `createPortfolioMetadata` (TASK-029).
  */
 export const siteConfig = {
   title: "Ramon Dias — Software Engineer · ramon.",

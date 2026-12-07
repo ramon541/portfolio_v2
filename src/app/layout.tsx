@@ -8,6 +8,7 @@ import {
   getThemeInitScript,
 } from "@/components/providers/theme-config";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { indexingPolicy } from "@/features/portfolio/presentation";
 
 import "./globals.css";
 
@@ -15,6 +16,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
 };
+
+const rootRobots = indexingPolicy().toLowerCase();
 
 export const metadata: Metadata = {
   title: siteConfig.title,
@@ -27,6 +30,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+  },
+  robots: {
+    index: !rootRobots.includes("noindex"),
+    follow: !rootRobots.includes("nofollow"),
   },
   icons: {
     icon: [
