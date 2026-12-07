@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 12 |
-| IN_PROGRESS | 0 |
-| READY_FOR_REVIEW | 0 |
+| PENDING | 11 |
+| IN_PROGRESS | 1 |
+| READY_FOR_REVIEW | 1 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 24 |
-| Conclusão | **67%** |
+| DONE | 23 |
+| Conclusão | **64%** |
 
 ---
 
@@ -79,10 +79,10 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | DONE |
 | TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | DONE |
 | TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | DONE |
-| TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | DONE |
+| TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | READY_FOR_REVIEW |
 | TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | DONE |
 | TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | DONE |
-| TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | PENDING |
+| TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | IN_PROGRESS |
 | TASK-027 | Remover UI legada v1 não usada | 5 | P1 | TASK-020–026 | PENDING |
 | TASK-028 | Motion / reduced-motion parity | 6 | P1 | TASK-020–026 | PENDING |
 | TASK-029 | SEO metadata bilíngue + robots | 7 | P1 | TASK-015, TASK-026 | PENDING |
@@ -1030,7 +1030,7 @@ Visual experience-band.
 
 ### TASK-023 — Expertise
 
-**Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
+**Status:** READY_FOR_REVIEW · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
 
 #### Objetivo
 Grid assimétrico: Mobile core + Full Stack + Infra.
@@ -1045,23 +1045,36 @@ Visual 320–1440.
 #### Registro (Developer)
 
 - **Ciclo:** 1  
-- **Resumo:** Implementou Expertise Lovable (`PortfolioHome` expertise @ `ba27f721…`): grid assimétrico 12-col (core Mobile 7 + Full Stack/Infra 5), tech lists e copy de `content.ts`, ícones Smartphone/Network/Code2; CSS mobile-first com tokens; montado na home no lugar do stub `#expertise` (About stub permanece).  
+- **Resumo:** Implementou Expertise Lovable (`PortfolioHome` expertise @ `ba27f721…`): grid assimétrico 12-col (core Mobile 7 + Full Stack/Infra 5), tech lists e copy de `content.ts`, ícones Smartphone/Network/Code2; CSS mobile-first com tokens; montado na home no lugar do stub `#expertise`.  
 - **Arquivos:** `src/features/portfolio/components/expertise-section.tsx`, `src/styles/components/expertise.css`, `src/features/portfolio/components/hero-section.tsx`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/expertise-*.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
-- **Decisões técnicas:** Feature em `features/portfolio/components` (parity Experience/Contact); CSS em `styles/components/expertise.css` (tokens semânticos, sem hex ad hoc); breakpoints mobile-first espelhando Lovable max-width 767/1023/1199.  
-- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium `:3711` — ver evidências.  
-- **Commits:** `e5008d0` (feat), `5e764b0` (baselines), `0152190` (review), `cae5546` (progresso)  
-- **Evidências:** Lovable MCP `home.tsx` + `styles.css` expertise @ SSOT; CDP 390 — 1-col, pad 64, meta `none`, 3 ícones, 22 techs, sem overflow-x, light `#f7f7f7`; CDP 1440 — grid 12-col, core ~634px / apoio ~446px (7/5), pad 96, meta `block`, dark `#101010`; baselines `light|dark/expertise-390.png` (390×844), `light|dark/expertise-1440.png` (1440×900, thirds MD5 distintos).  
-- **Limitações:** Preview Lovable `id-preview` 401 (IMP-V2-001); pixel-perfect vs preview público = TASK-032; scrollbar pode reduzir `clientWidth` ~15px em 1440.  
+- **Decisões técnicas:** Feature em `features/portfolio/components` (parity Experience/Contact); CSS em `styles/components/expertise.css` (tokens semânticos); breakpoints mobile-first espelhando Lovable max-width 767/1023/1199.  
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium — ver evidências.  
+- **Commits:** `e5008d0` (feat), `5e764b0` (baselines), `0152190` (review), `cae5546` (progresso) — baselines do ciclo 1 inválidas (captura Projects); corrigidas no ciclo 2.  
+- **Evidências (ciclo 1 live):** Lovable MCP `home.tsx` + `styles.css` @ SSOT; 22 techs; ícones 3; layout 390 1-col / 1440 ~7/5.  
+- **Limitações:** Preview Lovable 401 (IMP-V2-001); pixel-perfect = TASK-032.  
 - **Bloqueios:** nenhum  
 - **Review:** `docs/development/reviews/TASK-023.md`  
 
 #### Registro (Reviewer)
 
-- **Veredito:** DONE (ciclo 1)  
+- **Veredito:** DONE (ciclo 1) — **reaberto:** baselines commitadas capturavam Projects, não Expertise  
 - **Review:** `docs/development/reviews/TASK-023.md`  
-- **Evidências:** Chromium `:3720` PT/EN 390/1023/1440; tech 22 SSOT; ícones 3; stub removido; lint/build 0; baselines 1440×900 anti-tile (mse@566 1716/1050)  
-- **Issues:** nenhuma  
-- **Commits (gcp):** `e5008d0` (feat), `5e764b0` (baselines), `0152190` (review), `cae5546` (progresso)  
+- **Evidências:** Chromium live layout PASS; baselines DoD do ciclo 1 **inválidas** (conteúdo Projects)  
+- **Issues:** baselines expertise-* regeneradas no ciclo 2 Developer  
+- **Commits (gcp ciclo 1):** `e5008d0` / `5e764b0` / `0152190` / `cae5546`  
+
+#### Registro (Developer) — ciclo 2 (baselines + grid-area)
+
+- **Ciclo:** 2  
+- **Resumo:** Regenerou baselines Expertise com scroll verificado (`#expertise` + assert “03 / EXPERTISE” / Mobile Engineering); endureceu `grid-area` completo nos breakpoints (evita shorthand LightningCSS que quebrava colunas após rebuild).  
+- **Arquivos:** `src/styles/components/expertise.css`, `docs/development/baselines/{light,dark}/expertise-{390,1440}.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
+- **Decisões técnicas:** `grid-area: 1/1/3/8` (≥1024) e `auto/8/auto/13` nos apoios; captura via Chromium Playwright + `#expertise` hash scroll + header offset.  
+- **Verificações:** `yarn lint` 0; `yarn build` 0; CDP `:3690` — 320/390 1-col; 768 core `1/7`; 1024/1440 core `1/8` (~634×446); meta `block` ≥1200; light `#f7f7f7`/`#0369a1`; dark `#101010`/`#22d3ee`; EN titles/meta; sem overflow-x.  
+- **Commits:** `89e7fd5` (fix grid-area), `683c7c9` (baselines) — `/gcp` antecipado; review ciclo 2 pendente  
+- **Evidências:** baselines `light|dark/expertise-390.png` **390×844**; `light|dark/expertise-1440.png` **1440×900** (thirds MD5 distintos; L/R content); live grid assimétrico confirmado na PNG 1440.  
+- **Limitações:** IMP-V2-001; server CSS chunk deve corresponder ao build (restart após rebuild).  
+- **Bloqueios:** nenhum  
+- **Review:** `docs/development/reviews/TASK-023.md`  
 
 ---
 
@@ -1161,7 +1174,7 @@ URL WhatsApp testada (intercept); visual.
 
 ### TASK-026 — Case studies
 
-**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-015, TASK-016, TASK-018  
+**Status:** IN_PROGRESS · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-015, TASK-016, TASK-018  
 
 #### Objetivo
 Páginas CineMap/Terra Valor: seções tipadas; vazios não renderizam listas fictícias; next case; contato discreto.
@@ -1173,6 +1186,14 @@ Páginas CineMap/Terra Valor: seções tipadas; vazios não renderizam listas fi
 
 #### DoD
 Navegação cases + visual.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1 (em andamento)  
+- **Resumo:** Substituiu o scaffold por `CaseStudy` Lovable (seções tipadas, next case, contato discreto); CSS em `styles/components/cases.css`.  
+- **Arquivos:** `src/features/projects/components/case-study.tsx`, `src/styles/components/cases.css`, `src/app/[locale]/projects/[slug]/page.tsx`, `src/app/globals.css`, remoção de `case-route-scaffold.tsx`  
+- **Commits:** `191e92c` (feat) — `/gcp` com trabalho parcial; checks/review ainda pendentes  
+- **Bloqueios:** nenhum  
 
 ---
 
@@ -1388,3 +1409,5 @@ URLs live documentadas.
 | 2026-12-07 | TASK-003 → `DONE` (ciclo 3: anti-tile + README; `/gcp` 970431b/3ffde89/36fd866/ff5d135/d5bf653/88db5cc/4f963b0) |
 | 2026-12-07 | TASK-023 → `DONE` (Expertise assimétrica Mobile/Full Stack/Infra; review + `/gcp`) |
 | 2026-12-07 | TASK-024 → `DONE` (About about-band; `/gcp` a68f981/bb1ae20/c4c82b3/15cdc80/4feeedc) |
+| 2026-12-07 | TASK-023 → `READY_FOR_REVIEW` (ciclo 2: baselines Expertise regeneradas + grid-area endurecido) |
+| 2026-12-07 | `/gcp` parcial: TASK-023 ciclo 2 (`89e7fd5`/`683c7c9`); TASK-026 feat parcial (`191e92c`) — review ainda pendente |

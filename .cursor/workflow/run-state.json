@@ -12,13 +12,14 @@
     "TASK-003",
     "TASK-022",
     "TASK-023",
-    "TASK-024"
+    "TASK-024",
+    "TASK-026"
   ],
-  "currentTaskId": "TASK-024",
+  "currentTaskId": "TASK-023",
   "stopReason": null,
   "startedAt": "2026-12-07T07:27:00-03:00",
-  "updatedAt": "2026-12-07T19:10:00-03:00",
+  "updatedAt": "2026-12-07T19:23:00-03:00",
   "lastCompletedTaskId": "TASK-024",
-  "nextExpected": "idle",
-  "notes": "TASK-024 DONE+gcp a68f981/bb1ae20/c4c82b3/15cdc80/4feeedc; all P0+P1; pr\u00f3xima eleg\u00edvel TASK-026"
+  "nextExpected": "awaiting_review",
+  "notes": "gcp parcial 89e7fd5/683c7c9/191e92c; TASK-023 ciclo 2 ainda READY_FOR_REVIEW; TASK-026 IN_PROGRESS (feat parcial)"
 }
