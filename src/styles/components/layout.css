@@ -1,0 +1,60 @@
+/*
+ * Layout primitives — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Container width/gutter = TASK-009 tokens (`.portfolio-container` parity via Container).
+ * Mobile-first (rule 21); Lovable desktop-first MQs translated.
+ */
+
+.technical {
+  font-family: var(--font-mono);
+  font-size: var(--type-technical-size);
+  font-weight: var(--type-technical-weight);
+  line-height: var(--type-technical-line-height);
+  letter-spacing: 0;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* 12px */
+  color: var(--muted-foreground);
+  margin-bottom: 1.5rem; /* 24px */
+}
+
+.label-line {
+  width: 1.5rem; /* 24px */
+  height: 1px;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Mobile-first: stacked; ≥768 → 7/5 grid (Lovable base until ≤767) */
+.section-heading {
+  display: block;
+}
+
+.section-heading > p {
+  color: var(--muted-foreground);
+  max-width: 33.75rem; /* 540px — Lovable mobile */
+  margin-top: 1.5rem; /* 24px */
+}
+
+@media (min-width: 48rem) {
+  .section-heading {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 4rem; /* 64px — Lovable base; 48px @ ≤1199 handled when gaps compress in sections */
+    align-items: end;
+  }
+
+  .section-heading > p {
+    max-width: 26.25rem; /* 420px */
+    margin-top: 0;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 74.9375rem) {
+  .section-heading {
+    gap: 3rem; /* 48px — Lovable ≤1199 */
+  }
+}

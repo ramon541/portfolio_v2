@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { BrandSmoke } from "@/components/shared/brand-smoke";
 import { EditorialPrimitivesSmoke } from "@/components/shared/editorial-primitives-smoke";
+import { LayoutSmoke } from "@/components/shared/layout-smoke";
 import { RoutesSmoke } from "@/components/shared/routes-smoke";
 import type { Locale } from "@/config/locale";
 import { homePath, LOCALES } from "@/config/locale";
@@ -57,6 +58,7 @@ export function ScaffoldPlaceholder({ locale }: { locale: Locale }) {
         ))}
       </nav>
       <RoutesSmoke locale={locale} />
+      <LayoutSmoke />
       <EditorialPrimitivesSmoke />
       <BrandSmoke />
     </main>
