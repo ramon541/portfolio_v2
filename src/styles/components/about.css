@@ -1,0 +1,124 @@
+/*
+ * About band — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Mobile-first (rule 21). Narrative + principles + knowledge row.
+ */
+
+.about-band {
+  padding-block: var(--space-16); /* 64 — Lovable ≤767 */
+  border-block: 1px solid var(--border);
+  background: var(--card);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem; /* 40 — Lovable ≤767 */
+}
+
+.about-intro {
+  font-size: 1rem; /* 16 — Lovable ≤767 */
+  margin-top: 1.5rem; /* 24 */
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+.about-body {
+  color: var(--muted-foreground);
+  margin-top: 1.25rem; /* 20 */
+}
+
+.principle {
+  display: flex;
+  gap: 1.5rem; /* 24 */
+  padding-block: 1.5rem; /* 24 */
+  border-bottom: 1px solid var(--border);
+}
+
+.principle:first-child {
+  padding-top: 0.25rem; /* 4 */
+}
+
+.principle > span {
+  color: var(--accent-text);
+  padding-top: 0.25rem; /* 4 */
+}
+
+.principle h3 {
+  font-size: 1.25rem; /* 20 */
+  font-weight: var(--type-h3-weight);
+  line-height: var(--type-h3-line-height);
+}
+
+.principle p {
+  font-size: 0.875rem; /* 14 */
+  margin-top: 0.75rem; /* 12 */
+  color: var(--muted-foreground);
+}
+
+.knowledge-row {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr; /* 24 — Lovable ≤1023 */
+  gap: 0.75rem 1rem; /* 12 16 — Lovable ≤767 */
+  align-items: start;
+  border-top: 1px solid var(--border);
+  padding-top: 2rem; /* 32 */
+  margin-top: 2rem; /* 32 — Lovable ≤767 */
+}
+
+.knowledge-row svg {
+  color: var(--accent-text);
+  width: 1.25rem; /* 20 */
+  height: 1.25rem;
+}
+
+.knowledge-row h3 {
+  font-size: 1.125rem; /* 18 */
+  font-weight: var(--type-h3-weight);
+  line-height: var(--type-h3-line-height);
+}
+
+.knowledge-row p {
+  grid-column: 2; /* Lovable ≤1023 */
+  font-size: 0.875rem; /* 14 */
+  color: var(--muted-foreground);
+}
+
+@media (min-width: 48rem) {
+  /* ≥768 */
+  .about-band {
+    padding-block: 6rem; /* 96 */
+  }
+
+  .about-layout {
+    grid-template-columns: 6fr 6fr;
+    gap: 5rem; /* 80 */
+  }
+
+  .about-intro {
+    font-size: 1.125rem; /* 18 */
+    margin-top: 2rem; /* 32 */
+  }
+
+  .knowledge-row {
+    margin-top: 3rem; /* 48 */
+    gap: 1.5rem; /* 24 */
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 74.9375rem) {
+  /* 768–1199: Lovable ≤1199 gap */
+  .about-layout {
+    gap: 3rem; /* 48 */
+  }
+}
+
+@media (min-width: 64rem) {
+  /* ≥1024: knowledge 3-col (icon | title | text) */
+  .knowledge-row {
+    grid-template-columns: 1.5rem 1fr 1.7fr; /* 24px 1fr 1.7fr */
+  }
+
+  .knowledge-row p {
+    grid-column: auto;
+  }
+}

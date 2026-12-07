@@ -1,11 +1,11 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 
-import { Container } from "@/components/layout/container";
 import { EvolutionLines } from "@/components/shared/graphics";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/config/locale";
 import { ContactSection } from "@/features/portfolio/components/contact-section";
 import { ExperienceSection } from "@/features/portfolio/components/experience-section";
+import { AboutSection } from "@/features/portfolio/components/about-section";
 import { ExpertiseSection } from "@/features/portfolio/components/expertise-section";
 import { ProjectsSection } from "@/features/portfolio/components/projects-section";
 import { getContactHref } from "@/features/portfolio/contacts";
@@ -110,25 +110,15 @@ function WhatsAppIcon() {
   );
 }
 
-/** Home body with Hero + Projects + Experience + Expertise + Contact + About stub (TASK-024). */
+/** Home body with Hero + Projects + Experience + Expertise + About + Contact. */
 export function PortfolioHome({ locale }: { locale: Locale }) {
-  const nav = getContent(locale).nav;
-
   return (
     <main id="main-content" tabIndex={-1} className="outline-none" data-page="home">
       <HeroSection locale={locale} />
       <ProjectsSection locale={locale} />
       <ExperienceSection locale={locale} />
       <ExpertiseSection locale={locale} />
-      <Container
-        as="section"
-        id="about"
-        className="min-h-[50vh] border-t border-border py-16"
-        aria-label={nav.about}
-        data-section-stub="about"
-      >
-        <h2 className="text-2xl font-medium text-foreground">{nav.about}</h2>
-      </Container>
+      <AboutSection locale={locale} />
       <ContactSection locale={locale} />
     </main>
   );
