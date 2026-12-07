@@ -701,7 +701,7 @@ CDP teclado/menu + visual.
 - **Review:** `docs/development/reviews/TASK-016.md`
 - **Evidências:** revalidação CDP `:3491` — nav 5 + Expertise desktop; lint/build 0; LOV-UX-001–004 PASS
 - **Issues:** nenhuma
-- **Commits:** (via `/gcp`)
+- **Commits:** `1b51ccb` (feat), `4bb91dd` (docs)
 
 ---
 
