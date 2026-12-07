@@ -108,3 +108,4 @@ Nenhum bloqueante.
 
 - Status TASKS: `DONE`
 - Próxima elegível sugerida: **TASK-031** (fila 031+)
+- `/gcp` hashes: `f6f0e7c`, `06b1aa4`, `f7c0368`

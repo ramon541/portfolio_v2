@@ -1418,7 +1418,7 @@ Evidências CDP/axe smoke.
 - **Review:** `docs/development/reviews/TASK-030.md`
 - **Evidências:** Playwright+axe `:4040` — 0 violations home light/dark + CineMap; skip/foco/menu/touch 44; reflow 320; lint/build 0
 - **Issues:** nenhuma (obs.: overflow ~20px em 640 no header-tools pré-existente)
-- **Commits:** `f6f0e7c` (a11y); docs review/progresso a seguir
+- **Commits:** `f6f0e7c` (a11y), `06b1aa4` (docs review), `f7c0368` (docs progresso)
 
 ---
 
