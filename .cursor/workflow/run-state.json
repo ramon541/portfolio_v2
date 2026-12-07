@@ -4,16 +4,17 @@
   "mode": "all",
   "maxTasks": 0,
   "maxCorrectionCycles": 3,
-  "tasksCompletedThisRun": 2,
+  "tasksCompletedThisRun": 3,
   "tasksAttempted": [
     "TASK-020",
-    "TASK-021"
+    "TASK-021",
+    "TASK-025"
   ],
-  "currentTaskId": "TASK-021",
+  "currentTaskId": null,
   "stopReason": null,
   "startedAt": "2026-12-07T07:27:00-03:00",
-  "updatedAt": "2026-12-07T07:40:00-03:00",
-  "lastCompletedTaskId": "TASK-021",
-  "nextExpected": "developing",
-  "notes": "all filtrado P0+P1 (exclui P2 TASK-031/033/035/036); TASK-021 DONE+gcp em andamento; próximo elegível preferencial P0=TASK-025 (deps OK); P1 elegíveis: 003,022,023,024,026"
+  "updatedAt": "2026-12-07T18:37:00-03:00",
+  "lastCompletedTaskId": "TASK-025",
+  "nextExpected": "idle",
+  "notes": "TASK-025 DONE+gcp (142f3ef/3762de7/8f56654 + progresso). Pr\u00f3xima eleg\u00edvel P1: TASK-003 (depois 022\u2013024, 026)."
 }

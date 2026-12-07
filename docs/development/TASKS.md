@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 16 |
+| PENDING | 15 |
 | IN_PROGRESS | 0 |
-| READY_FOR_REVIEW | 1 |
+| READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 19 |
-| Conclusão | **53%** |
+| DONE | 20 |
+| Conclusão | **56%** |
 
 ---
 
@@ -81,7 +81,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
 | TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
 | TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
-| TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | PENDING |
+| TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | DONE |
 | TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | PENDING |
 | TASK-027 | Remover UI legada v1 não usada | 5 | P1 | TASK-020–026 | PENDING |
 | TASK-028 | Motion / reduced-motion parity | 6 | P1 | TASK-020–026 | PENDING |
@@ -987,18 +987,59 @@ Visual about-band.
 
 ### TASK-025 — Contact
 
-**Status:** PENDING · **Fase:** 5 · **P0** · **Deps:** TASK-012, TASK-019  
+**Status:** DONE · **Fase:** 5 · **P0** · **Deps:** TASK-012, TASK-019  
 
 #### Objetivo
 WhatsApp primário; directory de canais só configurados; sem formulário.
 
 #### Critérios
-- [ ] `wa.me` + mensagem localizada  
-- [ ] noreferrer noopener  
-- [ ] Sem links falsos  
+- [x] `wa.me` + mensagem localizada  
+- [x] noreferrer noopener  
+- [x] Sem links falsos  
 
 #### DoD
 URL WhatsApp testada (intercept); visual.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Implementou Contact Lovable (`PortfolioHome` contact @ `ba27f721…`): WhatsApp primário via `getContactHref`/`NEXT_PUBLIC_WHATSAPP_E164`, directory review-only para canais não configurados (sem links falsos), sem formulário (DEC-V2-012); CSS mobile-first; montado na home no lugar do stub `#contact`; corrigiu inlining de env no client (`process.env.NEXT_PUBLIC_*` estático) para parity de hidratação do CTA.  
+- **Arquivos:** `src/features/portfolio/components/contact-section.tsx`, `src/styles/components/contact.css`, `src/features/portfolio/components/hero-section.tsx`, `src/features/portfolio/contacts.ts`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/contact-*.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
+- **Decisões técnicas:** Feature em `features/portfolio/components` (parity Hero/Projects); ícones LinkedIn/GitHub inline (lucide sem brand icons); directory parity Lovable (`isReview` mostra pending/disabled; public só canais com href); WhatsApp só se `buildWhatsAppUrl` validar E.164; acesso estático a `process.env.NEXT_PUBLIC_*` (acesso dinâmico `process.env[name]` não inline no bundle cliente).  
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP `:3590` — ver evidências.  
+- **Commits:** `142f3ef` (feat), `3762de7` (baselines), `8f56654` (review)  
+- **Evidências:** Lovable MCP `home.tsx` + `styles.css` contact @ SSOT; CDP click intercept — `wa.me` + texto PT/EN + `rel=noreferrer noopener` + `target=_blank`; directory 4× `.contact-channel-disabled` (sem `<a>` falsos); `forms=0`; 390 1-col pad 64 / channels 1fr / sem overflow-x; 1440 grid ~7/5 (`606px 433px`), channels 2-col, pad 96; light `#f7f7f7`/`#0369a1`; dark `#101010`/`#22d3ee`; baselines `light/contact-390.png` (390×844), `light/contact-1440.png` (1440×900), `dark/contact-1440.png` (1440×900).  
+- **Limitações:** Número WhatsApp só via env de build (smoke local com E.164 sintético; não documentar número real — IMP-V2-005 / TASK-034); pixel-perfect vs preview Lovable = Reviewer/TASK-032.  
+- **Bloqueios:** nenhum  
+- **Review:** `docs/development/reviews/TASK-025.md`
+
+#### Registro (Reviewer)
+
+- **Veredito:** CHANGES_REQUESTED (ciclo 1) — **REV-001**
+- **Review:** `docs/development/reviews/TASK-025.md`
+- **Evidências:** CDP `:3610` wa.me PT/EN + `noreferrer noopener`; forms=0; 4× disabled; live 1440 grid ~7/5 + 390 1-col PASS; lint/build 0; `tesseract` OCR `light|dark/contact-1440.png` = Contact mobile repetido (≥2×), sem CTA WhatsApp / sem layout desktop
+- **Issues:** REV-001 (high) — regenerar baselines 1440 reais via Emulation 1440×900 + `#contact`
+
+#### Registro (Developer) — ciclo 2 (REV-001)
+
+- **Ciclo:** 2  
+- **Resumo:** Regenerou `light/contact-1440.png` e `dark/contact-1440.png` (REV-001) com CTA WhatsApp filled visível. Smoke `NEXT_PUBLIC_WHATSAPP_E164` sintético; Chromium headless + CDP `Emulation.setDeviceMetricsOverride(1440×900)` + scroll CTA `#contact` ao centro + `Page.captureScreenshot`; temas light/dark. Sem alteração de código de produto; `contact-390` mantido (fill OK).  
+- **Arquivos:** `docs/development/baselines/light/contact-1440.png`, `docs/development/baselines/dark/contact-1440.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
+- **Decisões técnicas:** IDE `browser_cdp` `Page.captureScreenshot` tileava o painel ~566px no canvas 1440×900; baselines válidas via Chromium + CDP Emulation/`Page.captureScreenshot` com surface real 1440×900.  
+- **Verificações:** servidor `:3620` WA inlined; DOM CTA light `rgb(3,105,161)` / dark `rgb(34,211,238)` 433×56; `file`/`identify` → **1440×900**; pixel rows≥300 primary/cyan = **46**; thirds MD5 distintos (sem tile); `contact-390` 390×844 intacto.  
+- **Commits:** nenhum extra (mesmo `/gcp` do ciclo)  
+- **Evidências:** PNGs 1440×900; botão “Conversar pelo WhatsApp” filled + directory; sem produto diff.  
+- **Limitações:** Número WA só via env de build (sintético; IMP-V2-005); IDE browser inadequado p/ baseline 1440.  
+- **Bloqueios:** nenhum  
+- **Review:** `docs/development/reviews/TASK-025.md`
+
+#### Registro (Reviewer) — ciclo 2
+
+- **Veredito:** DONE — **REV-001 CLOSED**
+- **Review:** `docs/development/reviews/TASK-025.md`
+- **Evidências:** `identify` 1440×900; OCR “Conversar pelo WhatsApp” (sem tile); CTA band ~433px; half MSE ~2259; Jaccard light↔dark ~0.104; CDP `:3630`/`:3620` wa.me PT/EN + noreferrer; forms=0; 4× disabled; live grid ~7/5 + 390 1-col
+- **Issues:** nenhuma aberta
+- **Commits:** `142f3ef` (feat), `3762de7` (baselines), `8f56654` (review); hash do progresso no changelog abaixo
 
 ---
 
@@ -1221,3 +1262,4 @@ URLs live documentadas.
 | 2026-12-07 | TASK-021 → `CHANGES_REQUESTED` (REV-001: baselines projects-1440 são 566×834) |
 | 2026-12-07 | TASK-021 → `READY_FOR_REVIEW` (ciclo 2: regenerou light/dark projects-1440 em 1440×900) |
 | 2026-12-07 | TASK-021 → `DONE` (ciclo 2: REV-001 baselines 1440×900; `/gcp` fa9ec9f/02771d8/662afe7/bdfba93) |
+| 2026-12-07 | TASK-025 → `DONE` (ciclo 2: REV-001 baselines contact-1440 1440×900; `/gcp` 142f3ef/3762de7/8f56654 + progresso) |
