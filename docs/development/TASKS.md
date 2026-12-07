@@ -87,7 +87,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-028 | Motion / reduced-motion parity | 6 | P1 | TASK-020–026 | DONE |
 | TASK-029 | SEO metadata bilíngue + robots | 7 | P1 | TASK-015, TASK-026 | DONE |
 | TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-016–026 | DONE |
-| TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-002, TASK-007, TASK-020, TASK-021 | PENDING |
+| TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-002, TASK-007, TASK-020, TASK-021 | DONE |
 | TASK-032 | Validação visual + responsiva final | 8 | P0 | TASK-003, TASK-004, TASK-028–031 | PENDING |
 | TASK-033 | Infra de testes (Vitest rules parity opcional) | 7 | P2 | TASK-001 | PENDING |
 | TASK-034 | Configurar contacts reais (env) sem vazar segredos | 5 | P1 | TASK-012, TASK-025 | PENDING |
@@ -1424,17 +1424,29 @@ Evidências CDP/axe smoke.
 
 ### TASK-031 — Performance
 
-**Status:** PENDING · **Fase:** 7 · **P2** · **Deps:** TASK-002, TASK-007, TASK-020, TASK-021  
+**Status:** DONE · **Fase:** 7 · **P2** · **Deps:** TASK-002, TASK-007, TASK-020, TASK-021  
 
 #### Objetivo
 Fontes/`next/image`/SVG; evitar CLS; sem claims Lighthouse sem evidência.
 
 #### Critérios
-- [ ] `sizes`/prioridade hero quando aplicável  
-- [ ] Build size sanity  
+- [x] `sizes`/prioridade hero quando aplicável  
+- [x] Build size sanity  
 
 #### DoD
 Notas + build.
+
+#### Progresso
+- **Ciclo:** 1  
+- **Resumo:** Migrou mídia raster para `next/image` (`fill` + `sizes` Lovable; `preload` no case cover); hero/covers conceituais permanecem SVG inline (sem raster LCP → sem `preload` de imagem); fontes com `adjustFontFallback` explícito + `display: swap`; notas de build size sem claims Lighthouse.  
+- **Arquivos:** `src/components/shared/graphics/project-media.tsx`, `src/styles/components/graphics.css`, `src/config/fonts.ts`, `next.config.ts` (`images.formats`), `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- **Decisões técnicas:** Hero = Evolution Lines SVG (parity Lovable) — critério de prioridade de imagem N/A até haver raster LCP; case cover usa `preload` (Next 16; `priority` deprecado); preview/evidence = `loading="lazy"`; HTTPS remoto = `unoptimized` até hosts em `remotePatterns`; media atual dos cases = `null` (covers SVG).  
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0 Turbopack). Reviewer: lint/build 0; First Load JS revalidado (613.3 / 637.1 / 485.0 KB); sizes parity Lovable.  
+- **Notas de build size (evidência local, uncompressed First Load JS via `.next/diagnostics/route-bundle-stats.json`):** `/` ≈ 613.3 KB; `/[locale]` e cases ≈ 637.1 KB; `/_not-found` ≈ 485.0 KB. Artefatos: `.next/static` ≈ 1.1 MB; CSS chunk ≈ 61.2 KB; woff2 14 arquivos ≈ 189.9 KB. Sem scores Lighthouse.  
+- **Issues:** nenhuma  
+- **Limitações:** Sem mídia raster aprovada no conteúdo (IMP-V2-003) — caminho `next/image` preparado; sem medição Lighthouse/CWV de lab nesta sessão; First Load = bytes JS uncompressed (não transfer gzip).  
+- **Review:** `docs/development/reviews/TASK-031.md`  
+- **Commits:** (preenchidos após `/gcp`)  
 
 ---
 
@@ -1545,3 +1557,5 @@ URLs live documentadas.
 | 2026-12-07 | TASK-029 → `DONE` (metadata bilíngue + robots; review + `/gcp` 949dcef/b1c2df2/faf511c/84808d6) |
 | 2026-12-07 | TASK-030 → `READY_FOR_REVIEW` (a11y teclado/foco/contraste/skip/touch; axe 0 violations; CDP zoom/reflow; lint/build 0) |
 | 2026-12-07 | TASK-030 → `DONE` (review independente axe 0 + CDP skip/foco/touch/reflow; `/gcp` em seguida) |
+| 2026-12-07 | TASK-031 → `READY_FOR_REVIEW` (next/image + sizes/preload case; fonts CLS; build size notes; lint/build 0) |
+| 2026-12-07 | TASK-031 → `DONE` (review: sizes Lovable + preload case; build size revalidado; `/gcp` em seguida) |
