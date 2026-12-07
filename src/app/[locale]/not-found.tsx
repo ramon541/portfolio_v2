@@ -1,13 +1,6 @@
-"use client";
+import { LocalizedNotFound } from "@/components/shared/localized-not-found";
 
-import { usePathname } from "next/navigation";
-
-import { LocalizedError } from "@/components/shared/localized-error";
-import { localeFromPathname } from "@/config/locale";
-
-/** Locale-scoped 404 — locale from pathname (DEC-V2-010). */
+/** Locale-scoped 404 — SSR locale from Proxy header (DEC-V2-010). */
 export default function LocaleNotFound() {
-  const pathname = usePathname();
-  const locale = localeFromPathname(pathname ?? "/");
-  return <LocalizedError locale={locale} kind="not-found" />;
+  return <LocalizedNotFound />;
 }

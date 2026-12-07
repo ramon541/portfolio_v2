@@ -1,5 +1,8 @@
 export const LOCALE_STORAGE_KEY = "ramon-locale" as const;
 
+/** Request header set by `src/proxy.ts` for SSR not-found locale. */
+export const LOCALE_HEADER = "x-portfolio-locale" as const;
+
 export const LOCALES = ["pt", "en"] as const;
 
 export type Locale = (typeof LOCALES)[number];
