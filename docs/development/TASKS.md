@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 19 |
+| PENDING | 18 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 17 |
-| Conclusão | **47%** |
+| DONE | 18 |
+| Conclusão | **50%** |
 
 ---
 
@@ -75,7 +75,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-016 | Header + nav ativa + skip + menu | 4 | P0 | TASK-010, TASK-011, TASK-013, TASK-015 | DONE |
 | TASK-017 | Preferences (idioma + tema) | 4 | P0 | TASK-008, TASK-010, TASK-015 | DONE |
 | TASK-018 | Footer (símbolo RD) | 4 | P1 | TASK-011, TASK-012 | DONE |
-| TASK-019 | Shell / root layout composição | 4 | P0 | TASK-007, TASK-008, TASK-016–018 | PENDING |
+| TASK-019 | Shell / root layout composição | 4 | P0 | TASK-007, TASK-008, TASK-016–018 | DONE |
 | TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | PENDING |
 | TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | PENDING |
 | TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
@@ -779,20 +779,43 @@ Visual footer light/dark.
 
 ### TASK-019 — Root layout / shell
 
-**Status:** PENDING · **Fase:** 4 · **P0** · **Deps:** TASK-007, TASK-008, TASK-016, TASK-017, TASK-018  
+**Status:** DONE · **Fase:** 4 · **P0** · **Deps:** TASK-007, TASK-008, TASK-016, TASK-017, TASK-018  
 
 #### Objetivo
 Composição global: fonts, theme script, header/main/footer, lang.
 
 #### Critérios
-- [ ] RSC onde possível  
-- [ ] Anti-FOUC  
-- [ ] Remover chrome legado conflitante  
+- [x] RSC onde possível  
+- [x] Anti-FOUC  
+- [x] Remover chrome legado conflitante  
 
 #### DoD
 lint/build + smoke home.
 
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Promoveu Header/Footer do scaffold para `SiteShell` (parity Lovable `__root` RootComponent @ ba27f721…); document shell (fonts / anti-FOUC `ramon-theme` / lang script / ThemeProvider) permanece no root layout RSC; chrome montado em home `/` `/pt` `/en` e cases; 404/error sem chrome (parity Lovable).  
+- **Arquivos:** `src/components/layout/site-shell.tsx`, `src/components/layout/footer.tsx`, `src/components/shared/scaffold-placeholder.tsx`, `src/components/shared/header-smoke.tsx`, `src/app/page.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/projects/[slug]/page.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- **Decisões técnicas:** `SiteShell` RSC (só Header/Footer client); pages passam locale(+pathname); Footer client com `usePathname` fallback (DEC-V2-010 `/pt`); chrome fora de not-found/error; scaffold vira só `main` body até Fase 5.  
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); HTTP 200 `/` `/pt` `/en` cases; CDP `:3495` shell order header→main→footer; `/` lang `pt-BR` + anti-FOUC; `/en` lang `en`; case CineMap headers/mains/footers = 1 + `.brand-symbol`.  
+- **Commits:** nenhum (ciclo automático — Developer sem commit)  
+- **Evidências:** CDP `/` — order `[header.site-header, main#main-content, footer.site-footer]`, headers/footers/mains=1, skip, font vars×3, `ramon-theme` inline, `data-scroll-behavior=smooth`, smoke `shell-home`; `/en` lang=`en` + EN copy; `/pt/projects/cinemap` route `case-cinemap` + symbol footer.  
+- **Limitações:** Seções Fase 5 ainda stubs/scaffold; SEO bilíngue por rota = TASK-029; smokes temporários (TASK-010–015/017) ainda no body da home.  
+- **Bloqueios:** nenhum  
+- **Próximo estado sugerido:** READY_FOR_REVIEW  
+- **Review:** `docs/development/reviews/TASK-019.md`  
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)  
+- **Review:** `docs/development/reviews/TASK-019.md`  
+- **Evidências:** MCP Lovable `__root` @ ba27f721…; Reviewer `yarn lint`/`yarn build` 0; CDP `:3496` home/en/case/404 — shell order, anti-FOUC, lang, chrome único, 404 bare `main`  
+- **Issues:** nenhuma  
+- **Commits:** `4439e7b` (feat SiteShell), `5e48280` (docs review)
+
 ---
+
 
 ## Fase 5 — Seções e cases
 
@@ -1108,3 +1131,4 @@ URLs live documentadas.
 | 2026-12-06 | TASK-016 → `DONE` (Header LOV-UX-001–004 + Expertise; PreferencesSlot; review + `/gcp`) |
 | 2026-12-06 | TASK-017 → `DONE` (Preferences idioma+tema; hash/scroll; sem UI System; `/gcp`) |
 | 2026-12-07 | TASK-018 → `DONE` (Footer símbolo RD; meta bilíngue; back-to-top; `/gcp`) |
+| 2026-12-07 | TASK-019 → `READY_FOR_REVIEW` (SiteShell Header/main/Footer; anti-FOUC/lang; lint/build + CDP smoke) |
