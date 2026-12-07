@@ -1213,7 +1213,7 @@ Navegação cases + visual.
 - **Review:** `docs/development/reviews/TASK-026.md`
 - **Evidências:** Reviewer Playwright/CDP `:3760` PT/EN CineMap+Terra; lint/build 0; baselines 1440×900 anti-tile + 390; Lovable MCP CaseStudy @ SSOT
 - **Issues:** nenhuma
-- **Commits:** `191e92c` (feat prévio), `0d4329e` (figcaption), `dce60d8` (baselines), `8112012` (review); progresso no commit seguinte
+- **Commits:** `191e92c` (feat prévio), `0d4329e` (figcaption), `dce60d8` (baselines), `8112012` (review), `612c82f` (progresso)
 
 ---
 
