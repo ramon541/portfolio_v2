@@ -1,0 +1,268 @@
+/*
+ * Hero — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Mobile-first (rule 21). Art shell lives in graphics.css (TASK-014).
+ */
+
+.type-display {
+  font-size: var(--type-display-size);
+  font-weight: var(--type-display-weight);
+  line-height: var(--type-display-line-height);
+  letter-spacing: var(--type-display-letter-spacing);
+}
+
+.name-period {
+  color: var(--accent-text);
+}
+
+.hero-section {
+  position: relative;
+  padding-top: var(--space-8); /* 32 — LOV-RESP-003 */
+  isolation: isolate;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem; /* 16 */
+  align-items: center;
+  min-height: 0;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 38.75rem; /* 620 — Lovable mobile */
+}
+
+.hero-eyebrow {
+  color: var(--muted-foreground);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem; /* 12 */
+  margin-bottom: var(--space-4); /* 16 — LOV-RESP-003 */
+}
+
+.hero-marker {
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  flex-shrink: 0;
+  margin-top: 6px; /* LOV-RESP-004 */
+}
+
+.hero-position {
+  margin-top: var(--space-3); /* 12 — LOV-RESP-003 */
+}
+
+.hero-role {
+  font-family: var(--font-display);
+  font-size: 1.5rem; /* 24 — LOV-RESP-004 */
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--accent-text);
+}
+
+.hero-specialty {
+  margin-top: 0.5rem; /* 8 */
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.hero-description {
+  max-width: 35rem; /* 560 — Lovable mobile */
+  color: var(--muted-foreground);
+  margin-top: var(--space-4); /* 16 */
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem; /* 12 */
+  margin-top: var(--space-6); /* 24 — LOV-RESP-003 */
+}
+
+.hero-actions .editorial-button {
+  min-height: var(--hero-action-height);
+  padding-inline: 1rem; /* 16 — LOV-RESP-004 full-width CTAs */
+  width: 100%;
+}
+
+.hero-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem; /* 8 */
+  min-height: 44px;
+  margin-top: 0.75rem; /* 12 */
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hero-whatsapp > svg:first-child {
+  width: 18px;
+  height: 18px;
+}
+
+.hero-whatsapp > svg:last-child {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--motion-quick);
+}
+
+.hero-whatsapp:hover > svg:last-child {
+  transform: translate(2px, -2px);
+}
+
+.hero-art-signature {
+  position: absolute;
+  left: 0;
+  bottom: 1rem; /* 16 — LOV-RESP-003 */
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: 2rem; /* 32 */
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: 0;
+  color: var(--foreground);
+}
+
+.hero-art-signature span:last-child {
+  color: var(--accent-text);
+}
+
+.hero-bottom {
+  padding-block: var(--space-3); /* 12 — LOV-RESP-003 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem; /* 20 */
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.hero-scroll {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* 16 */
+  min-height: 44px;
+  color: inherit;
+}
+
+.hero-scroll span {
+  display: none; /* LOV-RESP-004 */
+}
+
+.hero-scroll svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-text);
+  transition: transform var(--motion-quick);
+}
+
+.hero-scroll:hover svg {
+  transform: translateY(4px);
+}
+
+/* ≥390: LOV-RESP-003 band (not ≤389) */
+@media (min-width: 24.375rem) {
+  .hero-eyebrow {
+    align-items: center;
+  }
+
+  .hero-marker {
+    margin-top: 0;
+  }
+
+  .hero-role {
+    font-size: 1.625rem; /* 26 */
+  }
+
+  .hero-actions .editorial-button {
+    width: auto;
+    padding-inline: 1.5rem; /* 24 */
+  }
+
+  .hero-scroll span {
+    display: inline;
+  }
+}
+
+/* ≥768: desktop/tablet hero (Lovable base until ≤767) */
+@media (min-width: 48rem) {
+  .hero-section {
+    padding-top: 4rem; /* 64 */
+  }
+
+  .hero-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(16.25rem, 2fr); /* ≤1023 band */
+    gap: 2rem; /* 32 — ≤1199 */
+    min-height: 32.5rem; /* 520 */
+  }
+
+  .hero-copy {
+    max-width: 42.5rem; /* 680 */
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 1.5rem; /* 24 */
+  }
+
+  .hero-position {
+    margin-top: 1rem; /* 16 */
+  }
+
+  .hero-role {
+    font-size: 1.75rem; /* 28 */
+  }
+
+  .hero-description {
+    max-width: 36.25rem; /* 580 */
+    margin-top: 1.5rem; /* 24 */
+  }
+
+  .hero-actions {
+    margin-top: 2rem; /* 32 */
+  }
+
+  .hero-art-signature {
+    bottom: 4rem; /* 64 */
+    font-size: 2.5rem; /* 40 — ≤1023 */
+  }
+
+  .hero-bottom {
+    padding-block: 1.5rem 2rem; /* 24 32 */
+  }
+}
+
+/* ≥1024: restore wider art column (Lovable ≤1199 / base) */
+@media (min-width: 64rem) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 6fr) minmax(17.5rem, 5fr);
+  }
+
+  .hero-art-signature {
+    font-size: 2.75rem; /* 44 — ≤1199 */
+  }
+}
+
+/* ≥1200: full desktop 7/5 */
+@media (min-width: 75rem) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 7fr) minmax(20rem, 5fr);
+    gap: 3rem; /* 48 */
+  }
+
+  .hero-art-signature {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-whatsapp > svg:last-child,
+  .hero-scroll svg {
+    transition: none;
+  }
+}

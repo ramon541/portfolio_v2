@@ -1,11 +1,11 @@
 import { SiteShell } from "@/components/layout/site-shell";
-import { ScaffoldPlaceholder } from "@/components/shared/scaffold-placeholder";
+import { PortfolioHome } from "@/features/portfolio/components/hero-section";
 
 /** Default PT home (`/`) — chrome via SiteShell (Lovable `__root` parity). */
 export default function RootPage() {
   return (
     <SiteShell locale="pt" pathname="/">
-      <ScaffoldPlaceholder locale="pt" />
+      <PortfolioHome locale="pt" />
     </SiteShell>
   );
 }

@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
 import { SiteShell } from "@/components/layout/site-shell";
-import { ScaffoldPlaceholder } from "@/components/shared/scaffold-placeholder";
 import { isLocale, LOCALES, type Locale } from "@/config/locale";
+import { PortfolioHome } from "@/features/portfolio/components/hero-section";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -21,7 +21,7 @@ export default async function LocalePage({
   const locale: Locale = raw;
   return (
     <SiteShell locale={locale} pathname={`/${locale}`}>
-      <ScaffoldPlaceholder locale={locale} />
+      <PortfolioHome locale={locale} />
     </SiteShell>
   );
 }
