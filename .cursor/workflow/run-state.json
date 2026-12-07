@@ -4,7 +4,7 @@
   "mode": "batch",
   "maxTasks": 12,
   "maxCorrectionCycles": 3,
-  "tasksCompletedThisRun": 10,
+  "tasksCompletedThisRun": 11,
   "tasksAttempted": [
     "TASK-023",
     "TASK-026",
@@ -15,7 +15,8 @@
     "TASK-031",
     "TASK-032",
     "TASK-033",
-    "TASK-034"
+    "TASK-034",
+    "TASK-035"
   ],
   "taskQueue": [
     "TASK-023",
@@ -31,13 +32,12 @@
     "TASK-035",
     "TASK-036"
   ],
-  "currentTaskId": "TASK-034",
+  "currentTaskId": "TASK-035",
   "stopReason": null,
   "startedAt": "2026-12-07T19:38:00-03:00",
-  "updatedAt": "2026-12-07T23:30:00Z",
-  "lastCompletedTaskId": "TASK-034",
-  "nextExpected": "developing",
+  "updatedAt": "2026-12-07T23:31:00Z",
+  "lastCompletedTaskId": "TASK-035",
+  "nextExpected": "select_next",
   "lastHookFollowupKey": null,
-  "notes": "TASK-034 DONE+gcp pushed; batch 10/12; next elegíveis TASK-035, TASK-036"
+  "notes": "TASK-035 DONE + gcp in progress; batch 11/12; next TASK-036 (publish authorization)"
 }
-
