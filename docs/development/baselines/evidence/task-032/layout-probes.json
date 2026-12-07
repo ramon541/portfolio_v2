@@ -1,0 +1,281 @@
+{
+  "pt-320": {
+    "overflowX": false,
+    "overlaps": [],
+    "ctaLinks": [
+      {
+        "text": "Conheça meus projetos",
+        "w": 288,
+        "width": "288px",
+        "display": "flex"
+      },
+      {
+        "text": "Entre em contato",
+        "w": 288,
+        "width": "288px",
+        "display": "flex"
+      }
+    ],
+    "evoSize": {
+      "w": "340px",
+      "h": "280px",
+      "right": "-24px",
+      "top": "-64px"
+    },
+    "heroArt": {
+      "h": "112px",
+      "overflow": "hidden"
+    },
+    "navCollapsed": "true",
+    "hasMenuBtn": true,
+    "menuLabel": "Abrir menu",
+    "langProbe": "",
+    "h1": "Ramon Dias.",
+    "roleLine": "Software Engineer",
+    "firstP": "ENGENHARIA DE SOFTWARE · MOBILE",
+    "whatsapp": false,
+    "bg": "rgb(247, 247, 247)",
+    "primary": "#0369a1"
+  },
+  "pt-390": {
+    "overflowX": false,
+    "overlaps": [],
+    "ctaLinks": [
+      {
+        "text": "Conheça meus projetos",
+        "w": 228,
+        "width": "228.453px",
+        "display": "flex"
+      },
+      {
+        "text": "Entre em contato",
+        "w": 188,
+        "width": "188.391px",
+        "display": "flex"
+      }
+    ],
+    "evoSize": {
+      "w": "340px",
+      "h": "280px",
+      "right": "-24px",
+      "top": "-64px"
+    },
+    "heroArt": {
+      "h": "128px",
+      "overflow": "hidden"
+    },
+    "navCollapsed": "true",
+    "hasMenuBtn": true,
+    "menuLabel": "Abrir menu",
+    "langProbe": "",
+    "h1": "Ramon Dias.",
+    "roleLine": "Software Engineer",
+    "firstP": "ENGENHARIA DE SOFTWARE · MOBILE",
+    "whatsapp": false,
+    "bg": "rgb(247, 247, 247)",
+    "primary": "#0369a1"
+  },
+  "pt-768": {
+    "overflowX": false,
+    "overlaps": [],
+    "ctaLinks": [
+      {
+        "text": "Conheça meus projetos",
+        "w": 228,
+        "width": "228.453px",
+        "display": "flex"
+      },
+      {
+        "text": "Entre em contato",
+        "w": 188,
+        "width": "188.391px",
+        "display": "flex"
+      }
+    ],
+    "evoSize": {
+      "w": "268.797px",
+      "h": "380px",
+      "right": "0px",
+      "top": "0px"
+    },
+    "heroArt": {
+      "h": "380px",
+      "overflow": "visible"
+    },
+    "navCollapsed": "false",
+    "hasMenuBtn": true,
+    "menuLabel": "Abrir menu",
+    "langProbe": "",
+    "h1": "Ramon Dias.",
+    "roleLine": "Software Engineer",
+    "firstP": "ENGENHARIA DE SOFTWARE · MOBILE",
+    "whatsapp": false,
+    "bg": "rgb(247, 247, 247)",
+    "primary": "#0369a1"
+  },
+  "pt-1440": {
+    "overflowX": false,
+    "overlaps": [],
+    "ctaLinks": [
+      {
+        "text": "Conheça meus projetos",
+        "w": 228,
+        "width": "228.453px",
+        "display": "flex"
+      },
+      {
+        "text": "Entre em contato",
+        "w": 188,
+        "width": "188.391px",
+        "display": "flex"
+      }
+    ],
+    "evoSize": {
+      "w": "440px",
+      "h": "460px",
+      "right": "0px",
+      "top": "0px"
+    },
+    "heroArt": {
+      "h": "460px",
+      "overflow": "visible"
+    },
+    "navCollapsed": "false",
+    "hasMenuBtn": true,
+    "menuLabel": "Abrir menu",
+    "langProbe": "",
+    "h1": "Ramon Dias.",
+    "roleLine": "Software Engineer",
+    "firstP": "ENGENHARIA DE SOFTWARE · MOBILE",
+    "whatsapp": false,
+    "bg": "rgb(247, 247, 247)",
+    "primary": "#0369a1"
+  },
+  "en-1440": {
+    "overflowX": false,
+    "overlaps": [],
+    "ctaLinks": [
+      {
+        "text": "Explore my work",
+        "w": 183,
+        "width": "182.875px",
+        "display": "flex"
+      },
+      {
+        "text": "Get in touch",
+        "w": 156,
+        "width": "155.969px",
+        "display": "flex"
+      }
+    ],
+    "evoSize": {
+      "w": "440px",
+      "h": "460px",
+      "right": "0px",
+      "top": "0px"
+    },
+    "heroArt": {
+      "h": "460px",
+      "overflow": "visible"
+    },
+    "navCollapsed": "false",
+    "hasMenuBtn": true,
+    "menuLabel": "Open menu",
+    "langProbe": "",
+    "h1": "Ramon Dias.",
+    "roleLine": "Software Engineer",
+    "firstP": "SOFTWARE ENGINEERING · MOBILE",
+    "whatsapp": false,
+    "bg": "rgb(247, 247, 247)",
+    "primary": "#0369a1"
+  },
+  "pt-dark-1440": {
+    "overflowX": false,
+    "overlaps": [],
+    "ctaLinks": [
+      {
+        "text": "Conheça meus projetos",
+        "w": 228,
+        "width": "228.453px",
+        "display": "flex"
+      },
+      {
+        "text": "Entre em contato",
+        "w": 188,
+        "width": "188.391px",
+        "display": "flex"
+      }
+    ],
+    "evoSize": {
+      "w": "440px",
+      "h": "460px",
+      "right": "0px",
+      "top": "0px"
+    },
+    "heroArt": {
+      "h": "460px",
+      "overflow": "visible"
+    },
+    "navCollapsed": "false",
+    "hasMenuBtn": true,
+    "menuLabel": "Abrir menu",
+    "langProbe": "",
+    "h1": "Ramon Dias.",
+    "roleLine": "Software Engineer",
+    "firstP": "ENGENHARIA DE SOFTWARE · MOBILE",
+    "whatsapp": false,
+    "bg": "rgb(16, 16, 16)",
+    "primary": "#22d3ee"
+  },
+  "case-390": {
+    "overflowX": false,
+    "overlaps": [],
+    "ctaLinks": [],
+    "evoSize": null,
+    "heroArt": null,
+    "navCollapsed": "true",
+    "hasMenuBtn": true,
+    "menuLabel": "Abrir menu",
+    "langProbe": "",
+    "h1": "CineMap.",
+    "roleLine": null,
+    "firstP": null,
+    "whatsapp": false,
+    "bg": "rgb(247, 247, 247)",
+    "primary": "#0369a1"
+  },
+  "case-1440": {
+    "overflowX": false,
+    "overlaps": [],
+    "ctaLinks": [],
+    "evoSize": null,
+    "heroArt": null,
+    "navCollapsed": "false",
+    "hasMenuBtn": true,
+    "menuLabel": "Abrir menu",
+    "langProbe": "",
+    "h1": "CineMap.",
+    "roleLine": null,
+    "firstP": null,
+    "whatsapp": false,
+    "bg": "rgb(247, 247, 247)",
+    "primary": "#0369a1"
+  },
+  "case-en": {
+    "overflowX": false,
+    "overlaps": [],
+    "ctaLinks": [],
+    "evoSize": null,
+    "heroArt": null,
+    "navCollapsed": "false",
+    "hasMenuBtn": true,
+    "menuLabel": "Open menu",
+    "langProbe": "",
+    "h1": "Terra Valor.",
+    "roleLine": null,
+    "firstP": null,
+    "whatsapp": false,
+    "bg": "rgb(16, 16, 16)",
+    "primary": "#22d3ee"
+  }
+}

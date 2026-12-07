@@ -1,0 +1,210 @@
+[
+  {
+    "theme": "light",
+    "file": "cinemap-en-w1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "e12c8a18335ed984ac1015e5397b400a",
+    "mse566": 771.9248913754744
+  },
+  {
+    "theme": "light",
+    "file": "cinemap-pt-w1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "f5718da18d4db69b37a98c7aee77d7df",
+    "mse566": 890.852256249182
+  },
+  {
+    "theme": "light",
+    "file": "cinemap-pt-w390.png",
+    "w": 390,
+    "h": 844,
+    "md5": "3a14f1e7b25e627f306c2a064f4bf2e3",
+    "mse566": null
+  },
+  {
+    "theme": "light",
+    "file": "home-en-w1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "e0776ef3c78194463f9513076910eca8",
+    "mse566": 1940.0593345111897
+  },
+  {
+    "theme": "light",
+    "file": "home-pt-w1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "f6d8a5bba4b69b25ff386eb0e20c4823",
+    "mse566": 2104.339939798456
+  },
+  {
+    "theme": "light",
+    "file": "home-pt-w1920.png",
+    "w": 1920,
+    "h": 1080,
+    "md5": "54e629cfca188ea8a1240ebe59ef7993",
+    "mse566": 1463.6348427343717
+  },
+  {
+    "theme": "light",
+    "file": "home-pt-w320.png",
+    "w": 320,
+    "h": 720,
+    "md5": "9cf1beee112e5713b656db804bcf9a61",
+    "mse566": null
+  },
+  {
+    "theme": "light",
+    "file": "home-pt-w375.png",
+    "w": 375,
+    "h": 812,
+    "md5": "f51f0963bed8ab38f0522f3a804ea16e",
+    "mse566": null
+  },
+  {
+    "theme": "light",
+    "file": "home-pt-w390.png",
+    "w": 390,
+    "h": 844,
+    "md5": "4313c2d0f422907a9772e5e92d89029f",
+    "mse566": null
+  },
+  {
+    "theme": "light",
+    "file": "home-pt-w768.png",
+    "w": 768,
+    "h": 1024,
+    "md5": "ac40e01b2bbc8b42d20fe4d063169841",
+    "mse566": null
+  },
+  {
+    "theme": "light",
+    "file": "section-about-1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "2cee1a9c45d3c0afeb60f7489e7eff4b",
+    "mse566": 1198.5314245517602
+  },
+  {
+    "theme": "light",
+    "file": "section-contact-1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "947149fac01ee26a6fe79326bb2048c0",
+    "mse566": 1704.1677378615364
+  },
+  {
+    "theme": "light",
+    "file": "section-experience-1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "db533bbb3bd55ff74193713c4fdc59d2",
+    "mse566": 901.1855195655019
+  },
+  {
+    "theme": "light",
+    "file": "section-expertise-1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "99095ff22007903ce224680ab780f8d2",
+    "mse566": 710.0815685119749
+  },
+  {
+    "theme": "light",
+    "file": "section-projects-1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "843844ab6e65819247ab923b64c3b937",
+    "mse566": 954.7225886664049
+  },
+  {
+    "theme": "light",
+    "file": "terra-pt-w1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "fbb40b22e7aba3561b7d0d75599edc25",
+    "mse566": 969.7967281769402
+  },
+  {
+    "theme": "light",
+    "file": "terra-pt-w390.png",
+    "w": 390,
+    "h": 844,
+    "md5": "2b8066a9c1671a78cd3b8ef9a5d53c5f",
+    "mse566": null
+  },
+  {
+    "theme": "dark",
+    "file": "cinemap-pt-w1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "1594b9154c2969581b44fd4fc253e151",
+    "mse566": 992.3003441957859
+  },
+  {
+    "theme": "dark",
+    "file": "home-en-w390.png",
+    "w": 390,
+    "h": 844,
+    "md5": "21a41c9a1d2bce9078f9c89af8061923",
+    "mse566": null
+  },
+  {
+    "theme": "dark",
+    "file": "home-pt-w1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "1ef5d077f13c1df6220075910c5a34ed",
+    "mse566": 2072.68275683811
+  },
+  {
+    "theme": "dark",
+    "file": "home-pt-w320.png",
+    "w": 320,
+    "h": 720,
+    "md5": "864fe9ae2edd81134bd0bb8401e149a7",
+    "mse566": null
+  },
+  {
+    "theme": "dark",
+    "file": "home-pt-w375.png",
+    "w": 375,
+    "h": 812,
+    "md5": "fbc5130de3ceb17d7ad24bc90517baf8",
+    "mse566": null
+  },
+  {
+    "theme": "dark",
+    "file": "home-pt-w768.png",
+    "w": 768,
+    "h": 1024,
+    "md5": "b4395b9f1f001edce2448914fedc323b",
+    "mse566": null
+  },
+  {
+    "theme": "dark",
+    "file": "section-contact-1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "a1b9123a8a6e317cccd70d4bd5738839",
+    "mse566": 1681.142118178249
+  },
+  {
+    "theme": "dark",
+    "file": "terra-en-w768.png",
+    "w": 768,
+    "h": 1024,
+    "md5": "143d2809a9060150bf0ec0b2edfb61bb",
+    "mse566": null
+  },
+  {
+    "theme": "dark",
+    "file": "terra-pt-w1440.png",
+    "w": 1440,
+    "h": 900,
+    "md5": "82b275953fa8aef8d1464e92e0c84c34",
+    "mse566": 1017.6918597042272
+  }
+]

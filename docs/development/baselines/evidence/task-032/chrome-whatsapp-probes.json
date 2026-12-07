@@ -1,0 +1,165 @@
+{
+  "320": {
+    "menu": {
+      "label": "Abrir menu",
+      "display": "flex",
+      "visibility": "visible",
+      "opacity": "1",
+      "w": 44,
+      "h": 44,
+      "ariaHidden": null,
+      "hidden": false,
+      "className": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--ring)] disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 editorial-button editorial-button-ghost size-11 mobile-menu-trigger",
+      "parentClass": "header-tools"
+    },
+    "whatsapp": [],
+    "signature": null,
+    "scrollHint": {
+      "display": "flex",
+      "spanDisplay": "none",
+      "text": "Explore o trabalho"
+    },
+    "desktopNav": {
+      "display": "flex",
+      "visibility": "hidden",
+      "overflow": "hidden",
+      "links": [
+        {
+          "text": "Projetos",
+          "vis": "hidden",
+          "display": "block"
+        },
+        {
+          "text": "Experiência",
+          "vis": "hidden",
+          "display": "block"
+        },
+        {
+          "text": "Expertise",
+          "vis": "hidden",
+          "display": "block"
+        },
+        {
+          "text": "Sobre",
+          "vis": "hidden",
+          "display": "block"
+        },
+        {
+          "text": "Contato",
+          "vis": "hidden",
+          "display": "block"
+        }
+      ]
+    }
+  },
+  "768": {
+    "menu": {
+      "label": "Abrir menu",
+      "display": "none",
+      "visibility": "visible",
+      "opacity": "1",
+      "w": 0,
+      "h": 0,
+      "ariaHidden": null,
+      "hidden": false,
+      "className": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--ring)] disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 editorial-button editorial-button-ghost size-11 mobile-menu-trigger",
+      "parentClass": "header-tools"
+    },
+    "whatsapp": [],
+    "signature": null,
+    "scrollHint": {
+      "display": "flex",
+      "spanDisplay": "block",
+      "text": "Explore o trabalho"
+    },
+    "desktopNav": {
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "links": [
+        {
+          "text": "Projetos",
+          "vis": "visible",
+          "display": "block"
+        },
+        {
+          "text": "Experiência",
+          "vis": "visible",
+          "display": "block"
+        },
+        {
+          "text": "Expertise",
+          "vis": "visible",
+          "display": "block"
+        },
+        {
+          "text": "Sobre",
+          "vis": "visible",
+          "display": "block"
+        },
+        {
+          "text": "Contato",
+          "vis": "visible",
+          "display": "block"
+        }
+      ]
+    }
+  },
+  "1440": {
+    "menu": {
+      "label": "Abrir menu",
+      "display": "none",
+      "visibility": "visible",
+      "opacity": "1",
+      "w": 0,
+      "h": 0,
+      "ariaHidden": null,
+      "hidden": false,
+      "className": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--ring)] disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 editorial-button editorial-button-ghost size-11 mobile-menu-trigger",
+      "parentClass": "header-tools"
+    },
+    "whatsapp": [],
+    "signature": null,
+    "scrollHint": {
+      "display": "flex",
+      "spanDisplay": "block",
+      "text": "Explore o trabalho"
+    },
+    "desktopNav": {
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "links": [
+        {
+          "text": "Projetos",
+          "vis": "visible",
+          "display": "block"
+        },
+        {
+          "text": "Experiência",
+          "vis": "visible",
+          "display": "block"
+        },
+        {
+          "text": "Expertise",
+          "vis": "visible",
+          "display": "block"
+        },
+        {
+          "text": "Sobre",
+          "vis": "visible",
+          "display": "block"
+        },
+        {
+          "text": "Contato",
+          "vis": "visible",
+          "display": "block"
+        }
+      ]
+    }
+  },
+  "contact-scroll": {
+    "text": "05 / CONTATO\n\nVamos construir\no que vem a seguir.\n\nPara oportunidades profissionais, troca de conhecimento ou networking, comece por uma conversa direta.\n\nOutros canais profissionais\n\nDemais canais aguardam dados confirmados\n\nLinkedIn\nNão configurado\nGitHub\nNão configurado\nE-mail\nNão configurado\nCurrículo PDF\nNão configurado\n\nLinkedIn, GitHub, e-mail e currículo só serão apresentados como links quando os dados reais forem fornecidos.",
+    "waLinks": []
+  }
+}

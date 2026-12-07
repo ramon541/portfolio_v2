@@ -1,0 +1,20 @@
+# TASK-032 baseline md5 (2026-12-07T23:18Z)
+9cf1beee112e5713b656db804bcf9a61  light/w320.png
+f51f0963bed8ab38f0522f3a804ea16e  light/w375.png
+4313c2d0f422907a9772e5e92d89029f  light/w390.png
+ac40e01b2bbc8b42d20fe4d063169841  light/w768.png
+f6d8a5bba4b69b25ff386eb0e20c4823  light/w1440.png
+54e629cfca188ea8a1240ebe59ef7993  light/w1920.png
+e0776ef3c78194463f9513076910eca8  light/w1440-en.png
+864fe9ae2edd81134bd0bb8401e149a7  dark/w320.png
+fbc5130de3ceb17d7ad24bc90517baf8  dark/w375.png
+b4395b9f1f001edce2448914fedc323b  dark/w768.png
+1ef5d077f13c1df6220075910c5a34ed  dark/w1440.png
+21a41c9a1d2bce9078f9c89af8061923  dark/w390-en.png
+f5718da18d4db69b37a98c7aee77d7df  light/cinemap-1440.png
+1594b9154c2969581b44fd4fc253e151  dark/cinemap-1440.png
+3a14f1e7b25e627f306c2a064f4bf2e3  light/cinemap-390.png
+fbb40b22e7aba3561b7d0d75599edc25  light/terra-valor-1440.png
+82b275953fa8aef8d1464e92e0c84c34  dark/terra-valor-1440.png
+2b8066a9c1671a78cd3b8ef9a5d53c5f  light/terra-valor-390.png
+54c632915266ced75aa7a0176722306e  light/hero-mcp-official.png
