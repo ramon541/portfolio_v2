@@ -5,13 +5,15 @@ alwaysApply: true
 
 # Fidelidade visual — Lovable
 
-O projeto **"Portfólio, Ramon Dias"** no Lovable é a **SSOT** de UI, UX e identidade visual. A implementação Next.js deve ser **pixel-perfect** em relação ao protótipo aprovado — mesma interface e experiência, arquitetura superior.
+O protótipo Lovable **aprovado na branch atual** (commit SSOT em `docs/development/LOVABLE-AUDIT.md`) é a **SSOT** de UI, UX e identidade visual. A implementação Next.js deve ser **pixel-perfect** em relação a esse protótipo — mesma interface e experiência, arquitetura superior.
+
+Na `rewrite-v2`, o SSOT anterior foi arquivado (`docs/archive/rewrite-v1/`). Até o novo protótipo ser auditado e o commit SSOT registrado, **não** tratar a UI legada nem o arquivo v1 como referência de fidelidade.
 
 ## Prioridade de referências
 
 1. Pedidos explícitos do responsável pelo projeto  
-2. Protótipo Lovable aprovado  
-3. Identidade oficial da marca  
+2. Protótipo Lovable aprovado (commit SSOT atual)  
+3. Identidade oficial da marca (manual da marca)  
 4. Design System extraído do protótipo  
 5. Padrões estéticos do shadcn/ui (**nunca** prevalecem sobre a marca)
 
@@ -19,14 +21,14 @@ Em divergência entre referências: **informe o conflito** antes de alterar o re
 
 ## Antes de qualquer UI
 
-Analisar no Lovable (código, preview, CSS, tema, componentes, assets, **comportamento responsivo**). Sem acesso: declarar a limitação e pedir recursos — **não** inventar valores definitivos. Extração: `15`; theming: `17`; shadcn: `16`; regressão: `13`; responsividade: `21`.
+Analisar no Lovable (código, preview, CSS, tema, componentes, assets, **comportamento responsivo**). Sem acesso ou sem SSOT registrado: declarar a limitação e pedir recursos — **não** inventar valores definitivos. Extração: `15`; theming: `17`; shadcn: `16`; regressão: `13`; responsividade: `21`.
 
 Fidelidade **não** justifica reproduzir overflow, overlap ou falhas de a11y — registrar o problema no Lovable e corrigir preservando a identidade (sem redesenhar).
 
 ## Liberdade vs fidelidade
 
-- **Permitido:** refatorar, Feature-Based, tokens, SOLID, a11y, SEO, RSC, shadcn equivalente, otimizações — **sem regressão visual/comportamental**.
-- **Proibido:** redesenhar, reinterpretar marca, cores/fontes/espaçamentos genéricos, estilos default do shadcn que divirjam, efeitos/seções extras, mudar ordem/hierarquia, placeholders no lugar de assets disponíveis, alegar equivalência sem verificação.
+- **Permitido:** refatorar, Feature-Based, tokens, SOLID, a11y, SEO, RSC, shadcn equivalente, otimizações — **sem regressão visual/comportamental** em relação ao SSOT vigente.
+- **Proibido:** redesenhar, reinterpretar marca, cores/fontes/espaçamentos genéricos, estilos default do shadcn que divirjam, efeitos/seções extras, mudar ordem/hierarquia, placeholders no lugar de assets disponíveis, alegar equivalência sem verificação, usar protótipo/arquivo arquivado como SSOT.
 
 ## Temas
 

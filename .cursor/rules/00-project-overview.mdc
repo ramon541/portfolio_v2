@@ -9,9 +9,12 @@ Portfólio profissional focado em apresentação de serviços, trabalhos, autori
 
 ## Referência visual (SSOT)
 
-- Protótipo Lovable **"Portfólio, Ramon Dias"** = fonte oficial de UI/UX e identidade.
-- Objetivo: fidelidade visual 100% (pixel-perfect); código Next.js com arquitetura superior.
+- **Branch `rewrite-v2`:** novo manual da marca + novo protótipo Lovable (em criação) = SSOT de UI/UX e identidade.
+- Commit SSOT / URL / project ID: ver `docs/development/LOVABLE-AUDIT.md` (ainda pendente).
+- Objetivo: fidelidade visual 100% (pixel-perfect) ao protótipo **aprovado**; código Next.js com arquitetura superior.
 - Regra dedicada: `18-lovable-design-fidelity`.
+- Arquivo do ciclo anterior: `docs/archive/rewrite-v1/` — **não** usar como SSOT visual.
+- Reset documentado em: `docs/development/SSOT-RESET.md`.
 
 ## Stack obrigatória
 
@@ -21,27 +24,28 @@ Portfólio profissional focado em apresentação de serviços, trabalhos, autori
 | React / React DOM | 19.3.1 | Instalado |
 | TypeScript | 5.x (efetivo 5.9.3) | Instalado (`strict`) |
 | Tailwind CSS | 4.3.3 | Instalado (CSS-first) |
-| Zod | 4.x (preferencial) | **Ainda não é dependência direta** |
-| shadcn/ui | Base **técnica** de UI | **Ainda não inicializado** |
+| Zod | 4.x (preferencial) | Sob autorização / quando necessário |
+| shadcn/ui | Base **técnica** de UI | Inicializado (`components/ui`) |
 
 Opcionais sob autorização: Prettier, runner/Playwright, Storybook. Preferencial theming: `next-themes` + deps shadcn — só se o Lovable/aprovação exigirem.
 
 ## Design System
 
-- Tokens **extraídos do Lovable** → Tailwind v4 → shadcn adaptado à marca.
+- Tokens **extraídos do Lovable atual (SSOT)** → Tailwind v4 → shadcn adaptado à marca.
 - shadcn = comportamento/a11y; estética vem do protótipo, não do default shadcn.
 - Multi-tema na arquitetura; temas efetivos = os do Lovable (+ novos só com aprovação).
 - Detalhes: `07`, `15`, `16`, `17`, `18`, `21` (responsividade).
 
 ## Estado atual vs alvo
 
-- Hoje: `app/` na raiz; alias `@/*` → `./*`; scaffold Create Next App.
-- Alvo: Feature-Based sob `src/` + DS derivado do Lovable + `components/ui` (shadcn).
-- Não inventar identidade visual; não criar UI sem analisar o Lovable.
+- **Mantido:** Feature-Based sob `src/`, alias `@/*`, Design System técnico, workflow `.cursor`.
+- **Reiniciado:** SSOT visual — auditoria, backlog, tokens/assets de marca e UI devem seguir o **novo** Lovable.
+- Código de UI legado da v1 pode existir temporariamente; **não** é referência de fidelidade até ser substituído.
+- Não inventar identidade visual; não criar UI definitiva sem analisar o Lovable novo.
 
 ## Obrigatório / Proibido
 
-- Antes de codar UI: analisar Lovable; docs Next instaladas; regras aplicáveis.
+- Antes de codar UI: analisar Lovable (SSOT atual); docs Next instaladas; regras aplicáveis.
 - Sem deps/versões sem autorização; sem inventar conteúdo profissional.
 - Nomes técnicos em inglês; UI em pt-BR.
-- Proibido: redesenhar o protótipo; valores ad hoc vs tokens do Lovable; Pages Router; alegar fidelidade sem verificação.
+- Proibido: redesenhar o protótipo; valores ad hoc vs tokens do Lovable; Pages Router; alegar fidelidade sem verificação; usar o arquivo v1 como SSOT.
