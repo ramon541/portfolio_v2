@@ -42,9 +42,9 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 6 |
+| PENDING | 5 |
 | IN_PROGRESS | 0 |
-| READY_FOR_REVIEW | 0 |
+| READY_FOR_REVIEW | 1 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
@@ -88,7 +88,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-029 | SEO metadata bilíngue + robots | 7 | P1 | TASK-015, TASK-026 | DONE |
 | TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-016–026 | DONE |
 | TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-002, TASK-007, TASK-020, TASK-021 | DONE |
-| TASK-032 | Validação visual + responsiva final | 8 | P0 | TASK-003, TASK-004, TASK-028–031 | PENDING |
+| TASK-032 | Validação visual + responsiva final | 8 | P0 | TASK-003, TASK-004, TASK-028–031 | DONE |
 | TASK-033 | Infra de testes (Vitest rules parity opcional) | 7 | P2 | TASK-001 | PENDING |
 | TASK-034 | Configurar contacts reais (env) sem vazar segredos | 5 | P1 | TASK-012, TASK-025 | PENDING |
 | TASK-035 | Presentation review vs public (se DEC-V2-011) | 6 | P2 | TASK-012, TASK-025, TASK-026 | PENDING |
@@ -1470,18 +1470,37 @@ CI local yarn test.
 
 ### TASK-032 — Validação visual + responsiva final
 
-**Status:** PENDING · **Fase:** 8 · **P0** · **Deps:** TASK-003, TASK-004, TASK-028–031  
+**Status:** DONE · **Fase:** 8 · **P0** · **Deps:** TASK-003, TASK-004, TASK-028–031  
+**Review:** [`reviews/TASK-032.md`](./reviews/TASK-032.md)
 
 #### Objetivo
 Comparação Next vs Lovable/kit nas viewports da matriz; light/dark; PT/EN; home+cases.
 
 #### Critérios
-- [ ] Sem overflow/overlap  
-- [ ] Divergências listadas  
-- [ ] Reviewer independente  
+- [x] Sem overflow/overlap
+- [x] Divergências listadas
+- [x] Reviewer independente
 
 #### DoD
 Relatório + baselines.
+
+#### Notas (Developer)
+- 2026-12-07 ciclo 1: matriz CDP Chromium headless `:4320` — 56 checks home+cases × light/dark × PT/EN × 320/375/390/768/1440(+1920); **0 overflow-X**; overlaps reais 0; falso positivo nav desktop hidden @320.
+- Paridade LOV-RESP: gutters 16/20/32/48; hero art 112/128/380/460; CTAs full-width @320; container max 1200 @1920; tokens kit light/dark OK.
+- Divergências: DIV-032-001…007 em `docs/development/VISUAL-VALIDATION.md` (IMP-V2-001 preview 401; WhatsApp/canais/mídias condicionados a env/IMPs; sem pixel-perfect claim).
+- Baselines atualizadas `docs/development/baselines/` (+ `w320`/`w390`/`w1920`/`w1440-en`) mode 0444; evidências `baselines/evidence/task-032/`.
+- Sem correção de produto (nada óbvio de overflow/overlap).
+- **Evidências:** `yarn build` 0; `yarn lint` 0; `matrix-results.json` overflowXAny=[]; anti-tile w1440 mse≈2104/2073; preview 401 + published 404 reconfirmados.
+- **Não verificado:** CDP direto no sandbox Lovable (401); pixel-diff quantitativo vs MCP além de inspeção estrutural.
+
+#### Registro (Reviewer)
+
+- **Ciclo:** 1 → `DONE`
+- **Veredito:** DONE
+- **Issues:** nenhuma (`REV-*`)
+- **Evidências:** disco 19/19 dims+MD5; mse@566 w1440≈2104/2073 cases≈891–1018; CDP próprio `:4432` home+cases light/dark 320/390/768/1440 — 0 overflow-X, overlaps []; gutters 16/20/32/48; hero 112/128/380/460; `.hero-layout` 616/440; tokens kit; PT/EN; preview 401 / publicado 404
+- **Review:** `docs/development/reviews/TASK-032.md`
+- **Commits:** (via `/gcp` nesta sessão)
 
 ---
 
@@ -1559,3 +1578,5 @@ URLs live documentadas.
 | 2026-12-07 | TASK-030 → `DONE` (review independente axe 0 + CDP skip/foco/touch/reflow; `/gcp` em seguida) |
 | 2026-12-07 | TASK-031 → `READY_FOR_REVIEW` (next/image + sizes/preload case; fonts CLS; build size notes; lint/build 0) |
 | 2026-12-07 | TASK-031 → `DONE` (review: sizes Lovable + preload case; build size revalidado; `/gcp` em seguida) |
+| 2026-12-07 | TASK-032 → `READY_FOR_REVIEW` (matriz CDP 56 checks; VISUAL-VALIDATION.md + baselines; DIV-032-001…007; lint/build 0) |
+| 2026-12-07 | TASK-032 → `DONE` (review independente CDP + baselines anti-tile; DIV-032 listadas; `/gcp` em seguida) |
