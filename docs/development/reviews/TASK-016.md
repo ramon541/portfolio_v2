@@ -52,4 +52,4 @@ Nenhuma.
 
 **DONE** — Header LOV-UX-001–004 + Expertise alinhados ao Lovable @ `ba27f721…`; PreferencesSlot reservado para TASK-017; chrome global em cases = TASK-019.
 
-**Commits `/gcp`:** `1b51ccb` (feat), `4bb91dd` (docs review), `3c53063` (docs progresso) — já em `origin/rewrite-v2`; sem trailers de IA.
+**Commits `/gcp`:** `1b51ccb` (feat), `4bb91dd` (docs review), `3c53063` (docs progresso), `a3a0ddc` (evidência CDP) — em `origin/rewrite-v2`; sem trailers de IA.
