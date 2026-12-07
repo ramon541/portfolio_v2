@@ -7,7 +7,8 @@ import {
 
 /**
  * Centralized contacts — Lovable `contacts.ts` @ ba27f721…
- * WhatsApp E.164 from env (`NEXT_PUBLIC_WHATSAPP_E164`); empty channels stay non-actions.
+ * WhatsApp + future channels via env (IMP-V2-002 / IMP-V2-005). Empty → no action link.
+ * TASK-034 documents `.env.example` without committing real numbers in docs.
  */
 
 export type ContactChannel =
@@ -17,23 +18,30 @@ export type ContactChannel =
   | "email"
   | "resume";
 
+/** Env keys for professional channels (values never committed). */
+export const contactEnvKeys = {
+  whatsapp: "NEXT_PUBLIC_WHATSAPP_E164",
+  linkedin: "NEXT_PUBLIC_LINKEDIN_URL",
+  github: "NEXT_PUBLIC_GITHUB_URL",
+  email: "NEXT_PUBLIC_CONTACT_EMAIL",
+  resume: "NEXT_PUBLIC_RESUME_URL",
+} as const satisfies Record<ContactChannel, string>;
+
 function envContact(name: string): string | null {
   const value = process.env[name]?.trim();
   return value ? value : null;
 }
 
 /**
- * Public professional channels. Prefer env; WhatsApp falls back to the
- * Lovable-authorized professional number when env is unset (prototype parity).
- * TASK-034 tightens secret policy / `.env.example` without committing secrets in docs.
+ * Public professional channels from env/config only.
+ * LinkedIn / GitHub / email / résumé remain null until real values are supplied (IMP-V2-002).
  */
 export const professionalContacts: Record<ContactChannel, string | null> = {
-  whatsapp:
-    envContact("NEXT_PUBLIC_WHATSAPP_E164") ?? "5534991100535",
-  linkedin: envContact("NEXT_PUBLIC_LINKEDIN_URL"),
-  github: envContact("NEXT_PUBLIC_GITHUB_URL"),
-  email: envContact("NEXT_PUBLIC_CONTACT_EMAIL"),
-  resume: envContact("NEXT_PUBLIC_RESUME_URL"),
+  whatsapp: envContact(contactEnvKeys.whatsapp),
+  linkedin: envContact(contactEnvKeys.linkedin),
+  github: envContact(contactEnvKeys.github),
+  email: envContact(contactEnvKeys.email),
+  resume: envContact(contactEnvKeys.resume),
 };
 
 export const contactPermissions: Record<
