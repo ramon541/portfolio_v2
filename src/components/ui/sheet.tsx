@@ -55,6 +55,8 @@ interface SheetContentProps
     VariantProps<typeof sheetVariants> {
   /** Accessible name for the dismiss control (locale-aware callers). */
   closeLabel?: string;
+  /** When false, omit the default absolute close (custom chrome, e.g. mobile menu). */
+  showClose?: boolean;
 }
 
 const SheetContent = React.forwardRef<
@@ -62,7 +64,14 @@ const SheetContent = React.forwardRef<
   SheetContentProps
 >(
   (
-    { side = "right", className, children, closeLabel = "Close", ...props },
+    {
+      side = "right",
+      className,
+      children,
+      closeLabel = "Close",
+      showClose = true,
+      ...props
+    },
     ref,
   ) => (
     <SheetPortal>
@@ -72,10 +81,12 @@ const SheetContent = React.forwardRef<
         className={cn(sheetVariants({ side }), className)}
         {...props}
       >
-        <SheetPrimitive.Close className="absolute top-4 right-4 flex size-11 cursor-pointer items-center justify-center rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--ring)] disabled:pointer-events-none">
-          <X className="h-4 w-4" aria-hidden />
-          <span className="sr-only">{closeLabel}</span>
-        </SheetPrimitive.Close>
+        {showClose ? (
+          <SheetPrimitive.Close className="absolute top-4 right-4 flex size-11 cursor-pointer items-center justify-center rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--ring)] disabled:pointer-events-none">
+            <X className="h-4 w-4" aria-hidden />
+            <span className="sr-only">{closeLabel}</span>
+          </SheetPrimitive.Close>
+        ) : null}
         {children}
       </SheetPrimitive.Content>
     </SheetPortal>

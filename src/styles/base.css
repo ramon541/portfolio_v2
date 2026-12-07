@@ -11,6 +11,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* Lovable chrome — sticky header (~88) + reading offset */
+    scroll-padding-top: 104px;
   }
 
   body {

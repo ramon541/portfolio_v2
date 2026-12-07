@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { Header } from "@/components/layout/header";
 import { BrandSmoke } from "@/components/shared/brand-smoke";
 import { EditorialPrimitivesSmoke } from "@/components/shared/editorial-primitives-smoke";
 import { GraphicsSmoke } from "@/components/shared/graphics-smoke";
@@ -7,6 +8,8 @@ import { LayoutSmoke } from "@/components/shared/layout-smoke";
 import { RoutesSmoke } from "@/components/shared/routes-smoke";
 import type { Locale } from "@/config/locale";
 import { homePath, LOCALES } from "@/config/locale";
+import { content } from "@/features/portfolio/content";
+import { portfolioSections } from "@/features/portfolio/navigation";
 
 const copy = {
   pt: {
@@ -25,44 +28,61 @@ const copy = {
 
 export function ScaffoldPlaceholder({ locale }: { locale: Locale }) {
   const t = copy[locale];
+  const nav = content[locale].nav;
 
   return (
-    <main
-      id="main-content"
-      className="mx-auto flex min-h-full w-full max-w-container flex-1 flex-col justify-center gap-8 px-layout-gutter py-section"
-    >
-      <p className="font-mono text-xs font-medium tracking-[0.12em] text-accent-text uppercase">
-        {t.brand}
-      </p>
-      <div className="max-w-2xl space-y-4">
-        <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-          {t.title}
-        </h1>
-        <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {t.body}
+    <div data-smoke="header">
+      <Header locale={locale} />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto flex min-h-full w-full max-w-container flex-1 flex-col gap-8 px-layout-gutter py-section outline-none"
+      >
+        <p className="font-mono text-xs font-medium tracking-[0.12em] text-accent-text uppercase">
+          {t.brand}
         </p>
-      </div>
-      <nav aria-label={t.localeLabel} className="flex gap-3 font-mono text-sm">
-        {LOCALES.map((code) => (
-          <Link
-            key={code}
-            href={homePath(code)}
-            className={
-              code === locale
-                ? "text-foreground underline underline-offset-4"
-                : "text-muted-foreground hover:text-accent-text"
-            }
-            aria-current={code === locale ? "page" : undefined}
+        <div className="max-w-2xl space-y-4">
+          <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+            {t.title}
+          </h1>
+          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {t.body}
+          </p>
+        </div>
+        <nav aria-label={t.localeLabel} className="flex gap-3 font-mono text-sm">
+          {LOCALES.map((code) => (
+            <Link
+              key={code}
+              href={homePath(code)}
+              className={
+                code === locale
+                  ? "text-foreground underline underline-offset-4"
+                  : "text-muted-foreground hover:text-accent-text"
+              }
+              aria-current={code === locale ? "page" : undefined}
+            >
+              {code.toUpperCase()}
+            </Link>
+          ))}
+        </nav>
+        <RoutesSmoke locale={locale} />
+        <LayoutSmoke />
+        <GraphicsSmoke locale={locale} />
+        <EditorialPrimitivesSmoke />
+        <BrandSmoke />
+        {portfolioSections.map((id) => (
+          <section
+            key={id}
+            id={id}
+            className="min-h-[70vh] border-t border-border py-16"
+            aria-label={nav[id]}
+            data-header-smoke-section={id}
           >
-            {code.toUpperCase()}
-          </Link>
+            <h2 className="text-2xl font-medium text-foreground">{nav[id]}</h2>
+            <p className="mt-2 text-muted-foreground">Section stub — {id}</p>
+          </section>
         ))}
-      </nav>
-      <RoutesSmoke locale={locale} />
-      <LayoutSmoke />
-      <GraphicsSmoke locale={locale} />
-      <EditorialPrimitivesSmoke />
-      <BrandSmoke />
-    </main>
+      </main>
+    </div>
   );
 }

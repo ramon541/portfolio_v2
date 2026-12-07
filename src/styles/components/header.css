@@ -1,0 +1,245 @@
+/*
+ * Header chrome — Lovable Portfólio v2 `styles.css` @ ba27f721…
+ * Mobile-first (rule 21); collapse via measure (LOV-UX-004), not breakpoint-only.
+ */
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 12px 20px;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  gap: 12px;
+}
+
+.header-inner > a,
+.mobile-menu-top > a {
+  display: block;
+  flex-shrink: 0;
+}
+
+.desktop-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  flex-shrink: 0;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.header-inner[data-nav-collapsed="true"] .desktop-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.header-inner[data-nav-collapsed="true"] .header-tools {
+  margin-left: auto;
+}
+
+.desktop-nav a {
+  position: relative;
+  color: var(--muted-foreground);
+  padding-block: 12px 20px;
+  transition: color var(--motion-quick);
+}
+
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--motion-quick) var(--motion-ease);
+}
+
+.desktop-nav a:hover,
+.desktop-nav a[aria-current="location"] {
+  color: var(--accent-text);
+}
+
+.desktop-nav a[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+
+.header-tools {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0;
+  align-items: center;
+}
+
+.preferences-slot {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  align-items: center;
+}
+
+.preferences-placeholder {
+  width: 40px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.tool-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+  margin-inline: 0;
+}
+
+.language-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.header-tools .editorial-button,
+.editorial-button:has(.language-code) {
+  width: 40px;
+  height: 44px;
+}
+
+.mobile-menu-trigger {
+  display: none;
+}
+
+.header-inner[data-nav-collapsed="true"] .mobile-menu-trigger {
+  display: inline-flex;
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--overlay);
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 51;
+  background: var(--background);
+  padding: 24px;
+  width: min(400px, 100%);
+  overflow-y: auto;
+  border: none;
+  outline: none;
+}
+
+.mobile-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 56px;
+}
+
+.mobile-menu-top .brand-mark {
+  width: 140px;
+}
+
+.mobile-menu > nav {
+  margin-top: 24px;
+}
+
+.mobile-menu nav a {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: inherit;
+  transition: color var(--motion-quick);
+}
+
+.mobile-menu nav a .technical {
+  color: var(--accent-text);
+}
+
+.mobile-menu nav a[aria-current="location"] {
+  color: var(--accent-text);
+}
+
+.menu-link-mark {
+  display: none;
+  width: 18px;
+  margin-left: auto;
+}
+
+.mobile-menu nav a[aria-current="location"] .menu-link-mark {
+  display: block;
+}
+
+.menu-signature {
+  margin-top: 56px;
+  color: var(--accent-text);
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+@media (min-width: 390px) {
+  .header-tools {
+    gap: 4px;
+  }
+
+  .preferences-slot {
+    gap: 4px;
+  }
+
+  .preferences-placeholder {
+    width: 44px;
+  }
+
+  .tool-divider {
+    margin-inline: 4px;
+  }
+
+  .header-tools .editorial-button,
+  .editorial-button:has(.language-code) {
+    width: 44px;
+  }
+}
+
+@media (min-width: 768px) {
+  .header-inner {
+    min-height: 88px;
+    gap: 32px;
+  }
+}
