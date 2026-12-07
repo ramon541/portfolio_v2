@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import type { Locale } from "@/config/locale";
 import { ContactSection } from "@/features/portfolio/components/contact-section";
 import { ExperienceSection } from "@/features/portfolio/components/experience-section";
+import { ExpertiseSection } from "@/features/portfolio/components/expertise-section";
 import { ProjectsSection } from "@/features/portfolio/components/projects-section";
 import { getContactHref } from "@/features/portfolio/contacts";
 import { getContent } from "@/features/portfolio/content";
@@ -109,7 +110,7 @@ function WhatsAppIcon() {
   );
 }
 
-/** Home body with Hero + Projects + Experience + Contact + stubs (TASK-023–024). */
+/** Home body with Hero + Projects + Experience + Expertise + Contact + About stub (TASK-024). */
 export function PortfolioHome({ locale }: { locale: Locale }) {
   const nav = getContent(locale).nav;
 
@@ -118,18 +119,16 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
       <HeroSection locale={locale} />
       <ProjectsSection locale={locale} />
       <ExperienceSection locale={locale} />
-      {(["expertise", "about"] as const).map((id) => (
-        <Container
-          key={id}
-          as="section"
-          id={id}
-          className="min-h-[50vh] border-t border-border py-16"
-          aria-label={nav[id]}
-          data-section-stub={id}
-        >
-          <h2 className="text-2xl font-medium text-foreground">{nav[id]}</h2>
-        </Container>
-      ))}
+      <ExpertiseSection locale={locale} />
+      <Container
+        as="section"
+        id="about"
+        className="min-h-[50vh] border-t border-border py-16"
+        aria-label={nav.about}
+        data-section-stub="about"
+      >
+        <h2 className="text-2xl font-medium text-foreground">{nav.about}</h2>
+      </Container>
       <ContactSection locale={locale} />
     </main>
   );
