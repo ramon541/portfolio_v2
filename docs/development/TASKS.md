@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 25 |
+| PENDING | 24 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 11 |
-| Conclusão | **31%** |
+| DONE | 12 |
+| Conclusão | **33%** |
 
 ---
 
@@ -71,7 +71,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-012 | Camada de conteúdo bilíngue (content/cases/contacts) | 3 | P0 | TASK-001 | DONE |
 | TASK-013 | Layout Container / Section / Heading | 3 | P1 | TASK-006, TASK-007, TASK-009 | PENDING |
 | TASK-014 | Graphics EvolutionLines + ProjectMedia | 3 | P1 | TASK-006 | PENDING |
-| TASK-015 | Rotas App Router (home + cases + 404) | 4 | P0 | TASK-005, TASK-012 | PENDING |
+| TASK-015 | Rotas App Router (home + cases + 404) | 4 | P0 | TASK-005, TASK-012 | DONE |
 | TASK-016 | Header + nav ativa + skip + menu | 4 | P0 | TASK-010, TASK-011, TASK-013, TASK-015 | PENDING |
 | TASK-017 | Preferences (idioma + tema) | 4 | P0 | TASK-008, TASK-010, TASK-015 | PENDING |
 | TASK-018 | Footer (símbolo RD) | 4 | P1 | TASK-011, TASK-012 | PENDING |
@@ -628,20 +628,30 @@ Visual hero/projects.
 
 ### TASK-015 — Rotas App Router
 
-**Status:** PENDING · **Fase:** 4 · **P0** · **Deps:** TASK-005, TASK-012  
+**Status:** DONE · **Fase:** 4 · **P0** · **Deps:** TASK-005, TASK-012  
 
 #### Objetivo
 Home + cases CineMap/Terra Valor + 404/error localizados conforme DEC-V2-010 (**path** `/pt` `/en` — ver rotas alvo na TASK-005).
 
 #### Critérios
-- [ ] Rotas estáveis (`/`, `/pt`, `/en`, `/[locale]/projects/{cinemap,terra-valor}`, not-found)  
-- [ ] Idioma via path (parity de copy vs Lovable search; sem `?lang=` como carrier)  
-- [ ] Sem Pulse/Nexus  
+- [x] Rotas estáveis (`/`, `/pt`, `/en`, `/[locale]/projects/{cinemap,terra-valor}`, not-found)  
+- [x] Idioma via path (parity de copy vs Lovable search; sem `?lang=` como carrier)  
+- [x] Sem Pulse/Nexus  
 
 #### DoD
 Build routes + navegação smoke.
 
+#### Progresso
+- **Resumo:** Estabilizou rotas DEC-V2-010: home `/` `/pt` `/en`; cases tipados com scaffold localizado; 404/error localizados; smoke de navegação; slug inválido → `notFound()`.
+- **Arquivos:** `src/app/[locale]/projects/[slug]/page.tsx`, `src/features/projects/components/case-route-scaffold.tsx`, `src/app/not-found.tsx`, `src/app/[locale]/not-found.tsx`, `src/app/error.tsx`, `src/app/[locale]/error.tsx`, `src/components/shared/{localized-error,routes-smoke}.tsx`, `src/config/locale.ts`, scaffold, TASKS, review
+- **Decisões técnicas:** Cases sob `/[locale]/projects/*` (não `/projetos`); UI completa = TASK-026; Pulse/Nexus excluídos via `isProjectId`.
+- **Verificações:** `yarn lint`/`yarn build` exit 0; HTTP 200 `/` `/pt` `/en` cases; 404 pulse/nexus/`/xx`.
+- **Issues:** nenhuma
+- **Review:** `docs/development/reviews/TASK-015.md`
+- **Commits:** `5e68dbc` (feat rotas), `c6167ec` (docs aprovação)
+
 ---
+
 
 ### TASK-016 — Header
 
@@ -1016,3 +1026,4 @@ URLs live documentadas.
 | 2026-12-06 | TASK-011 → `READY_FOR_REVIEW` (Brand combinada/symbolOnly + favicons revalidado) |
 | 2026-12-06 | TASK-011 → `DONE` (review independente; geometria kit/Lovable; sem filtros) |
 | 2026-12-06 | TASK-012 → `DONE` (content/cases/contacts/experience; parity Lovable; build OK) |
+| 2026-12-06 | TASK-015 → `DONE` (rotas path locale; cases; 404 localizado; sem Pulse/Nexus) |

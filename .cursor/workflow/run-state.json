@@ -4,7 +4,7 @@
   "mode": "all",
   "maxTasks": 0,
   "maxCorrectionCycles": 3,
-  "tasksCompletedThisRun": 11,
+  "tasksCompletedThisRun": 12,
   "tasksAttempted": [
     "TASK-001",
     "TASK-002",
@@ -16,13 +16,14 @@
     "TASK-009",
     "TASK-010",
     "TASK-011",
-    "TASK-012"
+    "TASK-012",
+    "TASK-015"
   ],
   "currentTaskId": null,
   "stopReason": null,
   "startedAt": "2026-12-06T23:03:00-03:00",
-  "updatedAt": "2026-12-07T02:50:00-03:00",
-  "lastCompletedTaskId": "TASK-012",
+  "updatedAt": "2026-12-07T03:00:00-03:00",
+  "lastCompletedTaskId": "TASK-015",
   "nextExpected": "developing",
-  "notes": "all: TASK-012 complete (11); next eligible TASK-013"
+  "notes": "all: TASK-015 complete (12); next eligible P1 TASK-013 (or P0 none until deps)"
 }
