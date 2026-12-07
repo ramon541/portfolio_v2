@@ -4,8 +4,8 @@
   "mode": "batch",
   "maxTasks": 12,
   "maxCorrectionCycles": 3,
-  "tasksCompletedThisRun": 1,
-  "tasksAttempted": ["TASK-023"],
+  "tasksCompletedThisRun": 2,
+  "tasksAttempted": ["TASK-023", "TASK-026"],
   "taskQueue": [
     "TASK-023",
     "TASK-026",
@@ -23,9 +23,9 @@
   "currentTaskId": null,
   "stopReason": null,
   "startedAt": "2026-12-07T19:38:00-03:00",
-  "updatedAt": "2026-12-07T19:50:00-03:00",
-  "lastCompletedTaskId": "TASK-023",
+  "updatedAt": "2026-12-07T19:58:00-03:00",
+  "lastCompletedTaskId": "TASK-026",
   "nextExpected": "idle",
   "lastHookFollowupKey": null,
-  "notes": "TASK-023 ciclo 2 aprovada. Fila continua: próxima elegível TASK-026 (IN_PROGRESS). maxTasks=12; active=true."
+  "notes": "TASK-026 DONE + gcp; fila 027+ continua (active=true)."
 }

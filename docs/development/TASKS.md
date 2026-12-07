@@ -43,13 +43,13 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 |---|---|
 | Total ativas | 36 |
 | PENDING | 11 |
-| IN_PROGRESS | 1 |
-| READY_FOR_REVIEW | 1 |
+| IN_PROGRESS | 0 |
+| READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 23 |
-| Conclusão | **64%** |
+| DONE | 24 |
+| Conclusão | **67%** |
 
 ---
 
@@ -82,7 +82,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | DONE |
 | TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | DONE |
 | TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | DONE |
-| TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | IN_PROGRESS |
+| TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | DONE |
 | TASK-027 | Remover UI legada v1 não usada | 5 | P1 | TASK-020–026 | PENDING |
 | TASK-028 | Motion / reduced-motion parity | 6 | P1 | TASK-020–026 | PENDING |
 | TASK-029 | SEO metadata bilíngue + robots | 7 | P1 | TASK-015, TASK-026 | PENDING |
@@ -1182,26 +1182,38 @@ URL WhatsApp testada (intercept); visual.
 
 ### TASK-026 — Case studies
 
-**Status:** IN_PROGRESS · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-015, TASK-016, TASK-018  
+**Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-015, TASK-016, TASK-018
 
 #### Objetivo
 Páginas CineMap/Terra Valor: seções tipadas; vazios não renderizam listas fictícias; next case; contato discreto.
 
 #### Critérios
-- [ ] Estrutura Lovable  
-- [ ] Nota de validação única  
-- [ ] Bilíngue  
+- [x] Estrutura Lovable
+- [x] Nota de validação única
+- [x] Bilíngue
 
 #### DoD
 Navegação cases + visual.
 
 #### Registro (Developer)
 
-- **Ciclo:** 1 (em andamento)  
-- **Resumo:** Substituiu o scaffold por `CaseStudy` Lovable (seções tipadas, next case, contato discreto); CSS em `styles/components/cases.css`.  
-- **Arquivos:** `src/features/projects/components/case-study.tsx`, `src/styles/components/cases.css`, `src/app/[locale]/projects/[slug]/page.tsx`, `src/app/globals.css`, remoção de `case-route-scaffold.tsx`  
-- **Commits:** `191e92c` (feat) — `/gcp` com trabalho parcial; checks/review ainda pendentes  
-- **Bloqueios:** nenhum  
+- **Ciclo:** 1
+- **Resumo:** Completou CaseStudy vs Lovable SSOT `ba27f721…` (seções tipadas filtradas, nota `case-validation` única em review, next case, contato só se `availableContacts`, galeria vazia → null); alinhou figcaption do cover; smoke CDP PT/EN + baselines.
+- **Arquivos:** `src/features/projects/components/case-study.tsx`, `src/styles/components/cases.css`, `src/styles/components/projects.css` (figcaption `.case-cover`), `src/app/[locale]/projects/[slug]/page.tsx`, `src/app/globals.css`, baselines `docs/development/baselines/{light,dark}/cinemap-1440.png`, `…/terra-valor-1440.png`, `light/cinemap-390.png`, `docs/development/baselines/README.md`
+- **Decisões técnicas:** Sem inventar decisions/features/outcomes (arrays vazios → seções omitidas); contato discreto ausente sem WhatsApp env (IMP-V2-002/005); feat parcial já em `191e92c`.
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium-1255 `:3760` — PT/EN CineMap+Terra Valor; hero 1440 grid 12×70; 390/320 `display:block`; `validation=1`; `evidence=0`; `fictionalSections=false`; next + breadcrumb; pulse 404.
+- **Evidências:** baselines **1440×900** anti-tile + `cinemap-390` **390×844**; Lovable MCP `case-study.tsx` @ SSOT.
+- **Limitações:** IMP-V2-001; contato WA sem env; sem commit/push no ciclo Developer.
+- **Bloqueios:** nenhum
+- **Review:** `docs/development/reviews/TASK-026.md`
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Review:** `docs/development/reviews/TASK-026.md`
+- **Evidências:** Reviewer Playwright/CDP `:3760` PT/EN CineMap+Terra; lint/build 0; baselines 1440×900 anti-tile + 390; Lovable MCP CaseStudy @ SSOT
+- **Issues:** nenhuma
+- **Commits:** `191e92c` (feat prévio), `0d4329e` (figcaption), `dce60d8` (baselines), `8112012` (review); progresso no commit seguinte
 
 ---
 
