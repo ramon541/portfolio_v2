@@ -1252,7 +1252,7 @@ Review `remove` + build.
 - **Review:** `docs/development/reviews/TASK-027.md`
 - **Evidências:** `rg` Pulse/Nexus/Skills/smoke/scaffold em `src/` = 0; 8 deletes confirmados; footer sem `data-smoke`; `yarn lint`/`yarn build` exit 0 (Next 16.5.0); `Stack` = DS layout (TASK-013)
 - **Issues:** nenhuma
-- **Commits:** `e074cfe` (remove), `a3c4464` (review), `cb70965` (progresso)
+- **Commits:** `e074cfe` (remove), `a3c4464` (review), `cb70965` (progresso), `3d9aecf` (hashes)
 
 ---
 
