@@ -737,7 +737,7 @@ Smoke locale/tema.
 - **Review:** `docs/development/reviews/TASK-017.md`
 - **Evidências:** revalidação CDP `/en` labels EN; lint 0; `switchLocalePath` unit OK
 - **Issues:** nenhuma
-- **Commits:** `c646c40` (feat)
+- **Commits:** `c646c40` (feat), `a15eb18` (docs)
 
 ---
 
