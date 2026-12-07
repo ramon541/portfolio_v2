@@ -19,7 +19,7 @@ SSOT visual: Lovable (regra `18`). Esta regra é a SSOT de **estratégia respons
 
 ## Breakpoints
 
-1. Extrair e preservar os do Lovable (auditoria: 1600 / 1100 / 800 / 600 / 360 CSS px).
+1. Extrair e preservar os do Lovable v2 (auditoria atual: `max-width` **1199 / 1023 / 767 / 389** CSS px; max layout **1200px**; matriz QA 320→2560). Não reutilizar breakpoints do arquivo v1.
 2. Mapear para Tailwind v4 (`sm` 40rem, `md` 48rem, `lg` 64rem, `xl` 80rem, `2xl` 96rem) **somente** quando o comportamento for equivalente.
 3. Custom extras (`xs`, `3xl`, `4xl`) só com necessidade concreta; centralizar em `--breakpoint-*` (rem).
 4. Sem media queries arbitrárias espalhadas; sem breakpoint por componente se Container Query / intrinsic resolver.

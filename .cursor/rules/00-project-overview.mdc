@@ -5,16 +5,18 @@ alwaysApply: true
 
 # Visão geral do projeto
 
-Portfólio profissional focado em apresentação de serviços, trabalhos, autoridade e conversão (contato/orçamento).
+Portfólio profissional (**ramon.**) focado em apresentação de engenharia mobile, trabalhos selecionados, autoridade e conversão (WhatsApp / canais aprovados).
 
 ## Referência visual (SSOT)
 
-- **Branch `rewrite-v2`:** novo manual da marca + novo protótipo Lovable (em criação) = SSOT de UI/UX e identidade.
-- Commit SSOT / URL / project ID: ver `docs/development/LOVABLE-AUDIT.md` (ainda pendente).
-- Objetivo: fidelidade visual 100% (pixel-perfect) ao protótipo **aprovado**; código Next.js com arquitetura superior.
+- Protótipo Lovable **"Portfólio, Ramon Dias v2"** = SSOT de UI/UX.
+  - Project ID: `cd23562f-96e5-4679-b5cb-da6622de5e54`
+  - Commit SSOT: `ba27f72172ee447ce09385c1d19ffcbc7da4e7be` (atualizar em `LOVABLE-AUDIT.md` se drift)
+  - Editor: https://lovable.dev/projects/cd23562f-96e5-4679-b5cb-da6622de5e54
+- Marca oficial: kit **`ramon-brand-kit-v1/`** + [`docs/brand/README.md`](../../docs/brand/README.md) (Hidden Identity / Cyber Cyan).
+- Objetivo: fidelidade visual 100% ao protótipo aprovado; código Next.js com arquitetura superior.
 - Regra dedicada: `18-lovable-design-fidelity`.
-- Arquivo do ciclo anterior: `docs/archive/rewrite-v1/` — **não** usar como SSOT visual.
-- Reset documentado em: `docs/development/SSOT-RESET.md`.
+- Arquivo do ciclo anterior: `docs/archive/rewrite-v1/` — **não** usar como SSOT.
 
 ## Stack obrigatória
 
@@ -27,25 +29,24 @@ Portfólio profissional focado em apresentação de serviços, trabalhos, autori
 | Zod | 4.x (preferencial) | Sob autorização / quando necessário |
 | shadcn/ui | Base **técnica** de UI | Inicializado (`components/ui`) |
 
-Opcionais sob autorização: Prettier, runner/Playwright, Storybook. Preferencial theming: `next-themes` + deps shadcn — só se o Lovable/aprovação exigirem.
+Opcionais sob autorização: Prettier, Vitest/Playwright, Storybook. Theming: `next-themes` ou equivalente alinhado ao Lovable (`ramon-theme`).
 
 ## Design System
 
-- Tokens **extraídos do Lovable atual (SSOT)** → Tailwind v4 → shadcn adaptado à marca.
-- shadcn = comportamento/a11y; estética vem do protótipo, não do default shadcn.
-- Multi-tema na arquitetura; temas efetivos = os do Lovable (+ novos só com aprovação).
-- Detalhes: `07`, `15`, `16`, `17`, `18`, `21` (responsividade).
+- Tokens do **brand kit** + protótipo Lovable v2 → Tailwind v4 → shadcn adaptado à marca.
+- Fontes: **Space Grotesk** (display), **Geist** (corpo), **Geist Mono** (técnica).
+- Temas: light / dark (system só como preferência inicial, parity Lovable).
+- Detalhes: `07`, `15`, `16`, `17`, `18`, `21`.
 
 ## Estado atual vs alvo
 
-- **Mantido:** Feature-Based sob `src/`, alias `@/*`, Design System técnico, workflow `.cursor`.
-- **Reiniciado:** SSOT visual — auditoria, backlog, tokens/assets de marca e UI devem seguir o **novo** Lovable.
-- Código de UI legado da v1 pode existir temporariamente; **não** é referência de fidelidade até ser substituído.
-- Não inventar identidade visual; não criar UI definitiva sem analisar o Lovable novo.
+- **Mantido:** Feature-Based sob `src/`, alias `@/*`, workflow `.cursor`, stack.
+- **Em realinhamento (`rewrite-v2`):** UI/tokens/conteúdo → Lovable v2 + brand kit (backlog em `TASKS.md`).
+- Não inventar identidade, canais, métricas ou assets.
 
 ## Obrigatório / Proibido
 
-- Antes de codar UI: analisar Lovable (SSOT atual); docs Next instaladas; regras aplicáveis.
+- Antes de codar UI: analisar Lovable v2 + kit; docs Next instaladas; regras aplicáveis.
 - Sem deps/versões sem autorização; sem inventar conteúdo profissional.
-- Nomes técnicos em inglês; UI em pt-BR.
-- Proibido: redesenhar o protótipo; valores ad hoc vs tokens do Lovable; Pages Router; alegar fidelidade sem verificação; usar o arquivo v1 como SSOT.
+- Nomes técnicos em inglês; UI em pt-BR (e EN conforme Lovable).
+- Proibido: redesenhar o protótipo; valores ad hoc vs tokens; Pages Router; alegar fidelidade sem verificação; usar arquivo v1 como SSOT; formulário de contato sem DEC.

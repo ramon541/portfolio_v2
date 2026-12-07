@@ -7,7 +7,7 @@ alwaysApply: true
 
 Feature-Based pragmática + Design System centralizado. Criar diretórios só com responsabilidade concreta.
 
-**Visual SSOT:** Lovable aprovado na branch atual (commit em `LOVABLE-AUDIT.md`) — regra `18`. Alterações visuais/layout: consultar também a regra `21` (responsividade). A estrutura de pastas/código **não** precisa espelhar o Lovable; a aparência e o comportamento do usuário, sim.
+**Visual SSOT:** Lovable **Portfólio, Ramon Dias v2** + brand kit `ramon-brand-kit-v1` (commit em `LOVABLE-AUDIT.md`) — regra `18`. Alterações visuais/layout: regra `21`. A estrutura de pastas/código **não** precisa espelhar o Lovable; a aparência e o comportamento do usuário, sim.
 
 ## Estrutura alvo
 
@@ -69,7 +69,7 @@ styles ↛ React/features
 
 ## Estado do repositório
 
-Feature-Based sob `src/` + `components/ui` (shadcn técnico) já estabelecidos. Na `rewrite-v2`, a UI/tokens de marca serão realinhados ao novo Lovable após auditoria — sem mudar esta estrutura-alvo.
+Feature-Based sob `src/` + `components/ui` (shadcn técnico) estabelecidos. Na `rewrite-v2`, realinhar UI/tokens/conteúdo ao Lovable v2 + kit **sem** mudar esta estrutura-alvo. Remover UI legada v1 conforme backlog (`TASK-027`).
 
 ## YAGNI
 

@@ -7,11 +7,11 @@ alwaysApply: false
 
 ## Fonte de verdade
 
-Temas efetivos = os do Lovable ("Portfólio, Ramon Dias").
+Temas efetivos = Lovable v2 + kit **ramon.**: **light** (`#F7F7F7` / primary `#0369A1`) e **dark** (`#101010` / primary `#22D3EE`). System = preferência inicial apenas; toggle explícito salva `ramon-theme` (parity Lovable).
 
 | Situação no Lovable | Ação |
 |---|---|
-| Light + Dark | Reproduzir ambos fielmente |
+| Light + Dark | Reproduzir ambos fielmente (kit + protótipo) |
 | Apenas um tema | Preservar integralmente; preparar arquitetura multi-tema; **não** inventar segunda identidade; **não** adicionar seletor de tema automaticamente |
 | Novo tema desejado | Derivar da marca e **aprovar** antes de implementar |
 

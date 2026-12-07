@@ -6,11 +6,13 @@ alwaysApply: false
 
 # Design Tokens
 
-**Origem:** identidade visual do Lovable ("Portfólio, Ramon Dias"). Fluxo:
+**Origem:** brand kit `ramon-brand-kit-v1` (Cyber Cyan) + Lovable **"Portfólio, Ramon Dias v2"**. Fluxo:
 
-`Lovable → extração → Primitive/Semantic/Component (+ responsive) → CSS vars → Tailwind v4 → shadcn → UI`
+`Brand kit + Lovable → extração → Primitive/Semantic/Component (+ responsive) → CSS vars → Tailwind v4 → shadcn → UI`
 
-Criar o DS **não** deve alterar a aparência do protótipo. Sem Lovable acessível: não fechar valores definitivos.
+Incluir semânticos do kit: `accent-text`, `brand`, `logo`, `primary-hover` / `primary-active`. Fontes: Space Grotesk / Geist / Geist Mono.
+
+Criar o DS **não** deve alterar a aparência do protótipo. Sem Lovable/kit acessível: não fechar valores definitivos.
 
 Arquitetura: **Primitive → Semantic → Component → Componentes**. Sem ciclos. Agrupar arquivos enquanto a complexidade for baixa. Doc futura: `docs/design-system.md` (apontar fontes de verdade; não duplicar valores que envelhecem).
 
