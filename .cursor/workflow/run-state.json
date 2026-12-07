@@ -16,8 +16,8 @@
   "currentTaskId": "TASK-023",
   "stopReason": null,
   "startedAt": "2026-12-07T07:27:00-03:00",
-  "updatedAt": "2026-12-07T18:59:00-03:00",
+  "updatedAt": "2026-12-07T19:00:00-03:00",
   "lastCompletedTaskId": "TASK-023",
-  "nextExpected": "idle",
-  "notes": "TASK-023 DONE+gcp; mode=all continues to next eligible"
+  "nextExpected": "select_next",
+  "notes": "TASK-023 DONE+gcp pushed e5008d0/5e764b0/0152190/cae5546; all continues"
 }
