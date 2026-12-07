@@ -14,8 +14,8 @@
   "currentTaskId": null,
   "stopReason": null,
   "startedAt": "2026-12-07T07:27:00-03:00",
-  "updatedAt": "2026-12-07T18:48:00-03:00",
+  "updatedAt": "2026-12-07T19:00:00-03:00",
   "lastCompletedTaskId": "TASK-003",
   "nextExpected": "select_next",
-  "notes": "TASK-003 DONE + gcp in progress; orchestrator pode selecionar próxima elegível"
+  "notes": "TASK-003 DONE+gcp pending; next P1 elegível TASK-022 (P0+P1: 022/023/024/026/027/028/029/030/034; 032 deps incompletas)"
 }

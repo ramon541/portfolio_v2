@@ -1323,5 +1323,4 @@ URLs live documentadas.
 | 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (ciclo 2: Playwright anti-tile w375/768/1440 light+dark; README sha256; IMP-V2-001) |
 | 2026-12-07 | TASK-003 → `CHANGES_REQUESTED` (ciclo 2: REV-001/002 persistem — w1440 tileado no disco final; README MD5 stale; REV-003 ok) |
 | 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (ciclo 3: CDP anti-tile + README md5sum; install 0444; REV-003 ok) |
-| 2026-12-07 | TASK-003 → `DONE` (ciclo 3: REV-001/002/003; baselines anti-tile + README; `/gcp`) |
 | 2026-12-07 | TASK-003 → `DONE` (ciclo 3: REV-001/002/003 resolvidos; shell identify/md5/mse PASS; `/gcp` 970431b/3ffde89/36fd866/ff5d135) |
