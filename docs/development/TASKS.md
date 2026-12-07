@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 9 |
+| PENDING | 7 |
 | IN_PROGRESS | 0 |
-| READY_FOR_REVIEW | 1 |
+| READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 25 |
-| Conclusão | **69%** |
+| DONE | 29 |
+| Conclusão | **81%** |
 
 ---
 
@@ -85,7 +85,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | DONE |
 | TASK-027 | Remover UI legada v1 não usada | 5 | P1 | TASK-020–026 | DONE |
 | TASK-028 | Motion / reduced-motion parity | 6 | P1 | TASK-020–026 | DONE |
-| TASK-029 | SEO metadata bilíngue + robots | 7 | P1 | TASK-015, TASK-026 | PENDING |
+| TASK-029 | SEO metadata bilíngue + robots | 7 | P1 | TASK-015, TASK-026 | DONE |
 | TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-016–026 | PENDING |
 | TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-002, TASK-007, TASK-020, TASK-021 | PENDING |
 | TASK-032 | Validação visual + responsiva final | 8 | P0 | TASK-003, TASK-004, TASK-028–031 | PENDING |
@@ -1328,17 +1328,39 @@ Testes de regra + smoke.
 
 ### TASK-029 — SEO metadata
 
-**Status:** PENDING · **Fase:** 7 · **P1** · **Deps:** TASK-015, TASK-026  
+**Status:** DONE · **Fase:** 7 · **P1** · **Deps:** TASK-015, TASK-026
 
 #### Objetivo
 Metadata API parity `portfolioMeta`; robots conforme presentation; sem og:image inventada.
 
 #### Critérios
-- [ ] PT/EN titles/descriptions  
-- [ ] Cases/home robots corretos  
+- [x] PT/EN titles/descriptions
+- [x] Cases/home robots corretos
 
 #### DoD
 Inspeção `<head>`.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1
+- **Resumo:** Conectou a Metadata API do Next a `portfolioMeta` (Lovable @ `ba27f721…`) para home `/` `/pt` `/en` e cases CineMap/Terra Valor; robots via `indexingPolicy()` (review → `noindex, nofollow`); sem `og:image` inventada.
+- **Arquivos:** `src/lib/portfolio-metadata.ts`, `src/app/page.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/projects/[slug]/page.tsx`, `src/app/layout.tsx`, `src/config/site.ts`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- **Decisões técnicas:** Mapper em `lib/` (sem Next em `features/portfolio/content`); `createPortfolioMetadata(page, locale)` lê tags de `portfolioMeta`; `og:locale` `pt_BR`/`en_US` derivado do path locale; twitter title/description espelham OG (Next Metadata; Lovable só declara `twitter:card`); root layout herda `indexingPolicy` para fallbacks.
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); head prod `:3929` — ver evidências.
+- **Commits:** nenhum (ciclo automático; `/gcp` no Reviewer).
+- **Evidências:** head HTTP 200 — `/` `/pt` description PT; `/en` description EN; cases titles `CineMap|Terra Valor — Ramon Dias · ramon.` + descriptions bilíngues; robots `noindex, nofollow` (mode `review`); `og:type=website`; `twitter:card=summary_large_image`; sem `og:image`/`twitter:image`.
+- **Limitações:** sitemap/robots.txt = TASK-036; modo `public` → `index, follow` não exercitado neste ciclo (presentation default `review`).
+- **Bloqueios:** nenhum
+- **Próximo estado sugerido:** READY_FOR_REVIEW
+- **Review:** `docs/development/reviews/TASK-029.md`
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Review:** `docs/development/reviews/TASK-029.md`
+- **Evidências:** Lovable MCP `portfolioMeta`/`indexingPolicy` @ ba27f721…; Reviewer head `:3931` 7 rotas PT/EN; lint/build 0; sem og:image
+- **Issues:** nenhuma
+- **Commits:** `949dcef` (seo), `b1c2df2` (docs review), docs progresso no mesmo `/gcp`
 
 ---
 
@@ -1477,3 +1499,4 @@ URLs live documentadas.
 | 2026-12-07 | TASK-027 → `DONE` (remove smoke/scaffold; review + `/gcp`) |
 | 2026-12-07 | TASK-028 → `READY_FOR_REVIEW` (motion tokens + wipe reduced-motion; CDP on/off; lint/build 0) |
 | 2026-12-07 | TASK-028 → `DONE` (review independente CDP reduce on/off; `/gcp` 186ccbe/a2c6d48/df3a576/0444d3a) |
+| 2026-12-07 | TASK-029 → `READY_FOR_REVIEW` (metadata bilíngue + robots via portfolioMeta; head PT/EN home+cases; lint/build 0) |
