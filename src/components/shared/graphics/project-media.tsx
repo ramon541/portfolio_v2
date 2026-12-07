@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import type { Locale } from "@/config/locale";
 import {
   projectRecords,
@@ -16,9 +18,19 @@ type ProjectMediaProps = {
   placement?: "preview" | "case";
 };
 
+/** Lovable `ProjectMedia` sizes @ ba27f721… (desktop-first MQs preserved). */
+const PREVIEW_SIZES =
+  "(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 50vw, 640px";
+
+const EVIDENCE_SIZES = "(max-width: 767px) calc(100vw - 40px), 50vw";
+
+function isRemoteSrc(src: string): boolean {
+  return src.startsWith("https://");
+}
+
 /**
- * Project cover — real approved media or conceptual `ProjectGraphic`.
- * Lovable `ProjectMedia` @ ba27f721… (sizes desktop-first MQs preserved).
+ * Project cover — real approved media (`next/image`) or conceptual `ProjectGraphic`.
+ * Lovable `ProjectMedia` @ ba27f721…; SVG covers stay inline (no raster LCP).
  */
 export function ProjectMedia({
   project,
@@ -30,22 +42,24 @@ export function ProjectMedia({
     return <ProjectGraphic project={project} locale={locale} />;
   }
 
+  const isCaseCover = placement === "case";
+
   return (
     <div
       className={`project-real-media project-real-media--${placement}`}
       data-graphic="real-media"
     >
-      {/* native img: conceptual parity + CSS filters later if needed; next/image in TASK-031 */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={media.src}
         alt={media.alt[locale]}
-        width={media.width}
-        height={media.height}
-        loading="lazy"
-        decoding="async"
-        sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 50vw, 640px"
+        fill
+        sizes={PREVIEW_SIZES}
+        className="project-real-media__img"
         data-media-kind={media.kind}
+        unoptimized={isRemoteSrc(media.src)}
+        {...(isCaseCover
+          ? { preload: true }
+          : { loading: "lazy" as const })}
       />
     </div>
   );
@@ -69,15 +83,15 @@ export function EvidenceGallery({
       <div className="evidence-grid">
         {approved.map((asset) => (
           <figure key={asset.src}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={asset.src}
               alt={asset.alt[locale]}
               width={asset.width}
               height={asset.height}
+              sizes={EVIDENCE_SIZES}
+              className="evidence-grid__img"
               loading="lazy"
-              decoding="async"
-              sizes="(max-width: 767px) calc(100vw - 40px), 50vw"
+              unoptimized={isRemoteSrc(asset.src)}
             />
             <figcaption className="technical">
               {mediaCaption(asset, locale)}
