@@ -1288,7 +1288,7 @@ Review security + smoke links.
 - **Arquivos:** `docs/development/reviews/TASK-034.md`, `docs/development/TASKS.md`, `.cursor/workflow/{handoff,run-state}.json`
 - **Verificações:** `yarn test` 13/13; `yarn lint` 0; build empty + `15550001111` exit 0; smoke `:5034`/`:5035` PT/EN.
 - **Evidências:** empty → sem `wa.me`/hero WA; sintético → `wa.me/15550001111` + msgs PT/EN + `noreferrer noopener` + `_blank`; canais secundários sem `<a>`.
-- **Commits:** via `/gcp` após este DONE
+- **Commits:** `059f663` (config), `8b3bfbb` (review), `901241a` (progresso)
 - **Review:** `docs/development/reviews/TASK-034.md`
 
 ---

@@ -36,7 +36,8 @@
   "startedAt": "2026-12-07T19:38:00-03:00",
   "updatedAt": "2026-12-07T23:30:00Z",
   "lastCompletedTaskId": "TASK-034",
-  "nextExpected": "gcp",
+  "nextExpected": "developing",
   "lastHookFollowupKey": null,
-  "notes": "TASK-034 approved cycle=1; /gcp next; batch 10/12; next elegíveis TASK-035, TASK-036"
+  "notes": "TASK-034 DONE+gcp pushed; batch 10/12; next elegíveis TASK-035, TASK-036"
 }
+
