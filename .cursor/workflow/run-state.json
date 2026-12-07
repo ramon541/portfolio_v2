@@ -1,22 +1,16 @@
 {
   "active": false,
-  "runId": "2026-12-05T01:33:00-03:00",
+  "runId": "",
   "mode": "idle",
   "maxTasks": 5,
   "maxCorrectionCycles": 3,
-  "tasksCompletedThisRun": 4,
-  "tasksAttempted": [
-    "TASK-026",
-    "TASK-027",
-    "TASK-028",
-    "TASK-029",
-    "TASK-030"
-  ],
-  "currentTaskId": "TASK-030",
-  "stopReason": "user_aborted",
-  "startedAt": "2026-12-05T01:33:00-03:00",
-  "updatedAt": "2026-12-05T02:10:00-03:00",
-  "lastCompletedTaskId": "TASK-029",
+  "tasksCompletedThisRun": 0,
+  "tasksAttempted": [],
+  "currentTaskId": null,
+  "stopReason": null,
+  "startedAt": null,
+  "updatedAt": "2026-12-06T20:41:00-03:00",
+  "lastCompletedTaskId": null,
   "nextExpected": null,
-  "notes": "Stopped by user. TASK-030 left IN_PROGRESS/developing."
+  "notes": "rewrite-v2 SSOT reset — idle until Planner creates backlog from new Lovable"
 }
