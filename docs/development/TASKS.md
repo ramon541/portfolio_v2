@@ -1500,7 +1500,7 @@ Relatório + baselines.
 - **Issues:** nenhuma (`REV-*`)
 - **Evidências:** disco 19/19 dims+MD5; mse@566 w1440≈2104/2073 cases≈891–1018; CDP próprio `:4432` home+cases light/dark 320/390/768/1440 — 0 overflow-X, overlaps []; gutters 16/20/32/48; hero 112/128/380/460; `.hero-layout` 616/440; tokens kit; PT/EN; preview 401 / publicado 404
 - **Review:** `docs/development/reviews/TASK-032.md`
-- **Commits:** (via `/gcp` nesta sessão)
+- **Commits:** `89b2fb5` · `fb1a3f6` · `6eb63aa` · `c39e347` · `d563a43` (+ hash docs gcp)
 
 ---
 
