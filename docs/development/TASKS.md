@@ -1360,7 +1360,7 @@ Inspeção `<head>`.
 - **Review:** `docs/development/reviews/TASK-029.md`
 - **Evidências:** Lovable MCP `portfolioMeta`/`indexingPolicy` @ ba27f721…; Reviewer head `:3931` 7 rotas PT/EN; lint/build 0; sem og:image
 - **Issues:** nenhuma
-- **Commits:** `949dcef` (seo), `b1c2df2` (docs review), docs progresso no mesmo `/gcp`
+- **Commits:** `949dcef` (seo), `b1c2df2` (docs review), `faf511c` (docs progresso)
 
 ---
 
