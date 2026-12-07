@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 7 |
+| PENDING | 6 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 29 |
-| Conclusão | **81%** |
+| DONE | 30 |
+| Conclusão | **83%** |
 
 ---
 
@@ -86,7 +86,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-027 | Remover UI legada v1 não usada | 5 | P1 | TASK-020–026 | DONE |
 | TASK-028 | Motion / reduced-motion parity | 6 | P1 | TASK-020–026 | DONE |
 | TASK-029 | SEO metadata bilíngue + robots | 7 | P1 | TASK-015, TASK-026 | DONE |
-| TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-016–026 | PENDING |
+| TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-016–026 | DONE |
 | TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-002, TASK-007, TASK-020, TASK-021 | PENDING |
 | TASK-032 | Validação visual + responsiva final | 8 | P0 | TASK-003, TASK-004, TASK-028–031 | PENDING |
 | TASK-033 | Infra de testes (Vitest rules parity opcional) | 7 | P2 | TASK-001 | PENDING |
@@ -1366,17 +1366,59 @@ Inspeção `<head>`.
 
 ### TASK-030 — Acessibilidade
 
-**Status:** PENDING · **Fase:** 7 · **P1** · **Deps:** TASK-016–026  
+**Status:** DONE · **Fase:** 7 · **P1** · **Deps:** TASK-016–026  
 
 #### Objetivo
 Teclado, foco, contraste light/dark, skip, alvos toque, zoom, reflow ≥320.
 
 #### Critérios
-- [ ] Checklist rule `11`  
-- [ ] Divergências visuais por a11y documentadas  
+- [x] Checklist rule `11`  
+- [x] Divergências visuais por a11y documentadas  
 
 #### DoD
 Evidências CDP/axe smoke.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1
+- **Resumo:** Auditoria WCAG 2.2 AA pragmática (rule `11`) em home + cases; correções sem redesenho: Brand decorativo, alvos 44×44 no header tools, foco visível no open do menu mobile, skip com outline/min-height, remoção de `aria-label` inválido na assinatura do hero.
+- **Arquivos:** `src/components/shared/brand.tsx`, `src/components/layout/header.tsx`, `src/styles/components/header.css`, `src/features/portfolio/components/hero-section.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- **Gaps → fixes:**
+  - Nome acessível aninhado (Link + SVG `role=img`) → SVG `aria-hidden` (pai já tem `aria-label`)
+  - Tools header 40×44 abaixo de 390 → 44×44 (touch target)
+  - Menu mobile: foco inicial no container sem ring → `onOpenAutoFocus` no botão Fechar + `:focus` outline no menu
+  - `aria-label` em `<p class="hero-art-signature">` (ARIA proibido / axe incomplete) → removido; texto já visível nos spans
+  - Skip: `min-height: 44` + outline explícito em `:focus`/`:focus-visible`
+- **Checklist rule `11`:** teclado/ordem OK; foco visível (`--ring` 2px/offset 5); contraste tokens light/dark AA+; semântica `main`/`nav`/`header`/`footer`; skip `#main-content`; alvos ~44; viewport sem `user-scalable=no`; reflow 320 sem overflow-x; zoom CDP 200%/400% sem overflow-x; `prefers-reduced-motion` (TASK-028); labels em controles.
+- **Divergências visuais por a11y (documentadas):**
+  1. Header tools width 44px também abaixo de 390 (Lovable 40px) — +4px, sem mudança de ícone/cor
+  2. Brand SVG decorativo vs Lovable `role=img`+`aria-label` — só markup AT, zero visual
+  3. Outline `:focus` nos controles do menu mobile (além de `:focus-visible`) — ring ao abrir
+  4. Assinatura hero sem `aria-label` redundante — visual idêntico
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); prod `:4030`
+- **Commits:** nenhum (ciclo automático; `/gcp` no Reviewer)
+- **Evidências (CDP Playwright + axe-core 4.10.3):**
+  - Skip Tab→Enter: `hash=#main-content`, `activeElement=#main-content` (home + case CineMap)
+  - Focus ring hero CTA: `outline solid 2px rgb(3,105,161)` offset 5px
+  - Menu 390: open → `Fechar menu` + outline 2px ring; Escape → `Abrir menu`
+  - Touch tools @360: idioma/tema/menu **44×44**
+  - Contraste medido: body light 17.63 / dark 17.45; muted 7.29 / 7.54; primary btn 5.93 / 10.53; accent-text link 5.54 (light)
+  - axe home light/dark: **0 violations**, 25 passes; incomplete só `color-contrast` imgNode em textos sobre arte SVG (hero signature + cine-art) — axe não resolve bg; arte conceitual `aria-hidden` no graphic; tokens AA em fundo sólido
+  - axe case CineMap: **0 violations**, 24 passes, incomplete 0
+  - Reflow 320: overflow-x false; viewport `width=device-width, initial-scale=1`
+  - CDP `Emulation.setPageScaleFactor` 2 e 4: overflow-x false; main presente
+- **Limitações:** contraste sobre arte SVG = incomplete axe (não violation); validação visual pixel TASK-032; LinkedIn/GitHub/etc. canais ausentes (IMP-V2-002) fora de escopo
+- **Bloqueios:** nenhum
+- **Próximo estado sugerido:** READY_FOR_REVIEW
+- **Review:** `docs/development/reviews/TASK-030.md`
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Review:** `docs/development/reviews/TASK-030.md`
+- **Evidências:** Playwright+axe `:4040` — 0 violations home light/dark + CineMap; skip/foco/menu/touch 44; reflow 320; lint/build 0
+- **Issues:** nenhuma (obs.: overflow ~20px em 640 no header-tools pré-existente)
+- **Commits:** `f6f0e7c` (a11y); docs review/progresso a seguir
 
 ---
 
@@ -1500,3 +1542,6 @@ URLs live documentadas.
 | 2026-12-07 | TASK-028 → `READY_FOR_REVIEW` (motion tokens + wipe reduced-motion; CDP on/off; lint/build 0) |
 | 2026-12-07 | TASK-028 → `DONE` (review independente CDP reduce on/off; `/gcp` 186ccbe/a2c6d48/df3a576/0444d3a) |
 | 2026-12-07 | TASK-029 → `READY_FOR_REVIEW` (metadata bilíngue + robots via portfolioMeta; head PT/EN home+cases; lint/build 0) |
+| 2026-12-07 | TASK-029 → `DONE` (metadata bilíngue + robots; review + `/gcp` 949dcef/b1c2df2/faf511c/84808d6) |
+| 2026-12-07 | TASK-030 → `READY_FOR_REVIEW` (a11y teclado/foco/contraste/skip/touch; axe 0 violations; CDP zoom/reflow; lint/build 0) |
+| 2026-12-07 | TASK-030 → `DONE` (review independente axe 0 + CDP skip/foco/touch/reflow; `/gcp` em seguida) |
