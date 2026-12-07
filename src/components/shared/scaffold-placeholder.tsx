@@ -5,6 +5,7 @@ import { BrandSmoke } from "@/components/shared/brand-smoke";
 import { EditorialPrimitivesSmoke } from "@/components/shared/editorial-primitives-smoke";
 import { GraphicsSmoke } from "@/components/shared/graphics-smoke";
 import { LayoutSmoke } from "@/components/shared/layout-smoke";
+import { PreferencesSmoke } from "@/components/shared/preferences-smoke";
 import { RoutesSmoke } from "@/components/shared/routes-smoke";
 import type { Locale } from "@/config/locale";
 import { homePath, LOCALES } from "@/config/locale";
@@ -69,6 +70,7 @@ export function ScaffoldPlaceholder({ locale }: { locale: Locale }) {
         <LayoutSmoke />
         <GraphicsSmoke locale={locale} />
         <EditorialPrimitivesSmoke />
+        <PreferencesSmoke locale={locale} />
         <BrandSmoke />
         {portfolioSections.map((id) => (
           <section

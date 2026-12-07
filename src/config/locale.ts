@@ -31,6 +31,27 @@ export function projectPath(locale: Locale, slug: string): string {
 }
 
 /**
+ * Swap path locale segment (DEC-V2-010). Preserves remaining segments.
+ * `/` or non-prefixed → `/en…`; `/en…` → `/pt…` (explicit PT when leaving EN).
+ */
+export function switchLocalePath(pathname: string, nextLocale: Locale): string {
+  const segments = pathname.split("/").filter(Boolean);
+  const hasLocalePrefix =
+    segments.length > 0 && isLocale(segments[0] ?? "");
+  const rest = hasLocalePrefix ? segments.slice(1) : segments;
+
+  if (nextLocale === "en") {
+    return rest.length ? `/en/${rest.join("/")}` : "/en";
+  }
+
+  // Prefer `/` for bare home; keep `/pt` when path had an explicit locale prefix.
+  if (rest.length === 0) {
+    return hasLocalePrefix ? "/pt" : "/";
+  }
+  return `/pt/${rest.join("/")}`;
+}
+
+/**
  * Blocking lang init (DEC-V2-010): path locale — first segment `en` → `en`,
  * otherwise `pt-BR` (covers `/`, `/pt`, and non-locale paths).
  */

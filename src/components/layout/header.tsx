@@ -8,6 +8,7 @@ import { useCallback, useRef, useState } from "react";
 
 import { PreferencesSlot } from "@/components/layout/preferences-slot";
 import { Brand } from "@/components/shared/brand";
+import { Preferences } from "@/components/shared/preferences";
 import { Button } from "@/components/ui/button";
 import { homePath, type Locale } from "@/config/locale";
 import { content } from "@/features/portfolio/content";
@@ -34,7 +35,7 @@ function sectionHref(
 /**
  * Site header — Lovable `PortfolioHeader` @ ba27f721…
  * LOV-UX-001–004: skip, active section, mobile menu a11y, measure collapse.
- * Preferences UI = TASK-017 (slot placeholders for measure).
+ * Preferences (idioma + tema) = TASK-017 via PreferencesSlot.
  */
 export function Header({ locale }: { locale: Locale }) {
   const t = content[locale];
@@ -80,7 +81,9 @@ export function Header({ locale }: { locale: Locale }) {
             ))}
           </nav>
           <div className="header-tools">
-            <PreferencesSlot />
+            <PreferencesSlot>
+              <Preferences locale={locale} />
+            </PreferencesSlot>
             <Dialog.Root open={open} onOpenChange={setOpen}>
               <Dialog.Trigger asChild>
                 <Button
