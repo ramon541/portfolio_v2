@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 18 |
+| PENDING | 17 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 18 |
-| Conclusão | **50%** |
+| DONE | 19 |
+| Conclusão | **53%** |
 
 ---
 
@@ -76,7 +76,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-017 | Preferences (idioma + tema) | 4 | P0 | TASK-008, TASK-010, TASK-015 | DONE |
 | TASK-018 | Footer (símbolo RD) | 4 | P1 | TASK-011, TASK-012 | DONE |
 | TASK-019 | Shell / root layout composição | 4 | P0 | TASK-007, TASK-008, TASK-016–018 | DONE |
-| TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | PENDING |
+| TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | DONE |
 | TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | PENDING |
 | TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
 | TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
@@ -821,18 +821,38 @@ lint/build + smoke home.
 
 ### TASK-020 — Hero
 
-**Status:** PENDING · **Fase:** 5 · **P0** · **Deps:** TASK-013, TASK-014, TASK-019  
+**Status:** DONE · **Fase:** 5 · **P0** · **Deps:** TASK-013, TASK-014, TASK-019
 
 #### Objetivo
 Parity hero Lovable (eyebrow, nome, role, CTAs, WhatsApp, Evolution Lines, scroll).
 
 #### Critérios
-- [ ] Copy PT/EN  
-- [ ] Compactação mobile (início dos projetos visível em ~390×841)  
-- [ ] Tokens/marca  
+- [x] Copy PT/EN
+- [x] Compactação mobile (início dos projetos visível em ~390×841)
+- [x] Tokens/marca
 
 #### DoD
 Baselines hero + CDP.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1
+- **Resumo:** Implementou Hero Lovable (`PortfolioHome` hero @ `ba27f721…`): eyebrow/marker, `#hero-title` + `name-period`, role/specialty/description, CTAs editorial `#projects`/`#contact`, WhatsApp condicional (`getContactHref`), resume condicional, Evolution Lines (TASK-014), signature, focus + scroll; CSS mobile-first (LOV-RESP-003/004); home monta Hero + stubs de seções.
+- **Arquivos:** `src/features/portfolio/components/hero-section.tsx`, `src/styles/components/hero.css`, `src/app/globals.css`, `src/app/page.tsx`, `src/app/[locale]/page.tsx`, `docs/development/baselines/{light,dark}/hero-*.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`
+- **Decisões técnicas:** Feature em `features/portfolio/components`; WhatsApp glyph inline (sem `react-icons`); `PortfolioHome` substitui scaffold na home (stubs `#projects`…`#contact` para CTAs/nav); art shell permanece em `graphics.css`.
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP `:3520` — ver evidências.
+- **Evidências:** Lovable MCP `home.tsx` + `styles.css` hero @ SSOT; CDP 390×841 dark — `projectsTop` 778 (<841, visível), art 128/overflow hidden, lines 340×280, role 26px, PT copy + WA `wa.me`; light — bg `#f7f7f7` / primary+accent-text `#0369a1`; EN eyebrow/CTAs; 320 — art 112, role 24px, CTA full-width, scroll span `none`; 1440 — grid ~7/5, art 460, role 28px; baselines `docs/development/baselines/light/hero-390.png`, `hero-1440.png`, `dark/hero-390.png`.
+- **Limitações:** WhatsApp só com `NEXT_PUBLIC_WHATSAPP_E164` (smoke usou número de teste no build local); seções reais = TASK-021–025; sem commit/push; pixel-perfect vs preview Lovable = Reviewer/TASK-032.
+- **Bloqueios:** nenhum
+- **Próximo estado sugerido:** READY_FOR_REVIEW
+- **Review:** `docs/development/reviews/TASK-020.md`
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Issues:** nenhuma
+- **Evidências:** Lovable MCP `home.tsx` + `styles.css` @ ba27f721…; Reviewer `yarn lint`/`yarn build` exit 0; CDP `:3521` — 390×841 projectsTop≈778, art 128/lines 340×280/role 26px; light `#f7f7f7`/`#0369a1`; 320 art 112/role 24/CTA full-width; 1440 grid ~7/5 art 460 role 28; PT/EN copy; WA `wa.me` com env
+- **Review:** `docs/development/reviews/TASK-020.md`
 
 ---
 
