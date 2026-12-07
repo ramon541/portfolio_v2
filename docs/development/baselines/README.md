@@ -69,7 +69,17 @@ Valores de **Dimensões** = `identify`; **MD5** = `md5sum` (conferidos no disco 
 
 ## Baselines por seção (Next — auxiliar)
 
-Arquivos `light|dark/{hero,projects,contact}-*.png` das tasks 020/021/025. Preferir viewport real 1440×900 (não painel IDE ~566×834). A matriz SSOT desta TASK para TASK-032 é `hero-mcp-official` + `w{375,768,1440}` light/dark.
+Arquivos `light|dark/{hero,projects,contact,about,experience,expertise}-*.png` das tasks 020–025. Preferir viewport real 1440×900 (não painel IDE ~566×834). A matriz SSOT desta TASK para TASK-032 é `hero-mcp-official` + `w{375,768,1440}` light/dark.
+
+### Auxiliar — case studies (TASK-026)
+
+| Viewport | Tema | Arquivo | Dimensões | MD5 | Anti-tile mse@566 |
+|---|---|---|---|---|---|
+| 1440×900 CineMap | light | [`light/cinemap-1440.png`](./light/cinemap-1440.png) | 1440×900 | `f5718da18d4db69b37a98c7aee77d7df` | ≈ 891 |
+| 1440×900 CineMap | dark | [`dark/cinemap-1440.png`](./dark/cinemap-1440.png) | 1440×900 | `1594b9154c2969581b44fd4fc253e151` | ≈ 992 |
+| 1440×900 Terra Valor | light | [`light/terra-valor-1440.png`](./light/terra-valor-1440.png) | 1440×900 | `fbb40b22e7aba3561b7d0d75599edc25` | ≈ 970 |
+| 1440×900 Terra Valor | dark | [`dark/terra-valor-1440.png`](./dark/terra-valor-1440.png) | 1440×900 | `82b275953fa8aef8d1464e92e0c84c34` | ≈ 1018 |
+| 390×844 CineMap | light | [`light/cinemap-390.png`](./light/cinemap-390.png) | 390×844 | `3a14f1e7b25e627f306c2a064f4bf2e3` | — |
 
 ---
 
