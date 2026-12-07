@@ -42,7 +42,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 13 |
+| PENDING | 12 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
@@ -80,7 +80,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | DONE |
 | TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | DONE |
 | TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | DONE |
-| TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
+| TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | DONE |
 | TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | DONE |
 | TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | PENDING |
 | TASK-027 | Remover UI legada v1 não usada | 5 | P1 | TASK-020–026 | PENDING |
@@ -1067,17 +1067,37 @@ Visual 320–1440.
 
 ### TASK-024 — About
 
-**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
+**Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
 
 #### Objetivo
 Narrativa + princípios + knowledge row (copy pública vs review).
 
 #### Critérios
-- [ ] Sem repetir hero  
-- [ ] Knowledge sem materiais inventados  
+- [x] Sem repetir hero  
+- [x] Knowledge sem materiais inventados  
 
 #### DoD
 Visual about-band.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Implementou About Lovable (`about-band` @ `ba27f721…`): narrativa + 3 princípios + knowledge row; review usa `knowledgeText` (materiais pendentes); public usa copy Lovable sem materiais/datas inventados; stub `#about` removido.  
+- **Arquivos:** `src/features/portfolio/components/about-section.tsx`, `src/styles/components/about.css`, `src/features/portfolio/components/hero-section.tsx`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/about-*.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
+- **Verificações:** `yarn lint` 0; `yarn build` 0; CDP `:3730`.  
+- **Commits:** `a68f981` (feat), `bb1ae20` (baselines), `c4c82b3` (review), `15cdc80` (progresso)  
+- **Evidências:** 390 1-col pad 64; 1440 layout 6/6 knowledge 3-col; review pending text; stub=false; baselines 390×844 e 1440×900.  
+- **Limitações:** Preview Lovable 401 (IMP-V2-001).  
+- **Bloqueios:** nenhum  
+- **Review:** `docs/development/reviews/TASK-024.md`  
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)  
+- **Review:** `docs/development/reviews/TASK-024.md`  
+- **Evidências:** Chromium `:3730` PT/EN 390/1440; stub removido; hero≠about; knowledge pending review; lint 0; baselines 1440×900  
+- **Issues:** nenhuma  
+- **Commits (gcp):** `a68f981` (feat), `bb1ae20` (baselines), `c4c82b3` (review), `15cdc80` (progresso)  
 
 ---
 
@@ -1367,4 +1387,4 @@ URLs live documentadas.
 | 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (ciclo 3: CDP anti-tile + README md5sum; install 0444; REV-003 ok) |
 | 2026-12-07 | TASK-003 → `DONE` (ciclo 3: anti-tile + README; `/gcp` 970431b/3ffde89/36fd866/ff5d135/d5bf653/88db5cc/4f963b0) |
 | 2026-12-07 | TASK-023 → `DONE` (Expertise assimétrica Mobile/Full Stack/Infra; review + `/gcp`) |
-| 2026-12-07 | TASK-024 →  (About about-band; review + ) |
+| 2026-12-07 | TASK-024 → `DONE` (About about-band; review + `/gcp`) |
