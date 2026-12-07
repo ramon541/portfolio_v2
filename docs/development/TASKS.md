@@ -1082,7 +1082,7 @@ Visual 320–1440.
 - **Review:** `docs/development/reviews/TASK-023.md`  
 - **Evidências:** Chromium CDP `:3740` 320/390/768/1023/1440 PT light + EN dark; baselines Expertise (não Projects) 390×844 / 1440×900 anti-tile; Lovable MCP content/home/styles @ SSOT; lint/build 0  
 - **Issues:** nenhum  
-- **Commits (gcp ciclo 2):** `89e7fd5` / `683c7c9` + commits docs desta aprovação  
+- **Commits (gcp ciclo 2):** `89e7fd5` / `683c7c9` / `c711f31` (review) / `3335c90` (progresso)  
 
 ---
 
