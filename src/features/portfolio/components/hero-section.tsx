@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/container";
 import { EvolutionLines } from "@/components/shared/graphics";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/config/locale";
+import { ProjectsSection } from "@/features/portfolio/components/projects-section";
 import { getContactHref } from "@/features/portfolio/contacts";
 import { getContent } from "@/features/portfolio/content";
 
@@ -106,16 +107,16 @@ function WhatsAppIcon() {
   );
 }
 
-/** Home body with Hero + section stubs (TASK-021–025). */
+/** Home body with Hero + Projects + section stubs (TASK-022–025). */
 export function PortfolioHome({ locale }: { locale: Locale }) {
   const nav = getContent(locale).nav;
 
   return (
     <main id="main-content" tabIndex={-1} className="outline-none" data-page="home">
       <HeroSection locale={locale} />
+      <ProjectsSection locale={locale} />
       {(
         [
-          "projects",
           "experience",
           "expertise",
           "about",
