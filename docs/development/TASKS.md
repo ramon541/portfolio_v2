@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 27 |
+| PENDING | 26 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 9 |
-| Conclusão | **25%** |
+| DONE | 10 |
+| Conclusão | **28%** |
 
 ---
 
@@ -67,7 +67,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-008 | ThemeProvider light/dark + anti-FOUC `ramon-theme` | 2 | P0 | TASK-006 | DONE |
 | TASK-009 | Responsive tokens + breakpoints v2 | 2 | P0 | TASK-004, TASK-006 | DONE |
 | TASK-010 | Button editorial + Sheet/Dialog menu | 3 | P0 | TASK-006 | DONE |
-| TASK-011 | Brand (combinada / símbolo) + favicon | 3 | P0 | TASK-002, TASK-006 | PENDING |
+| TASK-011 | Brand (combinada / símbolo) + favicon | 3 | P0 | TASK-002, TASK-006 | DONE |
 | TASK-012 | Camada de conteúdo bilíngue (content/cases/contacts) | 3 | P0 | TASK-001 | PENDING |
 | TASK-013 | Layout Container / Section / Heading | 3 | P1 | TASK-006, TASK-007, TASK-009 | PENDING |
 | TASK-014 | Graphics EvolutionLines + ProjectMedia | 3 | P1 | TASK-006 | PENDING |
@@ -535,19 +535,33 @@ Story/smoke + lint.
 
 ### TASK-011 — Brand + favicon
 
-**Status:** PENDING · **Fase:** 3 · **P0** · **Deps:** TASK-002, TASK-006  
+**Status:** DONE · **Fase:** 3 · **P0** · **Deps:** TASK-002, TASK-006  
 
 #### Objetivo
 Componente Brand: combinada (header) e symbolOnly (footer); ponto `--primary`; favicons light/dark.
 
 #### Critérios
-- [ ] Geometria kit/Lovable  
-- [ ] Sem filtros inventados  
+- [x] Geometria kit/Lovable  
+- [x] Sem filtros inventados  
 
 #### DoD
 Comparação visual vs kit.
 
+#### Progresso
+- **Resumo:** Portou `Brand` Lovable (combinada + `symbolOnly`) para `components/shared` com fills `--logo` / `--primary`; CSS `.brand-mark`/`.brand-wordmark`; favicons já em `layout.tsx` (TASK-002); smoke scaffold vs assets kit.
+- **Arquivos:** `src/components/shared/brand.tsx`, `src/styles/components/brand.css`, `src/app/globals.css`, `src/components/shared/brand-smoke.tsx`, `src/components/shared/scaffold-placeholder.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- **Decisões técnicas:** Inline SVG (sem `img`+filtro) — parity Lovable `brand.tsx` @ ba27f721…; paths idênticos ao kit combinada/símbolo; ponto separado com `var(--primary)`; favicons SVG light/dark via Metadata API (sem alteração nesta TASK — já corretos).
+- **Verificações:** `node` path cmp kit↔Brand (mono/word+period true); `yarn lint` exit 0; `yarn build` exit 0; CDP smoke `:3482` — viewBox combinada `829.828×147`, symbol `505×366`, fills `var(--logo)`/`var(--primary)`, 0 filters, favicons `/favicon-light.svg` + `/favicon-dark.svg`.
+- **Issues:** nenhuma
+- **Evidências:** path match kit SVG; CDP dark: logo `#f5f5f5` / period `#22d3ee`; screenshot smoke inline ≈ kit assets; Lovable MCP `brand.tsx` + styles `.brand-mark` width 160/140.
+- **Limitações:** Header/Footer wiring = TASK-016/018; companions ICO/PNG-32 não ligados no metadata (Lovable também só SVG + prefers-color-scheme).
+- **Review:** `docs/development/reviews/TASK-011.md`
+- **Commits:** (após `/gcp`)
+
 ---
+
+
+
 
 ### TASK-012 — Conteúdo bilíngue
 
@@ -984,3 +998,8 @@ URLs live documentadas.
 | 2026-12-06 | TASK-006 → `DONE` (review independente; kit HEX + @theme + drift OKLCH verificados) |
 | 2026-12-06 | TASK-007 → `READY_FOR_REVIEW` (next/font Space Grotesk/Geist/Geist Mono; display h1–h3; Network/build OK) |
 | 2026-12-06 | TASK-007 → `DONE` (review independente; SSOT next/font + Network woff2 + CDP) |
+| 2026-12-06 | TASK-008 → `DONE` (ThemeProvider next-themes + ramon-theme) |
+| 2026-12-06 | TASK-009 → `DONE` (tokens responsivos + Container) |
+| 2026-12-06 | TASK-010 → `DONE` (Button editorial + Sheet; smoke CDP) |
+| 2026-12-06 | TASK-011 → `READY_FOR_REVIEW` (Brand combinada/symbolOnly + favicons revalidado) |
+| 2026-12-06 | TASK-011 → `DONE` (review independente; geometria kit/Lovable; sem filtros) |
