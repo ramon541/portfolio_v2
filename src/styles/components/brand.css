@@ -1,0 +1,29 @@
+/*
+ * Brand mark — Lovable Portfólio v2 `styles.css` @ ba27f721…
+ * Header combinada (.brand-mark); footer symbol (.brand-symbol = w-12 py-2).
+ */
+
+.brand-mark {
+  display: block;
+  width: 160px;
+  padding-block: 8px;
+}
+
+.brand-symbol {
+  display: block;
+  width: 3rem; /* Tailwind w-12 */
+  padding-block: 0.5rem; /* Tailwind py-2 */
+}
+
+.brand-wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@media (max-width: 767px) {
+  .brand-mark {
+    width: 140px;
+  }
+}
