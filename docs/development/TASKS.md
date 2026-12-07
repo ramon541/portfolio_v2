@@ -73,7 +73,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-014 | Graphics EvolutionLines + ProjectMedia | 3 | P1 | TASK-006 | DONE |
 | TASK-015 | Rotas App Router (home + cases + 404) | 4 | P0 | TASK-005, TASK-012 | DONE |
 | TASK-016 | Header + nav ativa + skip + menu | 4 | P0 | TASK-010, TASK-011, TASK-013, TASK-015 | DONE |
-| TASK-017 | Preferences (idioma + tema) | 4 | P0 | TASK-008, TASK-010, TASK-015 | PENDING |
+| TASK-017 | Preferences (idioma + tema) | 4 | P0 | TASK-008, TASK-010, TASK-015 | DONE |
 | TASK-018 | Footer (símbolo RD) | 4 | P1 | TASK-011, TASK-012 | PENDING |
 | TASK-019 | Shell / root layout composição | 4 | P0 | TASK-007, TASK-008, TASK-016–018 | PENDING |
 | TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | PENDING |
@@ -699,28 +699,49 @@ CDP teclado/menu + visual.
 
 - **Veredito:** DONE (ciclo 1)
 - **Review:** `docs/development/reviews/TASK-016.md`
-- **Evidências:** revalidação CDP `:3491` — nav 5 + Expertise desktop; lint/build 0; LOV-UX-001–004 PASS
+- **Evidências:** Reviewer independente CDP `:3516` — skip→`#main-content`; Escape/focus return; scroll menu→`#experience` + `aria-current`; collapse 390/1440; lint/build 0; LOV-UX-001–004 PASS
 - **Issues:** nenhuma
-- **Commits:** `1b51ccb` (feat), `4bb91dd` (docs)
+- **Commits:** `1b51ccb` (feat), `4bb91dd` (docs review), `3c53063` (docs progresso) — pushed; `gcpDone` já true no ciclo
+- **Nota:** Handoff pós-gcp avançou para TASK-017 (`developing`); esta sessão não inicia nem altera produto da TASK-017
 
 ---
 
 
 ### TASK-017 — Preferences
 
-**Status:** PENDING · **Fase:** 4 · **P0** · **Deps:** TASK-008, TASK-010, TASK-015  
+**Status:** DONE · **Fase:** 4 · **P0** · **Deps:** TASK-008, TASK-010, TASK-015  
 
 #### Objetivo
 Toggle idioma + tema; labels a11y; persistência.
 
 #### Critérios
-- [ ] Hash/posição ao trocar idioma  
-- [ ] Sem UI “System” persistente indevida  
+- [x] Hash/posição ao trocar idioma  
+- [x] Sem UI “System” persistente indevida  
 
 #### DoD
 Smoke locale/tema.
 
+#### Progresso
+- **Resumo:** Preferences no Header: PT/EN via path (`switchLocalePath`) com hash + scroll; tema light/dark via `setTheme` (sem UI System); `ramon-locale` / `ramon-theme`; labels a11y Lovable.
+- **Arquivos:** `src/components/shared/preferences.tsx`, `preferences-smoke.tsx`, `src/config/locale.ts` (`switchLocalePath`), `header.tsx`, `scaffold-placeholder.tsx`, TASKS, handoff
+- **Decisões técnicas:** Locale path DEC-V2-010 (não search `lang`); toggle tema sempre persiste light|dark; slot preenchido (fim dos placeholders).
+- **Verificações:** `yarn lint`/`yarn build` exit 0; CDP `:3492` — dark→light → `ramon-theme=light`; `/pt#experience`→`/en#experience` scrollY estável; skip EN; sem System UI.
+- **Issues:** nenhuma
+- **Evidências:** CDP Runtime.evaluate language+theme
+- **Limitações:** Shell global Header ainda no scaffold (TASK-019)
+- **Review:** `docs/development/reviews/TASK-017.md`
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Review:** `docs/development/reviews/TASK-017.md`
+- **Evidências:** revalidação CDP `/en` labels EN; lint 0; `switchLocalePath` unit OK
+- **Issues:** nenhuma
+- **Commits:** `c646c40` (feat)
+
 ---
+
+
 
 ### TASK-018 — Footer
 
@@ -1067,3 +1088,4 @@ URLs live documentadas.
 | 2026-12-06 | TASK-013 → `DONE` (Container/SectionHeading/Stack; smoke 320–1440) |
 | 2026-12-06 | TASK-014 → `DONE` (Evolution Lines mobile + ProjectMedia conceitual) |
 | 2026-12-06 | TASK-016 → `DONE` (Header LOV-UX-001–004 + Expertise; PreferencesSlot; review + `/gcp`) |
+| 2026-12-06 | TASK-017 → `DONE` (Preferences idioma+tema; hash/scroll; sem UI System; `/gcp`) |
