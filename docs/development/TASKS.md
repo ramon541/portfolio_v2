@@ -48,8 +48,8 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 23 |
-| Conclusão | **64%** |
+| DONE | 24 |
+| Conclusão | **67%** |
 
 ---
 
@@ -1367,3 +1367,4 @@ URLs live documentadas.
 | 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (ciclo 3: CDP anti-tile + README md5sum; install 0444; REV-003 ok) |
 | 2026-12-07 | TASK-003 → `DONE` (ciclo 3: anti-tile + README; `/gcp` 970431b/3ffde89/36fd866/ff5d135/d5bf653/88db5cc/4f963b0) |
 | 2026-12-07 | TASK-023 → `DONE` (Expertise assimétrica Mobile/Full Stack/Infra; review + `/gcp`) |
+| 2026-12-07 | TASK-024 →  (About about-band; review + ) |
