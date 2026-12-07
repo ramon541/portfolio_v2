@@ -7,8 +7,8 @@ import {
 
 /**
  * Centralized contacts — Lovable `contacts.ts` @ ba27f721…
- * WhatsApp + future channels via env (IMP-V2-002 / IMP-V2-005). Empty → no action link.
- * TASK-034 documents `.env.example` without committing real numbers in docs.
+ * WhatsApp + future channels via env only (IMP-V2-002 / IMP-V2-005).
+ * Empty env → no action link. No hardcoded numbers/URLs. No docs fallback.
  */
 
 export type ContactChannel =
