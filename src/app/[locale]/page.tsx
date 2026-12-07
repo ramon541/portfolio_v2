@@ -1,26 +1,13 @@
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 
 import { ScaffoldPlaceholder } from "@/components/shared/scaffold-placeholder";
-import { isLocale, LOCALES } from "@/config/locale";
+import { isLocale, LOCALES, type Locale } from "@/config/locale";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-export default function LocalePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  return (
-    <Suspense fallback={null}>
-      <LocalePageContent params={params} />
-    </Suspense>
-  );
-}
-
-async function LocalePageContent({
+export default async function LocalePage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -30,5 +17,6 @@ async function LocalePageContent({
     notFound();
   }
 
-  return <ScaffoldPlaceholder locale={raw} />;
+  const locale: Locale = raw;
+  return <ScaffoldPlaceholder locale={locale} />;
 }
