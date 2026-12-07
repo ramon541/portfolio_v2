@@ -90,7 +90,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-002, TASK-007, TASK-020, TASK-021 | DONE |
 | TASK-032 | Validação visual + responsiva final | 8 | P0 | TASK-003, TASK-004, TASK-028–031 | DONE |
 | TASK-033 | Infra de testes (Vitest rules parity opcional) | 7 | P2 | TASK-001 | DONE |
-| TASK-034 | Configurar contacts reais (env) sem vazar segredos | 5 | P1 | TASK-012, TASK-025 | PENDING |
+| TASK-034 | Configurar contacts reais (env) sem vazar segredos | 5 | P1 | TASK-012, TASK-025 | DONE |
 | TASK-035 | Presentation review vs public (se DEC-V2-011) | 6 | P2 | TASK-012, TASK-025, TASK-026 | PENDING |
 | TASK-036 | Publicação / domínio / sitemap (quando autorizado) | 8 | P2 | TASK-029, TASK-032 | PENDING |
 
@@ -112,10 +112,10 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | ID | Descrição | Status |
 |---|---|---|
 | IMP-V2-001 | Lovable não publicado — preview `id-preview` HTTP **401**; app publicado **404**. Matriz TASK-003 = Next interim (Playwright anti-tile) + `hero-mcp-official.png` (MCP). IDE CDP 1440 tileia ~566px. Re-capturar do Lovable quando público/auth headless estável | Mitigado (parcial) |
-| IMP-V2-002 | LinkedIn / GitHub / e-mail / currículo sem dados | Aberto |
+| IMP-V2-002 | LinkedIn / GitHub / e-mail / currículo sem dados | Aberto (env keys prontas; valores humanos pendentes) |
 | IMP-V2-003 | Evidências/mídias reais dos cases ausentes | Aberto |
 | IMP-V2-004 | Empresa/cargos/períodos não divulgáveis | Aberto |
-| IMP-V2-005 | WhatsApp só em config/env — não em docs | Aberto (política) |
+| IMP-V2-005 | WhatsApp só em config/env — não em docs | Mitigado (política env + `.env.example` vazio + gitignore) |
 
 ---
 
@@ -1259,17 +1259,37 @@ Review `remove` + build.
 
 ### TASK-034 — Contacts reais (env)
 
-**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-025  
+**Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-025  
 
 #### Objetivo
 Ligar WhatsApp (e futuros canais) via env/config sem commit de segredos; documentar `.env.example` sem número real se sensível.
 
 #### Critérios
-- [ ] Sem vazamento em docs/git  
-- [ ] IMP-V2-002/005 atualizados  
+- [x] Sem vazamento em docs/git  
+- [x] IMP-V2-002/005 atualizados  
 
 #### DoD
 Review security + smoke links.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1
+- **Resumo:** Auditei `contacts.ts` / `.env.example` / `.gitignore`: canais só via `NEXT_PUBLIC_*`; sem fallback hardcoded; `.env*` ignorado com `!.env.example`. Reforcei comentários de política em `.env.example` + `.gitignore`. Atualizei IMP-V2-002 (aberto — keys prontas, valores humanos pendentes) e IMP-V2-005 (mitigado — política env). Não inventei LinkedIn/GitHub/e-mail/currículo/WhatsApp reais.
+- **Arquivos:** `.env.example`, `.gitignore`, `src/features/portfolio/contacts.ts`, `docs/development/TASKS.md`, `docs/development/LOVABLE-AUDIT.md`, `.cursor/workflow/{handoff,run-state}.json`
+- **Decisões técnicas:** Preferir `READY_FOR_REVIEW` com canais vazios honestos (infra completa) vs inventar valores; WhatsApp só com env de build; smoke com E.164 sintético local (não versionado).
+- **Verificações:** `yarn test` 13/13; `yarn lint` 0; `yarn build` 0 (sem env e com `NEXT_PUBLIC_WHATSAPP_E164=15550001111` sintético).
+- **Evidências smoke:** sem env → `waCount=0`, `htmlHasWaMe=false`, 4× `.contact-channel-disabled`, 0 channel `<a>`; com sintético → hero+contact `wa.me/15550001111` PT/EN + `rel=noreferrer noopener` + `target=_blank`; canais secundários ainda 0 links / 4 disabled. Git: só `.env.example` tracked (valores vazios); `.env`/`.env.local` inexistentes e ignorados.
+- **Limitações:** Número/URLs reais ainda não fornecidos pelo responsável — IMP-V2-002 permanece aberto até input humano; deploy precisa `.env.local`/secrets de host. Sem commit/push (ciclo automático).
+
+#### Registro (Reviewer)
+
+- **Ciclo:** 1
+- **Resumo:** Security review independente + smoke empty vs sintético; critérios PASS; IMP-V2-002/005 coerentes; sem `.env` commitado.
+- **Arquivos:** `docs/development/reviews/TASK-034.md`, `docs/development/TASKS.md`, `.cursor/workflow/{handoff,run-state}.json`
+- **Verificações:** `yarn test` 13/13; `yarn lint` 0; build empty + `15550001111` exit 0; smoke `:5034`/`:5035` PT/EN.
+- **Evidências:** empty → sem `wa.me`/hero WA; sintético → `wa.me/15550001111` + msgs PT/EN + `noreferrer noopener` + `_blank`; canais secundários sem `<a>`.
+- **Commits:** via `/gcp` após este DONE
+- **Review:** `docs/development/reviews/TASK-034.md`
 
 ---
 
@@ -1598,3 +1618,5 @@ URLs live documentadas.
 | 2026-12-07 | TASK-032 → `DONE` (review independente CDP + baselines anti-tile; DIV-032 listadas; `/gcp` em seguida) |
 | 2026-12-07 | TASK-033 → `READY_FOR_REVIEW` (Vitest + parity contacts/brand; yarn test 13/13; lint/build 0) |
 | 2026-12-07 | TASK-033 → `DONE` (review: yarn test 13/13; fixtures sintéticas; `/gcp` em seguida) |
+| 2026-12-07 | TASK-034 → `READY_FOR_REVIEW` (env contacts + IMP-V2-002/005; smoke sintético; sem vazamento) |
+| 2026-12-07 | TASK-034 → `DONE` (review security + smoke links; IMP-V2-002/005; `/gcp` em seguida) |
