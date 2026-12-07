@@ -1,16 +1,16 @@
 {
-  "active": false,
-  "runId": "",
-  "mode": "idle",
+  "active": true,
+  "runId": "2026-12-06T23:03:00-03:00",
+  "mode": "all",
   "maxTasks": 0,
   "maxCorrectionCycles": 3,
-  "tasksCompletedThisRun": 0,
-  "tasksAttempted": [],
-  "currentTaskId": null,
+  "tasksCompletedThisRun": 6,
+  "tasksAttempted": ["TASK-001", "TASK-002", "TASK-004", "TASK-005", "TASK-006", "TASK-007"],
+  "currentTaskId": "TASK-007",
   "stopReason": null,
-  "startedAt": null,
-  "updatedAt": "2026-12-06T21:21:00-03:00",
-  "lastCompletedTaskId": null,
-  "nextExpected": null,
-  "notes": "idle — all defaults to maxTasks=0 (no ceiling)"
+  "startedAt": "2026-12-06T23:03:00-03:00",
+  "updatedAt": "2026-12-07T02:35:00Z",
+  "lastCompletedTaskId": "TASK-007",
+  "nextExpected": "gcp",
+  "notes": "all: TASK-007 approved; Reviewer running /gcp"
 }

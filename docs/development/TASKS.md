@@ -427,7 +427,7 @@ Network/fonts + build.
 - **Review:** `docs/development/reviews/TASK-007.md`  
 - **Evidências:** Lovable `styles.css` L167–170 h1–h3 = `--font-display`; kit = Space Grotesk/Geist/Geist Mono; produção `@font-face` + 14 woff2 (8/8 HTTP 200); html 3 variables; `yarn lint`/`yarn build` exit 0; sem Inter/JetBrains  
 - **Issues:** nenhuma  
-- **Commits:** `aa2cc32` (style fonts) — docs hash após commit de aprovação  
+- **Commits:** `aa2cc32` (style fonts), `72bde32` (docs aprovação)  
 
 ---
 
