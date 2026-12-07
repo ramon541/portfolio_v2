@@ -58,7 +58,7 @@ Nenhum aberto.
 - WIP TASK-023 (expertise) não faz parte deste veredito.
 
 ### /gcp
-- Já executado e pushed: `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `899864b` (progresso), `5b432fb` (run-state), `0a1c487`/`89b334a` (hashes). Mensagens sem `Co-authored-by` em `origin/rewrite-v2`.
+- Já executado e pushed: `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `899864b` (progresso), `5b432fb` (run-state), `0a1c487`/`89b334a` (hashes), `5ff90b4` (revalidação). Mensagens sem `Co-authored-by` em `origin/rewrite-v2`.
 
 ---
 
