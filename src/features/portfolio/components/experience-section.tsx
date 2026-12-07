@@ -1,0 +1,107 @@
+import { Container } from "@/components/layout/container";
+import { SectionLabel } from "@/components/layout/section-label";
+import type { Locale } from "@/config/locale";
+import { getContent } from "@/features/portfolio/content";
+import {
+  verifiedExperience,
+  type ExperienceEntry,
+} from "@/features/portfolio/experience";
+import { isReview } from "@/features/portfolio/presentation";
+
+/**
+ * Experience — Lovable `PortfolioHome` experience-band @ ba27f721…
+ * Qualitative path when `verifiedExperience()` is empty; no invented employers/dates.
+ */
+export function ExperienceSection({ locale }: { locale: Locale }) {
+  const t = getContent(locale);
+  const experiences = verifiedExperience();
+
+  return (
+    <section
+      id="experience"
+      className="experience-band"
+      aria-labelledby="experience-title"
+      data-section="experience"
+    >
+      <Container className="experience-layout">
+        <div className="experience-intro">
+          <SectionLabel>{t.experience.label}</SectionLabel>
+          <h2 id="experience-title">{t.experience.title}</h2>
+          <p>{t.experience.description}</p>
+          <p className="experience-note technical">{t.experience.note}</p>
+        </div>
+        <div className="experience-content">
+          {experiences.length === 0 ? (
+            <QualitativeExperience locale={locale} />
+          ) : (
+            <VerifiedExperienceList
+              locale={locale}
+              experiences={experiences}
+            />
+          )}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function QualitativeExperience({ locale }: { locale: Locale }) {
+  const t = getContent(locale);
+
+  return (
+    <>
+      <div className="experience-path">
+        <span className="path-dot" aria-hidden="true" />
+        <h3>{t.experience.path}</h3>
+        <p>{t.experience.team}</p>
+      </div>
+      <ol className="experience-contributions">
+        {t.experience.items.map((item, i) => (
+          <li className="experience-item" key={item.title}>
+            <span className="technical">{`0${i + 1}`}</span>
+            <div>
+              <h4>{item.title}</h4>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {isReview() ? (
+        <p className="pending-note technical">{t.experience.pending}</p>
+      ) : null}
+    </>
+  );
+}
+
+function VerifiedExperienceList({
+  locale,
+  experiences,
+}: {
+  locale: Locale;
+  experiences: ExperienceEntry[];
+}) {
+  const presentLabel = locale === "en" ? "Present" : "Atual";
+
+  return (
+    <ol className="experience-contributions">
+      {experiences.map((entry) => (
+        <li className="experience-item" key={entry.id}>
+          <span className="technical">
+            {entry.start} →{" "}
+            {entry.end === "current" ? presentLabel : entry.end}
+          </span>
+          <div>
+            <h3>{entry.role[locale]}</h3>
+            {entry.company ? <p>{entry.company}</p> : null}
+            {entry.responsibilities[locale].map((item) => (
+              <p key={item}>{item}</p>
+            ))}
+            {entry.evidence[locale].map((item) => (
+              <p key={item}>{item}</p>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
