@@ -1,0 +1,225 @@
+/*
+ * Graphics — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Evolution Lines + project conceptual covers. Mobile-first (rule 21).
+ */
+
+/* —— Hero Evolution Lines shell —— */
+.hero-art {
+  position: relative;
+  height: 7rem; /* 112px — LOV-RESP-004 */
+  min-width: 0;
+  overflow: hidden;
+}
+
+.evolution-lines {
+  position: absolute;
+  width: 21.25rem; /* 340 */
+  height: 17.5rem; /* 280 */
+  left: auto;
+  right: -1.5rem; /* -24 */
+  top: -4rem; /* -64 */
+  stroke: var(--border);
+  stroke-width: 1.3;
+}
+
+.evolution-lines path:last-of-type {
+  stroke: var(--primary);
+  stroke-width: 1.6;
+}
+
+.evolution-point {
+  fill: var(--primary);
+  stroke: none;
+}
+
+/* LOV-RESP-003 (≥390): art 128px */
+@media (min-width: 24.375rem) {
+  .hero-art {
+    height: 8rem; /* 128px */
+  }
+}
+
+/* ≥768: full hero art (Lovable base until ≤767) */
+@media (min-width: 48rem) {
+  .hero-art {
+    height: 28.75rem; /* 460px */
+    overflow: visible;
+  }
+
+  .evolution-lines {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    right: auto;
+    top: 0;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.9375rem) {
+  .hero-art {
+    height: 23.75rem; /* 380px — Lovable ≤1023 */
+  }
+}
+
+/* —— Project conceptual covers —— */
+.project-art,
+.project-real-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.35;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.project-art.cine-art {
+  background: var(--accent);
+}
+
+.project-real-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.art-topline,
+.art-bottomline {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  z-index: 1;
+}
+
+.art-topline {
+  top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.art-bottomline {
+  bottom: 1.25rem;
+  align-items: flex-end;
+}
+
+.art-bottomline > span:first-child {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.art-bottomline > span:last-child {
+  max-width: 58%;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.cine-orbit,
+.terra-map {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  stroke: var(--primary);
+  stroke-width: 1;
+}
+
+.cine-orbit ellipse {
+  opacity: 0.45;
+}
+
+.art-axis {
+  stroke: var(--border);
+}
+
+.art-center {
+  fill: var(--background);
+  stroke: var(--primary);
+  stroke-width: 1.2;
+}
+
+.art-play,
+.art-dot {
+  fill: var(--primary);
+  stroke: none;
+}
+
+.map-grid {
+  color: var(--border);
+  fill-opacity: 0.8;
+}
+
+.terra-map {
+  top: 12%;
+  height: 76%;
+}
+
+.map-grid circle,
+.terra-map pattern circle {
+  fill: var(--border);
+}
+
+.map-fields {
+  fill: var(--accent);
+  stroke: var(--primary);
+  stroke-opacity: 0.6;
+}
+
+.map-route {
+  stroke: var(--primary);
+  stroke-width: 2;
+  fill: none;
+}
+
+.map-cross {
+  stroke: var(--primary);
+}
+
+@media (min-width: 48rem) {
+  .project-art,
+  .project-real-media {
+    aspect-ratio: 1.4;
+  }
+
+  .art-topline,
+  .art-bottomline {
+    left: 1.5rem;
+    right: 1.5rem;
+  }
+}
+
+/* Evidence (case pages) */
+.evidence-section {
+  padding-block: var(--space-12);
+  border-bottom: 1px solid var(--border);
+}
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.evidence-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.evidence-grid figcaption {
+  color: var(--muted-foreground);
+  margin-top: var(--space-3);
+}
