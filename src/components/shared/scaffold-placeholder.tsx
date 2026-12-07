@@ -2,8 +2,9 @@ import Link from "next/link";
 
 import { BrandSmoke } from "@/components/shared/brand-smoke";
 import { EditorialPrimitivesSmoke } from "@/components/shared/editorial-primitives-smoke";
+import { RoutesSmoke } from "@/components/shared/routes-smoke";
 import type { Locale } from "@/config/locale";
-import { LOCALES } from "@/config/locale";
+import { homePath, LOCALES } from "@/config/locale";
 
 const copy = {
   pt: {
@@ -43,7 +44,7 @@ export function ScaffoldPlaceholder({ locale }: { locale: Locale }) {
         {LOCALES.map((code) => (
           <Link
             key={code}
-            href={code === "pt" ? "/" : `/${code}`}
+            href={homePath(code)}
             className={
               code === locale
                 ? "text-foreground underline underline-offset-4"
@@ -55,6 +56,7 @@ export function ScaffoldPlaceholder({ locale }: { locale: Locale }) {
           </Link>
         ))}
       </nav>
+      <RoutesSmoke locale={locale} />
       <EditorialPrimitivesSmoke />
       <BrandSmoke />
     </main>
