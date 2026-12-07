@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 34 |
+| PENDING | 33 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 2 |
-| Conclusão | **6%** |
+| DONE | 3 |
+| Conclusão | **8%** |
 
 ---
 
@@ -60,7 +60,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-001 | Versionar brand kit + vincular SSOT Lovable v2 | 0 | P0 | NONE | DONE |
 | TASK-002 | Exportar logos/favicons do kit para `public/` | 0 | P0 | TASK-001 | DONE |
 | TASK-003 | Baselines preview / evidências visuais v2 | 0 | P1 | TASK-001 | PENDING |
-| TASK-004 | Auditoria responsiva Lovable v2 (matriz MQ) | 0 | P0 | TASK-001 | PENDING |
+| TASK-004 | Auditoria responsiva Lovable v2 (matriz MQ) | 0 | P0 | TASK-001 | DONE |
 | TASK-005 | Confirmar DEC i18n path vs `?lang=` | 0 | P0 | TASK-001 | PENDING |
 | TASK-006 | Extrair Design Tokens (kit + Lovable → `src/styles`) | 2 | P0 | TASK-001 | PENDING |
 | TASK-007 | Fontes Space Grotesk / Geist / Geist Mono | 2 | P0 | TASK-001 | PENDING |
@@ -242,19 +242,39 @@ Baselines utilizáveis pelo Reviewer na TASK-032.
 
 ### TASK-004 — Auditoria responsiva Lovable v2
 
-**Status:** PENDING · **Fase:** 0 · **P0** · **Deps:** TASK-001  
+**Status:** DONE  
+**Fase:** 0 · **Prioridade:** P0 · **Complexidade:** M · **Tipo:** DOCS  
+**Dependências:** TASK-001  
 
 #### Objetivo
 Documentar MQs 1199/1023/767/389, grid 12/8/4, max 1200px, comportamentos mobile (Evolution Lines reduzido, hero compacto).
 
 #### Critérios
-- [ ] Tabela LOV-RESP completa na auditoria ou anexo  
-- [ ] Gaps vs tokens Next listados  
+- [x] Tabela LOV-RESP completa na auditoria ou anexo
+- [x] Gaps vs tokens Next listados
 
 #### DoD
 Alimenta TASK-009 e critérios de TASK-032.
 
+#### Registro (Developer)
+
+- **Ciclo:** 1
+- **Resumo:** Matriz LOV-RESP completa em anexo (MQs 1199/1023/767/389 + reduced-motion; gutters 48/32/20/16; max 1200; grid 12-col real vs intenção 12/8/4; hero compacto + Evolution Lines reduzido ≤767/389). Gaps G1–G10 vs Next/kit documentados para TASK-009/032.
+- **Arquivos:** `docs/development/LOVABLE-RESP.md`, `docs/development/LOVABLE-AUDIT.md`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- **Evidências:** MCP `get_project` (SHA = SSOT); `grep_files`/`read_file` `src/styles.css` @ `ba27f721…` (MQs L1477–1848, container L217–220, hero-art mobile L1594–1604); handoff; `graphics.tsx` sizes; `shell.tsx` ResizeObserver; Next `Container` `px-6` + ausência de `tokens/responsive.css`
+- **Limitações:** Sem baselines PNG/CDP de preview (TASK-003 / IMP-V2-001); “8/4” só no handoff — CSS não usa `repeat(8|4)`
+- **Review:** `docs/development/reviews/TASK-004.md`
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Review:** `docs/development/reviews/TASK-004.md`
+- **Evidências:** MCP `get_project` SHA = SSOT; `styles.css` MQs/gutters/hero/Evolution Lines @ `ba27f721…`; handoff 12/8/4 + matriz 156; Next `Container`/`base.css`/kit — G1–G10 confirmados
+- **Issues:** nenhuma
+
 ---
+
+
 
 ### TASK-005 — Confirmar DEC i18n (path vs `?lang=`)
 
@@ -801,3 +821,5 @@ URLs live documentadas.
 | 2026-12-06 | TASK-001 → `DONE` (review independente; sem drift SSOT) |
 | 2026-12-06 | TASK-002 → `READY_FOR_REVIEW` (export kit → `public/brand` + favicons; paths documentados) |
 | 2026-12-06 | TASK-002 → `DONE` (review independente; cmp 14/14 kit→public; paths documentados) |
+| 2026-12-06 | TASK-004 → `READY_FOR_REVIEW` (matriz LOV-RESP + gaps Next; anexo LOVABLE-RESP.md) |
+| 2026-12-06 | TASK-004 → `DONE` (review independente; MQs/gutters/gaps verificados vs SSOT) |
