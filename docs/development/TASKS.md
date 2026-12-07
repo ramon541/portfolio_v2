@@ -556,7 +556,7 @@ Comparação visual vs kit.
 - **Evidências:** path match kit SVG; CDP dark: logo `#f5f5f5` / period `#22d3ee`; screenshot smoke inline ≈ kit assets; Lovable MCP `brand.tsx` + styles `.brand-mark` width 160/140.
 - **Limitações:** Header/Footer wiring = TASK-016/018; companions ICO/PNG-32 não ligados no metadata (Lovable também só SVG + prefers-color-scheme).
 - **Review:** `docs/development/reviews/TASK-011.md`
-- **Commits:** (após `/gcp`)
+- **Commits:** `12244e0` (feat Brand), `c69c8d5`/`2a9f6e4`/`0198280` (docs)
 
 ---
 
