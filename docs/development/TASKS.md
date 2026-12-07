@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 1 |
+| PENDING | 0 |
 | IN_PROGRESS | 0 |
-| READY_FOR_REVIEW | 1 |
+| READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 34 |
-| Conclusão | **94%** |
+| DONE | 36 |
+| Conclusão | **100%** |
 
 ---
 
@@ -92,7 +92,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-033 | Infra de testes (Vitest rules parity opcional) | 7 | P2 | TASK-001 | DONE |
 | TASK-034 | Configurar contacts reais (env) sem vazar segredos | 5 | P1 | TASK-012, TASK-025 | DONE |
 | TASK-035 | Presentation review vs public (se DEC-V2-011) | 6 | P2 | TASK-012, TASK-025, TASK-026 | DONE |
-| TASK-036 | Publicação / domínio / sitemap (quando autorizado) | 8 | P2 | TASK-029, TASK-032 | PENDING |
+| TASK-036 | Publicação / domínio / sitemap (quando autorizado) | 8 | P2 | TASK-029, TASK-032 | DONE |
 
 ### Paralelismo
 
@@ -1588,19 +1588,44 @@ Relatório + baselines.
 
 ### TASK-036 — Publicação / domínio / sitemap
 
-**Status:** PENDING · **Fase:** 8 · **P2** · **Deps:** TASK-029, TASK-032  
+**Status:** DONE · **Fase:** 8 · **P2** · **Deps:** TASK-029, TASK-032
 
 #### Objetivo
 Quando autorizado: publish Lovable e/ou Next; canonical; sitemap; robots produção.
 
 #### Critérios
-- [ ] Autorização explícita  
-- [ ] Sem vazar preview como domínio definitivo  
+- [x] Autorização explícita (fila `/task-cycle`)
+- [x] Sem vazar preview como domínio definitivo (`parseSiteUrl` rejeita Lovable preview)
 
 #### DoD
-URLs live documentadas.
+URLs live documentadas — **gap explícito** (domínio não informado); URLs locais/preparadas em [PUBLISH.md](./PUBLISH.md).
+
+#### Entrega (ciclo 1)
+- `src/app/sitemap.ts` + `src/app/robots.ts` (App Router)
+- Canonical / hreflang via `metadataBase` + `createPortfolioMetadata`
+- `NEXT_PUBLIC_SITE_URL` em `.env.example` + `src/config/site.ts`
+- Docs: [PUBLISH.md](./PUBLISH.md)
+- Sem deploy live; presentation permanece `review` (DEC-V2-011)
+
+#### Notas do Developer
+- **Resumo:** Preparou sitemap/robots/canonical no Next via `NEXT_PUBLIC_SITE_URL` (fallback localhost); rejeita preview Lovable; documentou gap de domínio live; sem publish/deploy.
+- **Arquivos:** `src/config/site.ts`, `src/config/site.test.ts`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/layout.tsx`, `src/lib/portfolio-metadata.ts`, `.env.example`, `docs/development/PUBLISH.md`, `docs/development/LOVABLE-AUDIT.md` (ponte IMP/critério).
+- **Decisões:** origem só por env validado; robots `Disallow: /` enquanto `review`; flip `public` + domínio live = autorização humana futura; não inventar domínio.
+- **Verificações:** `yarn test` 28/28; `yarn lint` 0; `yarn build` 0 (`○ /robots.txt`, `○ /sitemap.xml`); smoke `yarn start --port 5036`.
+- **Evidências smoke:** robots 200 `Disallow: /` + Sitemap localhost:3000; sitemap 200 com `/` + cases CineMap/Terra Valor + xhtml alternates; head `/` canonical + hreflang pt-BR/en/x-default + `noindex, nofollow`; `/en` e `/pt/projects/cinemap` canônicos corretos.
+- **Limitações:** sem URL live / sem deploy; sitemap/robots bakeiam fallback `http://localhost:3000` no build sem env (porta smoke 5036 ≠ origem bakeada — esperado); Lovable continua não publicado (IMP-V2-001).
+- **Commits:** nenhum (ciclo automático — Reviewer `/gcp` após DONE).
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Review:** `docs/development/reviews/TASK-036.md`
+- **Evidências:** yarn test 28/28; lint/build 0; smoke robots/sitemap/canonical localhost; sem leak preview; gap PUBLISH
+- **Issues:** nenhuma
+- **Commits:** (preenchidos pelo `/gcp`)
 
 ---
+
 
 ## Histórico
 
@@ -1668,3 +1693,5 @@ URLs live documentadas.
 | 2026-12-07 | TASK-034 → `DONE` (review security + smoke links; IMP-V2-002/005; `/gcp` em seguida) |
 | 2026-12-07 | TASK-035 → `READY_FOR_REVIEW` (DEC-V2-011 default review; parity presentation.ts; Vitest + smoke robots/avisos) |
 | 2026-12-07 | TASK-035 → `DONE` (review: DEC + parity Lovable + Vitest/smoke; `/gcp` em seguida) |
+| 2026-12-07 | TASK-036 → `READY_FOR_REVIEW` (sitemap/robots/canonical via env; PUBLISH.md gap live; lint/build/smoke) |
+| 2026-12-07 | TASK-036 → `DONE` (review: gap live + sitemap/robots/canonical; `/gcp` em seguida; backlog 36/36) |
