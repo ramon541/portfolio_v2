@@ -89,7 +89,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-016–026 | DONE |
 | TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-002, TASK-007, TASK-020, TASK-021 | DONE |
 | TASK-032 | Validação visual + responsiva final | 8 | P0 | TASK-003, TASK-004, TASK-028–031 | DONE |
-| TASK-033 | Infra de testes (Vitest rules parity opcional) | 7 | P2 | TASK-001 | PENDING |
+| TASK-033 | Infra de testes (Vitest rules parity opcional) | 7 | P2 | TASK-001 | DONE |
 | TASK-034 | Configurar contacts reais (env) sem vazar segredos | 5 | P1 | TASK-012, TASK-025 | PENDING |
 | TASK-035 | Presentation review vs public (se DEC-V2-011) | 6 | P2 | TASK-012, TASK-025, TASK-026 | PENDING |
 | TASK-036 | Publicação / domínio / sitemap (quando autorizado) | 8 | P2 | TASK-029, TASK-032 | PENDING |
@@ -1452,17 +1452,33 @@ Notas + build.
 
 ### TASK-033 — Infra de testes
 
-**Status:** PENDING · **Fase:** 7 · **P2** · **Deps:** TASK-001  
+**Status:** DONE · **Fase:** 7 · **P2** · **Deps:** TASK-001  
+**Review:** [`reviews/TASK-033.md`](./reviews/TASK-033.md)
 
 #### Objetivo
 Opcional: Vitest para rules (contacts, brand colors) — **só com autorização de deps**.
 
 #### Critérios
-- [ ] Autorização explícita  
-- [ ] Testes não inventam dados profissionais  
+- [x] Autorização explícita
+- [x] Testes não inventam dados profissionais
 
 #### DoD
 CI local yarn test.
+
+#### Notas (Developer)
+- 2026-12-07 ciclo 1: autorização via `/task-cycle` fila 023…036; deps de desenvolvimento `vitest` + peer `vite` (mínimo para o runner).
+- Config: `vitest.config.mts` (alias `@` → `src`, environment `node`); scripts `yarn test` / `yarn test:watch`.
+- Testes: `src/features/portfolio/contacts.test.ts` (env keys, permissions, `buildWhatsAppUrl` / `contactHref` / `approvedHttps` com fixtures sintéticas `example.com` / `15550001111` — sem canais reais); `src/styles/brand-colors.parity.test.ts` (kit `ramon.tokens.json` ↔ `src/styles/tokens.css`, resolução de `var(--*)`).
+- **Evidências:** `yarn test` 13/13 exit 0; `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0).
+
+#### Registro (Reviewer)
+
+- **Ciclo:** 1 → `DONE`
+- **Veredito:** DONE
+- **Issues:** nenhuma (`REV-*`)
+- **Evidências:** `yarn test` 13/13 exit 0; `yarn lint` exit 0; fixtures sintéticas only; vite/vitest em `devDependencies`
+- **Review:** `docs/development/reviews/TASK-033.md`
+- **Commits:** `770434c` · `f31cba8` · `874871d`
 
 ---
 
@@ -1580,3 +1596,5 @@ URLs live documentadas.
 | 2026-12-07 | TASK-031 → `DONE` (review: sizes Lovable + preload case; build size revalidado; `/gcp` em seguida) |
 | 2026-12-07 | TASK-032 → `READY_FOR_REVIEW` (matriz CDP 56 checks; VISUAL-VALIDATION.md + baselines; DIV-032-001…007; lint/build 0) |
 | 2026-12-07 | TASK-032 → `DONE` (review independente CDP + baselines anti-tile; DIV-032 listadas; `/gcp` em seguida) |
+| 2026-12-07 | TASK-033 → `READY_FOR_REVIEW` (Vitest + parity contacts/brand; yarn test 13/13; lint/build 0) |
+| 2026-12-07 | TASK-033 → `DONE` (review: yarn test 13/13; fixtures sintéticas; `/gcp` em seguida) |
