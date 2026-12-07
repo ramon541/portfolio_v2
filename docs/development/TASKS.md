@@ -1304,7 +1304,7 @@ CDP motion.
 - **Ciclo:** 1 · **Veredito:** DONE
 - **Review:** `docs/development/reviews/TASK-028.md`
 - **Resumo:** Revalidação independente vs Lovable `ba27f721…` (MCP); wipe/tokens parity; CDP reduce on/off `allPass`; lint/build 0.
-- **Commits (/gcp):** `186ccbe` (animation) · `a2c6d48` (review) · `df3a576` (progress)
+- **Commits (/gcp):** `186ccbe` (animation) · `a2c6d48` (review) · `df3a576` (progress) · `0444d3a` (hashes)
 
 ---
 
@@ -1476,4 +1476,4 @@ URLs live documentadas.
 | 2026-12-07 | TASK-027 → `READY_FOR_REVIEW` (remove scaffold/smoke órfãos; lint/build 0) |
 | 2026-12-07 | TASK-027 → `DONE` (remove smoke/scaffold; review + `/gcp`) |
 | 2026-12-07 | TASK-028 → `READY_FOR_REVIEW` (motion tokens + wipe reduced-motion; CDP on/off; lint/build 0) |
-| 2026-12-07 | TASK-028 → `DONE` (review independente CDP reduce on/off; `/gcp` 186ccbe/a2c6d48/df3a576) |
+| 2026-12-07 | TASK-028 → `DONE` (review independente CDP reduce on/off; `/gcp` 186ccbe/a2c6d48/df3a576/0444d3a) |
