@@ -4,17 +4,18 @@
   "mode": "all",
   "maxTasks": 0,
   "maxCorrectionCycles": 3,
-  "tasksCompletedThisRun": 3,
+  "tasksCompletedThisRun": 4,
   "tasksAttempted": [
     "TASK-020",
     "TASK-021",
-    "TASK-025"
+    "TASK-025",
+    "TASK-003"
   ],
   "currentTaskId": null,
   "stopReason": null,
   "startedAt": "2026-12-07T07:27:00-03:00",
-  "updatedAt": "2026-12-07T18:37:00-03:00",
-  "lastCompletedTaskId": "TASK-025",
-  "nextExpected": "idle",
-  "notes": "TASK-025 DONE+gcp (142f3ef/3762de7/8f56654 + progresso). Pr\u00f3xima eleg\u00edvel P1: TASK-003 (depois 022\u2013024, 026)."
+  "updatedAt": "2026-12-07T18:48:00-03:00",
+  "lastCompletedTaskId": "TASK-003",
+  "nextExpected": "select_next",
+  "notes": "TASK-003 DONE + gcp in progress; orchestrator pode selecionar próxima elegível"
 }

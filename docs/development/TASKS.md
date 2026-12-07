@@ -43,13 +43,13 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 |---|---|
 | Total ativas | 36 |
 | PENDING | 14 |
-| IN_PROGRESS | 1 |
+| IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 20 |
-| Conclusão | **56%** |
+| DONE | 21 |
+| Conclusão | **58%** |
 
 ---
 
@@ -59,7 +59,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 |---|---|---|---|---|---|
 | TASK-001 | Versionar brand kit + vincular SSOT Lovable v2 | 0 | P0 | NONE | DONE |
 | TASK-002 | Exportar logos/favicons do kit para `public/` | 0 | P0 | TASK-001 | DONE |
-| TASK-003 | Baselines preview / evidências visuais v2 | 0 | P1 | TASK-001 | IN_PROGRESS |
+| TASK-003 | Baselines preview / evidências visuais v2 | 0 | P1 | TASK-001 | DONE |
 | TASK-004 | Auditoria responsiva Lovable v2 (matriz MQ) | 0 | P0 | TASK-001 | DONE |
 | TASK-005 | Confirmar DEC i18n path vs `?lang=` | 0 | P0 | TASK-001 | DONE |
 | TASK-006 | Extrair Design Tokens (kit + Lovable → `src/styles`) | 2 | P0 | TASK-001 | DONE |
@@ -111,7 +111,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 
 | ID | Descrição | Status |
 |---|---|---|
-| IMP-V2-001 | Lovable não publicado — baselines públicas limitadas | Aberto |
+| IMP-V2-001 | Lovable não publicado — preview `id-preview` HTTP **401**; app publicado **404**. Matriz TASK-003 = Next interim (Playwright anti-tile) + `hero-mcp-official.png` (MCP). IDE CDP 1440 tileia ~566px. Re-capturar do Lovable quando público/auth headless estável | Mitigado (parcial) |
 | IMP-V2-002 | LinkedIn / GitHub / e-mail / currículo sem dados | Aberto |
 | IMP-V2-003 | Evidências/mídias reais dos cases ausentes | Aberto |
 | IMP-V2-004 | Empresa/cargos/períodos não divulgáveis | Aberto |
@@ -225,18 +225,72 @@ Diff de assets + lint paths; Reviewer confere origem kit.
 
 ### TASK-003 — Baselines preview / evidências visuais v2
 
-**Status:** IN_PROGRESS · **Fase:** 0 · **P1** · **Deps:** TASK-001  
+**Status:** DONE · **Fase:** 0 · **P1** · **Deps:** TASK-001  
 
 #### Objetivo
 Capturar matriz mínima light/dark (ex. 375/768/1440) via preview MCP/CDP; documentar limites se 401.
 
 #### Critérios
-- [ ] PNGs em `docs/development/baselines/`  
-- [ ] README com origem e commit SSOT  
-- [ ] IMP-V2-001 atualizado  
+- [x] PNGs em `docs/development/baselines/`  
+- [x] README com origem e commit SSOT (dims/`md5sum` reais pós ciclo 3)  
+- [x] IMP-V2-001 atualizado  
 
 #### DoD
-Baselines utilizáveis pelo Reviewer na TASK-032.
+Baselines utilizáveis pelo Reviewer na TASK-032. Ciclo 3: Chromium CDP anti-tile (mse@566 ≫ 0) + install `0444` após validação em `/tmp`.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1
+- **Resumo:** Preview Lovable 401 / publicado 404 (IMP-V2-001). Baixou screenshot MCP oficial; capturou matriz mínima light/dark 375/768/1440 no Next prod `:3640` (Chromium headless); documentou origem/limites no README.
+- **Arquivos:** `docs/development/baselines/README.md`, `docs/development/baselines/light/{hero-mcp-official,w375,w768,w1440}.png`, `docs/development/baselines/dark/{w375,w768,w1440}.png`, `docs/development/baselines/evidence/preview-401-headers.txt`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`
+- **Evidências:** MCP `get_project` → `is_published:false`, SHA SSOT `ba27f721…`, `latest_screenshot_url` → `light/hero-mcp-official.png` (1920×1080); `curl` preview **401** / publicado **404**
+- **Limitações:** Matriz `w*.png` é **Next interim**, não CDP do sandbox Lovable; IDE CDP 1440 tileia ~566px
+- **Review:** `docs/development/reviews/TASK-003.md`
+
+#### Registro (Reviewer)
+
+- **Ciclo:** 1 → `CHANGES_REQUESTED`
+- **Veredito:** CHANGES_REQUESTED
+- **Issues:** REV-001 (high) `w1440`+`w768` tileados @~566; REV-002 (medium) README dims/MD5 ≠ disco; REV-003 (low) `projects-1440` ainda tileados
+- **Evidências:** MCP unpublished + SSOT SHA; curl 401/404; `identify`/`md5sum`; PIL faixas 566 bit-idênticas em light/dark `w1440.png` (mse=0); `w768` 768×900 tiled; `hero-mcp-official` 1920×1080 ok; drift MD5 mid-review
+- **Commits:** nenhum (`/gcp` não executado)
+
+#### Registro (Developer) — ciclo 2
+
+- **Ciclo:** 2 (correção REV-001 / REV-002 / REV-003)
+- **Resumo:** Regenerou matriz + `projects-1440` via Chromium CDP; README atualizado. Artefatos finais no disco foram sobrescritos por tooling IDE (~566 tile) antes da review — falhou re-review.
+- **Limitações:** Overwrite pós-captura (README mtime < PNG mtime)
+- **Review:** `docs/development/reviews/TASK-003.md`
+
+#### Registro (Reviewer) — ciclo 2
+
+- **Ciclo:** 2 → `CHANGES_REQUESTED`
+- **Veredito:** CHANGES_REQUESTED
+- **Issues:** REV-001 (high) ainda aberto — `w1440` light/dark mse@566=0 no disco final; REV-002 (medium) README ≠ disco; REV-003 **RESOLVIDO** (`projects-1440` ok)
+- **Evidências:** `identify`/`md5sum`/PIL; overwrite pós-doc
+- **Commits:** nenhum (`/gcp` não executado)
+- **Nota:** ciclo 3 = último antes do teto `maxCorrectionCycles=3`
+
+#### Registro (Developer) — ciclo 3
+
+- **Ciclo:** 3 (correção REV-001 / REV-002; REV-003 já ok)
+- **Resumo:** Recapturou matriz `w{375,768,1440}` light/dark em `/tmp/task003-stable` via Chromium headless + CDP Emulation/`Page.captureScreenshot`; validou dims **375×812 / 768×1024 / 1440×900** + anti-tile mse@566 ≫ 0; `install -m 444` para baselines; reescreveu README com `identify`+`md5sum` do disco final; preservou `projects-1440` e `hero-mcp-official`. Sem produto.
+- **Arquivos:** `docs/development/baselines/{light,dark}/w{375,768,1440}.png`, `docs/development/baselines/{light,dark}/projects-1440.png`, `docs/development/baselines/README.md`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`
+- **Verificações:** `identify` 375×812 / 768×1024 / 1440×900; temas `#f7f7f7`/`#0369a1` e `#101010`/`#22d3ee`; mse@566 light/w1440≈2087 dark/w1440≈2054 projects≈1092/1451; `md5sum` = tabela README; mode `0444`
+- **Evidências:** CDP metrics; PIL mse; `identify`/`md5sum` pós-install
+- **Limitações:** Next interim (IMP-V2-001); `chattr +i` indisponível no FS; Reviewer não deve reabrir no IDE CDP antes de medir
+- **Bloqueios:** nenhum
+- **Próximo estado sugerido:** READY_FOR_REVIEW
+- **Review:** `docs/development/reviews/TASK-003.md`
+
+#### Registro (Reviewer) — ciclo 3
+
+- **Ciclo:** 3 → `DONE`
+- **Veredito:** DONE
+- **Issues:** REV-001/002/003 **RESOLVIDOS**
+- **Evidências:** shell-only `identify`/`md5sum`/PIL — dims 375×812 / 768×1024 / 1440×900; README MD5 9/9 = disco; mse@566 light/w1440≈2087 dark/w1440≈2054 projects≈1092/1451; temas `#F7F7F7`/`#0369a1` e `#101010`/`#22d3ee`; MCP unpublished + SSOT `ba27f721…`; `hero-mcp-official` 1920×1080 preservado
+- **Review:** `docs/development/reviews/TASK-003.md`
+- **Commits:** via `/gcp` (hashes no registro pós-push)
 
 ---
 
@@ -1264,3 +1318,10 @@ URLs live documentadas.
 | 2026-12-07 | TASK-021 → `DONE` (ciclo 2: REV-001 baselines 1440×900; `/gcp` fa9ec9f/02771d8/662afe7/bdfba93) |
 | 2026-12-07 | TASK-025 → `DONE` (ciclo 2: REV-001 baselines contact-1440 1440×900; `/gcp` 142f3ef/3762de7/8f56654/f97684d) |
 | 2026-12-07 | TASK-003 → `IN_PROGRESS` (próxima elegível mode=all após TASK-025)
+| 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (matriz Next interim 375/768/1440 + MCP official; preview 401; IMP-V2-001 mitigado parcial)
+| 2026-12-07 | TASK-003 → `CHANGES_REQUESTED` (REV-001: w1440+w768 tileados @~566; REV-002 README MD5/dims) |
+| 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (ciclo 2: Playwright anti-tile w375/768/1440 light+dark; README sha256; IMP-V2-001) |
+| 2026-12-07 | TASK-003 → `CHANGES_REQUESTED` (ciclo 2: REV-001/002 persistem — w1440 tileado no disco final; README MD5 stale; REV-003 ok) |
+| 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (ciclo 3: CDP anti-tile + README md5sum; install 0444; REV-003 ok) |
+| 2026-12-07 | TASK-003 → `DONE` (ciclo 3: anti-tile mse@566 ≫ 0; README MD5 ok; IMP-V2-001; `/gcp` pendente hashes) |
+| 2026-12-07 | TASK-003 → `DONE` (ciclo 3: REV-001/002/003 resolvidos; shell identify/md5/mse PASS; `/gcp` hashes no registro) |
