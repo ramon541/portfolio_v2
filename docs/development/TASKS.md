@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 22 |
+| PENDING | 19 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 14 |
-| Conclusão | **39%** |
+| DONE | 17 |
+| Conclusão | **47%** |
 
 ---
 
@@ -74,7 +74,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-015 | Rotas App Router (home + cases + 404) | 4 | P0 | TASK-005, TASK-012 | DONE |
 | TASK-016 | Header + nav ativa + skip + menu | 4 | P0 | TASK-010, TASK-011, TASK-013, TASK-015 | DONE |
 | TASK-017 | Preferences (idioma + tema) | 4 | P0 | TASK-008, TASK-010, TASK-015 | DONE |
-| TASK-018 | Footer (símbolo RD) | 4 | P1 | TASK-011, TASK-012 | PENDING |
+| TASK-018 | Footer (símbolo RD) | 4 | P1 | TASK-011, TASK-012 | DONE |
 | TASK-019 | Shell / root layout composição | 4 | P0 | TASK-007, TASK-008, TASK-016–018 | PENDING |
 | TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | PENDING |
 | TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | PENDING |
@@ -745,17 +745,35 @@ Smoke locale/tema.
 
 ### TASK-018 — Footer
 
-**Status:** PENDING · **Fase:** 4 · **P1** · **Deps:** TASK-011, TASK-012  
+**Status:** DONE · **Fase:** 4 · **P1** · **Deps:** TASK-011, TASK-012  
 
 #### Objetivo
 Símbolo RD, “Engineering evolution.”, meta, back-to-top.
 
 #### Critérios
-- [ ] Não usar combinada no footer  
-- [ ] Copy bilíngue  
+- [x] Não usar combinada no footer  
+- [x] Copy bilíngue  
 
 #### DoD
 Visual footer light/dark.
+
+#### Progresso
+- **Resumo:** Footer Lovable `PortfolioFooter` @ ba27f721…: Brand `symbolOnly` (RD), signature “Engineering evolution.”, meta bilíngue, back-to-top `#top`; montado no scaffold de smoke com `pathname` (DEC-V2-010).
+- **Arquivos:** `src/components/layout/footer.tsx`, `src/styles/components/footer.css`, `src/app/globals.css`, `src/components/shared/scaffold-placeholder.tsx`, `src/app/page.tsx`, `src/app/[locale]/page.tsx`, review, TASKS
+- **Decisões técnicas:** Símbolo RD (não combinada); `pathname` explícito para home `/` vs `/pt`; shell global Header/Footer = TASK-019
+- **Verificações:** `yarn lint`/`yarn build` exit 0; CDP light/dark + copy PT/EN (review)
+- **Issues:** nenhuma
+- **Evidências:** `docs/development/reviews/TASK-018.md`
+- **Limitações:** Chrome só no scaffold até TASK-019
+- **Review:** `docs/development/reviews/TASK-018.md`
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Review:** `docs/development/reviews/TASK-018.md`
+- **Evidências:** CDP — `.brand-symbol` presente / `.brand-mark` ausente; PT/EN copy; dark `#101010` / light `#F7F7F7`; lint/build 0
+- **Issues:** nenhuma
+- **Commits:** `fff7f13` (feat Footer), `25b1d1f` (feat montagem scaffold), `7c6d529` (docs aprovação)
 
 ---
 
@@ -1089,3 +1107,4 @@ URLs live documentadas.
 | 2026-12-06 | TASK-014 → `DONE` (Evolution Lines mobile + ProjectMedia conceitual) |
 | 2026-12-06 | TASK-016 → `DONE` (Header LOV-UX-001–004 + Expertise; PreferencesSlot; review + `/gcp`) |
 | 2026-12-06 | TASK-017 → `DONE` (Preferences idioma+tema; hash/scroll; sem UI System; `/gcp`) |
+| 2026-12-07 | TASK-018 → `DONE` (Footer símbolo RD; meta bilíngue; back-to-top; `/gcp`) |
