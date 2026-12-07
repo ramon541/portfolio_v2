@@ -527,9 +527,9 @@ Story/smoke + lint.
 
 - **Veredito:** DONE (ciclo 1)  
 - **Review:** `docs/development/reviews/TASK-010.md`  
-- **Evidências:** variantes editorial*; focus `--ring`; Sheet Title/Description CDP; lint/build 0  
+- **Evidências:** revalidação independente Lovable @ `ba27f721…`; CDP Primary 48px + Sheet 400/`Title`/`Description`/`--overlay`; focus `--ring`; lint/build 0  
 - **Issues:** nenhuma  
-- **Commits:** `f05a9e8` (feat button/sheet), `36e547f` (docs aprovação), `23a50c9`/`278c43a` (docs hashes/run-state)  
+- **Commits:** `f05a9e8` (feat), `36e547f`/`23a50c9`/`278c43a`/`c6d4bf8` (docs); review enriquecida nesta sessão  
 
 ---
 
