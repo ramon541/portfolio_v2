@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 23 |
+| PENDING | 22 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 13 |
-| Conclusão | **36%** |
+| DONE | 14 |
+| Conclusão | **39%** |
 
 ---
 
@@ -70,7 +70,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-011 | Brand (combinada / símbolo) + favicon | 3 | P0 | TASK-002, TASK-006 | DONE |
 | TASK-012 | Camada de conteúdo bilíngue (content/cases/contacts) | 3 | P0 | TASK-001 | DONE |
 | TASK-013 | Layout Container / Section / Heading | 3 | P1 | TASK-006, TASK-007, TASK-009 | DONE |
-| TASK-014 | Graphics EvolutionLines + ProjectMedia | 3 | P1 | TASK-006 | PENDING |
+| TASK-014 | Graphics EvolutionLines + ProjectMedia | 3 | P1 | TASK-006 | DONE |
 | TASK-015 | Rotas App Router (home + cases + 404) | 4 | P0 | TASK-005, TASK-012 | DONE |
 | TASK-016 | Header + nav ativa + skip + menu | 4 | P0 | TASK-010, TASK-011, TASK-013, TASK-015 | PENDING |
 | TASK-017 | Preferences (idioma + tema) | 4 | P0 | TASK-008, TASK-010, TASK-015 | PENDING |
@@ -619,17 +619,26 @@ Smoke layout 320–1440.
 
 ### TASK-014 — Graphics
 
-**Status:** PENDING · **Fase:** 3 · **P1** · **Deps:** TASK-006  
+**Status:** DONE · **Fase:** 3 · **P1** · **Deps:** TASK-006  
 
 #### Objetivo
 Evolution Lines + ProjectMedia (conceitual / tipado para mídia futura).
 
 #### Critérios
-- [ ] Mobile reduzido preservado  
-- [ ] Legendas honestas (conceitual vs real)  
+- [x] Mobile reduzido preservado  
+- [x] Legendas honestas (conceitual vs real)  
 
 #### DoD
 Visual hero/projects.
+
+#### Progresso
+- **Resumo:** Portou Evolution Lines + ProjectGraphic/Media (+ EvidenceGallery) do Lovable; CSS mobile-first com art 112→128→460/380; legendas via `mediaCaption` (conceitual enquanto media null).
+- **Arquivos:** `src/components/shared/graphics/*`, `graphics.css`, `graphics-smoke.tsx`, scaffold, globals, TASKS, review
+- **Decisões técnicas:** `locale` prop (sem Preferences client); mobile-first LOV-RESP; img nativo até TASK-031.
+- **Verificações:** CDP 320/390/800 heights; captions conceituais; lint/build OK.
+- **Issues:** nenhuma
+- **Review:** `docs/development/reviews/TASK-014.md`
+- **Commits:** `94025ce` (feat graphics), `2a9452b` (docs aprovação)
 
 ---
 
@@ -1037,3 +1046,4 @@ URLs live documentadas.
 | 2026-12-06 | TASK-012 → `DONE` (content/cases/contacts/experience; parity Lovable; build OK) |
 | 2026-12-06 | TASK-015 → `DONE` (rotas path locale; cases; 404 localizado; sem Pulse/Nexus) |
 | 2026-12-06 | TASK-013 → `DONE` (Container/SectionHeading/Stack; smoke 320–1440) |
+| 2026-12-06 | TASK-014 → `DONE` (Evolution Lines mobile + ProjectMedia conceitual) |
