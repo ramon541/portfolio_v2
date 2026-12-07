@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 11 |
+| PENDING | 10 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 24 |
-| Conclusão | **67%** |
+| DONE | 25 |
+| Conclusão | **69%** |
 
 ---
 
@@ -83,7 +83,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | DONE |
 | TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | DONE |
 | TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | DONE |
-| TASK-027 | Remover UI legada v1 não usada | 5 | P1 | TASK-020–026 | PENDING |
+| TASK-027 | Remover UI legada v1 não usada | 5 | P1 | TASK-020–026 | DONE |
 | TASK-028 | Motion / reduced-motion parity | 6 | P1 | TASK-020–026 | PENDING |
 | TASK-029 | SEO metadata bilíngue + robots | 7 | P1 | TASK-015, TASK-026 | PENDING |
 | TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-016–026 | PENDING |
@@ -1219,19 +1219,43 @@ Navegação cases + visual.
 
 ### TASK-027 — Remover UI legada v1
 
-**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-020–026  
+**Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-020–026  
 
 #### Objetivo
 Remover seções/estilos/rotas Pulse-Nexus/Stack/AI/Skills e tokens mortos da v1.
 
 #### Critérios
-- [ ] Sem imports mortos  
-- [ ] Build limpo  
+- [x] Sem imports mortos  
+- [x] Build limpo  
 
 #### DoD
 Review `remove` + build.
 
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Removeu scaffold/smoke temporários da rewrite (não usados em produção após TASK-020–026); limpou `data-smoke` do Footer; confirmou ausência de Pulse/Nexus/AI/Skills e tokens mortos v1 em `src/` (já excluídos nas tasks anteriores). Manteve DS ativo (`Stack` layout, Brand, seções Lovable v2). Não tocou `docs/archive/rewrite-v1/`.  
+- **Arquivos removidos:** `scaffold-placeholder.tsx`, `header-smoke.tsx`, `preferences-smoke.tsx`, `graphics-smoke.tsx`, `layout-smoke.tsx`, `routes-smoke.tsx`, `brand-smoke.tsx`, `editorial-primitives-smoke.tsx`  
+- **Arquivos alterados:** `src/components/layout/footer.tsx`, `src/styles/base.css`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
+- **Decisões técnicas:** Smoke/scaffold eram legado de desenvolvimento (TASK-010–019); pages já usam `SiteShell` + `PortfolioHome`/`CaseStudy`. `Stack` permanece como primitive de layout (TASK-013). Sem rotas/estilos Pulse-Nexus/AI/Skills no Next atual.  
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); rotas estáticas só home + cases `cinemap`/`terra-valor`.  
+- **Commits:** nenhum (ciclo automático — `/gcp` pós-DONE)  
+- **Evidências:** `rg` em `src/` sem matches smoke/scaffold/pulse/nexus/ai-band/skills; build tree sem imports mortos.  
+- **Limitações:** `Stack` ainda sem consumidor de produto (só DS); arquivo histórico v1 intocado.  
+- **Bloqueios:** nenhum  
+- **Review:** `docs/development/reviews/TASK-027.md`  
+
+#### Registro (Reviewer)
+
+- **Ciclo:** 1 → `DONE`
+- **Veredito:** DONE
+- **Review:** `docs/development/reviews/TASK-027.md`
+- **Evidências:** `rg` Pulse/Nexus/Skills/smoke/scaffold em `src/` = 0; 8 deletes confirmados; footer sem `data-smoke`; `yarn lint`/`yarn build` exit 0 (Next 16.5.0); `Stack` = DS layout (TASK-013)
+- **Issues:** nenhuma
+- **Commits:** `e074cfe` (remove), `a3c4464` (review), (progresso no commit docs seguinte)
+
 ---
+
 
 ### TASK-034 — Contacts reais (env)
 
@@ -1432,3 +1456,5 @@ URLs live documentadas.
 | 2026-12-07 | TASK-023 → `READY_FOR_REVIEW` (ciclo 2: baselines Expertise regeneradas + grid-area endurecido) |
 | 2026-12-07 | `/gcp` parcial: TASK-023 ciclo 2 (`89e7fd5`/`683c7c9`); TASK-026 feat parcial (`191e92c`) — review ainda pendente |
 | 2026-12-07 | TASK-023 → `DONE` (ciclo 2: baselines Expertise + grid-area; review + `/gcp`) |
+| 2026-12-07 | TASK-027 → `READY_FOR_REVIEW` (remove scaffold/smoke órfãos; lint/build 0) |
+| 2026-12-07 | TASK-027 → `DONE` (remove smoke/scaffold; review + `/gcp`) |
