@@ -1,36 +1,207 @@
-# Auditoria Lovable — rewrite-v2
+# Auditoria — Portfólio, Ramon Dias v2 (Lovable)
 
-**Status:** PENDENTE  
-**Branch:** `rewrite-v2`  
-**Protótipo:** em criação (novo manual da marca + redesign)  
-**Commit SSOT:** _a definir_  
-**URL preview / produção:** _a definir_  
-**Project ID Lovable:** _a definir_
+**Data:** 2026-12-06  
+**Auditor:** Planner (Cursor)  
+**Escopo:** Leitura do código Lovable v2 + brand kit local + estado do Next `portfolio_v2` (`rewrite-v2`). Sem alterações no Lovable.
 
 ---
 
-## Objetivo
+## 1. Identificação do projeto Lovable
 
-Extrair do novo protótipo Lovable a SSOT de UI/UX, identidade, tokens, assets, seções, temas e comportamento responsivo — para alimentar o backlog em `TASKS.md`.
+| Campo | Valor |
+|---|---|
+| Nome | **Portfólio, Ramon Dias v2** |
+| Project ID | `cd23562f-96e5-4679-b5cb-da6622de5e54` |
+| Editor | https://lovable.dev/projects/cd23562f-96e5-4679-b5cb-da6622de5e54 |
+| Preview | https://id-preview--cd23562f-96e5-4679-b5cb-da6622de5e54.lovable.app |
+| Publicado | **Não** (`is_published: false`) |
+| Commit SSOT | `ba27f72172ee447ce09385c1d19ffcbc7da4e7be` |
+| Screenshot MCP | disponível via `latest_screenshot_url` |
+| Stack Lovable | TanStack Start + Vite + React 19 + Tailwind 4 + shadcn |
+| Handoff interno | `docs/portfolio-handoff.md` (Iterations 02–03) |
+| Marca | **ramon.** · Hidden Identity / Cyber Cyan · kit `ramon-brand-kit-v1/` |
 
-## Escopo da auditoria (quando o protótipo estabilizar)
+**Descrição oficial:** portfólio bilíngue, dois temas, cases CineMap/Terra Valor; contato WhatsApp autorizado; demais canais/evidências pendentes.
 
-- [ ] Identidade (logo, wordmark, monogram, favicon)
-- [ ] Tokens (cor, tipografia, espaçamento, radius, motion, breakpoints)
-- [ ] Temas (light/dark/outros aprovados)
-- [ ] Layout / chrome (header, footer, nav, preferences)
-- [ ] Seções da home e rotas auxiliares (cases, etc.)
-- [ ] Conteúdo bilíngue (se mantido)
-- [ ] Assets oficiais
-- [ ] Matriz responsiva + baselines PNG
-- [ ] A11y / SEO relevantes no protótipo
+---
 
-## Referências
+## 2. Fontes acessadas
 
-- Manual da marca: _anexar path ou link quando disponível_
-- Arquivo v1 (não usar como SSOT): [`docs/archive/rewrite-v1/`](../archive/rewrite-v1/)
-- Reset: [`SSOT-RESET.md`](./SSOT-RESET.md)
+| Fonte | Status |
+|---|---|
+| MCP `get_project` / `list_files` / `read_file` / `grep_files` @ SSOT | OK |
+| `docs/portfolio-handoff.md`, `content.ts`, `home.tsx`, `shell.tsx`, `__root.tsx`, `navigation.ts`, north-star | OK |
+| Brand kit `ramon-brand-kit-v1/` (LEIA-ME, tokens CSS/JSON, logos, manual PDF) | OK |
+| Preview HTML `id-preview` | Provável auth — capturar baselines quando possível |
+| URL pública | **Ausente** — projeto não publicado |
+| Arquivo v1 | `docs/archive/rewrite-v1/` — **não** é SSOT |
 
-## Notas
+---
 
-Aguardando estabilização do protótipo no Lovable. Não inventar tokens, copy ou layout enquanto o SSOT não estiver documentado aqui.
+## 3. Rotas e páginas
+
+| ID | Rota Lovable | Equivalente Next proposto | Conteúdo |
+|---|---|---|---|
+| LOV-UI-001 | `/` + `?lang=pt-BR\|en` | `/` e/ou `/pt` `/en` (DEC de i18n) | Home completa |
+| LOV-UI-002 | `/projetos/cinemap` | `/[locale]/projects/cinemap` ou `/projetos/cinemap` | Case CineMap |
+| LOV-UI-003 | `/projetos/terra-valor` | idem Terra Valor | Case Terra Valor |
+| LOV-UI-004 | 404 / error | `not-found` + error UI | Localizados |
+
+Idioma via search `lang` no Lovable; Next pode usar path locale (já existe) **desde que** preserve paridade de copy e navegação (DEC).
+
+### Seções da home (ordem)
+
+| ID | Âncora | Seção |
+|---|---|---|
+| LOV-UI-010 | hero | Hero + Evolution Lines |
+| LOV-UI-011 | `#projects` | Projetos (CineMap, Terra Valor) |
+| LOV-UI-012 | `#experience` | Experiência (timeline qualitativa) |
+| LOV-UI-013 | `#expertise` | Expertise (Mobile / Full Stack / Infra) |
+| LOV-UI-014 | `#about` | Sobre & abordagem |
+| LOV-UI-015 | `#contact` | Contato (WhatsApp primário) |
+| LOV-UI-016 | footer | Footer (símbolo RD + meta) |
+
+**Nav (5):** Projetos, Experiência, Expertise, Sobre, Contato.
+
+**Removido vs v1:** seções Stack / AI / Skills isoladas; cases Pulse/Nexus; PendingButton genérico como padrão de CTA.
+
+---
+
+## 4. Componentes (feature)
+
+| ID | Componente Lovable | Papel Next |
+|---|---|---|
+| LOV-UI-020 | `PortfolioHome` | `features/home` |
+| LOV-UI-021 | `PortfolioHeader` + menu Dialog | `components/layout` |
+| LOV-UI-022 | `PortfolioFooter` | layout |
+| LOV-UI-023 | `Brand` (combinada / symbolOnly) | `components/shared` |
+| LOV-UI-024 | `PortfolioPreferences` | shared/client |
+| LOV-UI-025 | `EvolutionLines` / `ProjectMedia` | graphics |
+| LOV-UI-026 | Case study page | `features/projects` |
+| LOV-UI-027 | Button `editorial*` | `components/ui` |
+
+shadcn usados de fato: Button, Dialog (menu). Demais UI kit Lovable = ruído scaffold — **não** portar em massa.
+
+---
+
+## 5. Tokens e tipografia
+
+### Brand kit (SSOT de marca)
+
+Ver `docs/brand/README.md` + `ramon-brand-kit-v1/tokens/*`.
+
+| Família | Uso |
+|---|---|
+| Space Grotesk | Display / identificação hero |
+| Geist | Corpo |
+| Geist Mono | Labels técnicos |
+
+### Layout (handoff Lovable)
+
+- Max width **1200px**, grid **12 / 8 / 4**, espaçamento base **4px**, raios oficiais do kit  
+- Tipografia mínima visível ≥ **12px**  
+- Wordmark: letras `--logo`, ponto `--primary` (geometria oficial)
+
+### Breakpoints CSS (`styles.css`)
+
+| MQ | Largura |
+|---|---|
+| LOV-RESP-001 | `max-width: 1199px` |
+| LOV-RESP-002 | `max-width: 1023px` |
+| LOV-RESP-003 | `max-width: 767px` |
+| LOV-RESP-004 | `max-width: 389px` |
+| LOV-RESP-005 | `prefers-reduced-motion: reduce` |
+
+Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 páginas.
+
+---
+
+## 6. UX / comportamento
+
+| ID | Comportamento |
+|---|---|
+| LOV-UX-001 | Skip link → `#main-content` |
+| LOV-UX-002 | Nav ativa por seção (reading line sob header) |
+| LOV-UX-003 | Menu mobile: Escape, focus return, scroll após fechar |
+| LOV-UX-004 | Collapse nav por medida real (ResizeObserver) — não só breakpoint |
+| LOV-UX-005 | Tema light/dark toggle; system só como inicial; `ramon-theme` + anti-FOUC |
+| LOV-UX-006 | Idioma PT/EN preservando hash/posição |
+| LOV-UX-007 | WhatsApp `wa.me` + mensagem localizada; nova aba; envio manual |
+| LOV-UX-008 | Reduced motion desliga transições / smooth scroll |
+| LOV-UX-009 | Modo apresentação `review` vs `public` (`presentation.ts`) |
+| LOV-UX-010 | Contatos secundários só se aprovados/configurados |
+
+---
+
+## 7. Conteúdo e dados
+
+| ID | Fonte | Notas |
+|---|---|---|
+| LOV-FUNC-001 | `content.ts` | Copy bilíngue completa |
+| LOV-FUNC-002 | `projectRecords` / `caseContent` | CineMap, Terra Valor; evidências vazias |
+| LOV-FUNC-003 | `contacts.ts` | WhatsApp autorizado; demais pendentes |
+| LOV-FUNC-004 | `experience.ts` | Modelo tipado; lista verificada pode estar vazia |
+| LOV-FUNC-005 | `portfolioMeta` / robots | Review → `noindex`; produção TBD |
+
+**Proibido inventar:** links LinkedIn/GitHub/e-mail/currículo, métricas, screenshots de produto, empresas/datas oficiais sem autorização.
+
+**Sem formulário de contato** (DEC alinhada ao Lovable).
+
+---
+
+## 8. Assets
+
+| ID | Asset | Origem |
+|---|---|---|
+| LOV-ASSET-001 | Assinatura / combinada / símbolo SVG | Brand kit + Lovable `Brand` |
+| LOV-ASSET-002 | Favicons light/dark | Kit + `public/favicon-*.svg` Lovable |
+| LOV-ASSET-003 | Evolution Lines | `graphics.tsx` |
+| LOV-ASSET-004 | Capas conceituais projetos | SVG conceitual até mídia real |
+
+---
+
+## 9. Gaps Next (`rewrite-v2`) vs Lovable v2
+
+| Área | Estado Next | Ação |
+|---|---|---|
+| Feature-Based + shadcn | Presente (legado v1) | Reusar arquitetura; **substituir** UI/tokens/conteúdo |
+| Tokens / tema | Identidade v1 | Substituir pelo brand kit + Lovable v2 |
+| Fontes | Inter / Space Grotesk / JetBrains | → Space Grotesk / Geist / Geist Mono |
+| Seções | Stack, AI, Skills, Pulse/Nexus | → Expertise; CineMap/Terra Valor |
+| Contato | mailto-centric | → WhatsApp primário + directory |
+| i18n | Path `/pt` `/en` | Manter ou alinhar a `?lang=` (DEC) |
+| Brand kit | Pasta local | Versionar + exportar para `public/` |
+
+---
+
+## 10. Impedimentos
+
+| ID | Descrição | Impacto |
+|---|---|---|
+| IMP-V2-001 | Projeto Lovable **não publicado** — baselines públicas limitadas | TASK evidências / preview |
+| IMP-V2-002 | Canais LinkedIn/GitHub/e-mail/currículo sem dados | Contato parcial |
+| IMP-V2-003 | Evidências de cases / mídias reais ausentes | Cases honestos (conceitual) |
+| IMP-V2-004 | Empresa/cargos/períodos não divulgáveis ainda | Experiência qualitativa |
+| IMP-V2-005 | Número WhatsApp não deve vazar em docs públicos | Só em `contacts` env/config |
+
+---
+
+## 11. Decisões sugeridas
+
+| ID | Decisão | Status |
+|---|---|---|
+| DEC-V2-001 | Stack/arquitetura Next mantidas; SSOT visual = Lovable v2 + brand kit | Aprovado |
+| DEC-V2-010 | i18n Next: path locale (`/pt`,`/en`) com parity de copy (search Lovable) | Pendente confirmação |
+| DEC-V2-011 | Modo `review` no Next só se útil em staging; produção = presentation public | Pendente |
+| DEC-V2-012 | Sem formulário; WhatsApp + canais aprovados | Aprovado (Lovable) |
+
+---
+
+## 12. Critério de pronto da auditoria
+
+- [x] Commit SSOT registrado  
+- [x] Rotas/seções/componentes inventariados  
+- [x] Brand kit vinculado  
+- [x] Breakpoints e gaps Next mapeados  
+- [ ] Baselines PNG light/dark multi-viewport (TASK)  
+- [ ] Publicação Lovable ou procedimento de preview estável (TASK)

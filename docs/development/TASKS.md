@@ -2,49 +2,38 @@
 
 **Projeto Next:** `portfolio_v2`  
 **Branch:** `rewrite-v2`  
-**Referência Lovable:** _pendente — novo protótipo em criação_  
-**Commit SSOT:** _a definir_  
+**Referência Lovable:** Portfólio, Ramon Dias v2 · commit SSOT `ba27f72172ee447ce09385c1d19ffcbc7da4e7be` · Project ID `cd23562f-96e5-4679-b5cb-da6622de5e54`  
+**Editor:** https://lovable.dev/projects/cd23562f-96e5-4679-b5cb-da6622de5e54  
+**Preview:** https://id-preview--cd23562f-96e5-4679-b5cb-da6622de5e54.lovable.app  
+**Marca:** [docs/brand/README.md](../brand/README.md) · kit `ramon-brand-kit-v1/`  
 **Auditoria:** [LOVABLE-AUDIT.md](./LOVABLE-AUDIT.md)  
-**Reset:** [SSOT-RESET.md](./SSOT-RESET.md)  
-**Arquivo v1:** [docs/archive/rewrite-v1/](../archive/rewrite-v1/)  
 **Reviews:** [reviews/](./reviews/)  
-**Workflow:** `.cursor/rules/19-task-workflow.mdc`  
-**Ciclo automático:** `.cursor/skills/task-cycle/SKILL.md` · handoff `.cursor/workflow/handoff.json` · run-state `.cursor/workflow/run-state.json`
+**Arquivo v1:** [docs/archive/rewrite-v1/](../archive/rewrite-v1/) — **não** usar como SSOT visual  
+**Workflow:** `.cursor/rules/19-task-workflow.mdc` · skill `task-cycle` (modo `all` = sem teto)
 
 ---
 
 ## Instruções de utilização
 
-1. **Ciclo (`/task-cycle`):** Orchestrator delega Developer → `READY_FOR_REVIEW` (sem commit) → Reviewer independente → `DONE` ou `CHANGES_REQUESTED`. Max **3** ciclos de correção por tarefa.  
-2. **Modos:** `TASK-0XX` \| `next` \| `all` (sem teto; todas em sequência) \| `batch N` \| `status` \| `resume` (ver skill).  
-3. **Aprovação:** só o Reviewer marca `DONE`; em seguida skill `gcp`.  
-4. Não reutilizar IDs; não renumerar; não enfraquecer critérios.  
-5. Progresso = `DONE` / total de tarefas ativas (não canceladas).  
-6. Não dispare `all`/`batch` só por existir o workflow — só sob invocação explícita.  
-7. **SSOT visual:** só o novo Lovable + manual da marca. O arquivo v1 e o código UI legado **não** são referência de fidelidade.
+1. **Ciclo (`/task-cycle`):** Developer → `READY_FOR_REVIEW` (sem commit) → Reviewer → `DONE` + `gcp`. Max **3** ciclos de correção.  
+2. **Modos:** `TASK-0XX` \| `next` \| `all` (sem teto; todas em sequência) \| `batch N` \| `status` \| `resume`.  
+3. Só o Reviewer marca `DONE`.  
+4. Não reutilizar IDs; não enfraquecer critérios.  
+5. Progresso = `DONE` / total ativas.  
+6. **SSOT:** Lovable v2 + brand kit. UI legada Next e arquivo v1 não são referência de fidelidade.  
+7. Sem inventar canais, métricas, screenshots de produto ou copy fora do Lovable/kit.
 
-### Papéis
+### Status · Papéis
 
-| Papel | Responsabilidade |
-|---|---|
-| Orchestrator | Seleção de TASK, limites, handoff/run-state, delegação |
-| Planner | Auditoria, backlog, dependências |
-| Developer | Implementação (Task/subagent; sem commit no ciclo) |
-| Reviewer | Aprovação independente + `/gcp` no `DONE` |
-| QA (opcional) | Validação especializada sob demanda; não aprova |
+Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_REVIEW` · `CHANGES_REQUESTED` · `BLOCKED` · `DONE`.
 
-### Status permitidos
+### Critérios globais
 
-`PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_REVIEW` · `CHANGES_REQUESTED` · `BLOCKED` · `DONE`
-
-### Critérios globais de aceite
-
-- Fidelidade ao Lovable (commit SSOT) quando a tarefa for visual/funcional.  
-- Cursor Rules do projeto respeitadas (incl. `21-responsive-design` em UI).  
+- Fidelidade Lovable (commit SSOT) + marca (kit) em tarefas visuais/funcionais.  
+- Rules do projeto (incl. `18`, `21`).  
 - Sem deps/versões sem autorização.  
-- Sem inventar conteúdo/marca/assets.  
-- Verificações declaradas = realmente executadas.  
-- **UI responsiva:** funcionar desde 320 CSS px; adaptar intermediários; sem overflow horizontal involuntário; evidências das viewports; Reviewer independente para `DONE`.
+- Sem formulário de contato (DEC-V2-012).  
+- UI ≥320 CSS px; sem overflow horizontal involuntário; evidências reais; Reviewer independente.
 
 ---
 
@@ -52,17 +41,15 @@
 
 | Métrica | Valor |
 |---|---|
-| Total ativas | 0 |
-| PENDING | 0 |
+| Total ativas | 36 |
+| PENDING | 36 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
 | DONE | 0 |
-| Conclusão | **—** |
-
-*Preencher após a auditoria do novo protótipo.*
+| Conclusão | **0%** |
 
 ---
 
@@ -70,11 +57,53 @@
 
 | ID | Título | Fase | Prioridade | Deps | Status |
 |---|---|---|---|---|---|
-| — | _(backlog vazio — aguardando LOVABLE-AUDIT)_ | — | — | — | — |
+| TASK-001 | Versionar brand kit + vincular SSOT Lovable v2 | 0 | P0 | NONE | PENDING |
+| TASK-002 | Exportar logos/favicons do kit para `public/` | 0 | P0 | TASK-001 | PENDING |
+| TASK-003 | Baselines preview / evidências visuais v2 | 0 | P1 | TASK-001 | PENDING |
+| TASK-004 | Auditoria responsiva Lovable v2 (matriz MQ) | 0 | P0 | TASK-001 | PENDING |
+| TASK-005 | Confirmar DEC i18n path vs `?lang=` | 0 | P0 | TASK-001 | PENDING |
+| TASK-006 | Extrair Design Tokens (kit + Lovable → `src/styles`) | 2 | P0 | TASK-001 | PENDING |
+| TASK-007 | Fontes Space Grotesk / Geist / Geist Mono | 2 | P0 | TASK-001 | PENDING |
+| TASK-008 | ThemeProvider light/dark + anti-FOUC `ramon-theme` | 2 | P0 | TASK-006 | PENDING |
+| TASK-009 | Responsive tokens + breakpoints v2 | 2 | P0 | TASK-004, TASK-006 | PENDING |
+| TASK-010 | Button editorial + Sheet/Dialog menu | 3 | P0 | TASK-006 | PENDING |
+| TASK-011 | Brand (combinada / símbolo) + favicon | 3 | P0 | TASK-002, TASK-006 | PENDING |
+| TASK-012 | Camada de conteúdo bilíngue (content/cases/contacts) | 3 | P0 | TASK-001 | PENDING |
+| TASK-013 | Layout Container / Section / Heading | 3 | P1 | TASK-006, TASK-007, TASK-009 | PENDING |
+| TASK-014 | Graphics EvolutionLines + ProjectMedia | 3 | P1 | TASK-006 | PENDING |
+| TASK-015 | Rotas App Router (home + cases + 404) | 4 | P0 | TASK-005, TASK-012 | PENDING |
+| TASK-016 | Header + nav ativa + skip + menu | 4 | P0 | TASK-010, TASK-011, TASK-013, TASK-015 | PENDING |
+| TASK-017 | Preferences (idioma + tema) | 4 | P0 | TASK-008, TASK-010, TASK-015 | PENDING |
+| TASK-018 | Footer (símbolo RD) | 4 | P1 | TASK-011, TASK-012 | PENDING |
+| TASK-019 | Shell / root layout composição | 4 | P0 | TASK-007, TASK-008, TASK-016–018 | PENDING |
+| TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | PENDING |
+| TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | PENDING |
+| TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
+| TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
+| TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
+| TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | PENDING |
+| TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | PENDING |
+| TASK-027 | Remover UI legada v1 não usada | 5 | P1 | TASK-020–026 | PENDING |
+| TASK-028 | Motion / reduced-motion parity | 6 | P1 | TASK-020–026 | PENDING |
+| TASK-029 | SEO metadata bilíngue + robots | 7 | P1 | TASK-015, TASK-026 | PENDING |
+| TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-016–026 | PENDING |
+| TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-002, TASK-007, TASK-020, TASK-021 | PENDING |
+| TASK-032 | Validação visual + responsiva final | 8 | P0 | TASK-003, TASK-004, TASK-028–031 | PENDING |
+| TASK-033 | Infra de testes (Vitest rules parity opcional) | 7 | P2 | TASK-001 | PENDING |
+| TASK-034 | Configurar contacts reais (env) sem vazar segredos | 5 | P1 | TASK-012, TASK-025 | PENDING |
+| TASK-035 | Presentation review vs public (se DEC-V2-011) | 6 | P2 | TASK-012, TASK-025, TASK-026 | PENDING |
+| TASK-036 | Publicação / domínio / sitemap (quando autorizado) | 8 | P2 | TASK-029, TASK-032 | PENDING |
 
-### Caminho crítico (previsto)
+### Paralelismo
 
-`Auditoria Lovable → Assets/tokens → Layout/chrome → Seções → Qualidade/validação visual`
+- TASK-001 → desbloqueia 002–005, 006–007, 012  
+- Após 006+009+010+011: chrome (016–018)  
+- Após 019: seções 020–025 em paralelo se arquivos distintos  
+- 026 após rotas + chrome  
+
+### Caminho crítico
+
+`001 → 006 → 009 → 010/011 → 015 → 016/017 → 019 → 020 → … → 028 → 032`
 
 ---
 
@@ -82,8 +111,11 @@
 
 | ID | Descrição | Status |
 |---|---|---|
-| IMP-SSOT-001 | Novo protótipo Lovable ainda em criação; sem commit SSOT nem URL estável | Aberto |
-| IMP-SSOT-002 | Manual da marca ainda não vinculado no repositório | Aberto |
+| IMP-V2-001 | Lovable não publicado — baselines públicas limitadas | Aberto |
+| IMP-V2-002 | LinkedIn / GitHub / e-mail / currículo sem dados | Aberto |
+| IMP-V2-003 | Evidências/mídias reais dos cases ausentes | Aberto |
+| IMP-V2-004 | Empresa/cargos/períodos não divulgáveis | Aberto |
+| IMP-V2-005 | WhatsApp só em config/env — não em docs | Aberto (política) |
 
 ---
 
@@ -91,8 +123,631 @@
 
 | ID | Decisão | Status |
 |---|---|---|
-| DEC-V2-001 | Manter stack e arquitetura Feature-Based da `rewrite`; reiniciar apenas SSOT visual/UI | Aprovado (2026-12-06) |
-| DEC-V2-002 | Arquivar backlog/reviews/baselines v1 em `docs/archive/rewrite-v1/` | Aprovado (2026-12-06) |
+| DEC-V2-001 | Manter stack/arquitetura; reiniciar SSOT visual | Aprovado |
+| DEC-V2-002 | Arquivar v1 em `docs/archive/rewrite-v1/` | Aprovado |
+| DEC-V2-010 | i18n path vs search — confirmar em TASK-005 | Pendente |
+| DEC-V2-011 | Modo review/public no Next | Pendente |
+| DEC-V2-012 | Sem formulário; WhatsApp + canais aprovados | Aprovado |
+
+---
+
+## Matriz de rastreabilidade (resumo)
+
+| Requisito | Tarefas |
+|---|---|
+| LOV-UI rotas/seções | 015, 020–026 |
+| LOV-UI chrome/brand | 011, 016–018 |
+| LOV-TOKEN / brand kit | 001, 002, 006–009 |
+| LOV-UX nav/tema/idioma/WhatsApp | 016, 017, 025, 028 |
+| LOV-FUNC content/cases/contacts | 012, 026, 034 |
+| LOV-RESP | 004, 009, 032 |
+| TECH SEO/a11y/perf | 029–031, 036 |
+
+---
+
+## Fase 0 — Fundação SSOT
+
+### TASK-001 — Versionar brand kit + vincular SSOT Lovable v2
+
+**Status:** PENDING  
+**Fase:** 0 · **Prioridade:** P0 · **Complexidade:** S · **Tipo:** DOCS/CONFIG  
+**Dependências:** NONE  
+
+#### Objetivo
+Garantir kit `ramon-brand-kit-v1` versionado e referências oficiais (commit, project ID, docs/brand) coerentes em rules/docs.
+
+#### Critérios
+- [ ] Kit não ignorado pelo git (ou cópia SSOT em `docs/brand` se política mudar)  
+- [ ] `LOVABLE-AUDIT` + `docs/brand` + rules apontam Lovable v2 + kit  
+- [ ] Arquivo v1 explicitamente não-SSOT  
+
+#### Definition of Done
+Reviewer confirma referências cruzadas sem drift de project ID/commit.
+
+---
+
+### TASK-002 — Exportar logos/favicons do kit para `public/`
+
+**Status:** PENDING · **Fase:** 0 · **P0** · **Deps:** TASK-001  
+
+#### Objetivo
+Copiar SVGs/PNGs oficiais necessários (combinada, símbolo, favicons light/dark) para `public/brand` e favicons.
+
+#### Critérios
+- [ ] Paths estáveis documentados  
+- [ ] Sem redesenhar; geometria do kit  
+- [ ] Favicons light/dark  
+
+#### DoD
+Diff de assets + lint paths; Reviewer confere origem kit.
+
+---
+
+### TASK-003 — Baselines preview / evidências visuais v2
+
+**Status:** PENDING · **Fase:** 0 · **P1** · **Deps:** TASK-001  
+
+#### Objetivo
+Capturar matriz mínima light/dark (ex. 375/768/1440) via preview MCP/CDP; documentar limites se 401.
+
+#### Critérios
+- [ ] PNGs em `docs/development/baselines/`  
+- [ ] README com origem e commit SSOT  
+- [ ] IMP-V2-001 atualizado  
+
+#### DoD
+Baselines utilizáveis pelo Reviewer na TASK-032.
+
+---
+
+### TASK-004 — Auditoria responsiva Lovable v2
+
+**Status:** PENDING · **Fase:** 0 · **P0** · **Deps:** TASK-001  
+
+#### Objetivo
+Documentar MQs 1199/1023/767/389, grid 12/8/4, max 1200px, comportamentos mobile (Evolution Lines reduzido, hero compacto).
+
+#### Critérios
+- [ ] Tabela LOV-RESP completa na auditoria ou anexo  
+- [ ] Gaps vs tokens Next listados  
+
+#### DoD
+Alimenta TASK-009 e critérios de TASK-032.
+
+---
+
+### TASK-005 — Confirmar DEC i18n (path vs `?lang=`)
+
+**Status:** PENDING · **Fase:** 0 · **P0** · **Deps:** TASK-001  
+
+#### Objetivo
+Fechar DEC-V2-010: path `/pt` `/en` (legado Next) vs search Lovable — com parity de copy e preservação de hash.
+
+#### Critérios
+- [ ] DEC registrada em TASKS  
+- [ ] Rotas alvo definidas para TASK-015  
+
+#### DoD
+DEC aprovada pelo responsável (ou default path documentado).
+
+---
+
+## Fase 2 — Design System
+
+### TASK-006 — Extrair Design Tokens
+
+**Status:** PENDING · **Fase:** 2 · **P0** · **Deps:** TASK-001  
+
+#### Objetivo
+Substituir tokens v1: importar/adaptar `ramon.tokens.css` + mapeamento Tailwind; alinhar OKLCH Lovable se houver drift documentado.
+
+#### Critérios
+- [ ] Semânticos light/dark = kit  
+- [ ] `accent-text`, `brand`, `logo`, primary hover/active  
+- [ ] Sem paleta genérica shadcn como identidade  
+
+#### DoD
+Smoke visual tokens; lint/build.
+
+---
+
+### TASK-007 — Fontes oficiais
+
+**Status:** PENDING · **Fase:** 2 · **P0** · **Deps:** TASK-001  
+
+#### Objetivo
+`next/font`: Space Grotesk, Geist, Geist Mono; remover Inter/JetBrains da identidade.
+
+#### Critérios
+- [ ] SSOT em `config/fonts.ts`  
+- [ ] Display só onde Lovable aplica (hero id)  
+
+#### DoD
+Network/fonts + build.
+
+---
+
+### TASK-008 — ThemeProvider + anti-FOUC
+
+**Status:** PENDING · **Fase:** 2 · **P0** · **Deps:** TASK-006  
+
+#### Objetivo
+Parity Lovable: toggle light/dark; system só inicial; `localStorage ramon-theme`; script anti-FOUC.
+
+#### Critérios
+- [ ] Reload preserva escolha  
+- [ ] Sem seletor “System” persistente na UI (salvo DEC)  
+
+#### DoD
+CDP smoke tema.
+
+---
+
+### TASK-009 — Responsive tokens + breakpoints v2
+
+**Status:** PENDING · **Fase:** 2 · **P0** · **Deps:** TASK-004, TASK-006  
+
+#### Objetivo
+Centralizar gutters, section spacing, max-width 1200, breakpoints derivados dos MQs Lovable.
+
+#### Critérios
+- [ ] Tokens em `src/styles` + `@theme`  
+- [ ] Documentar off-by-one min vs max se houver  
+
+#### DoD
+Reviewer valida contra TASK-004.
+
+---
+
+## Fase 3 — Primitivos e conteúdo
+
+### TASK-010 — Button editorial + Sheet/Dialog menu
+
+**Status:** PENDING · **Fase:** 3 · **P0** · **Deps:** TASK-006  
+
+#### Objetivo
+Variantes `editorial` / `editorialOutline` / `editorialGhost` / `editorialLink` + primitive de menu (Sheet ou Dialog) fiéis ao Lovable.
+
+#### Critérios
+- [ ] Tokens primary/outline/ghost  
+- [ ] Focus ring `--ring`  
+- [ ] a11y Title/Description no menu  
+
+#### DoD
+Story/smoke + lint.
+
+---
+
+### TASK-011 — Brand + favicon
+
+**Status:** PENDING · **Fase:** 3 · **P0** · **Deps:** TASK-002, TASK-006  
+
+#### Objetivo
+Componente Brand: combinada (header) e symbolOnly (footer); ponto `--primary`; favicons light/dark.
+
+#### Critérios
+- [ ] Geometria kit/Lovable  
+- [ ] Sem filtros inventados  
+
+#### DoD
+Comparação visual vs kit.
+
+---
+
+### TASK-012 — Conteúdo bilíngue
+
+**Status:** PENDING · **Fase:** 3 · **P0** · **Deps:** TASK-001  
+
+#### Objetivo
+Portar `content`, cases, projectRecords, contacts schema, experience model — sem inventar dados.
+
+#### Critérios
+- [ ] PT/EN parity Lovable  
+- [ ] Contacts centralizados; WhatsApp via env/config  
+- [ ] Features/decisions/outcomes vazios permanecem vazios  
+
+#### DoD
+Diff de strings vs Lovable amostral; build.
+
+---
+
+### TASK-013 — Layout primitives
+
+**Status:** PENDING · **Fase:** 3 · **P1** · **Deps:** TASK-006, TASK-007, TASK-009  
+
+#### Objetivo
+Container (max 1200), section heading/label, stacks conforme Lovable.
+
+#### Critérios
+- [ ] Classes/tokens alinhados  
+- [ ] Sem redesign  
+
+#### DoD
+Smoke layout 320–1440.
+
+---
+
+### TASK-014 — Graphics
+
+**Status:** PENDING · **Fase:** 3 · **P1** · **Deps:** TASK-006  
+
+#### Objetivo
+Evolution Lines + ProjectMedia (conceitual / tipado para mídia futura).
+
+#### Critérios
+- [ ] Mobile reduzido preservado  
+- [ ] Legendas honestas (conceitual vs real)  
+
+#### DoD
+Visual hero/projects.
+
+---
+
+## Fase 4 — Chrome e rotas
+
+### TASK-015 — Rotas App Router
+
+**Status:** PENDING · **Fase:** 4 · **P0** · **Deps:** TASK-005, TASK-012  
+
+#### Objetivo
+Home + cases CineMap/Terra Valor + 404/error localizados conforme DEC-V2-010.
+
+#### Critérios
+- [ ] Rotas estáveis  
+- [ ] Idioma preserva intenção Lovable  
+- [ ] Sem Pulse/Nexus  
+
+#### DoD
+Build routes + navegação smoke.
+
+---
+
+### TASK-016 — Header
+
+**Status:** PENDING · **Fase:** 4 · **P0** · **Deps:** TASK-010, TASK-011, TASK-013, TASK-015  
+
+#### Objetivo
+Skip, brand combinada, nav 5 itens, active section, collapse por medida, menu mobile a11y.
+
+#### Critérios
+- [ ] LOV-UX-001–004  
+- [ ] Expertise na nav  
+
+#### DoD
+CDP teclado/menu + visual.
+
+---
+
+### TASK-017 — Preferences
+
+**Status:** PENDING · **Fase:** 4 · **P0** · **Deps:** TASK-008, TASK-010, TASK-015  
+
+#### Objetivo
+Toggle idioma + tema; labels a11y; persistência.
+
+#### Critérios
+- [ ] Hash/posição ao trocar idioma  
+- [ ] Sem UI “System” persistente indevida  
+
+#### DoD
+Smoke locale/tema.
+
+---
+
+### TASK-018 — Footer
+
+**Status:** PENDING · **Fase:** 4 · **P1** · **Deps:** TASK-011, TASK-012  
+
+#### Objetivo
+Símbolo RD, “Engineering evolution.”, meta, back-to-top.
+
+#### Critérios
+- [ ] Não usar combinada no footer  
+- [ ] Copy bilíngue  
+
+#### DoD
+Visual footer light/dark.
+
+---
+
+### TASK-019 — Root layout / shell
+
+**Status:** PENDING · **Fase:** 4 · **P0** · **Deps:** TASK-007, TASK-008, TASK-016, TASK-017, TASK-018  
+
+#### Objetivo
+Composição global: fonts, theme script, header/main/footer, lang.
+
+#### Critérios
+- [ ] RSC onde possível  
+- [ ] Anti-FOUC  
+- [ ] Remover chrome legado conflitante  
+
+#### DoD
+lint/build + smoke home.
+
+---
+
+## Fase 5 — Seções e cases
+
+### TASK-020 — Hero
+
+**Status:** PENDING · **Fase:** 5 · **P0** · **Deps:** TASK-013, TASK-014, TASK-019  
+
+#### Objetivo
+Parity hero Lovable (eyebrow, nome, role, CTAs, WhatsApp, Evolution Lines, scroll).
+
+#### Critérios
+- [ ] Copy PT/EN  
+- [ ] Compactação mobile (início dos projetos visível em ~390×841)  
+- [ ] Tokens/marca  
+
+#### DoD
+Baselines hero + CDP.
+
+---
+
+### TASK-021 — Projects
+
+**Status:** PENDING · **Fase:** 5 · **P0** · **Deps:** TASK-012, TASK-014, TASK-019  
+
+#### Objetivo
+Lista CineMap / Terra Valor alternada; status honesto; links para cases.
+
+#### Critérios
+- [ ] Sem Pulse/Nexus  
+- [ ] Nota corporativa só em review se aplicável  
+
+#### DoD
+Visual + navegação cases.
+
+---
+
+### TASK-022 — Experience
+
+**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
+
+#### Objetivo
+Timeline qualitativa Estágio → Mobile Pleno; pending note se sem verifiedExperience.
+
+#### Critérios
+- [ ] Sem inventar empresa/datas  
+- [ ] Contribuições do content  
+
+#### DoD
+Visual experience-band.
+
+---
+
+### TASK-023 — Expertise
+
+**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
+
+#### Objetivo
+Grid assimétrico: Mobile core + Full Stack + Infra.
+
+#### Critérios
+- [ ] Tech lists Lovable  
+- [ ] Ícones/composição parity  
+
+#### DoD
+Visual 320–1440.
+
+---
+
+### TASK-024 — About
+
+**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
+
+#### Objetivo
+Narrativa + princípios + knowledge row (copy pública vs review).
+
+#### Critérios
+- [ ] Sem repetir hero  
+- [ ] Knowledge sem materiais inventados  
+
+#### DoD
+Visual about-band.
+
+---
+
+### TASK-025 — Contact
+
+**Status:** PENDING · **Fase:** 5 · **P0** · **Deps:** TASK-012, TASK-019  
+
+#### Objetivo
+WhatsApp primário; directory de canais só configurados; sem formulário.
+
+#### Critérios
+- [ ] `wa.me` + mensagem localizada  
+- [ ] noreferrer noopener  
+- [ ] Sem links falsos  
+
+#### DoD
+URL WhatsApp testada (intercept); visual.
+
+---
+
+### TASK-026 — Case studies
+
+**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-015, TASK-016, TASK-018  
+
+#### Objetivo
+Páginas CineMap/Terra Valor: seções tipadas; vazios não renderizam listas fictícias; next case; contato discreto.
+
+#### Critérios
+- [ ] Estrutura Lovable  
+- [ ] Nota de validação única  
+- [ ] Bilíngue  
+
+#### DoD
+Navegação cases + visual.
+
+---
+
+### TASK-027 — Remover UI legada v1
+
+**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-020–026  
+
+#### Objetivo
+Remover seções/estilos/rotas Pulse-Nexus/Stack/AI/Skills e tokens mortos da v1.
+
+#### Critérios
+- [ ] Sem imports mortos  
+- [ ] Build limpo  
+
+#### DoD
+Review `remove` + build.
+
+---
+
+### TASK-034 — Contacts reais (env)
+
+**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-025  
+
+#### Objetivo
+Ligar WhatsApp (e futuros canais) via env/config sem commit de segredos; documentar `.env.example` sem número real se sensível.
+
+#### Critérios
+- [ ] Sem vazamento em docs/git  
+- [ ] IMP-V2-002/005 atualizados  
+
+#### DoD
+Review security + smoke links.
+
+---
+
+## Fase 6 — Motion e apresentação
+
+### TASK-028 — Motion / reduced-motion
+
+**Status:** PENDING · **Fase:** 6 · **P1** · **Deps:** TASK-020–026  
+
+#### Objetivo
+Transições discretas Lovable; `prefers-reduced-motion` desliga.
+
+#### Critérios
+- [ ] Sem animações extras  
+- [ ] Evidência reduce on/off  
+
+#### DoD
+CDP motion.
+
+---
+
+### TASK-035 — Presentation review vs public
+
+**Status:** PENDING · **Fase:** 6 · **P2** · **Deps:** TASK-012, TASK-025, TASK-026 · **Bloqueio:** DEC-V2-011  
+
+#### Objetivo
+Se aprovado: flag review/public (avisos admin só em review; noindex em review).
+
+#### Critérios
+- [ ] DEC-V2-011 fechada  
+- [ ] Parity Lovable presentation.ts  
+
+#### DoD
+Testes de regra + smoke.
+
+---
+
+## Fase 7 — Qualidade
+
+### TASK-029 — SEO metadata
+
+**Status:** PENDING · **Fase:** 7 · **P1** · **Deps:** TASK-015, TASK-026  
+
+#### Objetivo
+Metadata API parity `portfolioMeta`; robots conforme presentation; sem og:image inventada.
+
+#### Critérios
+- [ ] PT/EN titles/descriptions  
+- [ ] Cases/home robots corretos  
+
+#### DoD
+Inspeção `<head>`.
+
+---
+
+### TASK-030 — Acessibilidade
+
+**Status:** PENDING · **Fase:** 7 · **P1** · **Deps:** TASK-016–026  
+
+#### Objetivo
+Teclado, foco, contraste light/dark, skip, alvos toque, zoom, reflow ≥320.
+
+#### Critérios
+- [ ] Checklist rule `11`  
+- [ ] Divergências visuais por a11y documentadas  
+
+#### DoD
+Evidências CDP/axe smoke.
+
+---
+
+### TASK-031 — Performance
+
+**Status:** PENDING · **Fase:** 7 · **P2** · **Deps:** TASK-002, TASK-007, TASK-020, TASK-021  
+
+#### Objetivo
+Fontes/`next/image`/SVG; evitar CLS; sem claims Lighthouse sem evidência.
+
+#### Critérios
+- [ ] `sizes`/prioridade hero quando aplicável  
+- [ ] Build size sanity  
+
+#### DoD
+Notas + build.
+
+---
+
+### TASK-033 — Infra de testes
+
+**Status:** PENDING · **Fase:** 7 · **P2** · **Deps:** TASK-001  
+
+#### Objetivo
+Opcional: Vitest para rules (contacts, brand colors) — **só com autorização de deps**.
+
+#### Critérios
+- [ ] Autorização explícita  
+- [ ] Testes não inventam dados profissionais  
+
+#### DoD
+CI local yarn test.
+
+---
+
+## Fase 8 — Fechamento
+
+### TASK-032 — Validação visual + responsiva final
+
+**Status:** PENDING · **Fase:** 8 · **P0** · **Deps:** TASK-003, TASK-004, TASK-028–031  
+
+#### Objetivo
+Comparação Next vs Lovable/kit nas viewports da matriz; light/dark; PT/EN; home+cases.
+
+#### Critérios
+- [ ] Sem overflow/overlap  
+- [ ] Divergências listadas  
+- [ ] Reviewer independente  
+
+#### DoD
+Relatório + baselines.
+
+---
+
+### TASK-036 — Publicação / domínio / sitemap
+
+**Status:** PENDING · **Fase:** 8 · **P2** · **Deps:** TASK-029, TASK-032  
+
+#### Objetivo
+Quando autorizado: publish Lovable e/ou Next; canonical; sitemap; robots produção.
+
+#### Critérios
+- [ ] Autorização explícita  
+- [ ] Sem vazar preview como domínio definitivo  
+
+#### DoD
+URLs live documentadas.
 
 ---
 
@@ -100,4 +755,5 @@
 
 | Data | Evento |
 |---|---|
-| 2026-12-06 | Reset de SSOT na branch `rewrite-v2`; arquivo v1 criado; backlog zerado |
+| 2026-12-06 | Reset SSOT rewrite-v2 |
+| 2026-12-06 | Auditoria Lovable v2 `ba27f721…` + brand kit; backlog TASK-001–036 criado |

@@ -1,0 +1,40 @@
+# Marca — ramon. (Brand Kit v1)
+
+**Conceito:** Hidden Identity / Cyber Cyan  
+**Fonte oficial do kit:** [`ramon-brand-kit-v1/`](../../ramon-brand-kit-v1/) (raiz do repo)  
+**Manual:** [`ramon-brand-kit-v1/ramon-manual-de-marca.pdf`](../../ramon-brand-kit-v1/ramon-manual-de-marca.pdf)  
+**Protótipo UI (SSOT visual):** Lovable **Portfólio, Ramon Dias v2** — ver [`docs/development/LOVABLE-AUDIT.md`](../development/LOVABLE-AUDIT.md)
+
+## Prioridade de referências
+
+1. Pedidos explícitos do responsável  
+2. Protótipo Lovable v2 (commit SSOT)  
+3. Manual + kit `ramon-brand-kit-v1`  
+4. Design System extraído no Next  
+5. shadcn/ui (técnico — nunca prevalece sobre a marca)
+
+## Decisões aprovadas (kit)
+
+| Tema | Fundo | Primary / accent-text | Botão (texto) |
+|---|---|---|---|
+| Light | `#F7F7F7` | `#0369A1` (sky-700) | `#FFFFFF` |
+| Dark | `#101010` | `#22D3EE` (cyan-400) | `#101010` |
+
+- Cor institucional: `#22D3EE`  
+- Marca prioritariamente monocromática (`--logo`); ponto do wordmark usa `--primary` no Lovable  
+- Fontes: **Space Grotesk** (display), **Geist** (corpo), **Geist Mono** (técnica)  
+- Tokens: `tokens/ramon.tokens.css` + `ramon.tailwind.css` + `ramon.tokens.json`  
+- Logos: símbolo RD, assinatura, combinada (RD + ramon.), favicons light/dark — SVG + PNG  
+
+## Integração no Next
+
+1. Importar tokens do kit (ou cópia em `src/styles/` derivada sem drift) na ordem: Tailwind → `ramon.tokens.css` → `ramon.tailwind.css`  
+2. Temas via `.dark` / `data-theme="dark"`  
+3. CTAs: `bg-primary text-primary-foreground`; links: `text-accent-text`; foco: `ring-ring`  
+4. Assets de produção em `public/brand/` e favicons — exportar a partir do kit (tarefa dedicada)
+
+## Uso no header/footer (Lovable)
+
+- Header / menu mobile: assinatura **combinada** (RD + ramon.)  
+- Footer / favicons: **símbolo** RD isolado  
+- Wordmark: paths oficiais; letras `--logo`, ponto `--primary`

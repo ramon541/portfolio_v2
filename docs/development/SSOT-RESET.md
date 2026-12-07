@@ -1,33 +1,38 @@
 # Reset de SSOT — rewrite-v2
 
-**Data:** 2026-12-06  
+**Data reset:** 2026-12-06  
+**Auditoria Lovable v2:** 2026-12-06  
 **Branch:** `rewrite-v2`  
 **Base:** `rewrite` (v1)
 
 ## Decisão
 
-| Mantém | Reinicia |
+| Mantém | Reinicia / realinha |
 |---|---|
-| Stack (Next 16, React 19, TS strict, Tailwind 4, shadcn técnico) | SSOT visual (Lovable + marca) |
-| Arquitetura Feature-Based (`src/`) | Tokens, temas, assets de marca |
-| Workflow `.cursor` (rules, skills, agents, task-cycle, gcp) | Auditoria, backlog, reviews, baselines |
-| Regras de engenharia (01–14, 19–20, etc.) | Critérios amarrados ao protótipo antigo |
+| Stack (Next 16, React 19, TS, Tailwind 4, shadcn técnico) | SSOT visual → Lovable **Portfólio, Ramon Dias v2** |
+| Arquitetura Feature-Based (`src/`) | Marca → kit **`ramon-brand-kit-v1`** (Cyber Cyan) |
+| Workflow `.cursor` (skills, agents, task-cycle, gcp) | Tokens, seções, cases, conteúdo |
+| Regras de engenharia | Backlog TASK-001–036 |
+
+## SSOT vigente
+
+| Campo | Valor |
+|---|---|
+| Lovable | Project `cd23562f-96e5-4679-b5cb-da6622de5e54` |
+| Commit | `ba27f72172ee447ce09385c1d19ffcbc7da4e7be` |
+| Marca | `ramon-brand-kit-v1/` + `docs/brand/README.md` |
+| Auditoria | `docs/development/LOVABLE-AUDIT.md` |
+| Backlog | `docs/development/TASKS.md` |
+| Arquivo v1 | `docs/archive/rewrite-v1/` (histórico) |
 
 ## Estado operacional
 
-1. Docs v1 → `docs/archive/rewrite-v1/`
-2. `TASKS.md` / `LOVABLE-AUDIT.md` / baselines → scaffolds vazios (pendentes do novo Lovable)
-3. Handoff + run-state → `idle`
-4. Código `src/` da UI v1 permanece temporariamente — **não é SSOT**; será substituído após auditoria do novo protótipo
+1. Docs v1 arquivados  
+2. Auditoria + backlog v2 criados  
+3. Rules `00` / `01` / `15` / `17` / `18` / `21` atualizadas  
+4. Handoff/run-state idle até `/task-cycle`  
+5. Código UI legado permanece até tarefas de realinhamento (`TASK-027` remove residual)
 
-## Próximos passos (Planner)
+## Próximo passo
 
-1. Vincular o novo projeto Lovable (nome, URL, commit SSOT quando estável)
-2. Anexar / referenciar o manual da marca
-3. Rodar auditoria → preencher `LOVABLE-AUDIT.md`
-4. Criar backlog em `TASKS.md` (recomeçar IDs em TASK-001 ou série nova, ex. TASK-101)
-5. Extrair tokens/assets e reimplementar seções com fidelidade ao novo SSOT
-
-## Impedimento atual
-
-Protótipo Lovable ainda em criação — **sem commit SSOT aprovado**. Não implementar UI definitiva até a auditoria.
+`/task-cycle next` ou `/task-cycle all` a partir de **TASK-001**.
