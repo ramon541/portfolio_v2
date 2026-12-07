@@ -77,7 +77,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-018 | Footer (símbolo RD) | 4 | P1 | TASK-011, TASK-012 | DONE |
 | TASK-019 | Shell / root layout composição | 4 | P0 | TASK-007, TASK-008, TASK-016–018 | DONE |
 | TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | DONE |
-| TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | READY_FOR_REVIEW |
+| TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | DONE |
 | TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
 | TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
 | TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
@@ -880,7 +880,7 @@ Baselines hero + CDP.
 
 ### TASK-021 — Projects
 
-**Status:** READY_FOR_REVIEW · **Fase:** 5 · **P0** · **Deps:** TASK-012, TASK-014, TASK-019  
+**Status:** DONE · **Fase:** 5 · **P0** · **Deps:** TASK-012, TASK-014, TASK-019
 
 #### Objetivo
 Lista CineMap / Terra Valor alternada; status honesto; links para cases.
@@ -905,6 +905,35 @@ Visual + navegação cases.
 - **Bloqueios:** nenhum  
 - **Próximo estado sugerido:** READY_FOR_REVIEW  
 - **Review:** `docs/development/reviews/TASK-021.md`  
+
+#### Registro (Reviewer)
+
+- **Veredito:** CHANGES_REQUESTED (ciclo 1)  
+- **Review:** `docs/development/reviews/TASK-021.md`  
+- **Evidências:** Lovable MCP home/styles @ SSOT; CDP `:3540` 390/1440/320 light+dark; EN copy; cases HTTP 200; lint/build 0; `file`/`identify` baselines  
+- **Issues:** REV-001 (medium) — `light/projects-1440.png` e `dark/projects-1440.png` são 566×834 (mobile), não desktop ~1440  
+- **Commits:** nenhum (`/gcp` bloqueado até DONE)  
+- **Nota:** Código de produto PASS em critérios/navegação; só regenerar baselines 1440  
+
+#### Registro (Developer) — ciclo 2 (REV-001)
+
+- **Ciclo:** 2  
+- **Resumo:** Regenerou `docs/development/baselines/light/projects-1440.png` e `dark/projects-1440.png` em viewport real **1440×900** (CDP `Emulation.setDeviceMetricsOverride` + `Page.captureScreenshot` em `:3550`) — layout 12-col alternado CineMap copy←fig / Terra fig←copy; sem alteração de código de produto; manteve `light/projects-390.png`.  
+- **Arquivos:** `docs/development/baselines/light/projects-1440.png`, `docs/development/baselines/dark/projects-1440.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
+- **Verificações:** CDP `:3550` 1440×900 — grid 12×70px; cine copyLeft 161 / figLeft 631; terra figLeft 161 / copyLeft 819; light `#f7f7f7`; dark `#101010` / primary `#22d3ee`; `file`/`identify` → ambos PNG **1440×900** (antes 566×834); `projects-390.png` permanece 566×834  
+- **Evidências:** Artefatos no disco 1440×900 RGB; layout alternado confirmado via CDP antes da captura; `browser_take_screenshot` permanece 566×834 (painel IDE) — baselines gravadas só com CDP `Page.captureScreenshot`  
+- **Limitações:** Sem commit/push (ciclo automático); review file não alterado (só Reviewer)  
+- **Bloqueios:** nenhum  
+- **Próximo estado sugerido:** READY_FOR_REVIEW
+- **Review:** `docs/development/reviews/TASK-021.md`
+
+#### Registro (Reviewer) — ciclo 2
+
+- **Veredito:** DONE (ciclo 2 — REV-001 resolvida)
+- **Review:** `docs/development/reviews/TASK-021.md`
+- **Evidências:** `file`/`identify` light+dark `projects-1440.png` = **1440×900**; `projects-390` 566×834; thirds MD5 distintos; CDP `:3560` 1440 grid 12×70, cine copy←fig / terra fig←copy; tokens light `#f7f7f7`/`#0369a1` dark `#101010`/`#22d3ee`; sem Pulse/Nexus
+- **Issues:** nenhuma (REV-001 fechada)
+- **Commits:** `fa9ec9f` (feat), `02771d8` (baselines), `662afe7` (review); progresso no commit docs seguinte
 
 ---
 
@@ -1189,3 +1218,5 @@ URLs live documentadas.
 | 2026-12-07 | TASK-018 → `DONE` (Footer símbolo RD; meta bilíngue; back-to-top; `/gcp`) |
 | 2026-12-07 | TASK-019 → `READY_FOR_REVIEW` (SiteShell Header/main/Footer; anti-FOUC/lang; lint/build + CDP smoke) |
 | 2026-12-07 | TASK-021 → `READY_FOR_REVIEW` (Projects CineMap/Terra Valor; status honesto; links cases) |
+| 2026-12-07 | TASK-021 → `CHANGES_REQUESTED` (REV-001: baselines projects-1440 são 566×834) |
+| 2026-12-07 | TASK-021 → `READY_FOR_REVIEW` (ciclo 2: regenerou light/dark projects-1440 em 1440×900) |
