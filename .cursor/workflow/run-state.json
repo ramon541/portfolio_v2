@@ -9,13 +9,14 @@
     "TASK-020",
     "TASK-021",
     "TASK-025",
-    "TASK-003"
+    "TASK-003",
+    "TASK-022"
   ],
   "currentTaskId": null,
   "stopReason": null,
   "startedAt": "2026-12-07T07:27:00-03:00",
-  "updatedAt": "2026-12-07T18:50:00-03:00",
+  "updatedAt": "2026-12-07T19:10:00-03:00",
   "lastCompletedTaskId": "TASK-003",
   "nextExpected": "select_next",
-  "notes": "TASK-003 DONE+gcpDone; orchestrator pode selecionar próxima elegível (P1: TASK-022+)"
+  "notes": "TASK-003 DONE+gcpDone; next P1 elegível TASK-022 (P0+P1 filter: 022,023,024,026,027,028,029,030,034; 032 deps 028–031 ainda PENDING)"
 }
