@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { SiteShell } from "@/components/layout/site-shell";
 import { isLocale, LOCALES, type Locale } from "@/config/locale";
 import {
   isProjectId,
@@ -27,5 +28,9 @@ export default async function CasePage({
   const locale: Locale = rawLocale;
   const projectId: ProjectId = slug;
 
-  return <CaseRouteScaffold locale={locale} projectId={projectId} />;
+  return (
+    <SiteShell locale={locale} pathname={`/${locale}/projects/${projectId}`}>
+      <CaseRouteScaffold locale={locale} projectId={projectId} />
+    </SiteShell>
+  );
 }

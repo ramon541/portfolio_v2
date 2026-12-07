@@ -1,5 +1,8 @@
+"use client";
+
 import { ArrowUp } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { Brand } from "@/components/shared/brand";
 import { Button } from "@/components/ui/button";
@@ -19,17 +22,19 @@ function homeBase(locale: Locale, pathnameHint?: string): string {
 
 export interface FooterProps {
   locale: Locale;
-  /** When on `/pt…`, keep explicit PT home (DEC-V2-010). */
+  /** When on `/pt…`, keep explicit PT home (DEC-V2-010). Falls back to `usePathname`. */
   pathname?: string;
 }
 
 /**
  * Site footer — Lovable `PortfolioFooter` @ ba27f721…
  * Brand `symbolOnly` (RD); signature; meta; back-to-top → `#top`.
+ * Client leaf so SiteShell layouts can omit pathname (parity Header).
  */
-export function Footer({ locale, pathname }: FooterProps) {
+export function Footer({ locale, pathname: pathnameHint }: FooterProps) {
+  const pathname = usePathname();
   const t = content[locale];
-  const base = homeBase(locale, pathname);
+  const base = homeBase(locale, pathnameHint ?? pathname);
 
   return (
     <footer

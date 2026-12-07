@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { SiteShell } from "@/components/layout/site-shell";
 import { ScaffoldPlaceholder } from "@/components/shared/scaffold-placeholder";
 import { isLocale, LOCALES, type Locale } from "@/config/locale";
 
@@ -18,5 +19,9 @@ export default async function LocalePage({
   }
 
   const locale: Locale = raw;
-  return <ScaffoldPlaceholder locale={locale} pathname={`/${locale}`} />;
+  return (
+    <SiteShell locale={locale} pathname={`/${locale}`}>
+      <ScaffoldPlaceholder locale={locale} />
+    </SiteShell>
+  );
 }

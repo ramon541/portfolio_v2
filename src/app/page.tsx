@@ -1,6 +1,11 @@
+import { SiteShell } from "@/components/layout/site-shell";
 import { ScaffoldPlaceholder } from "@/components/shared/scaffold-placeholder";
 
-/** Temporary root — legacy PortfolioShell removed; Lovable v2 rebuild pending. */
+/** Default PT home (`/`) — chrome via SiteShell (Lovable `__root` parity). */
 export default function RootPage() {
-  return <ScaffoldPlaceholder locale="pt" pathname="/" />;
+  return (
+    <SiteShell locale="pt" pathname="/">
+      <ScaffoldPlaceholder locale="pt" />
+    </SiteShell>
+  );
 }
