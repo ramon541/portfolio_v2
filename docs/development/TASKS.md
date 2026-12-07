@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 30 |
+| PENDING | 29 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 6 |
-| Conclusão | **17%** |
+| DONE | 7 |
+| Conclusão | **19%** |
 
 ---
 
@@ -64,7 +64,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-005 | Confirmar DEC i18n path vs `?lang=` | 0 | P0 | TASK-001 | DONE |
 | TASK-006 | Extrair Design Tokens (kit + Lovable → `src/styles`) | 2 | P0 | TASK-001 | DONE |
 | TASK-007 | Fontes Space Grotesk / Geist / Geist Mono | 2 | P0 | TASK-001 | DONE |
-| TASK-008 | ThemeProvider light/dark + anti-FOUC `ramon-theme` | 2 | P0 | TASK-006 | PENDING |
+| TASK-008 | ThemeProvider light/dark + anti-FOUC `ramon-theme` | 2 | P0 | TASK-006 | DONE |
 | TASK-009 | Responsive tokens + breakpoints v2 | 2 | P0 | TASK-004, TASK-006 | PENDING |
 | TASK-010 | Button editorial + Sheet/Dialog menu | 3 | P0 | TASK-006 | PENDING |
 | TASK-011 | Brand (combinada / símbolo) + favicon | 3 | P0 | TASK-002, TASK-006 | PENDING |
@@ -433,17 +433,34 @@ Network/fonts + build.
 
 ### TASK-008 — ThemeProvider + anti-FOUC
 
-**Status:** PENDING · **Fase:** 2 · **P0** · **Deps:** TASK-006  
+**Status:** DONE · **Fase:** 2 · **P0** · **Deps:** TASK-006  
 
 #### Objetivo
 Parity Lovable: toggle light/dark; system só inicial; `localStorage ramon-theme`; script anti-FOUC.
 
 #### Critérios
-- [ ] Reload preserva escolha  
-- [ ] Sem seletor “System” persistente na UI (salvo DEC)  
+- [x] Reload preserva escolha  
+- [x] Sem seletor “System” persistente na UI (salvo DEC)  
 
 #### DoD
 CDP smoke tema.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Alinhou anti-FOUC ao ScriptOnce Lovable (`p==='dark'||(p!=='light'&&prefers-color-scheme)`); `ThemeProvider` next-themes (`ramon-theme`, `.dark`, system só default, themes light/dark); helpers `readThemePreference`/`resolveTheme`/`nextTheme` parity Lovable settings. Sem UI de tema (TASK-017).  
+- **Arquivos:** `src/components/providers/theme-config.ts`, `src/components/providers/theme-provider.tsx`, `src/app/layout.tsx` (já wired), `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- **Verificações:** `yarn lint` 0; `yarn build` 0; CDP `localhost:3470` — `ramon-theme=dark` reload → `.dark` + bg `#101010` / primary `#22d3ee`; `light` reload → sem `.dark` + bg `#f7f7f7` / primary `#0369a1`; sem seletor System no DOM  
+- **Limitações:** Toggle Preferences = TASK-017; sem commit/push  
+- **Review:** `docs/development/reviews/TASK-008.md`  
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)  
+- **Review:** `docs/development/reviews/TASK-008.md`  
+- **Evidências:** anti-FOUC parity Lovable ScriptOnce; CDP dark reload `.dark`+`#101010`/`#22d3ee`; light reload `#f7f7f7`/`#0369a1`; sem System UI; lint exit 0  
+- **Issues:** nenhuma  
+- **Commits:** (após `/gcp`)  
 
 ---
 
