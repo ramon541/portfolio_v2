@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 35 |
+| PENDING | 34 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 1 |
-| Conclusão | **3%** |
+| DONE | 2 |
+| Conclusão | **6%** |
 
 ---
 
@@ -58,7 +58,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | ID | Título | Fase | Prioridade | Deps | Status |
 |---|---|---|---|---|---|
 | TASK-001 | Versionar brand kit + vincular SSOT Lovable v2 | 0 | P0 | NONE | DONE |
-| TASK-002 | Exportar logos/favicons do kit para `public/` | 0 | P0 | TASK-001 | PENDING |
+| TASK-002 | Exportar logos/favicons do kit para `public/` | 0 | P0 | TASK-001 | DONE |
 | TASK-003 | Baselines preview / evidências visuais v2 | 0 | P1 | TASK-001 | PENDING |
 | TASK-004 | Auditoria responsiva Lovable v2 (matriz MQ) | 0 | P0 | TASK-001 | PENDING |
 | TASK-005 | Confirmar DEC i18n path vs `?lang=` | 0 | P0 | TASK-001 | PENDING |
@@ -185,18 +185,41 @@ Reviewer confirma referências cruzadas sem drift de project ID/commit.
 
 ### TASK-002 — Exportar logos/favicons do kit para `public/`
 
-**Status:** PENDING · **Fase:** 0 · **P0** · **Deps:** TASK-001  
+**Status:** DONE
+**Fase:** 0 · **Prioridade:** P0 · **Complexidade:** S · **Tipo:** ASSETS/DOCS
+**Dependências:** TASK-001
 
 #### Objetivo
 Copiar SVGs/PNGs oficiais necessários (combinada, símbolo, favicons light/dark) para `public/brand` e favicons.
 
 #### Critérios
-- [ ] Paths estáveis documentados  
-- [ ] Sem redesenhar; geometria do kit  
-- [ ] Favicons light/dark  
+- [x] Paths estáveis documentados
+- [x] Sem redesenhar; geometria do kit
+- [x] Favicons light/dark
 
-#### DoD
+#### Definition of Done
 Diff de assets + lint paths; Reviewer confere origem kit.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1
+- **Resumo:** Exportou combinada + símbolo light/dark (SVG/PNG) do kit para `public/brand/`; reafirmou favicons SVG light/dark na raiz de `public/` (byte-idênticos ao kit; já referenciados em `layout.tsx`); adicionou companions ICO/PNG-32 do kit; documentou paths em `public/brand/README.md` e `docs/brand/README.md`.
+- **Arquivos:** `public/brand/*`, `public/favicon-light.svg`, `public/favicon-dark.svg`, `public/favicon-light.ico`, `public/favicon-dark.ico`, `public/favicon-light-32.png`, `public/favicon-dark-32.png`, `public/brand/README.md`, `docs/brand/README.md`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- **Decisões técnicas:** Paths públicos estáveis espelham nomes do kit (`ramon-combinada-*`, `ramon-simbolo-*`); favicons primários na raiz como Lovable (`/favicon-light.svg` / `/favicon-dark.svg`); ICO/32 são companions oficiais do kit (não inventados); componente React Brand permanece na TASK-011.
+- **Verificações:** `cmp` byte-a-byte kit→`public` (SVG combinada/símbolo/favicon light+dark); `sha256` prefixos registrados; `layout.tsx` icons = Lovable `__root` links; sem alteração de código TS/TSX → lint/build não reexecutados.
+- **Commits:** nenhum (ciclo automático — Developer sem commit)
+- **Evidências:** `cmp` OK em 6 SVGs; sha256[:16] — favicon-light `59b5f4ddbe2c5a82`, favicon-dark `0a12dad5a67dc3cd`, combinada-light `6109fd3e60e482ab`, combinada-dark `b30026bf1b6de80b`, simbolo-light `555a655a7f5da292`, simbolo-dark `5cec8a83079434c9`; Lovable MCP `read_file` `__root.tsx` @ `ba27f721…` confirma `/favicon-light.svg` + `/favicon-dark.svg`.
+- **Limitações:** Variantes sky/cyber/preto/branco e assinatura não copiadas (permanecem no kit; não usadas pelo Lovable no chrome); Brand React inline = TASK-011.
+- **Bloqueios:** nenhum
+- **Próximo estado sugerido:** READY_FOR_REVIEW
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Review:** `docs/development/reviews/TASK-002.md`
+- **Evidências:** `cmp` 14/14 kit→public; docs de paths; `layout.tsx` icons light/dark
+- **Issues:** nenhuma
+- **Commits:** `b8e9079` (assets), `13508a3` (docs paths); aprovação em `docs/development/reviews/TASK-002.md`
 
 ---
 
@@ -776,3 +799,5 @@ URLs live documentadas.
 | 2026-12-06 | Auditoria Lovable v2 `ba27f721…` + brand kit; backlog TASK-001–036 criado |
 | 2026-12-06 | TASK-001 → `READY_FOR_REVIEW` (kit tracked + cross-refs SSOT verificados) |
 | 2026-12-06 | TASK-001 → `DONE` (review independente; sem drift SSOT) |
+| 2026-12-06 | TASK-002 → `READY_FOR_REVIEW` (export kit → `public/brand` + favicons; paths documentados) |
+| 2026-12-06 | TASK-002 → `DONE` (review independente; cmp 14/14 kit→public; paths documentados) |
