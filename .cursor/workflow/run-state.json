@@ -33,9 +33,9 @@
   "currentTaskId": "TASK-033",
   "stopReason": null,
   "startedAt": "2026-12-07T19:38:00-03:00",
-  "updatedAt": "2026-12-07T23:30:00Z",
+  "updatedAt": "2026-12-07T23:31:00Z",
   "lastCompletedTaskId": "TASK-033",
-  "nextExpected": "idle",
+  "nextExpected": "developing",
   "lastHookFollowupKey": null,
-  "notes": "TASK-033 DONE+gcp hashes synced; push next (batch 9/12); next eleg\u00edvel TASK-034"
+  "notes": "TASK-033 DONE+gcp pushed; batch 9/12; next eleg\u00edvel TASK-034"
 }
