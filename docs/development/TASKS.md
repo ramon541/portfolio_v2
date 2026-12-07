@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 33 |
+| PENDING | 32 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 3 |
-| Conclusão | **8%** |
+| DONE | 4 |
+| Conclusão | **11%** |
 
 ---
 
@@ -61,7 +61,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-002 | Exportar logos/favicons do kit para `public/` | 0 | P0 | TASK-001 | DONE |
 | TASK-003 | Baselines preview / evidências visuais v2 | 0 | P1 | TASK-001 | PENDING |
 | TASK-004 | Auditoria responsiva Lovable v2 (matriz MQ) | 0 | P0 | TASK-001 | DONE |
-| TASK-005 | Confirmar DEC i18n path vs `?lang=` | 0 | P0 | TASK-001 | PENDING |
+| TASK-005 | Confirmar DEC i18n path vs `?lang=` | 0 | P0 | TASK-001 | DONE |
 | TASK-006 | Extrair Design Tokens (kit + Lovable → `src/styles`) | 2 | P0 | TASK-001 | PENDING |
 | TASK-007 | Fontes Space Grotesk / Geist / Geist Mono | 2 | P0 | TASK-001 | PENDING |
 | TASK-008 | ThemeProvider light/dark + anti-FOUC `ramon-theme` | 2 | P0 | TASK-006 | PENDING |
@@ -125,7 +125,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 |---|---|---|
 | DEC-V2-001 | Manter stack/arquitetura; reiniciar SSOT visual | Aprovado |
 | DEC-V2-002 | Arquivar v1 em `docs/archive/rewrite-v1/` | Aprovado |
-| DEC-V2-010 | i18n path vs search — confirmar em TASK-005 | Pendente |
+| DEC-V2-010 | i18n path locale (`/pt`,`/en`) com parity de copy vs search Lovable | Decidido (default path) |
 | DEC-V2-011 | Modo review/public no Next | Pendente |
 | DEC-V2-012 | Sem formulário; WhatsApp + canais aprovados | Aprovado |
 
@@ -278,17 +278,80 @@ Alimenta TASK-009 e critérios de TASK-032.
 
 ### TASK-005 — Confirmar DEC i18n (path vs `?lang=`)
 
-**Status:** PENDING · **Fase:** 0 · **P0** · **Deps:** TASK-001  
+**Status:** DONE  
+**Fase:** 0 · **Prioridade:** P0 · **Complexidade:** S · **Tipo:** DOCS/DEC  
+**Dependências:** TASK-001  
+**Review:** [`reviews/TASK-005.md`](./reviews/TASK-005.md)  
+
 
 #### Objetivo
 Fechar DEC-V2-010: path `/pt` `/en` (legado Next) vs search Lovable — com parity de copy e preservação de hash.
 
 #### Critérios
-- [ ] DEC registrada em TASKS  
-- [ ] Rotas alvo definidas para TASK-015  
+- [x] DEC registrada em TASKS  
+- [x] Rotas alvo definidas para TASK-015  
 
 #### DoD
 DEC aprovada pelo responsável (ou default path documentado).
+
+#### DEC-V2-010 — Outcome
+
+**Decisão:** path locale no App Router (`/pt`, `/en`) — **default path documentado** (responsável indisponível; DoD permite).
+
+| Dimensão | Lovable v2 (SSOT UI) | Next (alvo rewrite-v2) |
+|---|---|---|
+| Mecanismo | search `?lang=en` (omitido = `pt-BR`) | segmento de path `[locale]` ∈ `{pt,en}` |
+| Home PT | `/` | `/` (default PT) e `/pt` (explícito) |
+| Home EN | `/?lang=en` | `/en` |
+| Cases | `/projetos/cinemap`, `/projetos/terra-valor` + search | `/[locale]/projects/cinemap`, `/[locale]/projects/terra-valor` |
+| 404 / error | copy via `search.lang` | `not-found` / error localizados por locale |
+| Códigos | conteúdo `pt-BR` \| `en`; URL `lang=en` | path `pt` \| `en`; `html[lang]` = `pt-BR` \| `en` |
+| Hash / âncoras | `changeLanguage` preserva `hash` + scroll (LOV-UX-006) | switcher (TASK-017) deve preservar hash (`/pt#projects` ↔ `/en#projects`) e path de case |
+| Persistência | URL search | path + `localStorage ramon-locale` (TASK-017; já previsto no scaffold) |
+
+**Rationale (default path):**
+1. **App Router / SEO** — URLs estáveis por idioma, `generateStaticParams`, metadata/hreflang por path (TASK-029); search `?lang=` é frágil para indexação e compartilhamento.
+2. **Parity de copy** — mesmo inventário bilíngue Lovable; só muda o *carrier* do locale (path vs search), não o conteúdo.
+3. **Scaffold existente** — `src/app/[locale]/`, `config/locale.ts` (`LOCALES=["pt","en"]`) já alinhados ao path; reverter para search seria regressão arquitetural sem ganho de fidelidade visual.
+4. **Hash** — preservável no switcher path (como no v1); Lovable preserva via TanStack `navigate({ hash })` — comportamento UX equivalente obrigatório na TASK-017.
+
+**Fora de escopo desta DEC:** implementar rotas (TASK-015); Preferences switcher (TASK-017); redirect opcional `?lang=en`→`/en` (YAGNI).
+
+#### Rotas alvo (TASK-015)
+
+| Rota Next | Locale | Conteúdo Lovable |
+|---|---|---|
+| `/` | `pt` (default) | Home PT (`/`) |
+| `/pt` | `pt` | Home PT (URL explícita) |
+| `/en` | `en` | Home EN (`/?lang=en`) |
+| `/pt/projects/cinemap` | `pt` | Case CineMap PT |
+| `/en/projects/cinemap` | `en` | Case CineMap EN |
+| `/pt/projects/terra-valor` | `pt` | Case Terra Valor PT |
+| `/en/projects/terra-valor` | `en` | Case Terra Valor EN |
+| `not-found` (por locale) | `pt` \| `en` | 404 localizado |
+
+Locale inválido ou slug fora de `{cinemap,terra-valor}` → `notFound()`. Sem Pulse/Nexus. Segmento de case em inglês (`projects`) sob prefixo de locale — adaptação App Router; path Lovable `/projetos/*` não é espelhado literalmente.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Fechou DEC-V2-010 com **default path** (`/pt`,`/en`); mapeou rotas Lovable search→Next path; definiu tabela de rotas alvo para TASK-015 com parity de copy e requisito de preservação de hash.  
+- **Arquivos:** `docs/development/TASKS.md`, `docs/development/LOVABLE-AUDIT.md`, `src/config/locale.ts`, `.cursor/workflow/handoff.json`  
+- **Decisões técnicas:** Path locale (não `?lang=`); códigos path `pt`/`en` ↔ conteúdo/html `pt-BR`/`en`; cases sob `/[locale]/projects/{cinemap\|terra-valor}`; `/` permanece PT.  
+- **Verificações:** MCP Lovable @ `ba27f721…` — `settings.ts` (`validatePortfolioSearch`), `preferences.tsx` (`search.lang` + hash), `__root.tsx`, `projetos.cinemap.tsx`, `index.tsx`, `AGENTS.md` (search state); Next — `src/config/locale.ts`, `src/app/[locale]/page.tsx`, `src/app/page.tsx`, stubs cases.  
+- **Commits:** nenhum (ciclo automático — Developer sem commit)  
+- **Evidências:** Lovable idioma = search; Next scaffold = path; DoD “default path documentado” aplicado.  
+- **Limitações:** Sem aprovação humana explícita do responsável — default path por DoD; rotas não implementadas (TASK-015); switcher/hash runtime = TASK-017.  
+- **Bloqueios:** nenhum  
+- **Próximo estado sugerido:** READY_FOR_REVIEW  
+- **Review:** `docs/development/reviews/TASK-005.md`  
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE  
+- **Issues:** nenhuma  
+- **Evidências:** MCP Lovable @ `ba27f721…` — `settings.ts`, `preferences.tsx` (hash), `__root.tsx`, `AGENTS.md`; Next `locale.ts` + `app/[locale]`; guia `next/dist/docs/app/guides/internationalization.md`  
+- **Commits:** (preenchidos após `/gcp`)  
 
 ---
 
@@ -450,11 +513,11 @@ Visual hero/projects.
 **Status:** PENDING · **Fase:** 4 · **P0** · **Deps:** TASK-005, TASK-012  
 
 #### Objetivo
-Home + cases CineMap/Terra Valor + 404/error localizados conforme DEC-V2-010.
+Home + cases CineMap/Terra Valor + 404/error localizados conforme DEC-V2-010 (**path** `/pt` `/en` — ver rotas alvo na TASK-005).
 
 #### Critérios
-- [ ] Rotas estáveis  
-- [ ] Idioma preserva intenção Lovable  
+- [ ] Rotas estáveis (`/`, `/pt`, `/en`, `/[locale]/projects/{cinemap,terra-valor}`, not-found)  
+- [ ] Idioma via path (parity de copy vs Lovable search; sem `?lang=` como carrier)  
 - [ ] Sem Pulse/Nexus  
 
 #### DoD
@@ -823,3 +886,5 @@ URLs live documentadas.
 | 2026-12-06 | TASK-002 → `DONE` (review independente; cmp 14/14 kit→public; paths documentados) |
 | 2026-12-06 | TASK-004 → `READY_FOR_REVIEW` (matriz LOV-RESP + gaps Next; anexo LOVABLE-RESP.md) |
 | 2026-12-06 | TASK-004 → `DONE` (review independente; MQs/gutters/gaps verificados vs SSOT) |
+| 2026-12-06 | TASK-005 → `READY_FOR_REVIEW` (DEC-V2-010 default path `/pt`/`/en`; rotas alvo TASK-015) |
+| 2026-12-06 | TASK-005 → `DONE` (review independente; Lovable search vs Next path verificados) |
