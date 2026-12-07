@@ -7,7 +7,7 @@ import {
   projectIds,
   type ProjectId,
 } from "@/features/portfolio/content";
-import { CaseRouteScaffold } from "@/features/projects/components/case-route-scaffold";
+import { CaseStudy } from "@/features/projects/components/case-study";
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
@@ -30,7 +30,7 @@ export default async function CasePage({
 
   return (
     <SiteShell locale={locale} pathname={`/${locale}/projects/${projectId}`}>
-      <CaseRouteScaffold locale={locale} projectId={projectId} />
+      <CaseStudy locale={locale} project={projectId} />
     </SiteShell>
   );
 }
