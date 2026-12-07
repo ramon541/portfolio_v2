@@ -290,7 +290,7 @@ Baselines utilizáveis pelo Reviewer na TASK-032. Ciclo 3: Chromium CDP anti-til
 - **Issues:** REV-001/002/003 **RESOLVIDOS**
 - **Evidências:** shell-only `identify`/`md5sum`/PIL — dims 375×812 / 768×1024 / 1440×900; README MD5 9/9 = disco; mse@566 light/w1440≈2087 dark/w1440≈2054 projects≈1092/1451; temas `#F7F7F7`/`#0369a1` e `#101010`/`#22d3ee`; MCP unpublished + SSOT `ba27f721…`; `hero-mcp-official` 1920×1080 preservado
 - **Review:** `docs/development/reviews/TASK-003.md`
-- **Commits:** via `/gcp` (hashes no registro pós-push)
+- **Commits:** `970431b` (assets) · `3ffde89` (docs baselines) · `36fd866` (review) · `ff5d135` (progress)
 
 ---
 
@@ -1323,5 +1323,5 @@ URLs live documentadas.
 | 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (ciclo 2: Playwright anti-tile w375/768/1440 light+dark; README sha256; IMP-V2-001) |
 | 2026-12-07 | TASK-003 → `CHANGES_REQUESTED` (ciclo 2: REV-001/002 persistem — w1440 tileado no disco final; README MD5 stale; REV-003 ok) |
 | 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (ciclo 3: CDP anti-tile + README md5sum; install 0444; REV-003 ok) |
-| 2026-12-07 | TASK-003 → `DONE` (ciclo 3: anti-tile mse@566 ≫ 0; README MD5 ok; IMP-V2-001; `/gcp` pendente hashes) |
-| 2026-12-07 | TASK-003 → `DONE` (ciclo 3: REV-001/002/003 resolvidos; shell identify/md5/mse PASS; `/gcp` hashes no registro) |
+| 2026-12-07 | TASK-003 → `DONE` (ciclo 3: REV-001/002/003; baselines anti-tile + README; `/gcp`) |
+| 2026-12-07 | TASK-003 → `DONE` (ciclo 3: REV-001/002/003 resolvidos; shell identify/md5/mse PASS; `/gcp` 970431b/3ffde89/36fd866/ff5d135) |
