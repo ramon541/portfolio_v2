@@ -133,7 +133,8 @@
   transform: scale(1.025);
 }
 
-.project-figure figcaption {
+.project-figure figcaption,
+.case-cover figcaption {
   color: var(--muted-foreground);
   font-size: 0.75rem; /* 12 */
   padding-top: 0.75rem; /* 12 */
