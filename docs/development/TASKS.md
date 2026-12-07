@@ -911,3 +911,4 @@ URLs live documentadas.
 | 2026-12-06 | TASK-005 → `READY_FOR_REVIEW` (DEC-V2-010 default path `/pt`/`/en`; rotas alvo TASK-015) |
 | 2026-12-06 | TASK-005 → `DONE` (review independente; Lovable search vs Next path verificados) |
 | 2026-12-06 | TASK-006 → `READY_FOR_REVIEW` (tokens kit → src/styles; drift OKLCH documentado) |
+| 2026-12-06 | TASK-006 → `DONE` (review independente; kit HEX + @theme + drift OKLCH verificados) |
