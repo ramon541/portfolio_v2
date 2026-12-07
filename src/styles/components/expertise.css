@@ -39,8 +39,8 @@
 .expertise-column--1,
 .expertise-column--2,
 .expertise-column--3 {
-  grid-column: 1;
-  grid-row: auto;
+  /* Full grid-area avoids LightningCSS merging column+row into sticky shorthand */
+  grid-area: auto / 1;
 }
 
 .expertise-column--1 {
@@ -125,14 +125,13 @@
   }
 
   .expertise-column--1 {
-    grid-column: 1 / 7; /* Lovable ≤1023 */
-    grid-row: 1 / 3;
+    grid-area: 1 / 1 / 3 / 7; /* Lovable ≤1023 */
     padding: 2rem; /* 32 */
   }
 
   .expertise-column--2,
   .expertise-column--3 {
-    grid-column: 7 / 13; /* Lovable ≤1023 */
+    grid-area: auto / 7 / auto / 13; /* Lovable ≤1023 */
   }
 
   .expertise-core h3 {
@@ -147,12 +146,12 @@
 @media (min-width: 64rem) {
   /* ≥1024: desktop core 7 + support 5 (Lovable base) */
   .expertise-column--1 {
-    grid-column: 1 / 8;
+    grid-area: 1 / 1 / 3 / 8;
   }
 
   .expertise-column--2,
   .expertise-column--3 {
-    grid-column: 8 / 13;
+    grid-area: auto / 8 / auto / 13;
   }
 }
 
