@@ -40,14 +40,14 @@
 
 ## 3. Rotas e páginas
 
-| ID | Rota Lovable | Equivalente Next proposto | Conteúdo |
+| ID | Rota Lovable | Equivalente Next (DEC-V2-010) | Conteúdo |
 |---|---|---|---|
-| LOV-UI-001 | `/` + `?lang=pt-BR\|en` | `/` e/ou `/pt` `/en` (DEC de i18n) | Home completa |
-| LOV-UI-002 | `/projetos/cinemap` | `/[locale]/projects/cinemap` ou `/projetos/cinemap` | Case CineMap |
-| LOV-UI-003 | `/projetos/terra-valor` | idem Terra Valor | Case Terra Valor |
-| LOV-UI-004 | 404 / error | `not-found` + error UI | Localizados |
+| LOV-UI-001 | `/` + `?lang=en` (omitido = PT) | `/` (PT) · `/pt` · `/en` | Home completa |
+| LOV-UI-002 | `/projetos/cinemap` (+ search) | `/[locale]/projects/cinemap` | Case CineMap |
+| LOV-UI-003 | `/projetos/terra-valor` (+ search) | `/[locale]/projects/terra-valor` | Case Terra Valor |
+| LOV-UI-004 | 404 / error | `not-found` + error UI localizados | Localizados |
 
-Idioma via search `lang` no Lovable; Next pode usar path locale (já existe) **desde que** preserve paridade de copy e navegação (DEC).
+**DEC-V2-010 (TASK-005):** Lovable usa search `lang`; Next usa **path locale** (`pt`/`en`) com parity de copy e preservação de hash no switcher (TASK-017). Detalhe e tabela de rotas alvo em `TASKS.md` → TASK-005.
 
 ### Seções da home (ordem)
 
@@ -174,7 +174,7 @@ Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 página
 | Fontes | Inter / Space Grotesk / JetBrains | → Space Grotesk / Geist / Geist Mono |
 | Seções | Stack, AI, Skills, Pulse/Nexus | → Expertise; CineMap/Terra Valor |
 | Contato | mailto-centric | → WhatsApp primário + directory |
-| i18n | Path `/pt` `/en` | Manter ou alinhar a `?lang=` (DEC) |
+| i18n | Path `/pt` `/en` | **DEC-V2-010:** manter path (parity de copy vs search Lovable) |
 | Brand kit | Pasta local | Versionar + exportar para `public/` |
 | Responsivo | `Container` max 1200 + `px-6` fixo; sem `--breakpoint-*` / gutters stepped | Ver gaps G1–G10 em [LOVABLE-RESP.md](./LOVABLE-RESP.md) → TASK-009 |
 
@@ -197,7 +197,7 @@ Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 página
 | ID | Decisão | Status |
 |---|---|---|
 | DEC-V2-001 | Stack/arquitetura Next mantidas; SSOT visual = Lovable v2 + brand kit | Aprovado |
-| DEC-V2-010 | i18n Next: path locale (`/pt`,`/en`) com parity de copy (search Lovable) | Pendente confirmação |
+| DEC-V2-010 | i18n Next: path locale (`/pt`,`/en`) com parity de copy (search Lovable) | Decidido (default path · TASK-005) |
 | DEC-V2-011 | Modo `review` no Next só se útil em staging; produção = presentation public | Pendente |
 | DEC-V2-012 | Sem formulário; WhatsApp + canais aprovados | Aprovado (Lovable) |
 

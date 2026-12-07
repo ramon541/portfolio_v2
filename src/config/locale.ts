@@ -11,8 +11,8 @@ export function isLocale(value: string): value is Locale {
 }
 
 /**
- * Blocking lang init: first path segment `en` → `en`, otherwise `pt-BR`.
- * Refined when TASK-005 (i18n DEC) lands.
+ * Blocking lang init (DEC-V2-010): path locale — first segment `en` → `en`,
+ * otherwise `pt-BR` (covers `/`, `/pt`, and non-locale paths).
  */
 export function getHtmlLangInitScript(): string {
   return `try{var l=location.pathname.split('/')[1];document.documentElement.lang=l==='en'?'en':'pt-BR'}catch(e){}`;
