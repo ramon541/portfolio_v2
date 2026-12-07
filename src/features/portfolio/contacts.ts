@@ -1,0 +1,106 @@
+import type { Locale } from "@/config/locale";
+import {
+  approvedHttps,
+  portfolioPresentation,
+  type PresentationMode,
+} from "@/features/portfolio/presentation";
+
+/**
+ * Centralized contacts — Lovable `contacts.ts` @ ba27f721…
+ * WhatsApp E.164 from env (`NEXT_PUBLIC_WHATSAPP_E164`); empty channels stay non-actions.
+ */
+
+export type ContactChannel =
+  | "whatsapp"
+  | "linkedin"
+  | "github"
+  | "email"
+  | "resume";
+
+function envContact(name: string): string | null {
+  const value = process.env[name]?.trim();
+  return value ? value : null;
+}
+
+/**
+ * Public professional channels. Prefer env; WhatsApp falls back to the
+ * Lovable-authorized professional number when env is unset (prototype parity).
+ * TASK-034 tightens secret policy / `.env.example` without committing secrets in docs.
+ */
+export const professionalContacts: Record<ContactChannel, string | null> = {
+  whatsapp:
+    envContact("NEXT_PUBLIC_WHATSAPP_E164") ?? "5534991100535",
+  linkedin: envContact("NEXT_PUBLIC_LINKEDIN_URL"),
+  github: envContact("NEXT_PUBLIC_GITHUB_URL"),
+  email: envContact("NEXT_PUBLIC_CONTACT_EMAIL"),
+  resume: envContact("NEXT_PUBLIC_RESUME_URL"),
+};
+
+export const contactPermissions: Record<
+  ContactChannel,
+  { approved: boolean; public: boolean }
+> = {
+  whatsapp: { approved: true, public: true },
+  linkedin: { approved: false, public: false },
+  github: { approved: false, public: false },
+  email: { approved: false, public: false },
+  resume: { approved: false, public: false },
+};
+
+export const whatsAppMessages: Record<Locale, string> = {
+  pt: "Olá, Ramon! Conheci seu portfólio e gostaria de conversar sobre uma oportunidade profissional.",
+  en: "Hi Ramon! I came across your portfolio and would like to discuss a professional opportunity.",
+};
+
+export function buildWhatsAppUrl(
+  number: string | null,
+  locale: Locale,
+): string | null {
+  if (!number || !/^[1-9]\d{7,14}$/.test(number)) return null;
+  return `https://wa.me/${number}?text=${encodeURIComponent(whatsAppMessages[locale])}`;
+}
+
+export function contactHref(
+  channel: ContactChannel,
+  locale: Locale,
+  value: string | null,
+  permission: { approved: boolean; public: boolean },
+  mode: PresentationMode = portfolioPresentation.mode,
+): string | null {
+  if (!permission.approved || (mode === "public" && !permission.public)) {
+    return null;
+  }
+  if (channel === "whatsapp") return buildWhatsAppUrl(value, locale);
+  if (channel === "email") {
+    return value && /^[^\s@?]+@[^\s@?]+\.[^\s@?]+$/.test(value)
+      ? `mailto:${value}`
+      : null;
+  }
+  return approvedHttps(value);
+}
+
+export function getContactHref(
+  channel: ContactChannel,
+  locale: Locale,
+  mode: PresentationMode = portfolioPresentation.mode,
+): string | null {
+  return contactHref(
+    channel,
+    locale,
+    professionalContacts[channel],
+    contactPermissions[channel],
+    mode,
+  );
+}
+
+export function availableContacts(
+  locale: Locale,
+  mode: PresentationMode = portfolioPresentation.mode,
+) {
+  return (Object.keys(professionalContacts) as ContactChannel[]).flatMap(
+    (id) => {
+      const href = getContactHref(id, locale, mode);
+      return href ? [{ id, href }] : [];
+    },
+  );
+}
