@@ -42,9 +42,9 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 17 |
+| PENDING | 16 |
 | IN_PROGRESS | 0 |
-| READY_FOR_REVIEW | 0 |
+| READY_FOR_REVIEW | 1 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
@@ -77,7 +77,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-018 | Footer (símbolo RD) | 4 | P1 | TASK-011, TASK-012 | DONE |
 | TASK-019 | Shell / root layout composição | 4 | P0 | TASK-007, TASK-008, TASK-016–018 | DONE |
 | TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | DONE |
-| TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | PENDING |
+| TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | READY_FOR_REVIEW |
 | TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
 | TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
 | TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
@@ -849,26 +849,62 @@ Baselines hero + CDP.
 
 #### Registro (Reviewer)
 
-- **Veredito:** DONE (ciclo 1)
-- **Issues:** nenhuma
-- **Evidências:** Lovable MCP `home.tsx` + `styles.css` @ ba27f721…; Reviewer `yarn lint`/`yarn build` exit 0; CDP `:3521` — 390×841 projectsTop≈778, art 128/lines 340×280/role 26px; light `#f7f7f7`/`#0369a1`; 320 art 112/role 24/CTA full-width; 1440 grid ~7/5 art 460 role 28; PT/EN copy; WA `wa.me` com env
+- **Veredito:** CHANGES_REQUESTED (ciclo 1 — reabertura: aprovação prematura não verificou dimensões das baselines)
 - **Review:** `docs/development/reviews/TASK-020.md`
+- **Evidências:** Sessão independente CDP `:3522` — 390×841 projectsTop 778; light `#f7f7f7`/`#0369a1`; dark `#101010`/`#22d3ee`; EN copy; 320/1440 layout OK; lint/build 0; `file`/`identify` baselines
+- **Issues:** REV-001 (medium) — `light/hero-1440.png` é 566×834 (banda mobile), não desktop ~1440
+- **Commits pré-existentes (gcp prematuro):** `0cf918e` (feat), `35777fe` (baselines), `7dffb8c` (docs) — **não** reexecutar gcp neste veredito
+- **Nota:** Correção do status DONE→CHANGES_REQUESTED após verificação independente do DoD de baselines
+
+#### Registro (Developer) — ciclo 2 (REV-001)
+
+- **Ciclo:** 2
+- **Resumo:** Regenerou `docs/development/baselines/light/hero-1440.png` em viewport real **1440×900** (CDP `Emulation.setDeviceMetricsOverride` + `Page.captureScreenshot` em `:3530`, tema light) — grid 2 colunas `616px 440px`, art h=460; sem alteração de código de produto.
+- **Arquivos:** `docs/development/baselines/light/hero-1440.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`
+- **Verificações:** `yarn build` exit 0 (Next 16.5.0); CDP layout 1440 — grid `616px 440px`, `.hero-art` h=460, theme light; `file`/`identify` → PNG **1440×900** (antes 566×834)
+- **Evidências:** Artefato no disco 1440×900 RGB; distinto do baseline mobile 390
+- **Limitações:** Baseline dark 1440 opcional não gerada; sem commit/push
+- **Bloqueios:** nenhum
+- **Próximo estado sugerido:** READY_FOR_REVIEW
+- **Review:** `docs/development/reviews/TASK-020.md`
+
+#### Registro (Reviewer) — ciclo 2
+
+- **Veredito:** DONE (ciclo 2 — REV-001 resolvida)
+- **Review:** `docs/development/reviews/TASK-020.md`
+- **Evidências:** `file`/`identify` `light/hero-1440.png` = **1440×900**; visual 2-col + Evolution Lines; CDP `:3530` 1440 grid `616px 440px` art 460; 390 projectsTop 778; `/en` copy; lint/build 0
+- **Issues:** nenhuma (REV-001 fechada)
+- **Commits:** via `/gcp` após este DONE (baseline + docs; feat Hero já em `0cf918e`/`35777fe`/`7dffb8c`)
 
 ---
 
 ### TASK-021 — Projects
 
-**Status:** PENDING · **Fase:** 5 · **P0** · **Deps:** TASK-012, TASK-014, TASK-019  
+**Status:** READY_FOR_REVIEW · **Fase:** 5 · **P0** · **Deps:** TASK-012, TASK-014, TASK-019  
 
 #### Objetivo
 Lista CineMap / Terra Valor alternada; status honesto; links para cases.
 
 #### Critérios
-- [ ] Sem Pulse/Nexus  
-- [ ] Nota corporativa só em review se aplicável  
+- [x] Sem Pulse/Nexus  
+- [x] Nota corporativa só em review se aplicável  
 
 #### DoD
 Visual + navegação cases.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Implementou seção Projects Lovable (`PortfolioHome` projects @ `ba27f721…`): heading 01 + título/descrição, lista CineMap/Terra Valor alternada (12-col desktop), `ProjectMedia` conceitual (TASK-014), status honesto via `projectState`, links DEC-V2-010 `/[locale]/projects/[slug]`, nota corporativa só com `isReview()`; stub `#projects` removido.  
+- **Arquivos:** `src/features/portfolio/components/projects-section.tsx`, `src/features/portfolio/components/hero-section.tsx`, `src/styles/components/projects.css`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/projects-*.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
+- **Decisões técnicas:** Feature em `features/portfolio/components` (parity Hero); CSS mobile-first (LOV-RESP); reutiliza `SectionHeading`, `ProjectMedia`, `projectRecords`/`projectIds` (TASK-012), `projectState`/`mediaCaption`; sem Pulse/Nexus; sem inventar mídia.  
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP `:3523` — ver evidências.  
+- **Commits:** nenhum (ciclo automático — Developer sem commit)  
+- **Evidências:** Lovable MCP `home.tsx` + `styles.css` projects @ SSOT; CDP 390×841 — 2 entries cine/terra, arts 1.35, statuses review “Estado de implementação a confirmar”, captions conceituais, links `/pt/projects/{cinemap,terra-valor}`, privateNote visível, sem Pulse/Nexus, sectionTop≈778; light bg `#f7f7f7` / primary+accent-text `#0369a1`; 320 arts 1.2 sem overflow-x; 1440 — grid 12, cine copy←fig, terra fig←copy, ratios 1.3/1.45, padding 72/96; EN copy + statuses; case `/pt/projects/cinemap` 200; baselines `docs/development/baselines/light/projects-390.png`, `projects-1440.png`, `dark/projects-1440.png`.  
+- **Limitações:** Case pages ainda scaffold (TASK-026); pixel-perfect vs preview Lovable = Reviewer/TASK-032; sem commit/push.  
+- **Bloqueios:** nenhum  
+- **Próximo estado sugerido:** READY_FOR_REVIEW  
+- **Review:** `docs/development/reviews/TASK-021.md`  
 
 ---
 
@@ -1152,3 +1188,4 @@ URLs live documentadas.
 | 2026-12-06 | TASK-017 → `DONE` (Preferences idioma+tema; hash/scroll; sem UI System; `/gcp`) |
 | 2026-12-07 | TASK-018 → `DONE` (Footer símbolo RD; meta bilíngue; back-to-top; `/gcp`) |
 | 2026-12-07 | TASK-019 → `READY_FOR_REVIEW` (SiteShell Header/main/Footer; anti-FOUC/lang; lint/build + CDP smoke) |
+| 2026-12-07 | TASK-021 → `READY_FOR_REVIEW` (Projects CineMap/Terra Valor; status honesto; links cases) |

@@ -1,16 +1,16 @@
 {
   "active": true,
-  "runId": "2026-12-07T06:41:00-03:00",
+  "runId": "2026-12-07T07:27:00-03:00",
   "mode": "all",
   "maxTasks": 0,
   "maxCorrectionCycles": 3,
   "tasksCompletedThisRun": 1,
-  "tasksAttempted": ["TASK-020"],
-  "currentTaskId": "TASK-020",
+  "tasksAttempted": ["TASK-020", "TASK-021"],
+  "currentTaskId": "TASK-021",
   "stopReason": null,
-  "startedAt": "2026-12-07T06:41:00-03:00",
-  "updatedAt": "2026-12-07T06:49:30-03:00",
+  "startedAt": "2026-12-07T07:27:00-03:00",
+  "updatedAt": "2026-12-07T07:29:00-03:00",
   "lastCompletedTaskId": "TASK-020",
-  "nextExpected": "TASK-021",
-  "notes": "all: maxTasks=0; TASK-020 DONE + gcp; próxima elegível TASK-021 (Projects)"
+  "nextExpected": "awaiting_review",
+  "notes": "all filtrado P0+P1 (exclui P2); TASK-020 gcp ciclo 2 ok; retomar Reviewer TASK-021"
 }
