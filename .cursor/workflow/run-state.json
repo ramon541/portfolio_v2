@@ -12,11 +12,11 @@
     "TASK-003",
     "TASK-022"
   ],
-  "currentTaskId": null,
+  "currentTaskId": "TASK-022",
   "stopReason": null,
   "startedAt": "2026-12-07T07:27:00-03:00",
-  "updatedAt": "2026-12-07T19:10:00-03:00",
+  "updatedAt": "2026-12-07T19:12:00-03:00",
   "lastCompletedTaskId": "TASK-003",
-  "nextExpected": "select_next",
-  "notes": "TASK-003 DONE+gcpDone; next P1 elegível TASK-022 (P0+P1 filter: 022,023,024,026,027,028,029,030,034; 032 deps 028–031 ainda PENDING)"
+  "nextExpected": "developing",
+  "notes": "TASK-003 DONE+gcpDone; all → TASK-022 Experience IN_PROGRESS. P0+P1 filter next: 022(current),023,024,026,027,028,029,030,034; 032 deps 028–031"
 }
