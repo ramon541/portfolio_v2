@@ -79,7 +79,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | DONE |
 | TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | DONE |
 | TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | DONE |
-| TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | READY_FOR_REVIEW |
+| TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | DONE |
 | TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | DONE |
 | TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | DONE |
 | TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | IN_PROGRESS |
@@ -1030,7 +1030,7 @@ Visual experience-band.
 
 ### TASK-023 — Expertise
 
-**Status:** READY_FOR_REVIEW · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
+**Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
 
 #### Objetivo
 Grid assimétrico: Mobile core + Full Stack + Infra.
@@ -1075,6 +1075,14 @@ Visual 320–1440.
 - **Limitações:** IMP-V2-001; server CSS chunk deve corresponder ao build (restart após rebuild).  
 - **Bloqueios:** nenhum  
 - **Review:** `docs/development/reviews/TASK-023.md`  
+
+#### Registro (Reviewer) — ciclo 2
+
+- **Veredito:** DONE (ciclo 2)  
+- **Review:** `docs/development/reviews/TASK-023.md`  
+- **Evidências:** Chromium CDP `:3740` 320/390/768/1023/1440 PT light + EN dark; baselines Expertise (não Projects) 390×844 / 1440×900 anti-tile; Lovable MCP content/home/styles @ SSOT; lint/build 0  
+- **Issues:** nenhum  
+- **Commits (gcp ciclo 2):** `89e7fd5` / `683c7c9` + commits docs desta aprovação  
 
 ---
 
@@ -1411,3 +1419,4 @@ URLs live documentadas.
 | 2026-12-07 | TASK-024 → `DONE` (About about-band; `/gcp` a68f981/bb1ae20/c4c82b3/15cdc80/4feeedc) |
 | 2026-12-07 | TASK-023 → `READY_FOR_REVIEW` (ciclo 2: baselines Expertise regeneradas + grid-area endurecido) |
 | 2026-12-07 | `/gcp` parcial: TASK-023 ciclo 2 (`89e7fd5`/`683c7c9`); TASK-026 feat parcial (`191e92c`) — review ainda pendente |
+| 2026-12-07 | TASK-023 → `DONE` (ciclo 2: baselines Expertise + grid-area; review + `/gcp`) |
