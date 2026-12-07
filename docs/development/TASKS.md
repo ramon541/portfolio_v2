@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 24 |
+| PENDING | 23 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 12 |
-| Conclusão | **33%** |
+| DONE | 13 |
+| Conclusão | **36%** |
 
 ---
 
@@ -69,7 +69,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-010 | Button editorial + Sheet/Dialog menu | 3 | P0 | TASK-006 | DONE |
 | TASK-011 | Brand (combinada / símbolo) + favicon | 3 | P0 | TASK-002, TASK-006 | DONE |
 | TASK-012 | Camada de conteúdo bilíngue (content/cases/contacts) | 3 | P0 | TASK-001 | DONE |
-| TASK-013 | Layout Container / Section / Heading | 3 | P1 | TASK-006, TASK-007, TASK-009 | PENDING |
+| TASK-013 | Layout Container / Section / Heading | 3 | P1 | TASK-006, TASK-007, TASK-009 | DONE |
 | TASK-014 | Graphics EvolutionLines + ProjectMedia | 3 | P1 | TASK-006 | PENDING |
 | TASK-015 | Rotas App Router (home + cases + 404) | 4 | P0 | TASK-005, TASK-012 | DONE |
 | TASK-016 | Header + nav ativa + skip + menu | 4 | P0 | TASK-010, TASK-011, TASK-013, TASK-015 | PENDING |
@@ -594,17 +594,26 @@ Diff de strings vs Lovable amostral; build.
 
 ### TASK-013 — Layout primitives
 
-**Status:** PENDING · **Fase:** 3 · **P1** · **Deps:** TASK-006, TASK-007, TASK-009  
+**Status:** DONE · **Fase:** 3 · **P1** · **Deps:** TASK-006, TASK-007, TASK-009  
 
 #### Objetivo
 Container (max 1200), section heading/label, stacks conforme Lovable.
 
 #### Critérios
-- [ ] Classes/tokens alinhados  
-- [ ] Sem redesign  
+- [x] Classes/tokens alinhados  
+- [x] Sem redesign  
 
 #### DoD
 Smoke layout 320–1440.
+
+#### Progresso
+- **Resumo:** Completou primitives: `SectionLabel`/`SectionHeading`/`Stack`; `Section` com spacing tokens; CSS layout Lovable; smoke CDP 320/1440.
+- **Arquivos:** `src/components/layout/{container,section,section-label,section-heading,stack}.tsx`, `src/styles/components/layout.css`, `src/styles/base.css`, `globals.css`, `layout-smoke.tsx`, scaffold, TASKS, review
+- **Decisões técnicas:** Mobile-first para `.section-heading` (Lovable desktop-first ≤767); Container mantém tokens TASK-009 + classe `portfolio-container`.
+- **Verificações:** CDP 320 gutter 16 / block; 1440 gutter 48 / grid 7fr 5fr gap 64; lint/build OK.
+- **Issues:** nenhuma
+- **Review:** `docs/development/reviews/TASK-013.md`
+- **Commits:** `a0dfe00` (feat layout), `608eedf` (docs aprovação)
 
 ---
 
@@ -1027,3 +1036,4 @@ URLs live documentadas.
 | 2026-12-06 | TASK-011 → `DONE` (review independente; geometria kit/Lovable; sem filtros) |
 | 2026-12-06 | TASK-012 → `DONE` (content/cases/contacts/experience; parity Lovable; build OK) |
 | 2026-12-06 | TASK-015 → `DONE` (rotas path locale; cases; 404 localizado; sem Pulse/Nexus) |
+| 2026-12-06 | TASK-013 → `DONE` (Container/SectionHeading/Stack; smoke 320–1440) |
