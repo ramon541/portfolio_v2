@@ -1220,3 +1220,4 @@ URLs live documentadas.
 | 2026-12-07 | TASK-021 → `READY_FOR_REVIEW` (Projects CineMap/Terra Valor; status honesto; links cases) |
 | 2026-12-07 | TASK-021 → `CHANGES_REQUESTED` (REV-001: baselines projects-1440 são 566×834) |
 | 2026-12-07 | TASK-021 → `READY_FOR_REVIEW` (ciclo 2: regenerou light/dark projects-1440 em 1440×900) |
+| 2026-12-07 | TASK-021 → `DONE` (ciclo 2: REV-001 baselines 1440×900; `/gcp` fa9ec9f/02771d8/662afe7/bdfba93) |
