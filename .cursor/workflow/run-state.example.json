@@ -12,5 +12,6 @@
   "updatedAt": "2026-12-06T21:00:00-03:00",
   "lastCompletedTaskId": null,
   "nextExpected": "developing",
-  "notes": "all: maxTasks=0 = sem teto (todas as elegíveis em sequência). batch N → maxTasks=N."
+  "lastHookFollowupKey": null,
+  "notes": "all: maxTasks=0 = sem teto (todas as elegíveis em sequência). batch N → maxTasks=N. lastHookFollowupKey = idempotência do hook stop (taskId:phase:cycle:kind)."
 }
