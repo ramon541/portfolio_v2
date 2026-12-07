@@ -100,7 +100,7 @@
 
 .contact-channels a {
   color: var(--foreground);
-  transition: color var(--motion-quick) var(--motion-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+  transition: color var(--motion-quick);
 }
 
 .contact-channels a:hover {
@@ -191,8 +191,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .contact-channels a {
-    transition: none;
-  }
-}

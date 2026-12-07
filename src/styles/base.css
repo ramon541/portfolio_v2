@@ -60,8 +60,16 @@
   }
 }
 
+/* Lovable LOV-RESP-005 / LOV-UX-008 @ ba27f721… — wipe global, sem animações extras */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

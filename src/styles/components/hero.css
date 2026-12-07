@@ -260,9 +260,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-whatsapp > svg:last-child,
-  .hero-scroll svg {
-    transition: none;
-  }
-}

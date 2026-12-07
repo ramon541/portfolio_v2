@@ -1,0 +1,200 @@
+{
+  "task": "TASK-028",
+  "url": "http://127.0.0.1:3828/pt",
+  "ssot": "ba27f72172ee447ce09385c1d19ffcbc7da4e7be",
+  "capturedAt": "2026-12-07T22:56:18.607Z",
+  "method": "Playwright CDPSession Emulation.setEmulatedMedia(prefers-reduced-motion)",
+  "motionNormal": {
+    "label": "prefers-reduced-motion: no-preference",
+    "reduceMatches": false,
+    "motionQuickRaw": ".18s",
+    "motionEaseRaw": "cubic-bezier(.2, .8, .2, 1)",
+    "samples": {
+      "html": {
+        "sel": "html",
+        "found": true,
+        "transitionProperty": "all",
+        "transitionDuration": "0s",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "scrollBehavior": "smooth"
+      },
+      "editorial": {
+        "sel": ".editorial-button",
+        "found": true,
+        "transitionProperty": "background, color, border-color",
+        "transitionDuration": "0.18s, 0.18s, 0.18s",
+        "animationName": "none",
+        "animationDuration": "0s"
+      },
+      "desktopNav": {
+        "sel": ".desktop-nav a",
+        "found": true,
+        "transitionProperty": "color",
+        "transitionDuration": "0.18s",
+        "animationName": "none",
+        "animationDuration": "0s"
+      },
+      "desktopNavAfter": {
+        "sel": ".desktop-nav a::after",
+        "found": true,
+        "transitionProperty": "transform",
+        "transitionDuration": "0.18s"
+      },
+      "heroScrollSvg": {
+        "sel": ".hero-scroll svg",
+        "found": true,
+        "transitionProperty": "transform",
+        "transitionDuration": "0.18s",
+        "animationName": "none",
+        "animationDuration": "0s"
+      },
+      "projectArrow": {
+        "sel": ".project-copy h3 svg",
+        "found": true,
+        "transitionProperty": "transform",
+        "transitionDuration": "0.18s",
+        "animationName": "none",
+        "animationDuration": "0s"
+      },
+      "cineOrbit": {
+        "sel": ".cine-orbit",
+        "found": true,
+        "transitionProperty": "transform",
+        "transitionDuration": "0.3s",
+        "animationName": "none",
+        "animationDuration": "0s"
+      },
+      "nextCaseSvg": {
+        "sel": ".next-case > svg",
+        "found": false
+      },
+      "contactChannel": {
+        "sel": ".contact-channels a",
+        "found": false
+      }
+    },
+    "sheetProbe": {
+      "className": "animate-in fade-in-0",
+      "animationName": "none",
+      "animationDuration": "0s",
+      "transitionProperty": "all",
+      "transitionDuration": "0s"
+    },
+    "note": "hero-whatsapp may be absent without WhatsApp env; contact channels may be disabled placeholders without <a>",
+    "cdp": {
+      "method": "Emulation.setEmulatedMedia",
+      "features": [
+        {
+          "name": "prefers-reduced-motion",
+          "value": "no-preference"
+        }
+      ]
+    }
+  },
+  "motionReduce": {
+    "label": "prefers-reduced-motion: reduce",
+    "reduceMatches": true,
+    "motionQuickRaw": ".18s",
+    "motionEaseRaw": "cubic-bezier(.2, .8, .2, 1)",
+    "samples": {
+      "html": {
+        "sel": "html",
+        "found": true,
+        "transitionProperty": "none",
+        "transitionDuration": "0s",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "scrollBehavior": "auto"
+      },
+      "editorial": {
+        "sel": ".editorial-button",
+        "found": true,
+        "transitionProperty": "none",
+        "transitionDuration": "0s",
+        "animationName": "none",
+        "animationDuration": "0s"
+      },
+      "desktopNav": {
+        "sel": ".desktop-nav a",
+        "found": true,
+        "transitionProperty": "none",
+        "transitionDuration": "0s",
+        "animationName": "none",
+        "animationDuration": "0s"
+      },
+      "desktopNavAfter": {
+        "sel": ".desktop-nav a::after",
+        "found": true,
+        "transitionProperty": "none",
+        "transitionDuration": "0s"
+      },
+      "heroScrollSvg": {
+        "sel": ".hero-scroll svg",
+        "found": true,
+        "transitionProperty": "none",
+        "transitionDuration": "0s",
+        "animationName": "none",
+        "animationDuration": "0s"
+      },
+      "projectArrow": {
+        "sel": ".project-copy h3 svg",
+        "found": true,
+        "transitionProperty": "none",
+        "transitionDuration": "0s",
+        "animationName": "none",
+        "animationDuration": "0s"
+      },
+      "cineOrbit": {
+        "sel": ".cine-orbit",
+        "found": true,
+        "transitionProperty": "none",
+        "transitionDuration": "0s",
+        "animationName": "none",
+        "animationDuration": "0s"
+      },
+      "nextCaseSvg": {
+        "sel": ".next-case > svg",
+        "found": false
+      },
+      "contactChannel": {
+        "sel": ".contact-channels a",
+        "found": false
+      }
+    },
+    "sheetProbe": {
+      "className": "animate-in fade-in-0",
+      "animationName": "none",
+      "animationDuration": "0s",
+      "transitionProperty": "none",
+      "transitionDuration": "0s"
+    },
+    "note": "hero-whatsapp may be absent without WhatsApp env; contact channels may be disabled placeholders without <a>",
+    "cdp": {
+      "method": "Emulation.setEmulatedMedia",
+      "features": [
+        {
+          "name": "prefers-reduced-motion",
+          "value": "reduce"
+        }
+      ]
+    }
+  },
+  "assertions": {
+    "tokensPresent": true,
+    "normalScrollSmooth": true,
+    "normalEditorialHasTransition": true,
+    "normalHeroScrollHasTransition": true,
+    "normalOrbitHasTransition": true,
+    "normalNavAfterHasTransition": true,
+    "reduceScrollAuto": true,
+    "reduceMatchMedia": true,
+    "reduceEditorialTransitionNone": true,
+    "reduceHeroScrollTransitionNone": true,
+    "reduceOrbitTransitionNone": true,
+    "reduceNavAfterTransitionNone": true,
+    "reduceProjectArrowTransitionNone": true,
+    "reduceSheetAnimationNone": true,
+    "allPass": true
+  }
+}

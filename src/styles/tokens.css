@@ -118,9 +118,10 @@
   --success: #166534;
   --warning: #92400e;
   --info: var(--sky-700);
-  /* Lovable overlay + motion (Sheet / editorial transitions) */
+  /* Lovable overlay + motion (Sheet / editorial transitions) @ ba27f721… */
   --overlay: rgba(17, 17, 17, 0.6);
   --motion-quick: 180ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --hero-action-height: 48px;
 }
 

@@ -73,7 +73,7 @@
   width: 1.5rem;
   height: 1.5rem;
   color: var(--accent-text);
-  transition: transform var(--motion-quick) var(--motion-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+  transition: transform var(--motion-quick) var(--motion-ease);
 }
 
 .project-copy h3 a:hover svg {
@@ -125,7 +125,7 @@
 
 .project-art-link .cine-orbit,
 .project-art-link .terra-map {
-  transition: transform 300ms var(--motion-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+  transition: transform 300ms var(--motion-ease);
 }
 
 .project-art-link:hover .cine-orbit,
@@ -276,10 +276,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .project-copy h3 a:hover svg,
-  .project-art-link:hover .cine-orbit,
-  .project-art-link:hover .terra-map {
-    transform: none;
-  }
-}
