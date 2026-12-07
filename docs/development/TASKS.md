@@ -1622,7 +1622,7 @@ URLs live documentadas — **gap explícito** (domínio não informado); URLs lo
 - **Review:** `docs/development/reviews/TASK-036.md`
 - **Evidências:** yarn test 28/28; lint/build 0; smoke robots/sitemap/canonical localhost; sem leak preview; gap PUBLISH
 - **Issues:** nenhuma
-- **Commits:** (preenchidos pelo `/gcp`)
+- **Commits:** `e84c399` `500e49f` `d1c1e97` `1f26e83` `3b95f55` `f806085`
 
 ---
 
