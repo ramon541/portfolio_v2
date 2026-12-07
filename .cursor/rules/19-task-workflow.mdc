@@ -66,6 +66,7 @@ Controla execução multi-tarefa (`active`, `mode`, `maxTasks`, `maxCorrectionCy
 - **`all`:** `maxTasks = 0` por padrão (sem teto — processa todas as elegíveis em sequência). Teto opcional: `/task-cycle all --max N`.
 - **`batch N`:** `maxTasks = N` (teto obrigatório do modo).
 - Hook `stop` `loop_limit` cobre follow-ups mid-cycle **e** encadeamento multi-tarefa; não aborta se usuário `aborted`/`error`.
+- Hook **não** segue se `active=false`, se o último prompt não for `/task-cycle` (ou auto-followup do ciclo), ou se for reenvio do mesmo passo (idempotência) — perguntas avulsas não disparam Reviewer/Developer.
 - Sequencial por padrão.
 
 ### Sequência (uma TASK)

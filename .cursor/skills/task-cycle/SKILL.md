@@ -84,7 +84,8 @@ Arquivo: `.cursor/workflow/run-state.json` (exemplo: `run-state.example.json`).
 }
 ```
 
-- `active=false` / `mode=idle` → hook **não** encadeia próxima tarefa.
+- `active=false` / `mode=idle` → hook **não** encadeia próxima tarefa **nem** mid-cycle.
+- `lastHookFollowupKey` — chave `taskId:phase:cycle:kind` gravada pelo hook `stop` para não reemitir o mesmo follow-up.
 - Não duplicar o backlog: status oficial só em `TASKS.md`.
 - `status` e interrupções devem atualizar `stopReason` + `active=false` quando a execução termina.
 
@@ -176,9 +177,20 @@ Papel Reviewer; sessão limpa; diff+critérios+regras do projeto; review file; `
 
 Somente checks especializados; retorno para o Reviewer; read-only; não marca `DONE`.
 
+## Hook `stop` — quando emite follow-up
+
+O script `.cursor/hooks/task-cycle-stop.sh` **só** emite `followup_message` se **todas** forem verdadeiras:
+
+1. `run-state.active === true`
+2. Último prompt do usuário no transcript é intenção de ciclo: auto `"Ciclo automático (task-cycle):…"` **ou** comando `/task-cycle` (não basta citar “task-cycle” numa pergunta)
+3. Não é reenvio do **mesmo** passo (`lastHookFollowupKey` / auto-followup já correspondente ao `kind` atual) — evita spam em Ask mode ou recusa sem progresso
+4. Handoff em fase que precisa de continuação (`awaiting_review` / `awaiting_fixes` / `approved` sem gcp / multi-tarefa pós-`gcpDone`)
+
+Pergunta avulsa com run ativo → hook emite `{}` (não sequestra o chat). Retomar: `/task-cycle resume` (ou `/task-cycle …`).
+
 ## Segurança
 
 - Sem segredos no handoff/run-state.
-- Hook não continua se `active=false`, abort, erro, bloqueio ou limite.
+- Hook não continua se `active=false`, abort, erro, bloqueio, limite, prompt avulso ou follow-up duplicado.
 - Não contornar confirmações do Cursor via hooks.
 - Não enfraquecer critérios de aceite.
