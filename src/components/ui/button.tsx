@@ -5,14 +5,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Technical Button primitive (shadcn base).
- * Editorial variants from Lovable v2 land in TASK-010 — no legacy v1 metrics.
+ * Button — shadcn technical base + Lovable editorial variants (TASK-010).
+ * Focus ring uses `--ring` (outline offset 5px, parity base.css / Lovable).
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--ring)] disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--ring)] disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
+        editorial: "editorial-button editorial-button-primary",
+        editorialOutline: "editorial-button editorial-button-outline",
+        editorialGhost: "editorial-button editorial-button-ghost",
+        editorialLink: "editorial-button editorial-button-link",
         default:
           "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive:
@@ -27,12 +31,13 @@ const buttonVariants = cva(
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-12 rounded-md px-6 text-sm shadow-none",
-        icon: "h-9 w-9",
+        /** Hero / contact CTAs — Lovable `.hero-actions .editorial-button` min-height 48 */
+        lg: "h-[var(--hero-action-height)] min-h-[var(--hero-action-height)] rounded-md px-6 text-sm shadow-none",
+        icon: "size-11",
       },
     },
     defaultVariants: {
-      variant: "default",
+      variant: "editorial",
       size: "default",
     },
   },

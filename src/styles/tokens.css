@@ -118,6 +118,10 @@
   --success: #166534;
   --warning: #92400e;
   --info: var(--sky-700);
+  /* Lovable overlay + motion (Sheet / editorial transitions) */
+  --overlay: rgba(17, 17, 17, 0.6);
+  --motion-quick: 180ms;
+  --hero-action-height: 48px;
 }
 
 .dark,
@@ -152,4 +156,5 @@
   --success: #86efac;
   --warning: #fcd34d;
   --info: var(--cyan-400);
+  --overlay: rgba(17, 17, 17, 0.6);
 }

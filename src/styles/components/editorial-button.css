@@ -1,0 +1,69 @@
+/*
+ * Editorial button — Lovable Portfólio v2 `styles.css` @ ba27f721…
+ * Consumed via Button CVA variants (TASK-010).
+ */
+
+.editorial-button {
+  font-family: var(--ramon-font-body), var(--font-sans), sans-serif;
+  font-size: 14px;
+  border-radius: var(--radius);
+  box-shadow: none;
+  transition:
+    background var(--motion-quick),
+    color var(--motion-quick),
+    border-color var(--motion-quick);
+}
+
+.editorial-button-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.editorial-button-primary:hover {
+  background: var(--primary-hover);
+}
+
+.editorial-button-primary:active {
+  background: var(--primary-active);
+}
+
+.editorial-button-outline {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+}
+
+.editorial-button-outline:hover {
+  border-color: var(--primary);
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.editorial-button-ghost {
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.editorial-button-ghost:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.editorial-button-link {
+  color: var(--accent-text);
+  padding: 0;
+  height: 44px;
+  border-radius: 0;
+  background: transparent;
+  justify-content: flex-start;
+}
+
+.editorial-button-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.editorial-button svg {
+  width: 18px;
+  height: 18px;
+}
