@@ -1,0 +1,8 @@
+HTTP/2 401 
+date: Mon, 07 Dec 2026 21:45:30 GMT
+content-type: text/plain; charset=UTF-8
+strict-transport-security: max-age=31536000; includeSubDomains
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-robots-tag: noindex, nofollow
+set-cookie: __cf_bm=ia3Ao9_jQxQWw7XSsM2aXZV8nyO8lfew39qNUtvjMj4-1796679929.8287222-1.0.1.1-lXd5CtAMT7Kk5_sNsoU.P1RNSxViel6tkay6bqepfDhnA6cQ94etQ10TRgJDBMKjXCA.AVJldTdYBhu6RWN3dHqAzpzTSC5GKa_HIcnPyI7dp50CvhtWNq5KJphxsiOb; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=lovable.app; Expires=Mon, 07 Dec 2026 22:15:30 GMT

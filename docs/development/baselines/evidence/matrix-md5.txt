@@ -1,0 +1,7 @@
+54c632915266ced75aa7a0176722306e  docs/development/baselines/light/hero-mcp-official.png
+17443ad884490d6d050713205213d4f4  docs/development/baselines/light/w1440.png
+b34165be600dfe870a0f196e5c8636d6  docs/development/baselines/light/w375.png
+94c6503e12f609cf31a9caa4be4976eb  docs/development/baselines/light/w768.png
+de6d7e5d3e969562c005896db2079557  docs/development/baselines/dark/w1440.png
+f64be1e443e7ecb32a8a7aa58d980dbe  docs/development/baselines/dark/w375.png
+7aa7d06df9bbfd943f51546bc6692433  docs/development/baselines/dark/w768.png

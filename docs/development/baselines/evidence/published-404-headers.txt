@@ -1,0 +1,10 @@
+HTTP/2 404 
+date: Mon, 07 Dec 2026 21:45:30 GMT
+content-type: text/html; charset=UTF-8
+strict-transport-security: max-age=31536000; includeSubDomains
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-lovable-serve-error: project_not_found
+set-cookie: __cf_bm=B3QjR6RgivtYHOupkoL4gBRBhcRnjCzUeEMikzqw4aI-1796679930.1289668-1.0.1.1-HpRAkuSZ7r7gFpee53Zae7d3O1bx40tiYw88tL3lq23YA6hTsIw417wSylwAJN1iwOfinoUzFf2plSeNYNhqOIJc6MJNmT78brCPELypjc3ksF2gDAInDNgbOuRCFnD.; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=lovable.app; Expires=Mon, 07 Dec 2026 22:15:30 GMT
+server: cloudflare
+cf-ray: a666b7bb485e9a7f-GRU

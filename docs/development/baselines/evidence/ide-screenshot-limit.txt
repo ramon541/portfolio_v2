@@ -1,0 +1,1 @@
+IDE note: authenticated preview loads; CDP/IDE screenshots tile or crop panel — not used for w*.png matrix.

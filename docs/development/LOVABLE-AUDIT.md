@@ -205,7 +205,7 @@ Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 página
 
 | ID | Descrição | Impacto |
 |---|---|---|
-| IMP-V2-001 | Projeto Lovable **não publicado** — baselines públicas limitadas | TASK evidências / preview |
+| IMP-V2-001 | Projeto Lovable **não publicado** (preview 401 / publish 404) — matriz TASK-003 = Next interim + MCP hero; re-capturar Lovable quando público | TASK-003 / TASK-032 |
 | IMP-V2-002 | Canais LinkedIn/GitHub/e-mail/currículo sem dados | Contato parcial |
 | IMP-V2-003 | Evidências de cases / mídias reais ausentes | Cases honestos (conceitual) |
 | IMP-V2-004 | Empresa/cargos/períodos não divulgáveis ainda | Experiência qualitativa |
