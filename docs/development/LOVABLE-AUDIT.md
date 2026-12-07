@@ -205,7 +205,7 @@ Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 página
 
 | ID | Descrição | Impacto |
 |---|---|---|
-| IMP-V2-001 | Projeto Lovable **não publicado** (preview 401 / publish 404) — matriz TASK-003 = Next interim + MCP hero; re-capturar Lovable quando público | TASK-003 / TASK-032 |
+| IMP-V2-001 | Projeto Lovable **não publicado** (preview 401 / publish 404) — matriz TASK-003 = Next interim + MCP hero; re-capturar Lovable quando público | TASK-003 / TASK-032 / TASK-036 |
 | IMP-V2-002 | Canais LinkedIn/GitHub/e-mail/currículo sem dados | Contato parcial — env keys prontas; valores humanos pendentes (TASK-034) |
 | IMP-V2-003 | Evidências de cases / mídias reais ausentes | Cases honestos (conceitual) |
 | IMP-V2-004 | Empresa/cargos/períodos não divulgáveis ainda | Experiência qualitativa |
@@ -232,4 +232,4 @@ Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 página
 - [x] Breakpoints e gaps Next mapeados  
 - [x] Matriz LOV-RESP completa + gaps tokens Next (TASK-004 → [LOVABLE-RESP.md](./LOVABLE-RESP.md))  
 - [ ] Baselines PNG light/dark multi-viewport (TASK)  
-- [ ] Publicação Lovable ou procedimento de preview estável (TASK)
+- [ ] Publicação Lovable ou procedimento de preview estável (TASK-036 — Next sitemap/robots/canonical preparados; domínio live pendente — [PUBLISH.md](./PUBLISH.md))
