@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 32 |
+| PENDING | 31 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 4 |
-| Conclusão | **11%** |
+| DONE | 5 |
+| Conclusão | **14%** |
 
 ---
 
@@ -62,7 +62,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-003 | Baselines preview / evidências visuais v2 | 0 | P1 | TASK-001 | PENDING |
 | TASK-004 | Auditoria responsiva Lovable v2 (matriz MQ) | 0 | P0 | TASK-001 | DONE |
 | TASK-005 | Confirmar DEC i18n path vs `?lang=` | 0 | P0 | TASK-001 | DONE |
-| TASK-006 | Extrair Design Tokens (kit + Lovable → `src/styles`) | 2 | P0 | TASK-001 | PENDING |
+| TASK-006 | Extrair Design Tokens (kit + Lovable → `src/styles`) | 2 | P0 | TASK-001 | DONE |
 | TASK-007 | Fontes Space Grotesk / Geist / Geist Mono | 2 | P0 | TASK-001 | PENDING |
 | TASK-008 | ThemeProvider light/dark + anti-FOUC `ramon-theme` | 2 | P0 | TASK-006 | PENDING |
 | TASK-009 | Responsive tokens + breakpoints v2 | 2 | P0 | TASK-004, TASK-006 | PENDING |
@@ -359,18 +359,40 @@ Locale inválido ou slug fora de `{cinemap,terra-valor}` → `notFound()`. Sem P
 
 ### TASK-006 — Extrair Design Tokens
 
-**Status:** PENDING · **Fase:** 2 · **P0** · **Deps:** TASK-001  
+**Status:** DONE · **Fase:** 2 · **P0** · **Deps:** TASK-001
 
 #### Objetivo
 Substituir tokens v1: importar/adaptar `ramon.tokens.css` + mapeamento Tailwind; alinhar OKLCH Lovable se houver drift documentado.
 
 #### Critérios
-- [ ] Semânticos light/dark = kit  
-- [ ] `accent-text`, `brand`, `logo`, primary hover/active  
-- [ ] Sem paleta genérica shadcn como identidade  
+- [x] Semânticos light/dark = kit
+- [x] `accent-text`, `brand`, `logo`, primary hover/active
+- [x] Sem paleta genérica shadcn como identidade
 
 #### DoD
 Smoke visual tokens; lint/build.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1
+- **Resumo:** Extraiu Design Tokens do brand kit para `src/styles/` (tokens + theme); `globals.css` só importa módulos; documentou drift OKLCH Lovable vs HEX kit (SSOT = kit).
+- **Arquivos:** `src/styles/tokens.css`, `src/styles/theme.css`, `src/styles/base.css`, `src/app/globals.css`, `docs/development/LOVABLE-AUDIT.md`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- **Decisões técnicas:** HEX/sRGB do kit como SSOT de cor no Next; Lovable `styles.css` usa OKLCH equivalentes (comentário oficial); sem inventar conversão; `@theme inline` mapeia `accent-text`/`brand`/`logo`/`primary-hover`/`primary-active`; dark via `.dark` + `[data-theme=dark]`; kit em `ramon-brand-kit-v1/` permanece fonte canônica versionada (cópia adaptada em `src/styles`).
+- **Verificações:** `yarn lint`; `yarn build`; CDP smoke `/` light+dark (computed tokens).
+- **Commits:** nenhum (ciclo automático — Developer sem commit)
+- **Evidências:** light `--background:#f7f7f7` `--primary/#accent-text:#0369a1` `--brand:#22d3ee` `--logo:#111` `--primary-hover:#075985` `--primary-active:#0c4a6e`; dark `--background:#101010` `--primary/#accent-text/#brand:#22d3ee` `--logo:#f5f5f5` `--primary-hover:#67e8f9` `--primary-active:#06b6d4`; bodyBg light `rgb(247,247,247)` / dark `rgb(16,16,16)`; eyebrow `text-accent-text` → `rgb(3,105,161)`; lint exit 0; build exit 0 (Next 16.5.0).
+- **Limitações:** `--overlay` / motion Lovable não portados (fora dos critérios; chrome/motion em TASK-008/028); breakpoints responsivos = TASK-009; fontes `next/font` já presentes (TASK-007 formal); zinc-* default Tailwind ainda no layer theme (não usado como identidade).
+- **Bloqueios:** nenhum
+- **Próximo estado sugerido:** READY_FOR_REVIEW
+- **Review:** `docs/development/reviews/TASK-006.md`
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Review:** `docs/development/reviews/TASK-006.md`
+- **Evidências:** kit↔tokens 0 diffs; theme↔`ramon.tailwind.css` 0 diffs; MCP Lovable OKLCH = AUDIT; CDP light/dark tokens; `yarn lint`/`yarn build` exit 0
+- **Issues:** nenhuma
+- **Commits:** (hashes após /gcp)
 
 ---
 
@@ -888,3 +910,4 @@ URLs live documentadas.
 | 2026-12-06 | TASK-004 → `DONE` (review independente; MQs/gutters/gaps verificados vs SSOT) |
 | 2026-12-06 | TASK-005 → `READY_FOR_REVIEW` (DEC-V2-010 default path `/pt`/`/en`; rotas alvo TASK-015) |
 | 2026-12-06 | TASK-005 → `DONE` (review independente; Lovable search vs Next path verificados) |
+| 2026-12-06 | TASK-006 → `READY_FOR_REVIEW` (tokens kit → src/styles; drift OKLCH documentado) |
