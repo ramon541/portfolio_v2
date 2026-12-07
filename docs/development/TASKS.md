@@ -529,7 +529,7 @@ Story/smoke + lint.
 - **Review:** `docs/development/reviews/TASK-010.md`  
 - **Evidências:** variantes editorial*; focus `--ring`; Sheet Title/Description CDP; lint/build 0  
 - **Issues:** nenhuma  
-- **Commits:** (após `/gcp`)  
+- **Commits:** `f05a9e8` (feat button/sheet), `36e547f` (docs aprovação), `23a50c9`/`278c43a` (docs hashes/run-state)  
 
 ---
 
