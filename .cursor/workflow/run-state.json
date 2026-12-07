@@ -4,19 +4,20 @@
   "mode": "all",
   "maxTasks": 0,
   "maxCorrectionCycles": 3,
-  "tasksCompletedThisRun": 5,
+  "tasksCompletedThisRun": 6,
   "tasksAttempted": [
     "TASK-020",
     "TASK-021",
     "TASK-025",
     "TASK-003",
-    "TASK-022"
+    "TASK-022",
+    "TASK-023"
   ],
-  "currentTaskId": null,
+  "currentTaskId": "TASK-023",
   "stopReason": null,
   "startedAt": "2026-12-07T07:27:00-03:00",
-  "updatedAt": "2026-12-07T21:56:00-03:00",
-  "lastCompletedTaskId": "TASK-022",
-  "nextExpected": "select_next",
-  "notes": "TASK-022 DONE+gcp; all continues. P0+P1 next: 023,024,026,027,028,029,030,034; 032 deps 028–031"
+  "updatedAt": "2026-12-07T18:59:00-03:00",
+  "lastCompletedTaskId": "TASK-023",
+  "nextExpected": "idle",
+  "notes": "TASK-023 DONE+gcp; mode=all continues to next eligible"
 }

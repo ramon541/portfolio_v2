@@ -48,8 +48,8 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 22 |
-| Conclusão | **61%** |
+| DONE | 23 |
+| Conclusão | **64%** |
 
 ---
 
@@ -79,7 +79,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | DONE |
 | TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | DONE |
 | TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | DONE |
-| TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | IN_PROGRESS |
+| TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | DONE |
 | TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
 | TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | DONE |
 | TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | PENDING |
@@ -1030,17 +1030,38 @@ Visual experience-band.
 
 ### TASK-023 — Expertise
 
-**Status:** IN_PROGRESS · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
+**Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
 
 #### Objetivo
 Grid assimétrico: Mobile core + Full Stack + Infra.
 
 #### Critérios
-- [ ] Tech lists Lovable  
-- [ ] Ícones/composição parity  
+- [x] Tech lists Lovable  
+- [x] Ícones/composição parity  
 
 #### DoD
 Visual 320–1440.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Implementou Expertise Lovable (`PortfolioHome` expertise @ `ba27f721…`): grid assimétrico 12-col (core Mobile 7 + Full Stack/Infra 5), tech lists e copy de `content.ts`, ícones Smartphone/Network/Code2; CSS mobile-first com tokens; montado na home no lugar do stub `#expertise` (About stub permanece).  
+- **Arquivos:** `src/features/portfolio/components/expertise-section.tsx`, `src/styles/components/expertise.css`, `src/features/portfolio/components/hero-section.tsx`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/expertise-*.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
+- **Decisões técnicas:** Feature em `features/portfolio/components` (parity Experience/Contact); CSS em `styles/components/expertise.css` (tokens semânticos, sem hex ad hoc); breakpoints mobile-first espelhando Lovable max-width 767/1023/1199.  
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium `:3711` — ver evidências.  
+- **Commits:** `e5008d0` (feat), `5e764b0` (baselines), `0152190` (review), `943ea3b` (progresso)  
+- **Evidências:** Lovable MCP `home.tsx` + `styles.css` expertise @ SSOT; CDP 390 — 1-col, pad 64, meta `none`, 3 ícones, 22 techs, sem overflow-x, light `#f7f7f7`; CDP 1440 — grid 12-col, core ~634px / apoio ~446px (7/5), pad 96, meta `block`, dark `#101010`; baselines `light|dark/expertise-390.png` (390×844), `light|dark/expertise-1440.png` (1440×900, thirds MD5 distintos).  
+- **Limitações:** Preview Lovable `id-preview` 401 (IMP-V2-001); pixel-perfect vs preview público = TASK-032; scrollbar pode reduzir `clientWidth` ~15px em 1440.  
+- **Bloqueios:** nenhum  
+- **Review:** `docs/development/reviews/TASK-023.md`  
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)  
+- **Review:** `docs/development/reviews/TASK-023.md`  
+- **Evidências:** Chromium `:3720` PT/EN 390/1023/1440; tech 22 SSOT; ícones 3; stub removido; lint/build 0; baselines 1440×900 anti-tile (mse@566 1716/1050)  
+- **Issues:** nenhuma  
+- **Commits (gcp):** `e5008d0` (feat), `5e764b0` (baselines), `0152190` (review), `943ea3b` (progresso)  
 
 ---
 
@@ -1345,3 +1366,4 @@ URLs live documentadas.
 | 2026-12-07 | TASK-003 → `CHANGES_REQUESTED` (ciclo 2: REV-001/002 persistem — w1440 tileado no disco final; README MD5 stale; REV-003 ok) |
 | 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (ciclo 3: CDP anti-tile + README md5sum; install 0444; REV-003 ok) |
 | 2026-12-07 | TASK-003 → `DONE` (ciclo 3: anti-tile + README; `/gcp` 970431b/3ffde89/36fd866/ff5d135/d5bf653/88db5cc/4f963b0) |
+| 2026-12-07 | TASK-023 → `DONE` (Expertise assimétrica Mobile/Full Stack/Infra; review + `/gcp`) |
