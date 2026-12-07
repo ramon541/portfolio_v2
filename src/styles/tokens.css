@@ -59,10 +59,10 @@
   --radius-full: 9999px;
   --radius: 8px;
 
-  /* —— Primitive: type families (next/font wires real faces in TASK-007) —— */
-  --ramon-font-display: "Space Grotesk", sans-serif;
-  --ramon-font-body: "Geist", sans-serif;
-  --ramon-font-mono: "Geist Mono", monospace;
+  /*
+   * Type families (--ramon-font-*) are SSOT in src/config/fonts.ts via next/font.
+   * Do not redefine them here — :root would override the html class cascade.
+   */
 
   /* —— Primitive: type scale —— */
   --type-display-size: clamp(2.5rem, 5vw, 3.5rem);

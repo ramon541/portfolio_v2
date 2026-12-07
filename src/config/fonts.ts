@@ -1,16 +1,26 @@
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 
 /**
- * Official typefaces — brand kit ramon. v1 / Lovable Portfólio v2.
- * CSS variables align with `ramon.tokens.css` (`--ramon-font-*`).
+ * Tipografia oficial (SSOT) — brand kit ramon. v1 + Lovable Portfólio v2.
+ *
+ * Famílias:
+ * - Space Grotesk → display (headings / identificação hero, ex. `#hero-title`)
+ * - Geist → corpo
+ * - Geist Mono → labels técnicos
+ *
+ * Define `--ramon-font-*` no `<html>` via className do `next/font`
+ * (`@theme` mapeia para `font-sans|display|mono`). Sem Inter / JetBrains.
  */
-export const fontSans = Geist({
+
+/** Corpo — Geist */
+export const fontBody = Geist({
   subsets: ["latin"],
   variable: "--ramon-font-body",
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
+/** Display — Space Grotesk (Lovable: h1–h3 + usos explícitos; hero `#hero-title`) */
 export const fontDisplay = Space_Grotesk({
   subsets: ["latin"],
   variable: "--ramon-font-display",
@@ -18,6 +28,7 @@ export const fontDisplay = Space_Grotesk({
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
+/** Técnica — Geist Mono */
 export const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--ramon-font-mono",
@@ -25,9 +36,12 @@ export const fontMono = Geist_Mono({
   fallback: ["ui-monospace", "monospace"],
 });
 
-/** Apply on `<html>` so brand + Tailwind font tokens resolve. */
+/** Alias semântico: corpo = sans da marca */
+export const fontSans = fontBody;
+
+/** Aplicar no `<html>` para resolver tokens + utilitários Tailwind. */
 export const fontVariables = [
-  fontSans.variable,
+  fontBody.variable,
   fontDisplay.variable,
   fontMono.variable,
 ].join(" ");

@@ -21,11 +21,11 @@
     font-weight: var(--type-body-weight);
   }
 
+  /* Lovable v2: Space Grotesk em h1–h3 (inclui hero `#hero-title`); corpo = Geist */
   h1,
   h2,
   h3 {
-    font-family: var(--ramon-font-display), var(--font-display), sans-serif;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
   }
 
   a {
