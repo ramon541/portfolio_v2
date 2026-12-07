@@ -34,6 +34,23 @@ Lovable usa **desktop-first** (`max-width`). Não há `@media (min-width: …)` 
 
 Documentar em TASK-009: aliases Tailwind nativos **só** onde equivalentes (`md`/`lg`); não aliasar `sm`/`xl`/`2xl` aos MQs Lovable.
 
+### Implementação Next (TASK-009)
+
+Arquivo: `src/styles/tokens/responsive.css` + mapeamento `@theme` em `src/styles/theme.css`.
+
+| Token / breakpoint | Valor | Notas |
+|---|---|---|
+| `--breakpoint-ramon-xs` / `ramon-xs:` | 24.375rem (390) | custom — ≠ `sm` |
+| `--breakpoint-md` / `md:` | 48rem (768) | ≈ Lovable 767 |
+| `--breakpoint-lg` / `lg:` | 64rem (1024) | ≈ Lovable 1023 |
+| `--breakpoint-ramon-xl` / `ramon-xl:` | 75rem (1200) | custom — ≠ `xl` 80rem |
+| `--layout-gutter` | 16 → 20 → 32 → 48 | mobile-first steps |
+| `--container-max` | 75rem | max-width 1200 |
+| `--section-spacing-*` | 32/64 → 72/96 | ≥768 |
+| `--header-height` | 72 → 88 | ≥768 |
+
+Off-by-one: cada `max-width: N` Lovable vira `min-width: N+1` no Next (em px).
+
 ---
 
 ## 2. Container, gutters e max-width
@@ -172,11 +189,11 @@ Estado inspecionado no repo Next (sem inventar tokens futuros).
 
 | # | Item Lovable | Estado Next | Gap / ação |
 |---|---|---|---|
-| G1 | MQs 1199 / 1023 / 767 / 389 | Ausentes como `--breakpoint-*` | **TASK-009** — centralizar (rem) + documentar off-by-one |
-| G2 | Gutters 48 / 32 / 20 / 16 | `Container` usa `px-6` (**24px**) fixo | **TASK-009** + **TASK-013** — token `--layout-gutter` stepped |
-| G3 | `max-width: 1200px` | `max-w-[1200px]` no `Container` | Valor alinhado; falta token semântico `--container-max` |
+| G1 | MQs 1199 / 1023 / 767 / 389 | `--breakpoint-*` + `ramon-xs`/`md`/`lg`/`ramon-xl` | **RESOLVED (TASK-009)** |
+| G2 | Gutters 48 / 32 / 20 / 16 | `--layout-gutter` stepped + `Container` `px-layout-gutter` | **RESOLVED (TASK-009)** — Section wiring TASK-013 |
+| G3 | `max-width: 1200px` | `--container-max` / `max-w-container` | **RESOLVED (TASK-009)** |
 | G4 | Grid 12 + spans / stack | Sem primitivos de grid de produto | **TASK-013** / features — reproduzir spans, não 8/4 inventado |
-| G5 | Section paddings stepped (ex. projects 72/96 → mobile space-8/16) | Sem `--section-spacing` responsivo | **TASK-009** |
+| G5 | Section paddings stepped (ex. projects 72/96 → mobile space-8/16) | `--section-spacing-*` tokens | **RESOLVED (TASK-009)** — aplicar em Section TASK-013 |
 | G6 | Hero / Evolution Lines mobile | UI produto ainda não portada | **TASK-014**, **TASK-020** — critérios desta matriz |
 | G7 | Nav por `ResizeObserver` | Não implementado no shell v2 | **TASK-016** (não só MQ) |
 | G8 | LOV-RESP-005 completo | `base.css` só `scroll-behavior: auto` | Completar wipe de animation/transition (**TASK-028**/base) |
@@ -185,13 +202,15 @@ Estado inspecionado no repo Next (sem inventar tokens futuros).
 
 ### Tokens presentes no kit (úteis, não responsivos)
 
-`ramon-brand-kit-v1/tokens/ramon.tokens.css`: `--space-0…32` (base 4px), tipografia, radius. Adequados como primitivos de espaço; **faltam** tokens semânticos de layout responsivo (`layout-gutter`, `container-max`, `section-spacing`, `--breakpoint-*`).
+`ramon-brand-kit-v1/tokens/ramon.tokens.css`: `--space-0…32` (base 4px), tipografia, radius. Adequados como primitivos de espaço. Tokens semânticos responsivos vivem em `src/styles/tokens/responsive.css` (TASK-009), não no kit.
 
-### Arquivos Next relevantes (snapshot)
+### Arquivos Next relevantes (snapshot pós-TASK-009)
 
-- `src/components/layout/container.tsx` — max 1200 + `px-6`
-- `src/styles/base.css` — reduced-motion parcial
-- `src/app/globals.css` — importa kit + base; **sem** `tokens/responsive.css`
+- `src/styles/tokens/responsive.css` — breakpoints rem + gutters/section/header stepped
+- `src/styles/theme.css` — `@theme` `md`/`lg`/`ramon-xs`/`ramon-xl` + spacing/max-width
+- `src/app/globals.css` — importa `tokens/responsive.css` após `tokens.css`
+- `src/components/layout/container.tsx` — `max-w-container` + `px-layout-gutter`
+- `src/styles/base.css` — reduced-motion parcial (G8 aberto)
 - `ramon-brand-kit-v1/tokens/ramon.tailwind.css` — cores/fontes/radius; sem breakpoints
 
 ---

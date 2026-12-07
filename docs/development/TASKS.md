@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 29 |
+| PENDING | 28 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 7 |
-| Conclusão | **19%** |
+| DONE | 8 |
+| Conclusão | **22%** |
 
 ---
 
@@ -65,7 +65,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-006 | Extrair Design Tokens (kit + Lovable → `src/styles`) | 2 | P0 | TASK-001 | DONE |
 | TASK-007 | Fontes Space Grotesk / Geist / Geist Mono | 2 | P0 | TASK-001 | DONE |
 | TASK-008 | ThemeProvider light/dark + anti-FOUC `ramon-theme` | 2 | P0 | TASK-006 | DONE |
-| TASK-009 | Responsive tokens + breakpoints v2 | 2 | P0 | TASK-004, TASK-006 | PENDING |
+| TASK-009 | Responsive tokens + breakpoints v2 | 2 | P0 | TASK-004, TASK-006 | DONE |
 | TASK-010 | Button editorial + Sheet/Dialog menu | 3 | P0 | TASK-006 | PENDING |
 | TASK-011 | Brand (combinada / símbolo) + favicon | 3 | P0 | TASK-002, TASK-006 | PENDING |
 | TASK-012 | Camada de conteúdo bilíngue (content/cases/contacts) | 3 | P0 | TASK-001 | PENDING |
@@ -466,17 +466,34 @@ CDP smoke tema.
 
 ### TASK-009 — Responsive tokens + breakpoints v2
 
-**Status:** PENDING · **Fase:** 2 · **P0** · **Deps:** TASK-004, TASK-006  
+**Status:** DONE · **Fase:** 2 · **P0** · **Deps:** TASK-004, TASK-006  
 
 #### Objetivo
 Centralizar gutters, section spacing, max-width 1200, breakpoints derivados dos MQs Lovable.
 
 #### Critérios
-- [ ] Tokens em `src/styles` + `@theme`  
-- [ ] Documentar off-by-one min vs max se houver  
+- [x] Tokens em `src/styles` + `@theme`  
+- [x] Documentar off-by-one min vs max se houver  
 
 #### DoD
 Reviewer valida contra TASK-004.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Adicionou `src/styles/tokens/responsive.css` (gutters 16/20/32/48, container 1200, section spacing, header-height, breakpoints rem); `@theme` md/lg + `ramon-xs`/`ramon-xl`; Container/scaffold consomem tokens; documentou off-by-one em LOVABLE-RESP + comentários.  
+- **Arquivos:** `src/styles/tokens/responsive.css`, `src/styles/theme.css`, `src/app/globals.css`, `src/components/layout/container.tsx`, `src/components/shared/scaffold-placeholder.tsx`, `docs/development/LOVABLE-RESP.md`, `docs/development/TASKS.md`  
+- **Verificações:** lint/build 0; CDP gutters 320→16, 400→20, 780→32, 1200→48  
+- **Limitações:** Grid 12/spans = TASK-013; section components ainda não montados; sem commit/push  
+- **Review:** `docs/development/reviews/TASK-009.md`  
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)  
+- **Review:** `docs/development/reviews/TASK-009.md`  
+- **Evidências:** LOVABLE-RESP gutters/MQs/off-by-one; CDP 320/400/780/1200; `@theme` + Container; lint 0  
+- **Issues:** nenhuma  
+- **Commits:** (após `/gcp`)  
 
 ---
 
