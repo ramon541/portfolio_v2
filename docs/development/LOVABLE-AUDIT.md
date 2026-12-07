@@ -102,16 +102,21 @@ Ver `docs/brand/README.md` + `ramon-brand-kit-v1/tokens/*`.
 - Tipografia mínima visível ≥ **12px**  
 - Wordmark: letras `--logo`, ponto `--primary` (geometria oficial)
 
-### Breakpoints CSS (`styles.css`)
+### Breakpoints CSS (`styles.css` @ SSOT)
 
-| MQ | Largura |
-|---|---|
-| LOV-RESP-001 | `max-width: 1199px` |
-| LOV-RESP-002 | `max-width: 1023px` |
-| LOV-RESP-003 | `max-width: 767px` |
-| LOV-RESP-004 | `max-width: 389px` |
-| LOV-RESP-005 | `prefers-reduced-motion: reduce` |
+**Anexo completo (matriz LOV-RESP, gutters, grid, hero/Evolution Lines, gaps Next):** [LOVABLE-RESP.md](./LOVABLE-RESP.md) (TASK-004).
 
+| ID | Query | Notas |
+|---|---|---|
+| LOV-RESP-000 | base (≥1200) | Desktop; container `calc(100% - 96px)` → gutter 48px; max **1200px** |
+| LOV-RESP-001 | `max-width: 1199px` | Gutter 32px; hero/gaps comprimidos |
+| LOV-RESP-002 | `max-width: 1023px` | Hero 3/2; expertise/spans tablet |
+| LOV-RESP-003 | `max-width: 767px` | Stack 1 col; **hero compacto**; **Evolution Lines reduzido** (art 128px) |
+| LOV-RESP-004 | `max-width: 389px` | Gutter 16px; CTAs full-width; art 112px |
+| LOV-RESP-005 | `prefers-reduced-motion: reduce` | Sem animation/transition; scroll auto |
+
+Grid: intenção handoff **12/8/4**; CSS usa **12-col + spans** e colapsa para **1fr** em ≤767 (sem `repeat(8|4)` no SSOT).  
+Nav desktop→menu: **ResizeObserver** (espaço real), não só MQ.  
 Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 páginas.
 
 ---
@@ -165,12 +170,13 @@ Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 página
 | Área | Estado Next | Ação |
 |---|---|---|
 | Feature-Based + shadcn | Presente (legado v1) | Reusar arquitetura; **substituir** UI/tokens/conteúdo |
-| Tokens / tema | Identidade v1 | Substituir pelo brand kit + Lovable v2 |
+| Tokens / tema | Identidade v1 / kit parcial | Substituir pelo brand kit + Lovable v2 |
 | Fontes | Inter / Space Grotesk / JetBrains | → Space Grotesk / Geist / Geist Mono |
 | Seções | Stack, AI, Skills, Pulse/Nexus | → Expertise; CineMap/Terra Valor |
 | Contato | mailto-centric | → WhatsApp primário + directory |
 | i18n | Path `/pt` `/en` | Manter ou alinhar a `?lang=` (DEC) |
 | Brand kit | Pasta local | Versionar + exportar para `public/` |
+| Responsivo | `Container` max 1200 + `px-6` fixo; sem `--breakpoint-*` / gutters stepped | Ver gaps G1–G10 em [LOVABLE-RESP.md](./LOVABLE-RESP.md) → TASK-009 |
 
 ---
 
@@ -203,5 +209,6 @@ Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 página
 - [x] Rotas/seções/componentes inventariados  
 - [x] Brand kit vinculado  
 - [x] Breakpoints e gaps Next mapeados  
+- [x] Matriz LOV-RESP completa + gaps tokens Next (TASK-004 → [LOVABLE-RESP.md](./LOVABLE-RESP.md))  
 - [ ] Baselines PNG light/dark multi-viewport (TASK)  
 - [ ] Publicação Lovable ou procedimento de preview estável (TASK)
