@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 28 |
+| PENDING | 27 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 8 |
-| Conclusão | **22%** |
+| DONE | 9 |
+| Conclusão | **25%** |
 
 ---
 
@@ -66,7 +66,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-007 | Fontes Space Grotesk / Geist / Geist Mono | 2 | P0 | TASK-001 | DONE |
 | TASK-008 | ThemeProvider light/dark + anti-FOUC `ramon-theme` | 2 | P0 | TASK-006 | DONE |
 | TASK-009 | Responsive tokens + breakpoints v2 | 2 | P0 | TASK-004, TASK-006 | DONE |
-| TASK-010 | Button editorial + Sheet/Dialog menu | 3 | P0 | TASK-006 | PENDING |
+| TASK-010 | Button editorial + Sheet/Dialog menu | 3 | P0 | TASK-006 | DONE |
 | TASK-011 | Brand (combinada / símbolo) + favicon | 3 | P0 | TASK-002, TASK-006 | PENDING |
 | TASK-012 | Camada de conteúdo bilíngue (content/cases/contacts) | 3 | P0 | TASK-001 | PENDING |
 | TASK-013 | Layout Container / Section / Heading | 3 | P1 | TASK-006, TASK-007, TASK-009 | PENDING |
@@ -501,18 +501,35 @@ Reviewer valida contra TASK-004.
 
 ### TASK-010 — Button editorial + Sheet/Dialog menu
 
-**Status:** PENDING · **Fase:** 3 · **P0** · **Deps:** TASK-006  
+**Status:** DONE · **Fase:** 3 · **P0** · **Deps:** TASK-006  
 
 #### Objetivo
 Variantes `editorial` / `editorialOutline` / `editorialGhost` / `editorialLink` + primitive de menu (Sheet ou Dialog) fiéis ao Lovable.
 
 #### Critérios
-- [ ] Tokens primary/outline/ghost  
-- [ ] Focus ring `--ring`  
-- [ ] a11y Title/Description no menu  
+- [x] Tokens primary/outline/ghost  
+- [x] Focus ring `--ring`  
+- [x] a11y Title/Description no menu  
 
 #### DoD
 Story/smoke + lint.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Variantes editorial* no Button (CVA + CSS Lovable); tokens `--overlay`/`--motion-quick`/`--hero-action-height`; Sheet overlay/token, width min(400px,100%), Title/Description + focus `--ring`; smoke no scaffold.  
+- **Arquivos:** `src/components/ui/button.tsx`, `src/components/ui/sheet.tsx`, `src/styles/components/editorial-button.css`, `src/styles/tokens.css`, `src/app/globals.css`, `src/components/shared/editorial-primitives-smoke.tsx`, `scaffold-placeholder.tsx`  
+- **Verificações:** lint/build 0; CDP Primary editorial 48px + Sheet Title/Description  
+- **Limitações:** Header menu real = TASK-016; smoke temporário no scaffold  
+- **Review:** `docs/development/reviews/TASK-010.md`  
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)  
+- **Review:** `docs/development/reviews/TASK-010.md`  
+- **Evidências:** variantes editorial*; focus `--ring`; Sheet Title/Description CDP; lint/build 0  
+- **Issues:** nenhuma  
+- **Commits:** (após `/gcp`)  
 
 ---
 
