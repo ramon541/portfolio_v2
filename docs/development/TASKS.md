@@ -1386,7 +1386,7 @@ Testes de regra + smoke.
 - **Review:** `docs/development/reviews/TASK-035.md`
 - **Resumo:** Revalidação independente: DEC-V2-011 Decidido; MCP Lovable `presentation.ts` @ ba27f721… ≡ Next; Vitest 20/20; smoke `:5036` robots `noindex, nofollow` + avisos review PT/EN.
 - **Verificações:** `yarn test` 20/20; `yarn lint` 0; `yarn build` 0; smoke HTTP 200 `/` `/pt` `/en` `/pt/projects/cinemap`.
-- **Commits:** `eb3a51c` (test) · `886cf7d` (review) · (progresso/run-state a seguir)
+- **Commits:** `eb3a51c` (test) · `886cf7d` (review) · `cab2fea` (progresso) · `de591ea` (run-state)
 
 ---
 
