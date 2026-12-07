@@ -351,7 +351,7 @@ Locale inválido ou slug fora de `{cinemap,terra-valor}` → `notFound()`. Sem P
 - **Veredito:** DONE  
 - **Issues:** nenhuma  
 - **Evidências:** MCP Lovable @ `ba27f721…` — `settings.ts`, `preferences.tsx` (hash), `__root.tsx`, `AGENTS.md`; Next `locale.ts` + `app/[locale]`; guia `next/dist/docs/app/guides/internationalization.md`  
-- **Commits:** (preenchidos após `/gcp`)  
+- **Commits:** `f5e2756` (docs DEC), `03e75ee` (docs aprovação)  
 
 ---
 
