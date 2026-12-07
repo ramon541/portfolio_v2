@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 5 |
+| PENDING | 1 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 1 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 30 |
-| Conclusão | **83%** |
+| DONE | 34 |
+| Conclusão | **94%** |
 
 ---
 
@@ -91,7 +91,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-032 | Validação visual + responsiva final | 8 | P0 | TASK-003, TASK-004, TASK-028–031 | DONE |
 | TASK-033 | Infra de testes (Vitest rules parity opcional) | 7 | P2 | TASK-001 | DONE |
 | TASK-034 | Configurar contacts reais (env) sem vazar segredos | 5 | P1 | TASK-012, TASK-025 | DONE |
-| TASK-035 | Presentation review vs public (se DEC-V2-011) | 6 | P2 | TASK-012, TASK-025, TASK-026 | PENDING |
+| TASK-035 | Presentation review vs public (se DEC-V2-011) | 6 | P2 | TASK-012, TASK-025, TASK-026 | DONE |
 | TASK-036 | Publicação / domínio / sitemap (quando autorizado) | 8 | P2 | TASK-029, TASK-032 | PENDING |
 
 ### Paralelismo
@@ -126,7 +126,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | DEC-V2-001 | Manter stack/arquitetura; reiniciar SSOT visual | Aprovado |
 | DEC-V2-002 | Arquivar v1 em `docs/archive/rewrite-v1/` | Aprovado |
 | DEC-V2-010 | i18n path locale (`/pt`,`/en`) com parity de copy vs search Lovable | Decidido (default path) |
-| DEC-V2-011 | Modo review/public no Next | Pendente |
+| DEC-V2-011 | Modo review/public no Next (default review · parity Lovable) | Decidido (default review) |
 | DEC-V2-012 | Sem formulário; WhatsApp + canais aprovados | Aprovado |
 
 ---
@@ -1330,17 +1330,63 @@ CDP motion.
 
 ### TASK-035 — Presentation review vs public
 
-**Status:** PENDING · **Fase:** 6 · **P2** · **Deps:** TASK-012, TASK-025, TASK-026 · **Bloqueio:** DEC-V2-011  
+**Status:** DONE · **Fase:** 6 · **P2** · **Deps:** TASK-012, TASK-025, TASK-026 · **Bloqueio:** DEC-V2-011 (fechada)  
 
 #### Objetivo
 Se aprovado: flag review/public (avisos admin só em review; noindex em review).
 
 #### Critérios
-- [ ] DEC-V2-011 fechada  
-- [ ] Parity Lovable presentation.ts  
+- [x] DEC-V2-011 fechada  
+- [x] Parity Lovable presentation.ts  
 
 #### DoD
 Testes de regra + smoke.
+
+#### DEC-V2-011 — Outcome
+
+**Decisão:** manter flag `review` | `public` no Next com **default `review`** — parity Lovable `presentation.ts` @ `ba27f721…` (**default documentado**; responsável indisponível; DoD/autorização de fila permitem).
+
+| Dimensão | Lovable v2 (SSOT) | Next (rewrite-v2) |
+|---|---|---|
+| Flag | `portfolioPresentation.mode: "review" \| "public"` | Idem em `src/features/portfolio/presentation.ts` |
+| Default | `mode: "review"` | `mode: "review"` (DEC-V2-011) |
+| Indexação | `indexingPolicy()` → review `noindex, nofollow` / public `index, follow` | Idem; Metadata API + root layout |
+| Avisos admin | `isReview()` → notas private/pending/prototype só em review | Idem (Projects, Experience, Contact, About, Footer, Case) |
+| Contatos | Canais não-públicos ocultos em `public` | Idem via `contacts` + `isReview` |
+| Segurança | Não é access control; sem dados confidenciais no frontend | Comentário + regra preservados |
+
+**Rationale (default review):**
+1. **Parity SSOT** — Lovable já publica o site em `review` com noindex e avisos; port já feito na TASK-012.
+2. **Segurança de divulgação** — conteúdo corporativo/canais/experiência ainda parciais (IMP-V2-002–004); `public` indexável só após autorização explícita de produção (ponte TASK-036).
+3. **Sem inventar política** — não criar env/flag extra nem staging-only; um único switch alinhado ao Lovable.
+4. **Flip produção** — trocar `portfolioPresentation.mode` para `"public"` (e validar robots) quando publicação for autorizada; fora do escopo desta TASK.
+
+**Fora de escopo:** inventar canais; sitemap/`robots.txt` físico (TASK-036); auth/paywall.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1
+- **Resumo:** Fechou DEC-V2-011 com **default review** (parity Lovable); confirmou API idêntica a `presentation.ts` @ ba27f721…; adicionou Vitest de regra (`isReview` / `indexingPolicy` / default); smoke HTML robots + avisos review.
+- **Arquivos:** `src/features/portfolio/presentation.ts`, `src/features/portfolio/presentation.test.ts`, `docs/development/TASKS.md`, `docs/development/LOVABLE-AUDIT.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`
+- **Decisões técnicas:** DEC default review documentado (padrão DEC-V2-010); sem env de presentation; flip `public` = mudança explícita futura (TASK-036); testes unitários da flag; smoke via `next start` (robots + `.private-note` / `.pending-note` / footer prototype / contact pending).
+- **Verificações:** `yarn test` exit 0 (20/20; presentation 7 novos); `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); smoke `:5036` exit 0.
+- **Commits:** nenhum (ciclo automático; `/gcp` no Reviewer).
+- **Evidências:**
+  - MCP Lovable `presentation.ts` @ ba27f721… ≡ Next (`mode: "review"`, `isReview`, `indexingPolicy`, `approvedHttps`).
+  - Vitest: default review; `isReview(public)=false`; `indexingPolicy(review|public)` → `noindex, nofollow` | `index, follow`.
+  - Smoke HTTP 200 `/` `/pt` `/en` `/pt/projects/cinemap`: `<meta name="robots" content="noindex, nofollow"/>`.
+  - Home PT/EN: `.private-note` (corporate), `.pending-note` (experience), footer “Protótipo em revisão” / “Prototype under review”, contact pending copy.
+- **Limitações:** modo `public` não exercitado em HTML runtime (default review; coberto por Vitest); flip produção = TASK-036 / autorização humana; case page não monta notas home (esperado).
+- **Bloqueios:** nenhum
+- **Próximo estado sugerido:** READY_FOR_REVIEW
+
+#### Registro (Reviewer)
+
+- **Ciclo:** 1 · **Veredito:** DONE
+- **Review:** `docs/development/reviews/TASK-035.md`
+- **Resumo:** Revalidação independente: DEC-V2-011 Decidido; MCP Lovable `presentation.ts` @ ba27f721… ≡ Next; Vitest 20/20; smoke `:5036` robots `noindex, nofollow` + avisos review PT/EN.
+- **Verificações:** `yarn test` 20/20; `yarn lint` 0; `yarn build` 0; smoke HTTP 200 `/` `/pt` `/en` `/pt/projects/cinemap`.
+- **Commits:** `eb3a51c` (test) · `886cf7d` (review) · (progresso/run-state a seguir)
 
 ---
 
@@ -1620,3 +1666,5 @@ URLs live documentadas.
 | 2026-12-07 | TASK-033 → `DONE` (review: yarn test 13/13; fixtures sintéticas; `/gcp` em seguida) |
 | 2026-12-07 | TASK-034 → `READY_FOR_REVIEW` (env contacts + IMP-V2-002/005; smoke sintético; sem vazamento) |
 | 2026-12-07 | TASK-034 → `DONE` (review security + smoke links; IMP-V2-002/005; `/gcp` em seguida) |
+| 2026-12-07 | TASK-035 → `READY_FOR_REVIEW` (DEC-V2-011 default review; parity presentation.ts; Vitest + smoke robots/avisos) |
+| 2026-12-07 | TASK-035 → `DONE` (review: DEC + parity Lovable + Vitest/smoke; `/gcp` em seguida) |

@@ -219,7 +219,7 @@ Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 página
 |---|---|---|
 | DEC-V2-001 | Stack/arquitetura Next mantidas; SSOT visual = Lovable v2 + brand kit | Aprovado |
 | DEC-V2-010 | i18n Next: path locale (`/pt`,`/en`) com parity de copy (search Lovable) | Decidido (default path · TASK-005) |
-| DEC-V2-011 | Modo `review` no Next só se útil em staging; produção = presentation public | Pendente |
+| DEC-V2-011 | Modo presentation parity Lovable: default `review` (noindex + avisos); `public` só em produção autorizada | Decidido (default review · TASK-035) |
 | DEC-V2-012 | Sem formulário; WhatsApp + canais aprovados | Aprovado (Lovable) |
 
 ---
