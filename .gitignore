@@ -42,3 +42,4 @@ next-env.d.ts
 
 # task-cycle runtime handoff (example is versioned)
 .cursor/workflow/handoff.json
+
