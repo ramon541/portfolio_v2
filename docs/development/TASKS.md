@@ -587,7 +587,7 @@ Diff de strings vs Lovable amostral; build.
 - **Evidências:** strings hero/skip/specialty; stacks CineMap/Terra Valor; `professionalExperience = []`
 - **Limitações:** UI ainda não consome content (TASK-015+); TASK-034 refinará política env sem fallback se necessário.
 - **Review:** `docs/development/reviews/TASK-012.md`
-- **Commits:** `1679cf5` (feat content), `1308100` (config env), `b195319` (docs aprovação)
+- **Commits:** `1679cf5`/`d09a4c2` (feat content), `1308100` (config env), `b195319`/`89116dd` (docs)
 
 ---
 

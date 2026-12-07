@@ -1,7 +1,10 @@
 import type { Locale } from "@/config/locale";
 import { indexingPolicy } from "@/features/portfolio/presentation";
 
-/** Lovable content @ ba27f721… — keys mapped pt-BR → pt (DEC-V2-010 path locale). */
+/**
+ * Lovable `content.ts` @ ba27f721… — bilingual copy + projectRecords + caseContent.
+ * Locale keys mapped `pt-BR` → `pt` (DEC-V2-010 path locale); string values unchanged.
+ */
 
 export const content = {
   pt: {
@@ -657,4 +660,12 @@ export function portfolioMeta(page: "home" | ProjectId, locale: Locale) {
     { name: "twitter:card", content: "summary_large_image" },
     { name: "robots", content: indexingPolicy() },
   ];
+}
+
+export function getContent(locale: Locale) {
+  return content[locale];
+}
+
+export function isProjectId(value: string): value is ProjectId {
+  return (projectIds as readonly string[]).includes(value);
 }
