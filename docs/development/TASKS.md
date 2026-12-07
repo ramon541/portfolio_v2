@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 31 |
+| PENDING | 30 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 5 |
-| Conclusão | **14%** |
+| DONE | 6 |
+| Conclusão | **17%** |
 
 ---
 
@@ -63,7 +63,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-004 | Auditoria responsiva Lovable v2 (matriz MQ) | 0 | P0 | TASK-001 | DONE |
 | TASK-005 | Confirmar DEC i18n path vs `?lang=` | 0 | P0 | TASK-001 | DONE |
 | TASK-006 | Extrair Design Tokens (kit + Lovable → `src/styles`) | 2 | P0 | TASK-001 | DONE |
-| TASK-007 | Fontes Space Grotesk / Geist / Geist Mono | 2 | P0 | TASK-001 | PENDING |
+| TASK-007 | Fontes Space Grotesk / Geist / Geist Mono | 2 | P0 | TASK-001 | DONE |
 | TASK-008 | ThemeProvider light/dark + anti-FOUC `ramon-theme` | 2 | P0 | TASK-006 | PENDING |
 | TASK-009 | Responsive tokens + breakpoints v2 | 2 | P0 | TASK-004, TASK-006 | PENDING |
 | TASK-010 | Button editorial + Sheet/Dialog menu | 3 | P0 | TASK-006 | PENDING |
@@ -398,17 +398,36 @@ Smoke visual tokens; lint/build.
 
 ### TASK-007 — Fontes oficiais
 
-**Status:** PENDING · **Fase:** 2 · **P0** · **Deps:** TASK-001  
+**Status:** DONE · **Fase:** 2 · **P0** · **Deps:** TASK-001  
 
 #### Objetivo
 `next/font`: Space Grotesk, Geist, Geist Mono; remover Inter/JetBrains da identidade.
 
 #### Critérios
-- [ ] SSOT em `config/fonts.ts`  
-- [ ] Display só onde Lovable aplica (hero id)  
+- [x] SSOT em `config/fonts.ts`  
+- [x] Display só onde Lovable aplica (hero id)  
 
 #### DoD
 Network/fonts + build.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Formalizou SSOT tipográfica em `src/config/fonts.ts` (Space Grotesk / Geist / Geist Mono via `next/font/google`); layout já aplica `fontVariables`; display alinhado ao Lovable (`h1–h3` → `--font-display`, cobre `#hero-title`); removeu redefinição de `--ramon-font-*` em `tokens.css` que sobrescrevia a cascade do `next/font`; sem Inter/JetBrains/`fonts.googleapis` na identidade.  
+- **Arquivos:** `src/config/fonts.ts`, `src/styles/base.css`, `src/styles/tokens.css`, `src/components/shared/scaffold-placeholder.tsx`, `src/app/layout.tsx` (já wired), `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- **Decisões técnicas:** Variáveis `--ramon-font-body|display|mono` são propriedade exclusiva do `next/font` (className no `<html>`); `@theme` mapeia para `font-sans|display|mono`; corpo = Geist; display = Space Grotesk em h1–h3 (parity Lovable `styles.css` + hero `#hero-title`); mono = Geist Mono; removidas strings de família em `tokens.css` para não sobrescrever a cascade.  
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); `yarn start` + curl CSS/`woff2` 200; `@font-face` Geist / Space Grotesk / Geist Mono self-hosted; sem Inter/JetBrains/`fonts.googleapis` em `src/` (exceto comentário de exclusão)  
+- **Evidências:** html com 3 `*_variable` next/font; CSS `--ramon-font-body|display|mono`; Network `/_next/static/media/*.woff2` 200; body/h1/mono resolvem famílias oficiais  
+- **Limitações:** Hero Section (TASK-020) ainda não monta `#hero-title` — regra de display já cobre h1; usos explícitos extras Lovable (`.hero-role`, menu, etc.) entram com seções; sem commit/push (ciclo automático); sem comparação pixel-perfect tipográfica vs preview  
+- **Review:** `docs/development/reviews/TASK-007.md`  
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)  
+- **Review:** `docs/development/reviews/TASK-007.md`  
+- **Evidências:** Lovable `styles.css` L167–170 h1–h3 = `--font-display`; kit = Space Grotesk/Geist/Geist Mono; produção `@font-face` + 14 woff2 (8/8 HTTP 200); html 3 variables; `yarn lint`/`yarn build` exit 0; sem Inter/JetBrains  
+- **Issues:** nenhuma  
+- **Commits:** `aa2cc32` (style fonts) — docs hash após commit de aprovação  
 
 ---
 
@@ -912,3 +931,5 @@ URLs live documentadas.
 | 2026-12-06 | TASK-005 → `DONE` (review independente; Lovable search vs Next path verificados) |
 | 2026-12-06 | TASK-006 → `READY_FOR_REVIEW` (tokens kit → src/styles; drift OKLCH documentado) |
 | 2026-12-06 | TASK-006 → `DONE` (review independente; kit HEX + @theme + drift OKLCH verificados) |
+| 2026-12-06 | TASK-007 → `READY_FOR_REVIEW` (next/font Space Grotesk/Geist/Geist Mono; display h1–h3; Network/build OK) |
+| 2026-12-06 | TASK-007 → `DONE` (review independente; SSOT next/font + Network woff2 + CDP) |
