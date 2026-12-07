@@ -42,8 +42,8 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 15 |
-| IN_PROGRESS | 0 |
+| PENDING | 14 |
+| IN_PROGRESS | 1 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
@@ -59,7 +59,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 |---|---|---|---|---|---|
 | TASK-001 | Versionar brand kit + vincular SSOT Lovable v2 | 0 | P0 | NONE | DONE |
 | TASK-002 | Exportar logos/favicons do kit para `public/` | 0 | P0 | TASK-001 | DONE |
-| TASK-003 | Baselines preview / evidências visuais v2 | 0 | P1 | TASK-001 | PENDING |
+| TASK-003 | Baselines preview / evidências visuais v2 | 0 | P1 | TASK-001 | IN_PROGRESS |
 | TASK-004 | Auditoria responsiva Lovable v2 (matriz MQ) | 0 | P0 | TASK-001 | DONE |
 | TASK-005 | Confirmar DEC i18n path vs `?lang=` | 0 | P0 | TASK-001 | DONE |
 | TASK-006 | Extrair Design Tokens (kit + Lovable → `src/styles`) | 2 | P0 | TASK-001 | DONE |
@@ -225,7 +225,7 @@ Diff de assets + lint paths; Reviewer confere origem kit.
 
 ### TASK-003 — Baselines preview / evidências visuais v2
 
-**Status:** PENDING · **Fase:** 0 · **P1** · **Deps:** TASK-001  
+**Status:** IN_PROGRESS · **Fase:** 0 · **P1** · **Deps:** TASK-001  
 
 #### Objetivo
 Capturar matriz mínima light/dark (ex. 375/768/1440) via preview MCP/CDP; documentar limites se 401.
@@ -1035,11 +1035,11 @@ URL WhatsApp testada (intercept); visual.
 
 #### Registro (Reviewer) — ciclo 2
 
-- **Veredito:** DONE — **REV-001 CLOSED**
-- **Review:** `docs/development/reviews/TASK-025.md`
-- **Evidências:** `identify` 1440×900; OCR “Conversar pelo WhatsApp” (sem tile); CTA band ~433px; half MSE ~2259; Jaccard light↔dark ~0.104; CDP `:3630`/`:3620` wa.me PT/EN + noreferrer; forms=0; 4× disabled; live grid ~7/5 + 390 1-col
+- **Veredito:** DONE — **REV-001 RESOLVED**
+- **Review:** `docs/development/reviews/TASK-025.md` (tentativa 2)
+- **Evidências:** `identify` 1440×900; OCR “Conversar pelo WhatsApp” 1× light/dark (sem tile); CTA fill rows≥300=55; L↔R corr≈0.098; live `:3640` grid `606×433` (~7/5) + popup wa.me PT/EN; forms=0; 4× disabled; build 0; sem produto diff no ciclo 2
 - **Issues:** nenhuma aberta
-- **Commits:** `142f3ef` (feat), `3762de7` (baselines), `8f56654` (review), `f97684d` (progresso)
+- **Commits:** `142f3ef` (feat), `3762de7` (baselines), `8f56654`/`47b6edd` (docs), + commit correção review tentativa 2
 
 ---
 
@@ -1263,3 +1263,4 @@ URLs live documentadas.
 | 2026-12-07 | TASK-021 → `READY_FOR_REVIEW` (ciclo 2: regenerou light/dark projects-1440 em 1440×900) |
 | 2026-12-07 | TASK-021 → `DONE` (ciclo 2: REV-001 baselines 1440×900; `/gcp` fa9ec9f/02771d8/662afe7/bdfba93) |
 | 2026-12-07 | TASK-025 → `DONE` (ciclo 2: REV-001 baselines contact-1440 1440×900; `/gcp` 142f3ef/3762de7/8f56654/f97684d) |
+| 2026-12-07 | TASK-003 → `IN_PROGRESS` (próxima elegível mode=all após TASK-025)
