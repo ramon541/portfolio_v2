@@ -493,7 +493,7 @@ Reviewer valida contra TASK-004.
 - **Review:** `docs/development/reviews/TASK-009.md`  
 - **Evidências:** LOVABLE-RESP gutters/MQs/off-by-one; CDP 320/400/780/1200; `@theme` + Container; lint 0  
 - **Issues:** nenhuma  
-- **Commits:** (após `/gcp`)  
+- **Commits:** `e7986ab` (responsive), `42d5721` (docs aprovação), `7e84742`/`44b7a86` (docs hashes/run-state)  
 
 ---
 
