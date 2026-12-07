@@ -1,0 +1,70 @@
+/*
+ * Footer chrome — Lovable Portfólio v2 `styles.css` @ ba27f721…
+ * Mobile-first (rule 21); desktop ≥768 restores row + meta right-aligned.
+ */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-brand > a {
+  display: block;
+  flex-shrink: 0;
+}
+
+.footer-brand > span {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--accent-text);
+}
+
+.footer-meta {
+  width: calc(100% - 68px);
+  margin-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  order: 3;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.footer-meta .technical {
+  font-size: 12px;
+}
+
+.site-footer > .editorial-button {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    flex-wrap: nowrap;
+    gap: 32px;
+  }
+
+  .footer-meta {
+    width: auto;
+    margin-left: auto;
+    text-align: right;
+    order: 0;
+  }
+
+  .site-footer > .editorial-button {
+    margin-left: 0;
+  }
+}
