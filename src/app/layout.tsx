@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 import { fontVariables } from "@/config/fonts";
 import { getHtmlLangInitScript } from "@/config/locale";
-import { siteConfig } from "@/config/site";
+import { getSiteUrl, siteConfig } from "@/config/site";
 import {
   THEME_STORAGE_KEY,
   getThemeInitScript,
@@ -20,13 +20,23 @@ export const viewport: Viewport = {
 const rootRobots = indexingPolicy().toLowerCase();
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: siteConfig.title,
   description: siteConfig.description,
   authors: [{ name: siteConfig.author }],
+  alternates: {
+    canonical: "/",
+    languages: {
+      "pt-BR": "/",
+      en: "/en",
+      "x-default": "/",
+    },
+  },
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.description,
     type: "website",
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
