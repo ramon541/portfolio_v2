@@ -13,11 +13,11 @@
     "TASK-006",
     "TASK-007"
   ],
-  "currentTaskId": null,
+  "currentTaskId": "TASK-008",
   "stopReason": null,
   "startedAt": "2026-12-06T23:03:00-03:00",
-  "updatedAt": "2026-12-06T23:31:35-03:00",
+  "updatedAt": "2026-12-06T23:32:00-03:00",
   "lastCompletedTaskId": "TASK-007",
-  "nextExpected": "select_next",
-  "notes": "all: TASK-007 DONE+gcp pushed; pr\u00f3xima eleg\u00edvel P0 = TASK-008"
+  "nextExpected": "developing",
+  "notes": "all: TASK-007 DONE+gcp; próxima P0 elegível = TASK-008 (ThemeProvider)"
 }

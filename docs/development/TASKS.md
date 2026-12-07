@@ -425,9 +425,9 @@ Network/fonts + build.
 
 - **Veredito:** DONE (ciclo 1)  
 - **Review:** `docs/development/reviews/TASK-007.md`  
-- **Evidências:** Lovable `styles.css` L167–170 h1–h3 = `--font-display`; kit = Space Grotesk/Geist/Geist Mono; produção `@font-face` + 14 woff2 (8/8 HTTP 200); html 3 variables; `yarn lint`/`yarn build` exit 0; sem Inter/JetBrains  
+- **Evidências:** Lovable `styles.css` h1–h3 = `--font-display`; kit = Space Grotesk/Geist/Geist Mono; CDP body/h1/mono + vars; Network 3× woff2 200; `yarn lint`/`yarn build` exit 0; sem Inter/JetBrains  
 - **Issues:** nenhuma  
-- **Commits:** `aa2cc32` (style fonts), `72bde32` (docs aprovação), `0a835bc`/`f440c60` (docs hashes/progress)  
+- **Commits:** `aa2cc32` (style fonts), `72bde32` (docs aprovação), `3d2a9e8` (docs evidências CDP)  
 
 ---
 
