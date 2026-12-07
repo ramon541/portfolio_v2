@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { useParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 import { LocalizedError } from "@/components/shared/localized-error";
-import { DEFAULT_LOCALE, isLocale } from "@/config/locale";
+import { localeFromPathname } from "@/config/locale";
 
 export default function LocaleError({
   error,
@@ -13,9 +13,8 @@ export default function LocaleError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const params = useParams();
-  const raw = typeof params?.locale === "string" ? params.locale : "";
-  const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
+  const pathname = usePathname();
+  const locale = localeFromPathname(pathname ?? "/");
 
   useEffect(() => {
     console.error(error);
