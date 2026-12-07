@@ -1,10 +1,10 @@
 {
-  "active": true,
+  "active": false,
   "runId": "2026-12-07T19:38:00-03:00",
   "mode": "batch",
   "maxTasks": 12,
   "maxCorrectionCycles": 3,
-  "tasksCompletedThisRun": 11,
+  "tasksCompletedThisRun": 12,
   "tasksAttempted": [
     "TASK-023",
     "TASK-026",
@@ -16,7 +16,8 @@
     "TASK-032",
     "TASK-033",
     "TASK-034",
-    "TASK-035"
+    "TASK-035",
+    "TASK-036"
   ],
   "taskQueue": [
     "TASK-023",
@@ -32,12 +33,12 @@
     "TASK-035",
     "TASK-036"
   ],
-  "currentTaskId": "TASK-035",
-  "stopReason": null,
+  "currentTaskId": null,
+  "stopReason": "backlog_exhausted",
   "startedAt": "2026-12-07T19:38:00-03:00",
-  "updatedAt": "2026-12-07T23:32:00Z",
-  "lastCompletedTaskId": "TASK-035",
-  "nextExpected": "select_next",
+  "updatedAt": "2026-12-07T23:35:00Z",
+  "lastCompletedTaskId": "TASK-036",
+  "nextExpected": null,
   "lastHookFollowupKey": null,
-  "notes": "TASK-035 DONE + gcp pushed (fe5c8f3); batch 11/12; next TASK-036 (publish authorization)"
+  "notes": "TASK-036 DONE + gcp; batch 12/12; backlog 36/36 DONE; stopReason=backlog_exhausted"
 }
