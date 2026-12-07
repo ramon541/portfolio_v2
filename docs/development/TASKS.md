@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 36 |
+| PENDING | 35 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 0 |
-| Conclusão | **0%** |
+| DONE | 1 |
+| Conclusão | **3%** |
 
 ---
 
@@ -57,7 +57,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 
 | ID | Título | Fase | Prioridade | Deps | Status |
 |---|---|---|---|---|---|
-| TASK-001 | Versionar brand kit + vincular SSOT Lovable v2 | 0 | P0 | NONE | PENDING |
+| TASK-001 | Versionar brand kit + vincular SSOT Lovable v2 | 0 | P0 | NONE | DONE |
 | TASK-002 | Exportar logos/favicons do kit para `public/` | 0 | P0 | TASK-001 | PENDING |
 | TASK-003 | Baselines preview / evidências visuais v2 | 0 | P1 | TASK-001 | PENDING |
 | TASK-004 | Auditoria responsiva Lovable v2 (matriz MQ) | 0 | P0 | TASK-001 | PENDING |
@@ -149,7 +149,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 
 ### TASK-001 — Versionar brand kit + vincular SSOT Lovable v2
 
-**Status:** PENDING  
+**Status:** DONE  
 **Fase:** 0 · **Prioridade:** P0 · **Complexidade:** S · **Tipo:** DOCS/CONFIG  
 **Dependências:** NONE  
 
@@ -157,12 +157,29 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 Garantir kit `ramon-brand-kit-v1` versionado e referências oficiais (commit, project ID, docs/brand) coerentes em rules/docs.
 
 #### Critérios
-- [ ] Kit não ignorado pelo git (ou cópia SSOT em `docs/brand` se política mudar)  
-- [ ] `LOVABLE-AUDIT` + `docs/brand` + rules apontam Lovable v2 + kit  
-- [ ] Arquivo v1 explicitamente não-SSOT  
+- [x] Kit não ignorado pelo git (ou cópia SSOT em `docs/brand` se política mudar)  
+- [x] `LOVABLE-AUDIT` + `docs/brand` + rules apontam Lovable v2 + kit  
+- [x] Arquivo v1 explicitamente não-SSOT  
 
 #### Definition of Done
 Reviewer confirma referências cruzadas sem drift de project ID/commit.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1  
+- **Resumo:** Verificou kit versionado (78 arquivos tracked; `.gitignore` sem exclusão do kit); alinhou cross-refs Project ID/commit SSOT em `docs/brand`; corrigiu nome do protótipo na regra `14` para v2; confirmou MCP Lovable `latest_commit_sha` = SSOT.  
+- **Arquivos:** `docs/brand/README.md`, `.cursor/rules/14-ai-workflow.mdc`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
+- **Verificações:** `git ls-files ramon-brand-kit-v1/` → 78; `git check-ignore` kit → não ignorado; MCP `get_project` `cd23562f-…` → name v2, commit `ba27f72172ee447ce09385c1d19ffcbc7da4e7be`; grep cross-refs em rules/docs ativos  
+- **Evidências:** Project ID/commit idênticos em `LOVABLE-AUDIT`, `docs/brand`, `TASKS`, `00`, `SSOT-RESET`, `baselines/README`; v1 marcado não-SSOT em `18`, `00`, `TASKS`, `archive/rewrite-v1/README`, `LOVABLE-AUDIT`  
+- **Limitações:** Sem commit/push (ciclo automático); Reviewer valida DoD de drift  
+- **Review:** `docs/development/reviews/TASK-001.md`  
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)  
+- **Review:** `docs/development/reviews/TASK-001.md`  
+- **Evidências:** `git ls-files` 78; `check-ignore` não ignora; MCP `get_project` sem drift; cross-refs v2+kit; arquivo v1 não-SSOT  
+- **Issues:** nenhuma  
 
 ---
 
@@ -757,3 +774,5 @@ URLs live documentadas.
 |---|---|
 | 2026-12-06 | Reset SSOT rewrite-v2 |
 | 2026-12-06 | Auditoria Lovable v2 `ba27f721…` + brand kit; backlog TASK-001–036 criado |
+| 2026-12-06 | TASK-001 → `READY_FOR_REVIEW` (kit tracked + cross-refs SSOT verificados) |
+| 2026-12-06 | TASK-001 → `DONE` (review independente; sem drift SSOT) |
