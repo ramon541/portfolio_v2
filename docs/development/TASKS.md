@@ -1478,7 +1478,7 @@ CI local yarn test.
 - **Issues:** nenhuma (`REV-*`)
 - **Evidências:** `yarn test` 13/13 exit 0; `yarn lint` exit 0; fixtures sintéticas only; vite/vitest em `devDependencies`
 - **Review:** `docs/development/reviews/TASK-033.md`
-- **Commits:** `770434c` · `f31cba8` · `874871d`
+- **Commits:** `770434c` · `f31cba8` · `874871d` · `b228391`
 
 ---
 
