@@ -4,7 +4,7 @@
   "mode": "all",
   "maxTasks": 0,
   "maxCorrectionCycles": 3,
-  "tasksCompletedThisRun": 4,
+  "tasksCompletedThisRun": 5,
   "tasksAttempted": [
     "TASK-020",
     "TASK-021",
@@ -15,8 +15,8 @@
   "currentTaskId": "TASK-022",
   "stopReason": null,
   "startedAt": "2026-12-07T07:27:00-03:00",
-  "updatedAt": "2026-12-07T19:12:00-03:00",
-  "lastCompletedTaskId": "TASK-003",
-  "nextExpected": "developing",
-  "notes": "TASK-003 DONE+gcpDone; all → TASK-022 Experience IN_PROGRESS. P0+P1 filter next: 022(current),023,024,026,027,028,029,030,034; 032 deps 028–031"
+  "updatedAt": "2026-12-07T21:55:00-03:00",
+  "lastCompletedTaskId": "TASK-022",
+  "nextExpected": "idle",
+  "notes": "TASK-022 DONE+gcp in progress. P0+P1 next: 023,024,026,027,028,029,030,034; 032 deps 028–031"
 }

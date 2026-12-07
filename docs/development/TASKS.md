@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 14 |
+| PENDING | 13 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 21 |
-| Conclusão | **58%** |
+| DONE | 22 |
+| Conclusão | **61%** |
 
 ---
 
@@ -78,7 +78,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-019 | Shell / root layout composição | 4 | P0 | TASK-007, TASK-008, TASK-016–018 | DONE |
 | TASK-020 | Hero Section | 5 | P0 | TASK-013, TASK-014, TASK-019 | DONE |
 | TASK-021 | Projects Section (CineMap / Terra Valor) | 5 | P0 | TASK-012, TASK-014, TASK-019 | DONE |
-| TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
+| TASK-022 | Experience Section | 5 | P1 | TASK-012, TASK-019 | DONE |
 | TASK-023 | Expertise Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
 | TASK-024 | About Section | 5 | P1 | TASK-012, TASK-019 | PENDING |
 | TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | DONE |
@@ -993,17 +993,38 @@ Visual + navegação cases.
 
 ### TASK-022 — Experience
 
-**Status:** PENDING · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
+**Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019
 
 #### Objetivo
 Timeline qualitativa Estágio → Mobile Pleno; pending note se sem verifiedExperience.
 
 #### Critérios
-- [ ] Sem inventar empresa/datas  
-- [ ] Contribuições do content  
+- [x] Sem inventar empresa/datas
+- [x] Contribuições do content
 
 #### DoD
 Visual experience-band.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1
+- **Resumo:** Implementou Experience Lovable (`PortfolioHome` experience-band @ `ba27f721…`): timeline qualitativa Estágio → Mobile Pleno a partir de `content.experience` quando `verifiedExperience()` vazio; pending note só em modo review; sem empresa/datas inventadas; CSS mobile-first; montado na home no lugar do stub `#experience`.
+- **Arquivos:** `src/features/portfolio/components/experience-section.tsx`, `src/styles/components/experience.css`, `src/features/portfolio/components/hero-section.tsx`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/experience-{390,1440}.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`
+- **Decisões técnicas:** Feature em `features/portfolio/components` (parity Hero/Projects/Contact); banda full-bleed `.experience-band` + `Container` interno (parity Lovable); branch verified entries preservada sem popular `professionalExperience`; pending via `isReview()`.
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium — ver evidências.
+- **Commits:** `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `0045c39` (progresso)
+- **Evidências:** Lovable MCP experience @ SSOT; live 1440 grid ~5/7, pad 96; 390 1-col pad 64; path + 3 contributions + pending (review); EN path/label; light `#0369a1` / dark `#22d3ee`; baselines 1440×900 + 390×844.
+- **Limitações:** Pixel-perfect vs preview Lovable = TASK-032 (IMP-V2-001); `professionalExperience` permanece `[]` (IMP-V2-004).
+- **Bloqueios:** nenhum
+- **Review:** `docs/development/reviews/TASK-022.md`
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Review:** `docs/development/reviews/TASK-022.md`
+- **Evidências:** CDP `:3670` — grid ~5/7, path PT/EN, 3 contributions, pending review, stub removido; `professionalExperience=[]`; lint/build 0; baselines 1440×900 anti-tile + 390×844
+- **Issues:** nenhum
+- **Commits (gcp):** `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `0045c39` (progresso)
 
 ---
 
