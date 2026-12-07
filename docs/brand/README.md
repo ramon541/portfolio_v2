@@ -35,10 +35,21 @@
 1. Importar tokens do kit (ou cópia em `src/styles/` derivada sem drift) na ordem: Tailwind → `ramon.tokens.css` → `ramon.tailwind.css`  
 2. Temas via `.dark` / `data-theme="dark"`  
 3. CTAs: `bg-primary text-primary-foreground`; links: `text-accent-text`; foco: `ring-ring`  
-4. Assets de produção em `public/brand/` e favicons — exportar a partir do kit (tarefa dedicada)
+4. Assets de produção: cópia oficial do kit em [`public/brand/`](../../public/brand/) + favicons na raiz de `public/` (ver README local)
+
+## Paths estáveis (`public/`)
+
+Inventário e origem byte-a-byte: [`public/brand/README.md`](../../public/brand/README.md).
+
+| Uso | Path |
+|---|---|
+| Combinada light/dark (SVG/PNG) | `/brand/ramon-combinada-light.svg` (e `-dark`; `.png` equivalentes) |
+| Símbolo light/dark (SVG/PNG) | `/brand/ramon-simbolo-light.svg` (e `-dark`; `.png` equivalentes) |
+| Favicon SVG (primário; Lovable + `layout.tsx`) | `/favicon-light.svg` · `/favicon-dark.svg` |
+| Favicon ICO / PNG 32 (companions do kit) | `/favicon-light.ico` · `/favicon-dark.ico` · `/favicon-light-32.png` · `/favicon-dark-32.png` |
 
 ## Uso no header/footer (Lovable)
 
 - Header / menu mobile: assinatura **combinada** (RD + ramon.)  
 - Footer / favicons: **símbolo** RD isolado  
-- Wordmark: paths oficiais; letras `--logo`, ponto `--primary`
+- Wordmark: paths oficiais; letras `--logo`, ponto `--primary`  
