@@ -42,14 +42,14 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 26 |
+| PENDING | 25 |
 | IN_PROGRESS | 0 |
 | READY_FOR_REVIEW | 0 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
-| DONE | 10 |
-| Conclusão | **28%** |
+| DONE | 11 |
+| Conclusão | **31%** |
 
 ---
 
@@ -68,7 +68,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-009 | Responsive tokens + breakpoints v2 | 2 | P0 | TASK-004, TASK-006 | DONE |
 | TASK-010 | Button editorial + Sheet/Dialog menu | 3 | P0 | TASK-006 | DONE |
 | TASK-011 | Brand (combinada / símbolo) + favicon | 3 | P0 | TASK-002, TASK-006 | DONE |
-| TASK-012 | Camada de conteúdo bilíngue (content/cases/contacts) | 3 | P0 | TASK-001 | PENDING |
+| TASK-012 | Camada de conteúdo bilíngue (content/cases/contacts) | 3 | P0 | TASK-001 | DONE |
 | TASK-013 | Layout Container / Section / Heading | 3 | P1 | TASK-006, TASK-007, TASK-009 | PENDING |
 | TASK-014 | Graphics EvolutionLines + ProjectMedia | 3 | P1 | TASK-006 | PENDING |
 | TASK-015 | Rotas App Router (home + cases + 404) | 4 | P0 | TASK-005, TASK-012 | PENDING |
@@ -565,20 +565,32 @@ Comparação visual vs kit.
 
 ### TASK-012 — Conteúdo bilíngue
 
-**Status:** PENDING · **Fase:** 3 · **P0** · **Deps:** TASK-001  
+**Status:** DONE · **Fase:** 3 · **P0** · **Deps:** TASK-001  
 
 #### Objetivo
 Portar `content`, cases, projectRecords, contacts schema, experience model — sem inventar dados.
 
 #### Critérios
-- [ ] PT/EN parity Lovable  
-- [ ] Contacts centralizados; WhatsApp via env/config  
-- [ ] Features/decisions/outcomes vazios permanecem vazios  
+- [x] PT/EN parity Lovable  
+- [x] Contacts centralizados; WhatsApp via env/config  
+- [x] Features/decisions/outcomes vazios permanecem vazios  
 
 #### DoD
 Diff de strings vs Lovable amostral; build.
 
+#### Progresso
+- **Resumo:** Portou `content`/`projectRecords`/`caseContent`/`portfolioMeta`, `contacts`, `experience`, `presentation` do Lovable @ ba27f721… para `src/features/portfolio/`; locale keys `pt`/`en`; WhatsApp via `NEXT_PUBLIC_WHATSAPP_E164` (+ fallback autorizado); arrays vazios preservados.
+- **Arquivos:** `src/features/portfolio/{content,contacts,experience,presentation}.ts`, `src/config/site.ts`, `.env.example`, `.gitignore`, `docs/development/TASKS.md`, `docs/development/reviews/TASK-012.md`
+- **Decisões técnicas:** Feature-Based em `features/portfolio` (não `lib/` dump); `pt-BR`→`pt` (DEC-V2-010); `.gitignore` `!.env.example`; número não documentado em markdown (IMP-V2-005).
+- **Verificações:** Diff amostral PT/EN vs MCP Lovable; empty arrays ×4; `yarn lint`/`yarn build` exit 0.
+- **Issues:** nenhuma
+- **Evidências:** strings hero/skip/specialty; stacks CineMap/Terra Valor; `professionalExperience = []`
+- **Limitações:** UI ainda não consome content (TASK-015+); TASK-034 refinará política env sem fallback se necessário.
+- **Review:** `docs/development/reviews/TASK-012.md`
+- **Commits:** `1679cf5` (feat content), `1308100` (config env), `b195319` (docs aprovação)
+
 ---
+
 
 ### TASK-013 — Layout primitives
 
@@ -1003,3 +1015,4 @@ URLs live documentadas.
 | 2026-12-06 | TASK-010 → `DONE` (Button editorial + Sheet; smoke CDP) |
 | 2026-12-06 | TASK-011 → `READY_FOR_REVIEW` (Brand combinada/symbolOnly + favicons revalidado) |
 | 2026-12-06 | TASK-011 → `DONE` (review independente; geometria kit/Lovable; sem filtros) |
+| 2026-12-06 | TASK-012 → `DONE` (content/cases/contacts/experience; parity Lovable; build OK) |
