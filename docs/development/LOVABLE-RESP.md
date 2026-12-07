@@ -196,7 +196,7 @@ Estado inspecionado no repo Next (sem inventar tokens futuros).
 | G5 | Section paddings stepped (ex. projects 72/96 → mobile space-8/16) | `--section-spacing-*` tokens | **RESOLVED (TASK-009)** — aplicar em Section TASK-013 |
 | G6 | Hero / Evolution Lines mobile | UI produto ainda não portada | **TASK-014**, **TASK-020** — critérios desta matriz |
 | G7 | Nav por `ResizeObserver` | Não implementado no shell v2 | **TASK-016** (não só MQ) |
-| G8 | LOV-RESP-005 completo | `base.css` só `scroll-behavior: auto` | Completar wipe de animation/transition (**TASK-028**/base) |
+| G8 | LOV-RESP-005 completo | Wipe global `animation`/`transition` + scroll auto em `base.css` | **RESOLVED (TASK-028)** |
 | G9 | Brand kit | `--space-*`, tipo, radius — **sem** breakpoints/gutters | Kit não substitui LOV-RESP; TASK-009 deriva do Lovable |
 | G10 | Breakpoints arquivo v1 (360/600/800/1100/1600) | Legado em `docs/archive` | **Não reutilizar** — regra `21` |
 
@@ -210,7 +210,7 @@ Estado inspecionado no repo Next (sem inventar tokens futuros).
 - `src/styles/theme.css` — `@theme` `md`/`lg`/`ramon-xs`/`ramon-xl` + spacing/max-width
 - `src/app/globals.css` — importa `tokens/responsive.css` após `tokens.css`
 - `src/components/layout/container.tsx` — `max-w-container` + `px-layout-gutter`
-- `src/styles/base.css` — reduced-motion parcial (G8 aberto)
+- `src/styles/base.css` — reduced-motion wipe global (G8 resolvido em TASK-028)
 - `ramon-brand-kit-v1/tokens/ramon.tailwind.css` — cores/fontes/radius; sem breakpoints
 
 ---

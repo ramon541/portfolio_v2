@@ -42,9 +42,9 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | Métrica | Valor |
 |---|---|
 | Total ativas | 36 |
-| PENDING | 10 |
+| PENDING | 9 |
 | IN_PROGRESS | 0 |
-| READY_FOR_REVIEW | 0 |
+| READY_FOR_REVIEW | 1 |
 | IN_REVIEW | 0 |
 | CHANGES_REQUESTED | 0 |
 | BLOCKED | 0 |
@@ -84,7 +84,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-025 | Contact Section (WhatsApp + directory) | 5 | P0 | TASK-012, TASK-019 | DONE |
 | TASK-026 | Páginas de case study | 5 | P1 | TASK-012, TASK-015, TASK-016, TASK-018 | DONE |
 | TASK-027 | Remover UI legada v1 não usada | 5 | P1 | TASK-020–026 | DONE |
-| TASK-028 | Motion / reduced-motion parity | 6 | P1 | TASK-020–026 | PENDING |
+| TASK-028 | Motion / reduced-motion parity | 6 | P1 | TASK-020–026 | DONE |
 | TASK-029 | SEO metadata bilíngue + robots | 7 | P1 | TASK-015, TASK-026 | PENDING |
 | TASK-030 | Acessibilidade e foco | 7 | P1 | TASK-016–026 | PENDING |
 | TASK-031 | Performance imagens/fontes | 7 | P2 | TASK-002, TASK-007, TASK-020, TASK-021 | PENDING |
@@ -1277,17 +1277,34 @@ Review security + smoke links.
 
 ### TASK-028 — Motion / reduced-motion
 
-**Status:** PENDING · **Fase:** 6 · **P1** · **Deps:** TASK-020–026  
+**Status:** DONE · **Fase:** 6 · **P1** · **Deps:** TASK-020–026
 
 #### Objetivo
 Transições discretas Lovable; `prefers-reduced-motion` desliga.
 
 #### Critérios
-- [ ] Sem animações extras  
-- [ ] Evidência reduce on/off  
+- [x] Sem animações extras
+- [x] Evidência reduce on/off
 
 #### DoD
 CDP motion.
+
+#### Registro (Developer)
+
+- **Ciclo:** 1
+- **Resumo:** Auditei Lovable @ `ba27f721…`: sem `@keyframes`/reveal; só transitions discretas + wipe global `prefers-reduced-motion`. Portei `--motion-ease`, completei wipe em `base.css` (LOV-RESP-005/G8), alinhei fallbacks e removi overrides locais que excediam o SSOT (`transform: none` em projects). Sem animações inventadas.
+- **Arquivos:** `src/styles/tokens.css`, `src/styles/base.css`, `src/styles/components/{projects,contact,hero}.css`, `docs/development/baselines/evidence/task-028-motion-cdp.json`, `docs/development/TASKS.md`, `.cursor/workflow/{handoff,run-state}.json`
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0). CDP Playwright `Emulation.setEmulatedMedia` em `http://127.0.0.1:3828/pt` — normal vs reduce; assertions `allPass: true` (evidência JSON).
+- **Evidência reduce off (no-preference):** `scroll-behavior: smooth`; `--motion-quick`/ease presentes; editorial `0.18s`; hero-scroll `0.18s`; orbit `0.3s`; nav `::after` `0.18s`.
+- **Evidência reduce on:** `matchMedia(reduce)=true`; `scroll-behavior: auto`; editorial/hero/orbit/nav/project `transitionDuration: 0s`; probe `animate-in` → `animationName: none`.
+- **Limitações:** `.hero-whatsapp` ausente sem env WhatsApp (amostra via `.hero-scroll svg`); canais contact sem `<a>` ativos quando disabled — wipe global cobre quando presentes. Sem commit/push (ciclo automático).
+
+#### Registro (Reviewer)
+
+- **Ciclo:** 1 · **Veredito:** DONE
+- **Review:** `docs/development/reviews/TASK-028.md`
+- **Resumo:** Revalidação independente vs Lovable `ba27f721…` (MCP); wipe/tokens parity; CDP reduce on/off `allPass`; lint/build 0.
+- **Commits (/gcp):** `186ccbe` (animation) · `a2c6d48` (review) · _(progress hash a seguir)_
 
 ---
 
@@ -1458,3 +1475,5 @@ URLs live documentadas.
 | 2026-12-07 | TASK-023 → `DONE` (ciclo 2: baselines Expertise + grid-area; review + `/gcp`) |
 | 2026-12-07 | TASK-027 → `READY_FOR_REVIEW` (remove scaffold/smoke órfãos; lint/build 0) |
 | 2026-12-07 | TASK-027 → `DONE` (remove smoke/scaffold; review + `/gcp`) |
+| 2026-12-07 | TASK-028 → `READY_FOR_REVIEW` (motion tokens + wipe reduced-motion; CDP on/off; lint/build 0) |
+| 2026-12-07 | TASK-028 → `DONE` (review independente CDP reduce on/off; `/gcp` 186ccbe/a2c6d48/…) |
