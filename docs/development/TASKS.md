@@ -812,7 +812,7 @@ lint/build + smoke home.
 - **Review:** `docs/development/reviews/TASK-019.md`  
 - **Evidências:** MCP Lovable `__root` @ ba27f721…; Reviewer `yarn lint`/`yarn build` 0; CDP `:3496` home/en/case/404 — shell order, anti-FOUC, lang, chrome único, 404 bare `main`  
 - **Issues:** nenhuma  
-- **Commits:** `4439e7b` (feat SiteShell), `5e48280` (docs review)
+- **Commits:** `4439e7b` (feat SiteShell), `5e48280` (docs review), `e71c7de` (docs progresso)
 
 ---
 
