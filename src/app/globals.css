@@ -4,5 +4,6 @@
 
 /* Design System — kit HEX in tokens; Tailwind namespaces in theme */
 @import "../styles/tokens.css";
+@import "../styles/tokens/responsive.css";
 @import "../styles/theme.css";
 @import "../styles/base.css";

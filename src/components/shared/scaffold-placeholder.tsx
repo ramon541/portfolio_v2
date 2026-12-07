@@ -24,7 +24,7 @@ export function ScaffoldPlaceholder({ locale }: { locale: Locale }) {
   return (
     <main
       id="main-content"
-      className="mx-auto flex min-h-full w-full max-w-[1200px] flex-1 flex-col justify-center gap-8 px-6 py-16"
+      className="mx-auto flex min-h-full w-full max-w-container flex-1 flex-col justify-center gap-8 px-layout-gutter py-section"
     >
       <p className="font-mono text-xs font-medium tracking-[0.12em] text-accent-text uppercase">
         {t.brand}

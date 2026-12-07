@@ -44,4 +44,23 @@
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 4px);
   --radius-xl: calc(var(--radius) + 8px);
+
+  /*
+   * Responsive — LOVABLE-RESP / TASK-009
+   * md/lg = Lovable 768/1024. Custom ramon-xs (390) + ramon-xl (1200).
+   * Do not map sm/xl/2xl Tailwind defaults to Lovable MQs.
+   */
+  --breakpoint-md: 48rem; /* 768 — Lovable max 767 → min 768 */
+  --breakpoint-lg: 64rem; /* 1024 — Lovable max 1023 → min 1024 */
+  --breakpoint-ramon-xs: 24.375rem; /* 390 — Lovable max 389 → min 390 */
+  --breakpoint-ramon-xl: 75rem; /* 1200 — Lovable max 1199 → min 1200 */
+
+  --spacing-layout-gutter: var(--layout-gutter);
+  --spacing-section: var(--section-spacing-y);
+  --spacing-section-start: var(--section-spacing-start);
+  --spacing-section-end: var(--section-spacing-end);
+  --spacing-grid-gap: var(--layout-grid-gap);
+  --spacing-header: var(--header-height);
+
+  --max-width-container: var(--container-max);
 }

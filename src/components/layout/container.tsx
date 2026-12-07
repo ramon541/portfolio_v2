@@ -12,8 +12,8 @@ export type ContainerProps<T extends ElementType = "div"> =
     Omit<ComponentPropsWithoutRef<T>, keyof ContainerOwnProps<T>>;
 
 /**
- * Content width shell — max 1200px (Lovable v2 / brand layout).
- * Fine-grained gutters/tokens arrive with TASK-009 / TASK-013.
+ * Content width shell — Lovable `.portfolio-container` tokens (TASK-009).
+ * `--container-max` 1200px; `--layout-gutter` stepped 16/20/32/48.
  */
 export function Container<T extends ElementType = "div">({
   as,
@@ -24,7 +24,10 @@ export function Container<T extends ElementType = "div">({
 
   return (
     <Comp
-      className={cn("mx-auto w-full max-w-[1200px] px-6", className)}
+      className={cn(
+        "mx-auto w-full max-w-container px-layout-gutter",
+        className,
+      )}
       {...(props as ComponentPropsWithoutRef<typeof Comp>)}
     />
   );
