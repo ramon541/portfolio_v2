@@ -122,4 +122,4 @@ Tabela README dims+MD5 = disco (9/9) no instante da review.
 
 ## Veredito
 
-**DONE** — ciclo 3 (teto `maxCorrectionCycles`). Handoff `approved` → skill `/gcp` (commits atômicos + push do escopo TASK-003). Não alterar bytes de produto/PNG além deste relatório e metadados de workflow.
+**DONE** — ciclo 3 (teto `maxCorrectionCycles`). Critérios e DoD PASS com evidência shell-only; `/gcp` executado (assets + docs + push). Matriz Next interim utilizável na TASK-032 sob IMP-V2-001.
