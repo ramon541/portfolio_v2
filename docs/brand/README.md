@@ -1,9 +1,13 @@
 # Marca — ramon. (Brand Kit v1)
 
 **Conceito:** Hidden Identity / Cyber Cyan  
-**Fonte oficial do kit:** [`ramon-brand-kit-v1/`](../../ramon-brand-kit-v1/) (raiz do repo)  
+**Fonte oficial do kit:** [`ramon-brand-kit-v1/`](../../ramon-brand-kit-v1/) (raiz do repo; **versionado no git**, não ignorado)  
 **Manual:** [`ramon-brand-kit-v1/ramon-manual-de-marca.pdf`](../../ramon-brand-kit-v1/ramon-manual-de-marca.pdf)  
-**Protótipo UI (SSOT visual):** Lovable **Portfólio, Ramon Dias v2** — ver [`docs/development/LOVABLE-AUDIT.md`](../development/LOVABLE-AUDIT.md)
+**Protótipo UI (SSOT visual):** Lovable **Portfólio, Ramon Dias v2**  
+- Project ID: `cd23562f-96e5-4679-b5cb-da6622de5e54`  
+- Commit SSOT: `ba27f72172ee447ce09385c1d19ffcbc7da4e7be`  
+- Detalhes: [`docs/development/LOVABLE-AUDIT.md`](../development/LOVABLE-AUDIT.md)  
+**Arquivo v1:** [`docs/archive/rewrite-v1/`](../archive/rewrite-v1/) — **não** é SSOT de marca nem de UI
 
 ## Prioridade de referências
 
