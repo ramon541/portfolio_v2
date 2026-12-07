@@ -735,9 +735,9 @@ Smoke locale/tema.
 
 - **Veredito:** DONE (ciclo 1)
 - **Review:** `docs/development/reviews/TASK-017.md`
-- **Evidências:** revalidação CDP `/en` labels EN; lint 0; `switchLocalePath` unit OK
+- **Evidências:** Reviewer CDP `:3535` — dark→light `ramon-theme=light` bg `#f7f7f7`; `/pt#experience`→`/en#experience` scrollY 3276; EN labels; `hasSystem=false`; `switchLocalePath` unit OK; lint/build 0
 - **Issues:** nenhuma
-- **Commits:** `c646c40` (feat), `a15eb18` (docs)
+- **Commits:** `1df60f8` (feat), `d3979c0` (docs), (review evidence via follow-up)
 
 ---
 
