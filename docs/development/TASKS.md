@@ -1049,7 +1049,7 @@ Visual 320–1440.
 - **Arquivos:** `src/features/portfolio/components/expertise-section.tsx`, `src/styles/components/expertise.css`, `src/features/portfolio/components/hero-section.tsx`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/expertise-*.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
 - **Decisões técnicas:** Feature em `features/portfolio/components` (parity Experience/Contact); CSS em `styles/components/expertise.css` (tokens semânticos, sem hex ad hoc); breakpoints mobile-first espelhando Lovable max-width 767/1023/1199.  
 - **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium `:3711` — ver evidências.  
-- **Commits:** `e5008d0` (feat), `5e764b0` (baselines), `0152190` (review), `943ea3b` (progresso)  
+- **Commits:** `e5008d0` (feat), `5e764b0` (baselines), `0152190` (review), `cae5546` (progresso)  
 - **Evidências:** Lovable MCP `home.tsx` + `styles.css` expertise @ SSOT; CDP 390 — 1-col, pad 64, meta `none`, 3 ícones, 22 techs, sem overflow-x, light `#f7f7f7`; CDP 1440 — grid 12-col, core ~634px / apoio ~446px (7/5), pad 96, meta `block`, dark `#101010`; baselines `light|dark/expertise-390.png` (390×844), `light|dark/expertise-1440.png` (1440×900, thirds MD5 distintos).  
 - **Limitações:** Preview Lovable `id-preview` 401 (IMP-V2-001); pixel-perfect vs preview público = TASK-032; scrollbar pode reduzir `clientWidth` ~15px em 1440.  
 - **Bloqueios:** nenhum  
@@ -1061,7 +1061,7 @@ Visual 320–1440.
 - **Review:** `docs/development/reviews/TASK-023.md`  
 - **Evidências:** Chromium `:3720` PT/EN 390/1023/1440; tech 22 SSOT; ícones 3; stub removido; lint/build 0; baselines 1440×900 anti-tile (mse@566 1716/1050)  
 - **Issues:** nenhuma  
-- **Commits (gcp):** `e5008d0` (feat), `5e764b0` (baselines), `0152190` (review), `943ea3b` (progresso)  
+- **Commits (gcp):** `e5008d0` (feat), `5e764b0` (baselines), `0152190` (review), `cae5546` (progresso)  
 
 ---
 
