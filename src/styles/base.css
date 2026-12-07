@@ -1,6 +1,6 @@
 /*
- * Minimal base layer for rewrite-v2 scaffold.
- * Section/chrome styles land with Lovable v2 tasks — not legacy v1 UI.
+ * Minimal base layer for rewrite-v2.
+ * Tokens/themes + component CSS via globals — not legacy v1 UI.
  */
 
 @layer base {

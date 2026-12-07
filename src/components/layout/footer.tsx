@@ -37,10 +37,7 @@ export function Footer({ locale, pathname: pathnameHint }: FooterProps) {
   const base = homeBase(locale, pathnameHint ?? pathname);
 
   return (
-    <footer
-      data-smoke="footer"
-      className="site-footer portfolio-container mx-auto w-full max-w-container px-layout-gutter"
-    >
+    <footer className="site-footer portfolio-container mx-auto w-full max-w-container px-layout-gutter">
       <div className="footer-brand">
         <Link href={base} aria-label={t.homeLabel}>
           <Brand symbolOnly />
