@@ -89,4 +89,4 @@ Nenhum bloqueante.
 
 - Status TASKS: `DONE`
 - Próxima elegível sugerida: **TASK-032** (fila 032+)
-- `/gcp` hashes: (preenchidos após push)
+- `/gcp` hashes: `31935e7`, `7f05ce3`, `36502f9`, `cefd134`

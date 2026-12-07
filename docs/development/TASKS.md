@@ -1446,7 +1446,7 @@ Notas + build.
 - **Issues:** nenhuma  
 - **Limitações:** Sem mídia raster aprovada no conteúdo (IMP-V2-003) — caminho `next/image` preparado; sem medição Lighthouse/CWV de lab nesta sessão; First Load = bytes JS uncompressed (não transfer gzip).  
 - **Review:** `docs/development/reviews/TASK-031.md`  
-- **Commits:** (preenchidos após `/gcp`)  
+- **Commits:** `31935e7` (perf next/image/fontes), `7f05ce3` (docs review), `36502f9` (docs progresso), `cefd134` (run-state)  
 
 ---
 
