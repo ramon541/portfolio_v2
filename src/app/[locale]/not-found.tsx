@@ -1,14 +1,13 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 import { LocalizedError } from "@/components/shared/localized-error";
-import { DEFAULT_LOCALE, isLocale } from "@/config/locale";
+import { localeFromPathname } from "@/config/locale";
 
-/** Locale-scoped 404 — reads `[locale]` via `useParams` when available. */
+/** Locale-scoped 404 — locale from pathname (DEC-V2-010). */
 export default function LocaleNotFound() {
-  const params = useParams();
-  const raw = typeof params?.locale === "string" ? params.locale : "";
-  const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
+  const pathname = usePathname();
+  const locale = localeFromPathname(pathname ?? "/");
   return <LocalizedError locale={locale} kind="not-found" />;
 }

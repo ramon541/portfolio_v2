@@ -10,6 +10,12 @@ export function isLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);
 }
 
+/** First path segment → locale (`en` only when explicit; otherwise default PT). */
+export function localeFromPathname(pathname: string): Locale {
+  const segment = pathname.split("/").filter(Boolean)[0] ?? "";
+  return isLocale(segment) ? segment : DEFAULT_LOCALE;
+}
+
 /** Home path — `/` default PT; `/pt` explicit; `/en` English (DEC-V2-010). */
 export function homePath(locale: Locale, explicitPt = false): string {
   if (locale === "en") return "/en";

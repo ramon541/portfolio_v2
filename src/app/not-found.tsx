@@ -1,7 +1,13 @@
-import { LocalizedError } from "@/components/shared/localized-error";
-import { DEFAULT_LOCALE } from "@/config/locale";
+"use client";
 
-/** Root 404 — default PT (DEC-V2-010). */
+import { usePathname } from "next/navigation";
+
+import { LocalizedError } from "@/components/shared/localized-error";
+import { localeFromPathname } from "@/config/locale";
+
+/** Root 404 — locale from pathname (DEC-V2-010). */
 export default function NotFound() {
-  return <LocalizedError locale={DEFAULT_LOCALE} kind="not-found" />;
+  const pathname = usePathname();
+  const locale = localeFromPathname(pathname ?? "/");
+  return <LocalizedError locale={locale} kind="not-found" />;
 }
