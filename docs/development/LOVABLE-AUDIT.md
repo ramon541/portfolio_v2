@@ -88,13 +88,34 @@ shadcn usados de fato: Button, Dialog (menu). Demais UI kit Lovable = ruído sca
 
 ### Brand kit (SSOT de marca)
 
-Ver `docs/brand/README.md` + `ramon-brand-kit-v1/tokens/*`.
+Ver `docs/brand/README.md` + `ramon-brand-kit-v1/tokens/*`.  
+Next (TASK-006): `src/styles/tokens.css` + `theme.css` — **HEX/sRGB do kit**.
 
 | Família | Uso |
 |---|---|
 | Space Grotesk | Display / identificação hero |
 | Geist | Corpo |
 | Geist Mono | Labels técnicos |
+
+### Drift OKLCH (Lovable runtime vs kit)
+
+Lovable `src/styles.css` @ `ba27f721…` declara: *“Color-equivalent integration of the official sRGB tokens; originals stay in design-reference.”*  
+Runtime usa OKLCH; `src/design-reference/ramon.tokens.css` = kit HEX (idêntico ao kit no repo).
+
+| Semântico (light) | Kit HEX | Lovable OKLCH (equivalente) |
+|---|---|---|
+| `--background` | `#F7F7F7` | `oklch(0.976138784 0.000000036 0)` |
+| `--primary` / `--accent-text` | `#0369A1` (sky-700) | `oklch(0.49998238 0.119289785 242.74902)` |
+| `--brand` | `#22D3EE` (cyan-400) | `oklch(0.797115823 0.133887533 211.530189)` |
+| `--logo` | `#111111` | `oklch(0.177637772 0.000000007 0)` |
+
+| Semântico (dark) | Kit HEX | Lovable OKLCH (equivalente) |
+|---|---|---|
+| `--background` | `#101010` | `oklch(0.173042308 0.000000006 0)` |
+| `--primary` / `--accent-text` | `#22D3EE` (cyan-400) | `oklch(0.797115823 0.133887533 211.530189)` |
+| `--logo` | `#F5F5F5` | `oklch(0.970150766 0.000000036 0)` |
+
+**Decisão Next:** manter HEX do kit (SSOT de marca). Não converter inventando OKLCH. Equivalência sRGB documentada acima; sem preferência visual inventada.
 
 ### Layout (handoff Lovable)
 
