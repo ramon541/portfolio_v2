@@ -460,7 +460,7 @@ CDP smoke tema.
 - **Review:** `docs/development/reviews/TASK-008.md`  
 - **Evidências:** anti-FOUC parity Lovable ScriptOnce; CDP dark reload `.dark`+`#101010`/`#22d3ee`; light reload `#f7f7f7`/`#0369a1`; sem System UI; lint exit 0  
 - **Issues:** nenhuma  
-- **Commits:** (após `/gcp`)  
+- **Commits:** `bfeae0d` (feat theme), `db2f98e` (docs aprovação)  
 
 ---
 
