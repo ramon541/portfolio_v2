@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/container";
 import { EvolutionLines } from "@/components/shared/graphics";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/config/locale";
+import { ContactSection } from "@/features/portfolio/components/contact-section";
 import { ProjectsSection } from "@/features/portfolio/components/projects-section";
 import { getContactHref } from "@/features/portfolio/contacts";
 import { getContent } from "@/features/portfolio/content";
@@ -107,7 +108,7 @@ function WhatsAppIcon() {
   );
 }
 
-/** Home body with Hero + Projects + section stubs (TASK-022–025). */
+/** Home body with Hero + Projects + Contact + stubs (TASK-022–024). */
 export function PortfolioHome({ locale }: { locale: Locale }) {
   const nav = getContent(locale).nav;
 
@@ -120,7 +121,6 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
           "experience",
           "expertise",
           "about",
-          "contact",
         ] as const
       ).map((id) => (
         <Container
@@ -134,6 +134,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
           <h2 className="text-2xl font-medium text-foreground">{nav[id]}</h2>
         </Container>
       ))}
+      <ContactSection locale={locale} />
     </main>
   );
 }

@@ -1,0 +1,198 @@
+/*
+ * Contact section — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Mobile-first (rule 21). WhatsApp primary; directory only when configured / review.
+ */
+
+.contact-section {
+  padding-block: var(--space-16); /* 64 — Lovable ≤767 */
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem; /* 40 — Lovable ≤767 */
+  border-top: 2px solid var(--primary);
+  padding-top: 2.5rem; /* 40 */
+}
+
+.contact-layout h2 {
+  font-size: var(--type-display-size);
+  font-weight: var(--type-display-weight);
+  line-height: var(--type-display-height);
+  letter-spacing: var(--type-tracking);
+  white-space: pre-line;
+}
+
+.contact-description {
+  margin-top: 1.5rem; /* 24 */
+  color: var(--muted-foreground);
+  max-width: 27.5rem; /* 440 */
+}
+
+.contact-primary-action {
+  align-self: start;
+  width: 100%;
+  max-width: 30rem; /* 480 — Lovable ≤767 */
+}
+
+.contact-primary-action .editorial-button {
+  width: 100%;
+  min-height: 3.5rem; /* 56 */
+  padding-inline: 1.5rem; /* 24 */
+}
+
+.contact-primary-action .editorial-button > svg:first-child {
+  width: 1.25rem; /* 20 */
+  height: 1.25rem;
+}
+
+.contact-primary-action > p {
+  margin-top: 0.75rem; /* 12 */
+  color: var(--muted-foreground);
+  font-size: 0.875rem; /* 14 */
+}
+
+.contact-directory {
+  margin-top: 3rem; /* 48 — Lovable ≤767 */
+  border-top: 1px solid var(--border);
+}
+
+.contact-directory-heading {
+  display: block;
+  padding-block: 1.5rem; /* 24 */
+}
+
+.contact-directory-heading h3 {
+  font-size: 1.25rem; /* 20 */
+}
+
+.contact-directory-heading > p {
+  margin-top: 0.5rem; /* 8 */
+  color: var(--muted-foreground);
+  text-align: left;
+}
+
+.contact-channels {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.contact-channels li {
+  border-top: 1px solid var(--border);
+}
+
+.contact-channels a,
+.contact-channel-disabled {
+  display: flex;
+  width: 100%;
+  min-height: 3.75rem; /* 60 */
+  padding-block: 1rem; /* 16 */
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem; /* 12 — Lovable ≤389 */
+  color: var(--muted-foreground);
+  font-size: 0.875rem; /* 14 */
+}
+
+.contact-channels a {
+  color: var(--foreground);
+  transition: color var(--motion-quick) var(--motion-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.contact-channels a:hover {
+  color: var(--accent-text);
+}
+
+.contact-channel-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem; /* 12 */
+}
+
+.contact-channel-name svg {
+  width: 1.125rem; /* 18 */
+  height: 1.125rem;
+}
+
+.contact-channels a > svg {
+  width: 1rem; /* 16 */
+  height: 1rem;
+}
+
+.contact-channel-disabled > .technical {
+  text-align: right;
+}
+
+.contact-directory-note {
+  margin-top: 1.25rem; /* 20 */
+  max-width: 42.5rem; /* 680 */
+  color: var(--muted-foreground);
+  font-size: 0.875rem; /* 14 */
+}
+
+.contact-layout:not(:has(.contact-primary-action)) {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 24.375rem) {
+  /* ≥390: restore channel gap from ≤389 tighten */
+  .contact-channels a,
+  .contact-channel-disabled {
+    gap: 1.25rem; /* 20 */
+  }
+}
+
+@media (min-width: 48rem) {
+  /* ≥768: desktop contact layout */
+  .contact-section {
+    padding-block: 6rem; /* 96 */
+  }
+
+  .contact-layout {
+    grid-template-columns: 7fr 5fr;
+    gap: 4rem; /* 64 */
+  }
+
+  .contact-primary-action {
+    align-self: end;
+    max-width: none;
+  }
+
+  .contact-directory {
+    margin-top: 4rem; /* 64 */
+  }
+
+  .contact-directory-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2rem; /* 32 */
+  }
+
+  .contact-directory-heading > p {
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .contact-channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 3rem; /* 48 */
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 74.9375rem) {
+  /* 768–1199: Lovable ≤1199 gap */
+  .contact-layout {
+    gap: 3rem; /* 48 */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-channels a {
+    transition: none;
+  }
+}

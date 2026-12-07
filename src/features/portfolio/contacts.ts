@@ -27,21 +27,23 @@ export const contactEnvKeys = {
   resume: "NEXT_PUBLIC_RESUME_URL",
 } as const satisfies Record<ContactChannel, string>;
 
-function envContact(name: string): string | null {
-  const value = process.env[name]?.trim();
-  return value ? value : null;
+/** Trim empty env; Next only inlines static `process.env.NEXT_PUBLIC_*` access. */
+function envValue(value: string | undefined): string | null {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : null;
 }
 
 /**
  * Public professional channels from env/config only.
  * LinkedIn / GitHub / email / résumé remain null until real values are supplied (IMP-V2-002).
+ * Static `process.env.NEXT_PUBLIC_*` reads required for client-bundle inlining (hydration parity).
  */
 export const professionalContacts: Record<ContactChannel, string | null> = {
-  whatsapp: envContact(contactEnvKeys.whatsapp),
-  linkedin: envContact(contactEnvKeys.linkedin),
-  github: envContact(contactEnvKeys.github),
-  email: envContact(contactEnvKeys.email),
-  resume: envContact(contactEnvKeys.resume),
+  whatsapp: envValue(process.env.NEXT_PUBLIC_WHATSAPP_E164),
+  linkedin: envValue(process.env.NEXT_PUBLIC_LINKEDIN_URL),
+  github: envValue(process.env.NEXT_PUBLIC_GITHUB_URL),
+  email: envValue(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  resume: envValue(process.env.NEXT_PUBLIC_RESUME_URL),
 };
 
 export const contactPermissions: Record<
