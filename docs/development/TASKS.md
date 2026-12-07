@@ -72,7 +72,7 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 | TASK-013 | Layout Container / Section / Heading | 3 | P1 | TASK-006, TASK-007, TASK-009 | DONE |
 | TASK-014 | Graphics EvolutionLines + ProjectMedia | 3 | P1 | TASK-006 | DONE |
 | TASK-015 | Rotas App Router (home + cases + 404) | 4 | P0 | TASK-005, TASK-012 | DONE |
-| TASK-016 | Header + nav ativa + skip + menu | 4 | P0 | TASK-010, TASK-011, TASK-013, TASK-015 | PENDING |
+| TASK-016 | Header + nav ativa + skip + menu | 4 | P0 | TASK-010, TASK-011, TASK-013, TASK-015 | DONE |
 | TASK-017 | Preferences (idioma + tema) | 4 | P0 | TASK-008, TASK-010, TASK-015 | PENDING |
 | TASK-018 | Footer (símbolo RD) | 4 | P1 | TASK-011, TASK-012 | PENDING |
 | TASK-019 | Shell / root layout composição | 4 | P0 | TASK-007, TASK-008, TASK-016–018 | PENDING |
@@ -673,19 +673,38 @@ Build routes + navegação smoke.
 
 ### TASK-016 — Header
 
-**Status:** PENDING · **Fase:** 4 · **P0** · **Deps:** TASK-010, TASK-011, TASK-013, TASK-015  
+**Status:** DONE · **Fase:** 4 · **P0** · **Deps:** TASK-010, TASK-011, TASK-013, TASK-015  
 
 #### Objetivo
 Skip, brand combinada, nav 5 itens, active section, collapse por medida, menu mobile a11y.
 
 #### Critérios
-- [ ] LOV-UX-001–004  
-- [ ] Expertise na nav  
+- [x] LOV-UX-001–004  
+- [x] Expertise na nav  
 
 #### DoD
 CDP teclado/menu + visual.
 
+#### Progresso
+- **Resumo:** Implementou Header Lovable @ ba27f721…: skip `#main-content`, Brand combinada, nav 5 itens (incl. Expertise), active section (reading line), collapse por ResizeObserver, menu Dialog com Escape/focus return/scroll pós-fechar; PreferencesSlot placeholder (TASK-017).
+- **Arquivos:** `src/components/layout/header.tsx`, `src/components/layout/preferences-slot.tsx`, `src/features/portfolio/hooks/{use-active-section,use-nav-collapse}.ts`, `src/styles/components/header.css`, `src/app/globals.css`, `src/components/shared/{scaffold-placeholder,header-smoke}.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
+- **Decisões técnicas:** Dialog Radix (parity Lovable `onCloseAutoFocus`) em vez de Sheet com close duplicado; PreferencesSlot reserva largura para medida; Header no scaffold até TASK-019; cases ainda sem chrome (shell).
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0; CDP `:3491` — skip→`#main-content`; nav 5 + Expertise (`/pt#…`); collapse 390 (`data-nav-collapsed=true`, trigger flex); menu Dialog 5 links + Fechar; Escape → foco em Abrir menu; scroll experience → `aria-current=location` em Experiência (reading line ~105); desktop 1440 `collapsed=false`, trigger none, headerH 89, brand 160px.
+- **Issues:** nenhuma
+- **Evidências:** CDP Runtime.evaluate + a11y snapshot menu; LOV-UX-001–004
+- **Limitações:** Toggle idioma/tema = TASK-017; Header só no scaffold home (não em cases) até TASK-019; seções reais = TASK-020+
+- **Review:** `docs/development/reviews/TASK-016.md`
+
+#### Registro (Reviewer)
+
+- **Veredito:** DONE (ciclo 1)
+- **Review:** `docs/development/reviews/TASK-016.md`
+- **Evidências:** revalidação CDP `:3491` — nav 5 + Expertise desktop; lint/build 0; LOV-UX-001–004 PASS
+- **Issues:** nenhuma
+- **Commits:** (via `/gcp`)
+
 ---
+
 
 ### TASK-017 — Preferences
 
@@ -1047,3 +1066,4 @@ URLs live documentadas.
 | 2026-12-06 | TASK-015 → `DONE` (rotas path locale; cases; 404 localizado; sem Pulse/Nexus) |
 | 2026-12-06 | TASK-013 → `DONE` (Container/SectionHeading/Stack; smoke 320–1440) |
 | 2026-12-06 | TASK-014 → `DONE` (Evolution Lines mobile + ProjectMedia conceitual) |
+| 2026-12-06 | TASK-016 → `DONE` (Header LOV-UX-001–004 + Expertise; PreferencesSlot; review + `/gcp`) |
