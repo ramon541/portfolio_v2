@@ -18,6 +18,10 @@ export interface BrandProps {
   symbolOnly?: boolean;
 }
 
+/**
+ * SVG is decorative: callers (Header/Footer links) already supply
+ * `aria-label` (home). Avoid nested accessible names vs Lovable markup.
+ */
 export function Brand({ symbolOnly = false }: BrandProps) {
   if (symbolOnly) {
     return (
@@ -25,8 +29,8 @@ export function Brand({ symbolOnly = false }: BrandProps) {
         <svg
           className="brand-wordmark"
           viewBox="0 0 505 366"
-          role="img"
-          aria-label="RD"
+          aria-hidden="true"
+          focusable="false"
         >
           <g fill="var(--logo)" fillRule="evenodd" data-brand-monogram>
             <path d={monogramPath} />
@@ -41,8 +45,8 @@ export function Brand({ symbolOnly = false }: BrandProps) {
       <svg
         className="brand-wordmark"
         viewBox="0 0 829.828 147.000"
-        role="img"
-        aria-label="RD ramon."
+        aria-hidden="true"
+        focusable="false"
       >
         <g fill="var(--logo)" fillRule="evenodd">
           <g transform="scale(0.40163934)" data-brand-monogram>

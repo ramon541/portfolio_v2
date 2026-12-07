@@ -77,7 +77,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
         </div>
         <div className="hero-art">
           <EvolutionLines />
-          <p className="hero-art-signature" aria-label={t.hero.signature}>
+          <p className="hero-art-signature">
             <span>Engineering</span>
             <span>evolution.</span>
           </p>

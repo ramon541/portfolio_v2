@@ -11,11 +11,15 @@
   background: var(--primary);
   color: var(--primary-foreground);
   padding: 12px 20px;
+  min-height: 44px;
   transform: translateY(-160%);
 }
 
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
   transform: translateY(0);
+  outline: 2px solid var(--ring);
+  outline-offset: 5px;
 }
 
 .site-header {
@@ -109,7 +113,8 @@
 }
 
 .preferences-placeholder {
-  width: 40px;
+  /* a11y: 44×44 touch target (Lovable visual was 40×44 below 390 — documented) */
+  width: 44px;
   height: 44px;
   flex-shrink: 0;
 }
@@ -128,8 +133,11 @@
 
 .header-tools .editorial-button,
 .editorial-button:has(.language-code) {
-  width: 40px;
+  /* a11y: WCAG target ~44×44; Lovable used 40px width below 390 */
+  width: 44px;
   height: 44px;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .mobile-menu-trigger {
@@ -159,6 +167,13 @@
   overflow-y: auto;
   border: none;
   outline: none;
+}
+
+/* Programmatic open focus (close) must stay visible — :focus-visible alone can miss */
+.mobile-menu a:focus,
+.mobile-menu button:focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 5px;
 }
 
 .mobile-menu-top {
@@ -223,17 +238,8 @@
     gap: 4px;
   }
 
-  .preferences-placeholder {
-    width: 44px;
-  }
-
   .tool-divider {
     margin-inline: 4px;
-  }
-
-  .header-tools .editorial-button,
-  .editorial-button:has(.language-code) {
-    width: 44px;
   }
 }
 

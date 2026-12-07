@@ -43,6 +43,7 @@ export function Header({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLDivElement>(null);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const menuCloseRef = useRef<HTMLButtonElement>(null);
   const menuDestination = useRef<SectionId | "top" | null>(null);
   const active = useActiveSection();
   const closeMenu = useCallback(() => setOpen(false), []);
@@ -100,6 +101,10 @@ export function Header({ locale }: { locale: Locale }) {
                 <Dialog.Overlay className="menu-overlay" />
                 <Dialog.Content
                   className="mobile-menu"
+                  onOpenAutoFocus={(event) => {
+                    event.preventDefault();
+                    menuCloseRef.current?.focus({ preventScroll: true });
+                  }}
                   onCloseAutoFocus={(event) => {
                     event.preventDefault();
                     menuTriggerRef.current?.focus({ preventScroll: true });
@@ -127,6 +132,7 @@ export function Header({ locale }: { locale: Locale }) {
                     </Link>
                     <Dialog.Close asChild>
                       <Button
+                        ref={menuCloseRef}
                         variant="editorialGhost"
                         size="icon"
                         aria-label={t.close}
