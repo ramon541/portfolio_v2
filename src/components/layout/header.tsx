@@ -24,12 +24,39 @@ function homeBase(locale: Locale, pathname: string): string {
   return homePath(locale);
 }
 
+function isHomePathname(pathname: string, locale: Locale): boolean {
+  const base = homeBase(locale, pathname);
+  return pathname === base || pathname === `${base}/`;
+}
+
 function sectionHref(
   locale: Locale,
   pathname: string,
   section: SectionId,
 ): string {
   return `${homeBase(locale, pathname)}#${section}`;
+}
+
+function scrollBehavior(): ScrollBehavior {
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return "instant";
+  }
+  return "smooth";
+}
+
+function scrollToDestination(destination: SectionId | "top", base: string) {
+  const targetId = destination === "top" ? "top" : destination;
+  const hash = destination === "top" ? base : `${base}#${destination}`;
+  window.history.pushState(null, "", hash);
+  // Wait a frame so the sheet unmounts before animating the page scroll.
+  requestAnimationFrame(() => {
+    document
+      .getElementById(targetId)
+      ?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+  });
 }
 
 /**
@@ -111,11 +138,7 @@ export function Header({ locale }: { locale: Locale }) {
                     const destination = menuDestination.current;
                     menuDestination.current = null;
                     if (destination) {
-                      requestAnimationFrame(() => {
-                        document
-                          .getElementById(destination)
-                          ?.scrollIntoView({ behavior: "instant" });
-                      });
+                      scrollToDestination(destination, base);
                     }
                   }}
                 >
@@ -123,8 +146,11 @@ export function Header({ locale }: { locale: Locale }) {
                     <Link
                       href={base}
                       aria-label={t.homeLabel}
-                      onClick={() => {
-                        menuDestination.current = "top";
+                      onClick={(event) => {
+                        if (isHomePathname(pathname, locale)) {
+                          event.preventDefault();
+                          menuDestination.current = "top";
+                        }
                         setOpen(false);
                       }}
                     >
@@ -155,8 +181,12 @@ export function Header({ locale }: { locale: Locale }) {
                         aria-current={
                           active === section ? "location" : undefined
                         }
-                        onClick={() => {
-                          menuDestination.current = section;
+                        onClick={(event) => {
+                          if (isHomePathname(pathname, locale)) {
+                            // Avoid native hash jump while the sheet closes.
+                            event.preventDefault();
+                            menuDestination.current = section;
+                          }
                           setOpen(false);
                         }}
                       >
