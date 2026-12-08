@@ -15,7 +15,7 @@
 | Editor | https://lovable.dev/projects/cd23562f-96e5-4679-b5cb-da6622de5e54 |
 | Preview | https://id-preview--cd23562f-96e5-4679-b5cb-da6622de5e54.lovable.app |
 | Publicado | **Não** (`is_published: false`) |
-| Commit SSOT | `ba27f72172ee447ce09385c1d19ffcbc7da4e7be` |
+| Commit SSOT | `8007420390ecb94b0067935e03f07e6dde00b5e9` (foto profissional na Sobre; base visual anterior `ba27f721…`) |
 | Screenshot MCP | disponível via `latest_screenshot_url` |
 | Stack Lovable | TanStack Start + Vite + React 19 + Tailwind 4 + shadcn |
 | Handoff interno | `docs/portfolio-handoff.md` (Iterations 02–03) |
