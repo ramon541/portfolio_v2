@@ -207,7 +207,11 @@ export function CaseStudy({
           <span className="technical">{text.category}</span>
         </div>
 
-        <section className="case-hero" aria-labelledby="case-title">
+        <section
+          className="case-hero"
+          aria-labelledby="case-title"
+          data-reveal
+        >
           <p className="section-label technical">
             <span className="label-line" aria-hidden="true" />
             {record.name} / {t.cases.overview}
@@ -220,14 +224,22 @@ export function CaseStudy({
           <p>{text.description}</p>
         </section>
 
-        <figure className="case-cover">
+        <figure
+          className="case-cover"
+          data-reveal
+          style={{ ["--reveal-delay" as string]: "70ms" }}
+        >
           <ProjectMedia project={project} locale={locale} placement="case" />
           <figcaption className="technical">
             {mediaCaption(record.media, locale)}
           </figcaption>
         </figure>
 
-        <div className="case-meta">
+        <div
+          className="case-meta"
+          data-reveal
+          style={{ ["--reveal-delay" as string]: "110ms" }}
+        >
           <div>
             <span className="technical">{t.cases.role}</span>
             <p>{text.role}</p>
@@ -280,6 +292,8 @@ export function CaseStudy({
               className="case-section"
               aria-labelledby={`case-${section.id}`}
               key={section.id}
+              data-reveal
+              style={{ ["--reveal-delay" as string]: `${index * 60}ms` }}
             >
               <div>
                 <span className="technical case-number">

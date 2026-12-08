@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { RevealObserver } from "@/components/shared/reveal-observer";
 import type { Locale } from "@/config/locale";
 
 export interface SiteShellProps {
@@ -25,6 +26,7 @@ export interface SiteShellProps {
 export function SiteShell({ locale, pathname, children }: SiteShellProps) {
   return (
     <>
+      <RevealObserver />
       <Header locale={locale} />
       {children}
       <Footer locale={locale} pathname={pathname} />

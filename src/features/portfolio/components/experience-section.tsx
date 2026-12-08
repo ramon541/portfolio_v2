@@ -24,13 +24,17 @@ export function ExperienceSection({ locale }: { locale: Locale }) {
       data-section="experience"
     >
       <Container className="experience-layout">
-        <div className="experience-intro">
+        <div className="experience-intro" data-reveal>
           <SectionLabel>{t.experience.label}</SectionLabel>
           <h2 id="experience-title">{t.experience.title}</h2>
           <p>{t.experience.description}</p>
           <p className="experience-note technical">{t.experience.note}</p>
         </div>
-        <div className="experience-content">
+        <div
+          className="experience-content"
+          data-reveal
+          style={{ ["--reveal-delay" as string]: "80ms" }}
+        >
           {experiences.length === 0 ? (
             <QualitativeExperience locale={locale} />
           ) : (

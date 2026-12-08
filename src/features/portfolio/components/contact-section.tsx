@@ -45,31 +45,35 @@ export function ContactSection({ locale }: { locale: Locale }) {
       aria-labelledby="contact-title"
       data-section="contact"
     >
-      <SectionLabel>{t.contact.label}</SectionLabel>
-      <div className="contact-layout">
-        <div>
-          <h2 id="contact-title">{t.contact.title}</h2>
-          <p className="contact-description">{t.contact.description}</p>
-        </div>
-        {whatsAppHref ? (
-          <div className="contact-primary-action">
-            <Button variant="editorial" size="lg" asChild>
-              <a
-                href={whatsAppHref}
-                target="_blank"
-                rel="noreferrer noopener"
-                data-contact="whatsapp"
-              >
-                <WhatsAppIcon />
-                {t.contact.whatsapp}
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-            </Button>
-            <p>{t.contact.whatsappNote}</p>
+      <div data-reveal>
+        <SectionLabel>{t.contact.label}</SectionLabel>
+        <div className="contact-layout">
+          <div>
+            <h2 id="contact-title">{t.contact.title}</h2>
+            <p className="contact-description">{t.contact.description}</p>
           </div>
-        ) : null}
+          {whatsAppHref ? (
+            <div className="contact-primary-action">
+              <Button variant="editorial" size="lg" asChild>
+                <a
+                  href={whatsAppHref}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  data-contact="whatsapp"
+                >
+                  <WhatsAppIcon />
+                  {t.contact.whatsapp}
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </Button>
+              <p>{t.contact.whatsappNote}</p>
+            </div>
+          ) : null}
+        </div>
       </div>
-      <ContactDirectory locale={locale} />
+      <div data-reveal style={{ ["--reveal-delay" as string]: "90ms" }}>
+        <ContactDirectory locale={locale} />
+      </div>
     </section>
   );
 }

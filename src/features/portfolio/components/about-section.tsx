@@ -28,21 +28,35 @@ export function AboutSection({ locale }: { locale: Locale }) {
       data-section="about"
     >
       <Container>
-        <SectionLabel>{t.about.label}</SectionLabel>
+        <div data-reveal>
+          <SectionLabel>{t.about.label}</SectionLabel>
+        </div>
         <div className="about-layout">
-          <figure className="about-photo">
+          <figure
+            className="about-photo"
+            data-reveal
+            style={{ ["--reveal-delay" as string]: "40ms" }}
+          >
             <div className="about-photo-frame" aria-hidden="true">
               <UserRound />
               <span className="technical">{t.about.photo}</span>
             </div>
             <figcaption>{t.about.photoPending}</figcaption>
           </figure>
-          <div className="about-copy">
+          <div
+            className="about-copy"
+            data-reveal
+            style={{ ["--reveal-delay" as string]: "100ms" }}
+          >
             <h2 id="about-title">{t.about.title}</h2>
             <p className="about-intro">{t.about.intro}</p>
             <p className="about-body">{t.about.body}</p>
           </div>
-          <div className="principle-list">
+          <div
+            className="principle-list"
+            data-reveal
+            style={{ ["--reveal-delay" as string]: "160ms" }}
+          >
             {t.about.principles.map((item, index) => (
               <div className="principle" key={item.title}>
                 <span className="technical">{`0${index + 1}`}</span>
@@ -54,7 +68,11 @@ export function AboutSection({ locale }: { locale: Locale }) {
             ))}
           </div>
         </div>
-        <div className="knowledge-row">
+        <div
+          className="knowledge-row"
+          data-reveal
+          style={{ ["--reveal-delay" as string]: "80ms" }}
+        >
           <BookOpen aria-hidden="true" />
           <h3>{t.about.knowledge}</h3>
           <p>{knowledgeCopy}</p>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, LockKeyhole } from "lucide-react";
+import type { CSSProperties } from "react";
 
 import { SectionHeading } from "@/components/layout/section-heading";
 import { ProjectMedia } from "@/components/shared/graphics";
@@ -31,12 +32,14 @@ export function ProjectsSection({ locale }: { locale: Locale }) {
       aria-labelledby="projects-title"
       data-section="projects"
     >
-      <SectionHeading
-        label={t.projects.label}
-        title={t.projects.title}
-        titleId="projects-title"
-        description={t.projects.description}
-      />
+      <div data-reveal>
+        <SectionHeading
+          label={t.projects.label}
+          title={t.projects.title}
+          titleId="projects-title"
+          description={t.projects.description}
+        />
+      </div>
       <div className="project-list">
         {projectIds.map((project, index) => (
           <ProjectEntry
@@ -73,7 +76,11 @@ function ProjectEntry({
   const destination = projectPath(locale, project);
 
   return (
-    <article className={`project-entry project-entry--${project}`}>
+    <article
+      className={`project-entry project-entry--${project}`}
+      data-reveal
+      style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}
+    >
       <div className="project-copy">
         <div className="project-index technical">
           <span>{`0${index + 1}`}</span>
