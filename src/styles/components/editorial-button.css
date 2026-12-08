@@ -11,7 +11,8 @@
   transition:
     background var(--motion-quick),
     color var(--motion-quick),
-    border-color var(--motion-quick);
+    border-color var(--motion-quick),
+    transform var(--motion-quick) var(--motion-ease);
 }
 
 .editorial-button-primary {
@@ -21,10 +22,12 @@
 
 .editorial-button-primary:hover {
   background: var(--primary-hover);
+  transform: translateY(-1px);
 }
 
 .editorial-button-primary:active {
   background: var(--primary-active);
+  transform: translateY(1px);
 }
 
 .editorial-button-outline {
@@ -37,6 +40,20 @@
   border-color: var(--primary);
   background: var(--accent);
   color: var(--accent-foreground);
+  transform: translateY(-1px);
+}
+
+.editorial-button-outline:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-button-primary:hover,
+  .editorial-button-primary:active,
+  .editorial-button-outline:hover,
+  .editorial-button-outline:active {
+    transform: none;
+  }
 }
 
 .editorial-button-ghost {

@@ -85,8 +85,11 @@
   height: 2px;
   background: var(--primary);
   transform: scaleX(0);
-  transform-origin: center;
-  transition: transform var(--motion-quick) var(--motion-ease);
+  transform-origin: left center;
+  opacity: 1;
+  transition:
+    transform var(--motion-quick) var(--motion-ease),
+    opacity var(--motion-quick);
 }
 
 .desktop-nav a:hover,
@@ -94,8 +97,14 @@
   color: var(--accent-text);
 }
 
+.desktop-nav a:hover::after {
+  transform: scaleX(1);
+  opacity: 0.45;
+}
+
 .desktop-nav a[aria-current="location"]::after {
   transform: scaleX(1);
+  opacity: 1;
 }
 
 .header-tools {

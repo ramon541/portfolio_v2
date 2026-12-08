@@ -70,8 +70,6 @@ export function ContactSection({ locale }: { locale: Locale }) {
             </div>
           ) : null}
         </div>
-      </div>
-      <div data-reveal style={{ ["--reveal-delay" as string]: "90ms" }}>
         <ContactDirectory locale={locale} />
       </div>
     </section>
@@ -87,59 +85,49 @@ function ContactDirectory({ locale }: { locale: Locale }) {
     Resume: t.contact.resume,
   } as const;
 
-  const allConfigured = secondaryChannels.every(({ id }) =>
-    getContactHref(id, locale),
+  const configured = secondaryChannels.filter(({ id }) =>
+    Boolean(getContactHref(id, locale)),
   );
-  const displayed = secondaryChannels.filter(
-    ({ id }) => isReview() || getContactHref(id, locale),
-  );
+  const allConfigured = configured.length === secondaryChannels.length;
+  const showPendingNotice = isReview() && !allConfigured;
 
-  if (displayed.length === 0) return null;
+  // Public: only live links. Review: live links + one discreet pending note (no "Não configurado" grid).
+  if (configured.length === 0 && !showPendingNotice) return null;
 
   return (
     <div className="contact-directory">
       <div className="contact-directory-heading">
         <h3>{t.contact.channels}</h3>
-        {isReview() && !allConfigured ? (
-          <p className="technical">{t.contact.pending}</p>
+        {showPendingNotice ? (
+          <p className="technical contact-directory-pending">{t.contact.pending}</p>
         ) : null}
       </div>
-      <ul className="contact-channels">
-        {displayed.map(({ id, name }) => {
-          const href = getContactHref(id, locale);
-          const content = (
-            <>
-              <span className="contact-channel-name">
-                {channelIcon(id)}
-                {labels[name]}
-              </span>
-              {href ? (
-                <ArrowUpRight aria-hidden="true" />
-              ) : (
-                <span className="technical">{t.contact.unavailable}</span>
-              )}
-            </>
-          );
+      {configured.length > 0 ? (
+        <ul className="contact-channels">
+          {configured.map(({ id, name }) => {
+            const href = getContactHref(id, locale);
+            if (!href) return null;
 
-          return (
-            <li key={id}>
-              {href ? (
+            return (
+              <li key={id}>
                 <a
                   href={href}
                   target={id === "email" ? undefined : "_blank"}
                   rel="noreferrer noopener"
                   data-contact={id}
                 >
-                  {content}
+                  <span className="contact-channel-name">
+                    {channelIcon(id)}
+                    {labels[name]}
+                  </span>
+                  <ArrowUpRight aria-hidden="true" />
                 </a>
-              ) : (
-                <span className="contact-channel-disabled">{content}</span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      {isReview() && !allConfigured ? (
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+      {showPendingNotice ? (
         <p className="contact-directory-note">{t.contact.detail}</p>
       ) : null}
     </div>

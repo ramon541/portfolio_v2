@@ -81,7 +81,7 @@ export const content = {
         "Da construção de funcionalidades à participação em decisões técnicas, com autonomia e responsabilidade crescentes.",
       path: "Estágio → Desenvolvimento Mobile Pleno",
       team: "Aplicações corporativas · Squad Mobile",
-      pending: "Empresa, cargos oficiais e períodos aguardam revisão para divulgação.",
+      pending: "Empresa, cargos e períodos oficiais serão publicados após revisão.",
       items: [
         {
           title: "Desenvolvimento e evolução mobile",
@@ -146,8 +146,8 @@ export const content = {
       intro:
         "Gosto de investigar o problema antes de escolher a solução. Na engenharia mobile, encontrei um campo em que arquitetura, experiência de uso e evolução do produto precisam avançar juntas.",
       body: "No trabalho com aplicações corporativas, participo de decisões técnicas, revisões e trocas de conhecimento. Busco soluções que possam evoluir com clareza, segurança desde a concepção e colaboração como parte da qualidade.",
-      photo: "Foto profissional",
-      photoPending: "Espaço reservado para o retrato profissional.",
+      photo: "Retrato",
+      photoPending: "Retrato profissional a ser publicado.",
       principles: [
         {
           title: "Fundamentos antes de atalhos",
@@ -171,13 +171,13 @@ export const content = {
       title: "Vamos construir\no que vem a seguir.",
       description:
         "Para oportunidades profissionais, troca de conhecimento ou networking, comece por uma conversa direta.",
-      pending: "Demais canais aguardam dados confirmados",
+      pending: "Canais adicionais em preparação",
       detail:
-        "LinkedIn, GitHub, e-mail e currículo só serão apresentados como links quando os dados reais forem fornecidos.",
+        "LinkedIn, GitHub, e-mail e currículo entram aqui assim que os dados forem confirmados.",
       whatsapp: "Conversar pelo WhatsApp",
       whatsappNote: "Abre uma conversa com mensagem inicial. O envio é sempre manual.",
       channels: "Outros canais profissionais",
-      unavailable: "Não configurado",
+      unavailable: "Em breve",
       resume: "Currículo PDF",
       backTop: "Voltar ao topo",
     },
@@ -288,7 +288,7 @@ export const content = {
         "From building features to contributing to technical decisions, with growing autonomy and responsibility.",
       path: "Internship → Mid-level Mobile Development",
       team: "Enterprise applications · Mobile Squad",
-      pending: "Company, official job titles, and dates await disclosure review.",
+      pending: "Company, titles, and dates will be published after review.",
       items: [
         {
           title: "Mobile development and evolution",
@@ -353,8 +353,8 @@ export const content = {
       intro:
         "I like to investigate the problem before choosing a solution. Mobile engineering brings together architecture, user experience, and product evolution in a way that matches how I think.",
       body: "While working on enterprise applications, I contribute to technical decisions, reviews, and knowledge exchange. I look for solutions that can evolve with clarity, security by design, and collaboration as part of engineering quality.",
-      photo: "Professional photo",
-      photoPending: "Space reserved for a professional portrait.",
+      photo: "Portrait",
+      photoPending: "Professional portrait to be published.",
       principles: [
         {
           title: "Foundations before shortcuts",
@@ -378,13 +378,13 @@ export const content = {
       title: "Let’s build\nwhat’s next.",
       description:
         "For professional opportunities, knowledge exchange, or networking, start with a direct conversation.",
-      pending: "Additional channels await confirmed details",
+      pending: "Additional channels in preparation",
       detail:
-        "LinkedIn, GitHub, email, and a résumé will only appear as links once their real details are provided.",
+        "LinkedIn, GitHub, email, and a résumé will appear here once their details are confirmed.",
       whatsapp: "Chat on WhatsApp",
       whatsappNote: "Opens a conversation with an initial message. Sending is always manual.",
       channels: "Other professional channels",
-      unavailable: "Not configured",
+      unavailable: "Coming soon",
       resume: "PDF résumé",
       backTop: "Back to top",
     },

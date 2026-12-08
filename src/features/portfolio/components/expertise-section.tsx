@@ -28,7 +28,11 @@ export function ExpertiseSection({ locale }: { locale: Locale }) {
         </div>
         <p className="technical">{t.expertiseMeta}</p>
       </div>
-      <div className="expertise-grid">
+      <div
+        className="expertise-grid"
+        data-reveal
+        style={{ "--reveal-delay": "80ms" } as CSSProperties}
+      >
         {t.expertise.groups.map((group, index) => {
           const Icon = expertiseIcons[index] ?? Code2;
           const isCore = index === 0;
@@ -37,10 +41,6 @@ export function ExpertiseSection({ locale }: { locale: Locale }) {
             <div
               className={`expertise-column expertise-column--${index + 1}${isCore ? " expertise-core" : ""}`}
               key={group.title}
-              data-reveal
-              style={
-                { "--reveal-delay": `${80 + index * 70}ms` } as CSSProperties
-              }
             >
               <Icon className="expertise-icon" aria-hidden="true" />
               <p className="technical expertise-subtitle">{group.subtitle}</p>

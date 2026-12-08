@@ -71,7 +71,9 @@ function QualitativeExperience({ locale }: { locale: Locale }) {
         ))}
       </ol>
       {isReview() ? (
-        <p className="pending-note technical">{t.experience.pending}</p>
+        <p className="pending-note technical" role="note">
+          {t.experience.pending}
+        </p>
       ) : null}
     </>
   );

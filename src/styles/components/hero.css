@@ -20,6 +20,39 @@
   isolation: isolate;
 }
 
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-section[data-enter] .hero-copy,
+.hero-section[data-enter] .hero-art {
+  animation: hero-enter var(--reveal-duration, 580ms) var(--motion-ease) both;
+}
+
+.hero-section[data-enter] .hero-art {
+  animation-delay: 80ms;
+}
+
+.hero-section[data-enter] .hero-bottom {
+  animation: hero-enter var(--reveal-duration, 580ms) var(--motion-ease) both;
+  animation-delay: 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section[data-enter] .hero-copy,
+  .hero-section[data-enter] .hero-art,
+  .hero-section[data-enter] .hero-bottom {
+    animation: none;
+  }
+}
+
 .hero-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -87,32 +120,6 @@
   min-height: var(--hero-action-height);
   padding-inline: 1rem; /* 16 — LOV-RESP-004 full-width CTAs */
   width: 100%;
-}
-
-.hero-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem; /* 8 */
-  min-height: 44px;
-  margin-top: 0.75rem; /* 12 */
-  color: var(--accent-text);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.hero-whatsapp > svg:first-child {
-  width: 18px;
-  height: 18px;
-}
-
-.hero-whatsapp > svg:last-child {
-  width: 14px;
-  height: 14px;
-  transition: transform var(--motion-quick);
-}
-
-.hero-whatsapp:hover > svg:last-child {
-  transform: translate(2px, -2px);
 }
 
 .hero-art-signature {
@@ -193,12 +200,18 @@
 /* ≥768: desktop/tablet hero (Lovable base until ≤767) */
 @media (min-width: 48rem) {
   .hero-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    min-height: calc(100svh - var(--header-height));
     padding-top: 4rem; /* 64 */
   }
 
   .hero-layout {
     grid-template-columns: minmax(0, 3fr) minmax(16.25rem, 2fr); /* ≤1023 band */
     gap: 2rem; /* 32 — ≤1199 */
+    flex: 1 1 auto;
     min-height: 32.5rem; /* 520 */
   }
 

@@ -68,8 +68,23 @@
 
 .contact-directory-heading > p {
   margin-top: 0.5rem; /* 8 */
-  color: var(--muted-foreground);
+  color: var(--foreground);
+  opacity: 0.72;
   text-align: left;
+}
+
+.contact-directory-pending {
+  max-width: 22rem; /* 352 */
+}
+
+.contact-directory:not(:has(.contact-channels)) .contact-directory-note {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.contact-directory:not(:has(.contact-channels)) {
+  padding-block: 0.5rem 0; /* compact when only pending notice */
 }
 
 .contact-channels {
@@ -130,7 +145,8 @@
 .contact-directory-note {
   margin-top: 1.25rem; /* 20 */
   max-width: 42.5rem; /* 680 */
-  color: var(--muted-foreground);
+  color: var(--foreground);
+  opacity: 0.72;
   font-size: 0.875rem; /* 14 */
 }
 

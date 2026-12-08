@@ -14,18 +14,18 @@
 
 .projects-section {
   padding-top: var(--space-8); /* 32 — LOV-RESP-003 */
-  padding-bottom: var(--space-16); /* 64 — LOV-RESP-003 */
+  padding-bottom: var(--space-12); /* 48 — mobile compact */
 }
 
 .project-list {
-  margin-top: 2.5rem; /* 40 — Lovable ≤767 */
+  margin-top: 2rem; /* 32 — mobile compact */
 }
 
 .project-entry {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem; /* 24 */
-  padding-block: 3rem; /* 48 — Lovable ≤767 */
+  gap: 1.25rem; /* 20 */
+  padding-block: 2.25rem; /* 36 — mobile compact */
   border-top: 1px solid var(--border);
   align-items: center;
 }
@@ -121,6 +121,13 @@
   display: block;
   border-radius: 0.5rem; /* 8 */
   color: inherit;
+  transition: transform var(--motion-quick) var(--motion-ease);
+}
+
+.project-art-link .project-art,
+.project-art-link .project-real-media {
+  overflow: hidden;
+  border-radius: inherit;
 }
 
 .project-art-link .cine-orbit,
@@ -128,15 +135,26 @@
   transition: transform 300ms var(--motion-ease);
 }
 
+.project-art-link:hover {
+  transform: translateY(-2px);
+}
+
 .project-art-link:hover .cine-orbit,
 .project-art-link:hover .terra-map {
   transform: scale(1.025);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .project-art-link:hover {
+    transform: none;
+  }
+}
+
 .project-figure figcaption,
 .case-cover figcaption {
-  color: var(--muted-foreground);
-  font-size: 0.75rem; /* 12 */
+  color: var(--foreground);
+  opacity: 0.72;
+  font-size: 0.8125rem; /* 13 — caption contrast */
   padding-top: 0.75rem; /* 12 */
 }
 

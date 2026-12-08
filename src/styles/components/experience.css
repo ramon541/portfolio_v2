@@ -109,9 +109,18 @@
 }
 
 .pending-note {
-  color: var(--muted-foreground);
-  padding-left: 2rem; /* 32 */
-  margin-top: 2rem; /* 32 */
+  display: inline-flex;
+  max-width: 28rem; /* 448 */
+  margin-top: 1.5rem; /* 24 */
+  margin-left: 2rem; /* 32 — align with path */
+  padding: 0.5rem 0.75rem; /* 8 12 */
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  color: var(--foreground);
+  opacity: 0.78;
+  font-size: var(--type-technical-size);
+  line-height: var(--type-technical-line-height);
 }
 
 @media (min-width: 24.375rem) {
