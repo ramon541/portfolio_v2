@@ -179,7 +179,7 @@ export const content = {
       channels: "Outros canais profissionais",
       unavailable: "Não configurado",
       resume: "Currículo PDF",
-      backTop: "Voltar ao início",
+      backTop: "Voltar ao topo",
     },
     footer: "Software Engineer · Mobile Engineering",
     prototype: "Protótipo em revisão",

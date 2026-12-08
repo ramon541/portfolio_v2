@@ -28,7 +28,8 @@ export interface FooterProps {
 
 /**
  * Site footer — Lovable `PortfolioFooter` @ ba27f721…
- * Brand `symbolOnly` (RD); signature; meta; back-to-top → `#top`.
+ * Brand `symbolOnly` (RD); signature; meta; back-to-top → same-page `#top`
+ * (not home — logo already returns to the portfolio).
  * Client leaf so SiteShell layouts can omit pathname (parity Header).
  */
 export function Footer({ locale, pathname: pathnameHint }: FooterProps) {
@@ -51,13 +52,9 @@ export function Footer({ locale, pathname: pathnameHint }: FooterProps) {
         ) : null}
       </div>
       <Button variant="editorialGhost" size="icon" asChild>
-        <Link
-          href={`${base}#top`}
-          title={t.contact.backTop}
-          aria-label={t.contact.backTop}
-        >
+        <a href="#top" title={t.contact.backTop} aria-label={t.contact.backTop}>
           <ArrowUp aria-hidden />
-        </Link>
+        </a>
       </Button>
     </footer>
   );
