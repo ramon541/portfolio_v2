@@ -1,4 +1,4 @@
-import { BookOpen } from "lucide-react";
+import { BookOpen, UserRound } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import { SectionLabel } from "@/components/layout/section-label";
@@ -7,8 +7,10 @@ import { getContent } from "@/features/portfolio/content";
 import { isReview } from "@/features/portfolio/presentation";
 
 /**
- * About — Lovable `PortfolioHome` about-band @ ba27f721…
- * Narrative + principles + knowledge row; public knowledge omits unconfirmed materials.
+ * About — Lovable `PortfolioHome` about-band @ 8007420…
+ * Layout: photo | copy | principles (desktop); photo+copy then principles (tablet);
+ * stacked (mobile). Photo slot is reserved placeholder until a real asset is approved
+ * (Lovable B4a / about-photo.test — no fabricated src).
  */
 export function AboutSection({ locale }: { locale: Locale }) {
   const t = getContent(locale);
@@ -28,7 +30,14 @@ export function AboutSection({ locale }: { locale: Locale }) {
       <Container>
         <SectionLabel>{t.about.label}</SectionLabel>
         <div className="about-layout">
-          <div>
+          <figure className="about-photo">
+            <div className="about-photo-frame" aria-hidden="true">
+              <UserRound />
+              <span className="technical">{t.about.photo}</span>
+            </div>
+            <figcaption>{t.about.photoPending}</figcaption>
+          </figure>
+          <div className="about-copy">
             <h2 id="about-title">{t.about.title}</h2>
             <p className="about-intro">{t.about.intro}</p>
             <p className="about-body">{t.about.body}</p>

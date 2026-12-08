@@ -146,6 +146,8 @@ export const content = {
       intro:
         "Gosto de investigar o problema antes de escolher a solução. Na engenharia mobile, encontrei um campo em que arquitetura, experiência de uso e evolução do produto precisam avançar juntas.",
       body: "No trabalho com aplicações corporativas, participo de decisões técnicas, revisões e trocas de conhecimento. Busco soluções que possam evoluir com clareza, segurança desde a concepção e colaboração como parte da qualidade.",
+      photo: "Foto profissional",
+      photoPending: "Espaço reservado para o retrato profissional.",
       principles: [
         {
           title: "Fundamentos antes de atalhos",
@@ -351,6 +353,8 @@ export const content = {
       intro:
         "I like to investigate the problem before choosing a solution. Mobile engineering brings together architecture, user experience, and product evolution in a way that matches how I think.",
       body: "While working on enterprise applications, I contribute to technical decisions, reviews, and knowledge exchange. I look for solutions that can evolve with clarity, security by design, and collaboration as part of engineering quality.",
+      photo: "Professional photo",
+      photoPending: "Space reserved for a professional portrait.",
       principles: [
         {
           title: "Foundations before shortcuts",
