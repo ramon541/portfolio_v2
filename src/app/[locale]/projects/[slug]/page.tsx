@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { SiteShell } from "@/components/layout/site-shell";
 import { isLocale, LOCALES, type Locale } from "@/config/locale";
@@ -29,7 +30,23 @@ export async function generateMetadata({
   return createPortfolioMetadata(slug, rawLocale);
 }
 
-export default async function CasePage({
+/**
+ * Case route — `params` stay behind Suspense so Partial Prefetching can share
+ * an App Shell across `/[locale]/projects/[slug]` links (instant-shell-url-data).
+ */
+export default function CasePage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<CaseRouteFallback />}>
+      <CasePageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CasePageContent({
   params,
 }: {
   params: Promise<{ locale: string; slug: string }>;
@@ -46,5 +63,26 @@ export default async function CasePage({
     <SiteShell locale={locale} pathname={`/${locale}/projects/${projectId}`}>
       <CaseStudy locale={locale} project={projectId} />
     </SiteShell>
+  );
+}
+
+function CaseRouteFallback() {
+  return (
+    <main
+      id="main-content"
+      className="case-page portfolio-container mx-auto w-full max-w-container px-layout-gutter outline-none"
+      aria-busy="true"
+      data-page="case-pending"
+    >
+      <div className="case-breadcrumb">
+        <div className="h-4 w-36 rounded-sm bg-muted" />
+        <div className="h-3 w-44 rounded-sm bg-muted" />
+      </div>
+      <div className="case-hero">
+        <div className="h-10 w-48 max-w-full rounded-sm bg-muted" />
+        <div className="mt-6 h-7 w-full max-w-xl rounded-sm bg-muted" />
+        <div className="mt-4 h-20 w-full max-w-2xl rounded-sm bg-muted/70" />
+      </div>
+    </main>
   );
 }
