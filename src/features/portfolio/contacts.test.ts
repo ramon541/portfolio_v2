@@ -27,17 +27,27 @@ describe("contactEnvKeys", () => {
 });
 
 describe("contactPermissions", () => {
-  it("approves only WhatsApp for public presentation", () => {
+  it("approves WhatsApp, LinkedIn, GitHub and email; keeps resume gated", () => {
     expect(contactPermissions.whatsapp).toEqual({
       approved: true,
       public: true,
     });
-    for (const channel of ["linkedin", "github", "email", "resume"] as const) {
-      expect(contactPermissions[channel]).toEqual({
-        approved: false,
-        public: false,
-      });
-    }
+    expect(contactPermissions.linkedin).toEqual({
+      approved: true,
+      public: true,
+    });
+    expect(contactPermissions.github).toEqual({
+      approved: true,
+      public: true,
+    });
+    expect(contactPermissions.email).toEqual({
+      approved: true,
+      public: true,
+    });
+    expect(contactPermissions.resume).toEqual({
+      approved: false,
+      public: false,
+    });
   });
 });
 

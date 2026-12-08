@@ -51,9 +51,10 @@ export const contactPermissions: Record<
   { approved: boolean; public: boolean }
 > = {
   whatsapp: { approved: true, public: true },
-  linkedin: { approved: false, public: false },
-  github: { approved: false, public: false },
-  email: { approved: false, public: false },
+  // Channels authorized after real NEXT_PUBLIC_* values were provided by the owner.
+  linkedin: { approved: true, public: true },
+  github: { approved: true, public: true },
+  email: { approved: true, public: true },
   resume: { approved: false, public: false },
 };
 
