@@ -1,10 +1,12 @@
 # ========================
 # BASE
 # ========================
-FROM node:20-alpine@sha256:afdf98210b07b586eb71fa22ba2e432e058e4cd1304d31ed60888755b8c865fb AS base
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS base
 
 RUN addgroup -S nextjs && adduser -S nextjs -G nextjs
 RUN mkdir -p /app && chown nextjs:nextjs /app
+# Node 26 Alpine no longer ships Yarn Classic; pin the same major used by the lockfile.
+RUN npm install -g yarn@1.22.22
 
 WORKDIR /app
 
