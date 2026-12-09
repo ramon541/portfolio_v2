@@ -1,4 +1,5 @@
 import { BookOpen } from "lucide-react";
+import Image from "next/image";
 
 import { Container } from "@/components/layout/container";
 import { SectionLabel } from "@/components/layout/section-label";
@@ -6,11 +7,6 @@ import type { Locale } from "@/config/locale";
 import { getContent } from "@/features/portfolio/content";
 import { isReview } from "@/features/portfolio/presentation";
 
-/**
- * About — Lovable `PortfolioHome` about-band @ 8007420…
- * Photo slot remains a reserved placeholder until a real asset is approved
- * (no fabricated portrait). Pending copy is sr-only; frame reads intentional.
- */
 export function AboutSection({ locale }: { locale: Locale }) {
   const t = getContent(locale);
   const knowledgeCopy = isReview()
@@ -31,15 +27,14 @@ export function AboutSection({ locale }: { locale: Locale }) {
           <SectionLabel>{t.about.label}</SectionLabel>
           <div className="about-layout">
             <figure className="about-photo">
-              <div
-                className="about-photo-frame about-photo-frame--reserved"
-                role="img"
-                aria-label={t.about.photoPending}
-              >
-                <span className="about-photo-mark" aria-hidden="true" />
-                <span className="technical">{t.about.photo}</span>
-              </div>
-              <figcaption className="sr-only">{t.about.photoPending}</figcaption>
+              <Image
+                className="about-photo-frame"
+                src="/images/ramon-dias.webp"
+                alt={t.about.photo}
+                width={800}
+                height={1000}
+                sizes="(max-width: 389px) calc(100vw - 32px), (min-width: 768px) and (max-width: 1023px) 38vw, (min-width: 1024px) and (max-width: 1199px) 30vw, 360px"
+              />
             </figure>
             <div className="about-copy">
               <h2 id="about-title">{t.about.title}</h2>
