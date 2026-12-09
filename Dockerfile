@@ -60,6 +60,9 @@ ENV NEXT_PUBLIC_GITHUB_URL=$NEXT_PUBLIC_GITHUB_URL
 ENV NEXT_PUBLIC_CONTACT_EMAIL=$NEXT_PUBLIC_CONTACT_EMAIL
 ENV NEXT_PUBLIC_RESUME_URL=$NEXT_PUBLIC_RESUME_URL
 
+# Create the cache mount's parent as nextjs so the build can write to .next.
+RUN mkdir -p /app/.next
+
 RUN --mount=type=cache,target=/app/.next/cache,uid=1001,gid=1001 \
     yarn build
 
