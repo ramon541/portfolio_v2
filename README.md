@@ -4,34 +4,39 @@ Portfólio profissional de **Ramon Dias** (Software Engineer · Mobile Engineeri
 
 Identidade visual: **Hidden Identity / Cyber Cyan** (`ramon.`). A UI segue o protótipo Lovable **Portfólio, Ramon Dias v2** com arquitetura Next.js Feature-Based.
 
-## Preview
+## Prévia do portfólio
 
-### Desktop — Light / Dark
+### Tema claro
 
 <p align="center">
-  <img src="docs/development/baselines/light/hero-1440.png" alt="Hero desktop em tema claro" width="820" />
+  <img src="docs/preview/mockup-light.webp" alt="Página inicial em português e tema claro, aberta no navegador em um monitor e um celular" width="100%" />
 </p>
 
+[Print desktop](docs/preview/desktop-light.webp) · [Print mobile (PT)](docs/preview/mobile-light.webp)
+
+### Tema escuro
+
 <p align="center">
-  <img src="docs/development/baselines/dark/hero-1440.png" alt="Hero desktop em tema escuro" width="820" />
+  <img src="docs/preview/mockup-dark.webp" alt="Página inicial em tema escuro, aberta no navegador em um monitor em português e um celular em inglês" width="100%" />
 </p>
 
-### Mobile — Light (PT) / Dark (EN)
+[Print desktop](docs/preview/desktop-dark.webp) · [Print mobile (EN)](docs/preview/mobile-dark-en.webp)
+
+### Interações
 
 <p align="center">
-  <img src="docs/development/baselines/light/w390.png" alt="Home mobile em tema claro (PT)" width="280" />
-  &nbsp;&nbsp;
-  <img src="docs/development/baselines/dark/w390-en.png" alt="Home mobile em tema escuro (EN)" width="280" />
+  <img src="docs/preview/theme-switch.gif" alt="Demonstração da troca entre os temas claro e escuro no desktop" width="620" />
+  <img src="docs/preview/mobile-menu.gif" alt="Demonstração da abertura e do fechamento do menu de navegação no celular" width="200" />
 </p>
 
 ### Projetos e contato
 
 <p align="center">
-  <img src="docs/development/baselines/light/projects-1440.png" alt="Seção de projetos selecionados" width="820" />
+  <img src="docs/preview/projects-light.webp" alt="Seção de projetos selecionados em tema claro, com destaque para o CineMap" width="820" />
 </p>
 
 <p align="center">
-  <img src="docs/development/baselines/dark/contact-1440.png" alt="Seção de contato em tema escuro" width="820" />
+  <img src="docs/preview/contact-dark.webp" alt="Seção de contato em tema escuro com os canais profissionais" width="820" />
 </p>
 
 ## O que o site entrega
