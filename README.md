@@ -105,9 +105,10 @@ Keys documentadas em [`.env.example`](.env.example):
 
 - `NEXT_PUBLIC_SITE_URL` — origem canônica (sitemap, robots, metadata)
 - `NEXT_PUBLIC_WHATSAPP_E164` — WhatsApp (E.164, só dígitos)
-- `NEXT_PUBLIC_LINKEDIN_URL` · `NEXT_PUBLIC_GITHUB_URL` · `NEXT_PUBLIC_CONTACT_EMAIL` · `NEXT_PUBLIC_RESUME_URL`
+- `NEXT_PUBLIC_LINKEDIN_URL` · `NEXT_PUBLIC_GITHUB_URL` · `NEXT_PUBLIC_CONTACT_EMAIL`
+- `NEXT_PUBLIC_RESUME_URL` (PT) e `NEXT_PUBLIC_RESUME_URL_EN` (EN) — substituições opcionais dos links publicados no Reactive Resume.
 
-Valores reais ficam no host (ex.: Dokploy) ou em `.env.local` — nunca no repositório. `NEXT_PUBLIC_*` são bakeados no **build**.
+Configure essas variáveis no host (ex.: Dokploy) ou em `.env.local`. Os valores `NEXT_PUBLIC_*` são incorporados durante o build.
 
 ### Docker
 

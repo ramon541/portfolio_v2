@@ -5,6 +5,7 @@ import {
   contactEnvKeys,
   contactHref,
   contactPermissions,
+  getContactHref,
   whatsAppMessages,
 } from "@/features/portfolio/contacts";
 import { approvedHttps } from "@/features/portfolio/presentation";
@@ -27,7 +28,7 @@ describe("contactEnvKeys", () => {
 });
 
 describe("contactPermissions", () => {
-  it("approves WhatsApp, LinkedIn, GitHub and email; keeps resume gated", () => {
+  it("approves the professional channels for public use", () => {
     expect(contactPermissions.whatsapp).toEqual({
       approved: true,
       public: true,
@@ -45,9 +46,21 @@ describe("contactPermissions", () => {
       public: true,
     });
     expect(contactPermissions.resume).toEqual({
-      approved: false,
-      public: false,
+      approved: true,
+      public: true,
     });
+  });
+});
+
+describe("résumé links", () => {
+  it("opens the corresponding Reactive Resume page for each locale", () => {
+    const base = "https://resume.ramondias.dev.br/ramondiasmonteiro";
+    expect(getContactHref("resume", "pt", "public")).toBe(
+      `${base}/ramon-dias-desenvolvedor-mobile-pt`,
+    );
+    expect(getContactHref("resume", "en", "public")).toBe(
+      `${base}/ramon-dias-mobile-developer-en`,
+    );
   });
 });
 

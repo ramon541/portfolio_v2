@@ -5,12 +5,6 @@ import {
   type PresentationMode,
 } from "@/features/portfolio/presentation";
 
-/**
- * Centralized contacts — Lovable `contacts.ts` @ ba27f721…
- * WhatsApp + future channels via env only (IMP-V2-002 / IMP-V2-005).
- * Empty env → no action link. No hardcoded numbers/URLs. No docs fallback.
- */
-
 export type ContactChannel =
   | "whatsapp"
   | "linkedin"
@@ -18,7 +12,7 @@ export type ContactChannel =
   | "email"
   | "resume";
 
-/** Env keys for professional channels (values never committed). */
+/** Env keys for professional channels, including the Portuguese résumé override. */
 export const contactEnvKeys = {
   whatsapp: "NEXT_PUBLIC_WHATSAPP_E164",
   linkedin: "NEXT_PUBLIC_LINKEDIN_URL",
@@ -33,17 +27,24 @@ function envValue(value: string | undefined): string | null {
   return trimmed ? trimmed : null;
 }
 
-/**
- * Public professional channels from env/config only.
- * LinkedIn / GitHub / email / résumé remain null until real values are supplied (IMP-V2-002).
- * Static `process.env.NEXT_PUBLIC_*` reads required for client-bundle inlining (hydration parity).
- */
-export const professionalContacts: Record<ContactChannel, string | null> = {
+const resumeUrls: Record<Locale, string> = {
+  pt:
+    envValue(process.env.NEXT_PUBLIC_RESUME_URL) ??
+    "https://resume.ramondias.dev.br/ramondiasmonteiro/ramon-dias-desenvolvedor-mobile-pt",
+  en:
+    envValue(process.env.NEXT_PUBLIC_RESUME_URL_EN) ??
+    "https://resume.ramondias.dev.br/ramondiasmonteiro/ramon-dias-mobile-developer-en",
+};
+
+export const professionalContacts: Record<
+  Exclude<ContactChannel, "resume">,
+  string | null
+> & { resume: Record<Locale, string> } = {
   whatsapp: envValue(process.env.NEXT_PUBLIC_WHATSAPP_E164),
   linkedin: envValue(process.env.NEXT_PUBLIC_LINKEDIN_URL),
   github: envValue(process.env.NEXT_PUBLIC_GITHUB_URL),
   email: envValue(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
-  resume: envValue(process.env.NEXT_PUBLIC_RESUME_URL),
+  resume: resumeUrls,
 };
 
 export const contactPermissions: Record<
@@ -55,7 +56,7 @@ export const contactPermissions: Record<
   linkedin: { approved: true, public: true },
   github: { approved: true, public: true },
   email: { approved: true, public: true },
-  resume: { approved: false, public: false },
+  resume: { approved: true, public: true },
 };
 
 export const whatsAppMessages: Record<Locale, string> = {
@@ -95,13 +96,10 @@ export function getContactHref(
   locale: Locale,
   mode: PresentationMode = portfolioPresentation.mode,
 ): string | null {
-  return contactHref(
-    channel,
-    locale,
-    professionalContacts[channel],
-    contactPermissions[channel],
-    mode,
-  );
+  const value = channel === "resume"
+    ? professionalContacts.resume[locale]
+    : professionalContacts[channel];
+  return contactHref(channel, locale, value, contactPermissions[channel], mode);
 }
 
 export function availableContacts(
