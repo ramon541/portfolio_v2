@@ -178,6 +178,68 @@
   outline: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    .header-tools .mobile-menu-trigger {
+      opacity: 0;
+      translate: 0 -4px;
+      transition:
+        display 180ms allow-discrete,
+        opacity 180ms ease-in-out,
+        translate 180ms ease-in-out;
+    }
+
+    .header-inner[data-nav-collapsed="true"] .mobile-menu-trigger {
+      opacity: 1;
+      translate: 0 0;
+      transition-duration: 230ms;
+    }
+
+    @starting-style {
+      .header-inner[data-nav-collapsed="true"] .mobile-menu-trigger {
+        opacity: 0;
+        translate: 0 -4px;
+      }
+    }
+  }
+
+  .menu-overlay[data-state="open"] {
+    animation: menu-fade-in 260ms ease-in-out both;
+  }
+
+  .menu-overlay[data-state="closed"] {
+    animation: menu-fade-out 200ms ease-in-out both;
+  }
+
+  .mobile-menu[data-state="open"] {
+    animation: mobile-menu-in 260ms ease-in-out both;
+  }
+
+  .mobile-menu[data-state="closed"] {
+    animation: mobile-menu-out 200ms ease-in-out both;
+  }
+}
+
+@keyframes menu-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes menu-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes mobile-menu-in {
+  from { opacity: 0; translate: 6px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes mobile-menu-out {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: 0; translate: 6px 0; }
+}
+
 /* Programmatic open focus (close) must stay visible — :focus-visible alone can miss */
 .mobile-menu a:focus,
 .mobile-menu button:focus {

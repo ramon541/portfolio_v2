@@ -85,6 +85,7 @@ export function Header({ locale }: { locale: Locale }) {
                 <Button
                   ref={menuTriggerRef}
                   className="mobile-menu-trigger"
+                  inert={!collapsed}
                   variant="editorialGhost"
                   size="icon"
                   aria-label={t.menu}
