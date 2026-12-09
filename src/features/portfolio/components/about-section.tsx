@@ -32,8 +32,7 @@ export function AboutSection({ locale }: { locale: Locale }) {
                 className="about-photo-frame"
                 src={portrait}
                 alt={t.about.photo}
-                quality={90}
-                sizes="(max-width: 389px) calc(100vw - 32px), (min-width: 768px) and (max-width: 1023px) 38vw, (min-width: 1024px) and (max-width: 1199px) 30vw, 360px"
+                unoptimized
               />
             </figure>
             <div className="about-copy">
