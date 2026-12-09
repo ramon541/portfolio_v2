@@ -3,6 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/providers/theme-provider";
@@ -41,9 +42,21 @@ export function Preferences({ locale }: PreferencesProps) {
   const ThemeIcon = mounted && resolvedTheme === "dark" ? Moon : Sun;
 
   const toggleTheme = useCallback(() => {
-    const next = resolvedTheme === "dark" ? "light" : "dark";
-    setTheme(next);
-  }, [resolvedTheme, setTheme]);
+    const applyTheme = () => {
+      const current = document.documentElement.dataset.theme;
+      setTheme(current === "dark" ? "light" : "dark");
+    };
+
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      applyTheme();
+      return;
+    }
+
+    document.startViewTransition(() => flushSync(applyTheme));
+  }, [setTheme]);
 
   const changeLanguage = useCallback(() => {
     const nextLocale: Locale = locale === "en" ? "pt" : "en";
