@@ -6,19 +6,10 @@ import { usePathname } from "next/navigation";
 
 import { Brand } from "@/components/shared/brand";
 import { Button } from "@/components/ui/button";
-import { homePath, type Locale } from "@/config/locale";
+import type { Locale } from "@/config/locale";
 import { content } from "@/features/portfolio/content";
+import { homeBase, navigateHome } from "@/features/portfolio/navigation";
 import { isReview } from "@/features/portfolio/presentation";
-
-function homeBase(locale: Locale, pathnameHint?: string): string {
-  if (
-    pathnameHint === "/pt" ||
-    (pathnameHint?.startsWith("/pt/") ?? false)
-  ) {
-    return "/pt";
-  }
-  return homePath(locale);
-}
 
 export interface FooterProps {
   locale: Locale;
@@ -40,7 +31,11 @@ export function Footer({ locale, pathname: pathnameHint }: FooterProps) {
   return (
     <footer className="site-footer portfolio-container mx-auto w-full max-w-container px-layout-gutter">
       <div className="footer-brand">
-        <Link href={base} aria-label={t.homeLabel}>
+        <Link
+          href={base}
+          aria-label={t.homeLabel}
+          onNavigate={(event) => navigateHome(event, base)}
+        >
           <Brand symbolOnly />
         </Link>
         <span>{t.hero.signature}</span>

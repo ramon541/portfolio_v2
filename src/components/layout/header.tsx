@@ -10,54 +10,18 @@ import { PreferencesSlot } from "@/components/layout/preferences-slot";
 import { Brand } from "@/components/shared/brand";
 import { Preferences } from "@/components/shared/preferences";
 import { Button } from "@/components/ui/button";
-import { homePath, type Locale } from "@/config/locale";
+import type { Locale } from "@/config/locale";
 import { content } from "@/features/portfolio/content";
 import { useActiveSection } from "@/features/portfolio/hooks/use-active-section";
 import { useNavCollapse } from "@/features/portfolio/hooks/use-nav-collapse";
 import {
+  homeBase,
+  isHomePathname,
+  navigateHome,
   portfolioSections,
+  scrollToDestination,
   type SectionId,
 } from "@/features/portfolio/navigation";
-
-function homeBase(locale: Locale, pathname: string): string {
-  if (pathname === "/pt" || pathname.startsWith("/pt/")) return "/pt";
-  return homePath(locale);
-}
-
-function isHomePathname(pathname: string, locale: Locale): boolean {
-  const base = homeBase(locale, pathname);
-  return pathname === base || pathname === `${base}/`;
-}
-
-function sectionHref(
-  locale: Locale,
-  pathname: string,
-  section: SectionId,
-): string {
-  return `${homeBase(locale, pathname)}#${section}`;
-}
-
-function scrollBehavior(): ScrollBehavior {
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    return "instant";
-  }
-  return "smooth";
-}
-
-function scrollToDestination(destination: SectionId | "top", base: string) {
-  const targetId = destination === "top" ? "top" : destination;
-  const hash = destination === "top" ? base : `${base}#${destination}`;
-  window.history.pushState(null, "", hash);
-  // Wait a frame so the sheet unmounts before animating the page scroll.
-  requestAnimationFrame(() => {
-    document
-      .getElementById(targetId)
-      ?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
-  });
-}
 
 /**
  * Site header — Lovable `PortfolioHeader` @ ba27f721…
@@ -89,7 +53,11 @@ export function Header({ locale }: { locale: Locale }) {
           className="portfolio-container header-inner mx-auto w-full max-w-container px-layout-gutter"
           data-nav-collapsed={collapsed}
         >
-          <Link href={base} aria-label={t.homeLabel}>
+          <Link
+            href={base}
+            aria-label={t.homeLabel}
+            onNavigate={(event) => navigateHome(event, base)}
+          >
             <Brand />
           </Link>
           <nav
@@ -101,7 +69,7 @@ export function Header({ locale }: { locale: Locale }) {
             {portfolioSections.map((section) => (
               <Link
                 key={section}
-                href={sectionHref(locale, pathname, section)}
+                href={`${base}#${section}`}
                 aria-current={active === section ? "location" : undefined}
               >
                 {t.nav[section]}
@@ -147,7 +115,7 @@ export function Header({ locale }: { locale: Locale }) {
                       href={base}
                       aria-label={t.homeLabel}
                       onClick={(event) => {
-                        if (isHomePathname(pathname, locale)) {
+                        if (isHomePathname(pathname, base)) {
                           event.preventDefault();
                           menuDestination.current = "top";
                         }
@@ -177,12 +145,12 @@ export function Header({ locale }: { locale: Locale }) {
                     {portfolioSections.map((section, i) => (
                       <Link
                         key={section}
-                        href={sectionHref(locale, pathname, section)}
+                        href={`${base}#${section}`}
                         aria-current={
                           active === section ? "location" : undefined
                         }
                         onClick={(event) => {
-                          if (isHomePathname(pathname, locale)) {
+                          if (isHomePathname(pathname, base)) {
                             // Avoid native hash jump while the sheet closes.
                             event.preventDefault();
                             menuDestination.current = section;
