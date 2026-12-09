@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { SectionLabel } from "@/components/layout/section-label";
 import type { Locale } from "@/config/locale";
+import portrait from "@/features/portfolio/assets/ramon-dias.webp";
 import { getContent } from "@/features/portfolio/content";
 import { isReview } from "@/features/portfolio/presentation";
 
@@ -29,10 +30,9 @@ export function AboutSection({ locale }: { locale: Locale }) {
             <figure className="about-photo">
               <Image
                 className="about-photo-frame"
-                src="/images/ramon-dias.webp"
+                src={portrait}
                 alt={t.about.photo}
-                width={800}
-                height={1000}
+                quality={90}
                 sizes="(max-width: 389px) calc(100vw - 32px), (min-width: 768px) and (max-width: 1023px) 38vw, (min-width: 1024px) and (max-width: 1199px) 30vw, 360px"
               />
             </figure>
