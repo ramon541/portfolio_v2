@@ -1,20 +1,22 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Production
   output: "standalone",
-  experimental: {
-    agentFeedback: true,
-  },
+  poweredByHeader: false,
+  compress: true,
+  productionBrowserSourceMaps: false,
+  reactStrictMode: true,
+
+  // Cache and rendering
   cacheComponents: true,
   partialPrefetching: true,
-  /**
-   * Raster media: paths locais em `/public` usam o optimizer.
-   * HTTPS remoto (quando houver mídia aprovada) segue `unoptimized` em
-   * `project-media` até hosts específicos entrarem em `remotePatterns`.
-   */
+  cacheMaxMemorySize: 16 * 1024 * 1024,
+
+  // Image optimization
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 7,
   },
   turbopack: {
     rules: {
