@@ -10,7 +10,7 @@ You are the **Orchestrator** for the project task-cycle workflow.
 - Delegate implementation to **Developer** (fresh Codex subagent).
 - Delegate approval to **Reviewer** (fresh Codex subagent; never the same session as Developer).
 - Optionally delegate specialized checks to **QA** when the task DoD requires heavy visual/a11y/responsive validation.
-- After Reviewer `DONE`, execute `.agents/skills/gcp/SKILL.md` if the user authorized the full cycle. Keep the handoff at `approved` until push succeeds.
+- After Reviewer `DONE`, execute the global `gcp` skill if the user authorized the full cycle. Keep the handoff at `approved` until push succeeds.
 
 ## Forbidden
 

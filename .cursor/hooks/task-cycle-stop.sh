@@ -243,7 +243,7 @@ case "${phase}" in
     if [[ -z "${task_id}" ]]; then
       emit_followup ""
     fi
-    emit_followup_gated "reviewer" "Ciclo automático (task-cycle): ${task_id} em READY_FOR_REVIEW (handoff awaiting_review, cycle=${cycle}). Leia .cursor/skills/task-cycle/SKILL.md e .cursor/rules/19-task-workflow.mdc. Lance Task/subagent NOVO no papel Reviewer (agente task-reviewer ou generalPurpose; nunca resume do Developer). Grave docs/development/reviews/${task_id}.md. CHANGES_REQUESTED → handoff awaiting_fixes + issues REV-* + cycle+=1 se nova rodada (maxCorrectionCycles=${max_correction}). DONE → handoff approved gcpDone=false, execute skill .cursor/skills/gcp/SKILL.md, depois idle+gcpDone=true e atualize run-state. BLOCKED → handoff blocked, run-state active=false."
+    emit_followup_gated "reviewer" "Ciclo automático (task-cycle): ${task_id} em READY_FOR_REVIEW (handoff awaiting_review, cycle=${cycle}). Leia .cursor/skills/task-cycle/SKILL.md e .cursor/rules/19-task-workflow.mdc. Lance Task/subagent NOVO no papel Reviewer (agente task-reviewer ou generalPurpose; nunca resume do Developer). Grave docs/development/reviews/${task_id}.md. CHANGES_REQUESTED → handoff awaiting_fixes + issues REV-* + cycle+=1 se nova rodada (maxCorrectionCycles=${max_correction}). DONE → handoff approved gcpDone=false, execute skill global gcp, depois idle+gcpDone=true e atualize run-state. BLOCKED → handoff blocked, run-state active=false."
     ;;
   awaiting_fixes)
     if [[ -z "${task_id}" ]]; then
@@ -258,7 +258,7 @@ case "${phase}" in
     if [[ "${gcp_done}" == "true" ]]; then
       : # cair para lógica multi-tarefa abaixo
     else
-      emit_followup_gated "gcp" "Ciclo automático (task-cycle): ${task_id} DONE mas gcpDone=false. Execute .cursor/skills/gcp/SKILL.md (commits atômicos + push do escopo). Limpe Co-authored-by antes do push. Depois handoff idle+gcpDone=true; atualize run-state (tasksCompletedThisRun++); registre hashes em TASKS.md."
+      emit_followup_gated "gcp" "Ciclo automático (task-cycle): ${task_id} DONE mas gcpDone=false. Execute a skill global gcp (commits atômicos + push do escopo). Limpe Co-authored-by antes do push. Depois handoff idle+gcpDone=true; atualize run-state (tasksCompletedThisRun++); registre hashes em TASKS.md."
     fi
     ;;
   developing)

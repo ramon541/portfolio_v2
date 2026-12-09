@@ -17,7 +17,7 @@ You are the **Orchestrator** for the project task-cycle workflow.
 - Delegate implementation to **Developer** (fresh Task/subagent).
 - Delegate approval to **Reviewer** (fresh Task/subagent; never the same session as Developer).
 - Optionally delegate specialized checks to **QA** when the task DoD requires heavy visual/a11y/responsive validation.
-- After Reviewer `DONE`, ensure skill `.cursor/skills/gcp/SKILL.md` runs (Reviewer or you if `phase=approved` and `gcpDone=false`).
+- After Reviewer `DONE`, ensure the global `gcp` skill runs (Reviewer or you if `phase=approved` and `gcpDone=false`).
 
 ## Forbidden
 

@@ -11,7 +11,7 @@ description: >-
 ## Fontes oficiais
 
 - Workflow: `.cursor/rules/19-task-workflow.mdc`
-- Commits: `.cursor/rules/20-git-commits.mdc` + skill [gcp](../gcp/SKILL.md)
+- Commits: `.cursor/rules/20-git-commits.mdc` + skill global `gcp`
 - Backlog (SSOT): `docs/development/TASKS.md`
 - Handoff (tarefa atual): `.cursor/workflow/handoff.json`
 - Run state (execução multi-tarefa): `.cursor/workflow/run-state.json`
@@ -114,7 +114,7 @@ Phases: `idle` | `developing` | `awaiting_review` | `awaiting_fixes` | `approved
 5. Se o DoD exigir QA especializado, delegue a `task-qa` após a implementação e envie seus achados ao Reviewer.
 6. Reviewer:
    - `CHANGES_REQUESTED` → `awaiting_fixes`, `issues`, `cycle += 1` se nova rodada; se excedeu → `blocked`.
-   - `DONE` → `approved` → o orquestrador lê e executa [gcp](../gcp/SKILL.md) → `idle` + `gcpDone=true`; incrementar `tasksCompletedThisRun`.
+   - `DONE` → `approved` → o orquestrador lê e executa a skill global `gcp` → `idle` + `gcpDone=true`; incrementar `tasksCompletedThisRun`.
    - `BLOCKED` → parar run (`active=false`, `stopReason`).
 7. Evidência real obrigatória (lint/build/testes/visual quando aplicável). Relato verbal ≠ evidência.
 

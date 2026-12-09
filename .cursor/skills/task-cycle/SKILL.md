@@ -11,7 +11,7 @@ description: >-
 ## Fontes oficiais
 
 - Workflow: `.cursor/rules/19-task-workflow.mdc`
-- Commits: `.cursor/rules/20-git-commits.mdc` + skill `.cursor/skills/gcp/SKILL.md`
+- Commits: `.cursor/rules/20-git-commits.mdc` + skill global `gcp`
 - Backlog (SSOT): `docs/development/TASKS.md`
 - Handoff (tarefa atual): `.cursor/workflow/handoff.json`
 - Run state (execução multi-tarefa): `.cursor/workflow/run-state.json`
