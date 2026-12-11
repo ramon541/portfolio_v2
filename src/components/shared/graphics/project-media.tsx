@@ -83,16 +83,18 @@ export function EvidenceGallery({
       <div className="evidence-grid">
         {approved.map((asset) => (
           <figure key={asset.src}>
-            <Image
-              src={asset.src}
-              alt={asset.alt[locale]}
-              width={asset.width}
-              height={asset.height}
-              sizes={EVIDENCE_SIZES}
-              className="evidence-grid__img"
-              loading="lazy"
-              unoptimized={isRemoteSrc(asset.src)}
-            />
+            <div className="evidence-frame" data-device={asset.device}>
+              <Image
+                src={asset.src}
+                alt={asset.alt[locale]}
+                width={asset.width}
+                height={asset.height}
+                sizes={asset.device === "mobile" ? "224px" : EVIDENCE_SIZES}
+                className="evidence-grid__img"
+                loading="lazy"
+                unoptimized={isRemoteSrc(asset.src)}
+              />
+            </div>
             <figcaption className="technical">
               {mediaCaption(asset, locale)}
             </figcaption>

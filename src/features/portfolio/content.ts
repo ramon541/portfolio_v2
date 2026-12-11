@@ -426,6 +426,7 @@ export type ProjectId = (typeof projectIds)[number];
 
 export type ProjectMediaAsset = {
   kind: "screenshot" | "mobile-mockup" | "web-interface" | "diagram";
+  device?: "desktop" | "mobile";
   src: string;
   approved: boolean;
   width: number;
