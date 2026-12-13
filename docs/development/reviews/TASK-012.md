@@ -1,4 +1,4 @@
-# Review — TASK-012
+# Review - TASK-012
 
 **Tarefa:** Camada de conteúdo bilíngue (content/cases/contacts)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,11 +10,11 @@
 
 ## Escopo revisado
 
-- `src/features/portfolio/content.ts` — copy PT/EN + `projectRecords` + `caseContent` + `portfolioMeta`
-- `src/features/portfolio/contacts.ts` — canais centralizados; WhatsApp env/config
-- `src/features/portfolio/experience.ts` — modelo tipado; lista vazia
-- `src/features/portfolio/presentation.ts` — review/public + indexing
-- `src/config/site.ts` — description alinhada a `portfolioMeta` home PT
+- `src/features/portfolio/content.ts` - copy PT/EN + `projectRecords` + `caseContent` + `portfolioMeta`
+- `src/features/portfolio/contacts.ts` - canais centralizados; WhatsApp env/config
+- `src/features/portfolio/experience.ts` - modelo tipado; lista vazia
+- `src/features/portfolio/presentation.ts` - review/public + indexing
+- `src/config/site.ts` - description alinhada a `portfolioMeta` home PT
 - `.env.example` + `.gitignore` `!.env.example`
 - Critérios: PT/EN parity; contacts/WhatsApp env; features/decisions/outcomes vazios
 - DoD: diff amostral vs Lovable; build
@@ -42,4 +42,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Conteúdo bilíngue + cases + contacts + experience model portados do Lovable sem inventar dados; arrays vazios preservados; WhatsApp via env/config.
+**DONE** - Conteúdo bilíngue + cases + contacts + experience model portados do Lovable sem inventar dados; arrays vazios preservados; WhatsApp via env/config.

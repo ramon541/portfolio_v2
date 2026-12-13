@@ -1,4 +1,4 @@
-# task-cycle — referência rápida
+# task-cycle - referência rápida
 
 ## Seleção de elegíveis
 

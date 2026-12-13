@@ -1,4 +1,4 @@
-# Review — TASK-008
+# Review - TASK-008
 
 **Tarefa:** ThemeProvider light/dark + anti-FOUC  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -36,8 +36,8 @@
 | Arquitetura (`01` / `04` / `17`) | PASS | Provider em `components/providers/`; config server-safe separada; RSC preservado |
 | React (`05`) | PASS | Componente funcional; tema via Context (`next-themes`) transversal legítimo |
 | Escopo respeitado | PASS | Sem UI de preferências; sem inventar identidade; lang do script Lovable deferido (TASK-018) |
-| `yarn lint` | PASS | Reexecutado pelo Reviewer — exit 0 |
-| `yarn build` | PASS | Reexecutado pelo Reviewer — exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
+| `yarn lint` | PASS | Reexecutado pelo Reviewer - exit 0 |
+| `yarn build` | PASS | Reexecutado pelo Reviewer - exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
 | DoD: parity key + `.dark` + anti-FOUC, layout server, sem toggle | PASS | Conferido independentemente vs Lovable SSOT |
 
 ---
@@ -55,7 +55,7 @@ Fonte Lovable: `__root.tsx` + `preferences.tsx` @ `91ca9ee99589a10381055b6a6aaf9
 | Persistência no toggle | `setItem("ramon-theme", "dark"\|"light")` | API pronta (`setTheme`); UI = TASK-016 |
 | `suppressHydrationWarning` | No `<html>` | No `<html>` |
 | Temas de marca | light / dark (toggle binário) | `themes={["light","dark"]}` |
-| Provider | Manual (sem next-themes) | `next-themes@0.4.6` (autorizado TASK-001) — arquitetura superior, comportamento alinhado |
+| Provider | Manual (sem next-themes) | `next-themes@0.4.6` (autorizado TASK-001) - arquitetura superior, comportamento alinhado |
 
 Script Next (núcleo tema):
 
@@ -75,8 +75,8 @@ Diferença documentada e aceitável: tratamento de `"system"` para hidratação 
 
 ## Observações (não bloqueantes)
 
-1. `next-themes` pode adicionar classe `light` além de toggle `.dark` — compatível com tokens `:root` / `.dark` (já notado pelo Developer).
-2. `enableColorScheme` atualiza `color-scheme` — alinhado a `color-scheme: dark` nos tokens `.dark`.
+1. `next-themes` pode adicionar classe `light` além de toggle `.dark` - compatível com tokens `:root` / `.dark` (já notado pelo Developer).
+2. `enableColorScheme` atualiza `color-scheme` - alinhado a `color-scheme: dark` nos tokens `.dark`.
 3. Toggle visual Preferences (LOV-UX-004 UI) permanece em TASK-016; TECH-005 continua PARTIAL até lá.
 4. Sem claim pixel-perfect de seções light/dark neste ciclo.
 
@@ -90,4 +90,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — ThemeProvider com `next-themes` (storage `ramon-theme`, classe `.dark`, fallback system/`prefers-color-scheme`), script anti-FOUC no `<head>` em parity com Lovable `__root.tsx` @ `91ca9ee…`, root layout Server Component com client boundary só no provider, `suppressHydrationWarning` apenas no `<html>`, sem Preferences UI nem terceiro tema de marca; lint/build reexecutados com sucesso.
+**DONE** - ThemeProvider com `next-themes` (storage `ramon-theme`, classe `.dark`, fallback system/`prefers-color-scheme`), script anti-FOUC no `<head>` em parity com Lovable `__root.tsx` @ `91ca9ee…`, root layout Server Component com client boundary só no provider, `suppressHydrationWarning` apenas no `<html>`, sem Preferences UI nem terceiro tema de marca; lint/build reexecutados com sucesso.

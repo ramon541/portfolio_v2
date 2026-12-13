@@ -1,7 +1,7 @@
-# Review — TASK-032
+# Review - TASK-032
 
 **Tarefa:** Validação visual + responsiva final  
-**Revisor:** Reviewer Agent (task-cycle, sessão independente — não resume Developer)  
+**Revisor:** Reviewer Agent (task-cycle, sessão independente - não resume Developer)  
 **Data:** 2026-12-07  
 **Tentativa:** 1  
 **Resultado:** DONE
@@ -10,8 +10,8 @@
 
 ## Escopo revisado
 
-- `docs/development/VISUAL-VALIDATION.md` — relatório final (matriz, overflow, DIV-032-001…007)
-- `docs/development/baselines/` — matriz home/cases + README + `evidence/task-032/`
+- `docs/development/VISUAL-VALIDATION.md` - relatório final (matriz, overflow, DIV-032-001…007)
+- `docs/development/baselines/` - matriz home/cases + README + `evidence/task-032/`
 - Rules: `18`, `21`, `13`, `19`, `20`
 - SSOT Lovable commit `ba27f72172ee447ce09385c1d19ffcbc7da4e7be` · kit light/dark
 
@@ -21,14 +21,14 @@
 
 | Critério | Resultado | Evidência |
 |---|---|---|
-| Sem overflow/overlap | PASS | CDP Reviewer `:4432` — 11 amostras home+cases × light/dark × 320/390/768/1440; `overflowX=false`; overlaps AABB header/hero/footer = `[]`; `scrollW===clientW` |
-| Divergências listadas | PASS | DIV-032-001…007 em `VISUAL-VALIDATION.md` (IMP-V2-001…005; WhatsApp env; sem pixel-perfect) — reconfirmadas |
+| Sem overflow/overlap | PASS | CDP Reviewer `:4432` - 11 amostras home+cases × light/dark × 320/390/768/1440; `overflowX=false`; overlaps AABB header/hero/footer = `[]`; `scrollW===clientW` |
+| Divergências listadas | PASS | DIV-032-001…007 em `VISUAL-VALIDATION.md` (IMP-V2-001…005; WhatsApp env; sem pixel-perfect) - reconfirmadas |
 | Reviewer independente | PASS | Baselines no disco + Playwright Chromium próprio (não só relatório Developer) |
 | DoD relatório + baselines | PASS | Relatório presente; dims/MD5/anti-tile 19/19 OK; evidências `evidence/task-032/` |
 
 ---
 
-## Evidências (Reviewer — independente)
+## Evidências (Reviewer - independente)
 
 ### Baselines no disco (shell-only)
 
@@ -44,7 +44,7 @@ Tabela VISUAL-VALIDATION §5 / README vs `identify`+`md5sum`+PIL:
 
 | Amostra | overflowX | tokens | gutter | hero art / layout | notas |
 |---|---|---|---|---|---|
-| home PT light **320** | false | `#F7F7F7` / `#0369a1` | **16px** | art **112px**; CTAs **288** full-width | menu; SVG Evolution Lines past edge (pai overflow hidden) — sem scroll-X |
+| home PT light **320** | false | `#F7F7F7` / `#0369a1` | **16px** | art **112px**; CTAs **288** full-width | menu; SVG Evolution Lines past edge (pai overflow hidden) - sem scroll-X |
 | home PT light **390** | false | idem | **20px** | art **128px**; CTAs intrínsecos | intermediário ≤767 |
 | home PT light **768** | false | idem | **32px** | art **380px** | |
 | home PT light **1440** | false | idem | **48px** | art **460px**; `.hero-layout` **616×440** | menu `display:none`; nav desktop |
@@ -60,11 +60,11 @@ Screenshots Reviewer `/tmp/task032-reviewer/*-1440.png`: dims 1440×900; mse@566
 ### Matriz Developer (cruzada)
 
 - `matrix-results.json`: `totalChecks=56`, `overflowXAny=[]`, `overflowIssues=[]`
-- Preview Lovable: HTTP **401** (reconfirmado); publicado: HTTP **404** (reconfirmado) — **IMP-V2-001** / DIV-032-001
+- Preview Lovable: HTTP **401** (reconfirmado); publicado: HTTP **404** (reconfirmado) - **IMP-V2-001** / DIV-032-001
 
 ### WhatsApp / canais
 
-- Sem `NEXT_PUBLIC_WHATSAPP_E164` → CTA WhatsApp ausente (DIV-032-002) — esperado; não inventar número
+- Sem `NEXT_PUBLIC_WHATSAPP_E164` → CTA WhatsApp ausente (DIV-032-002) - esperado; não inventar número
 
 ---
 
@@ -74,9 +74,9 @@ Nenhum bloqueante (`REV-*`).
 
 ### Observações (não-REV)
 
-- Offender SVG @320/390 = Evolution Lines com overflow intencional no hero-art (`overflow:hidden`) — não gera `scrollWidth` > `clientWidth`.
+- Offender SVG @320/390 = Evolution Lines com overflow intencional no hero-art (`overflow:hidden`) - não gera `scrollWidth` > `clientWidth`.
 - Comparação pixel-perfect multi-viewport Lovable↔Next **indisponível** (IMP-V2-001); única oficial = `hero-mcp-official` light desktop.
-- `hasMenuBtn` true no DOM @1440 com `display:none` — coerente com chrome desktop.
+- `hasMenuBtn` true no DOM @1440 com `display:none` - coerente com chrome desktop.
 
 ---
 
@@ -90,4 +90,4 @@ Nenhum bloqueante (`REV-*`).
 
 ## Veredito
 
-**DONE** — critérios e DoD atendidos com evidência independente do Reviewer.
+**DONE** - critérios e DoD atendidos com evidência independente do Reviewer.

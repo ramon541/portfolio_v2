@@ -1,12 +1,12 @@
 /*
- * Graphics — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Graphics - Lovable Portfólio v2 styles.css @ ba27f721…
  * Evolution Lines and project media. Mobile-first (rule 21).
  */
 
-/* —— Hero Evolution Lines shell —— */
+/* -- Hero Evolution Lines shell -- */
 .hero-art {
   position: relative;
-  height: 7rem; /* 112px — LOV-RESP-004 */
+  height: 7rem; /* 112px - LOV-RESP-004 */
   min-width: 0;
   overflow: hidden;
 }
@@ -58,11 +58,11 @@
 
 @media (min-width: 48rem) and (max-width: 63.9375rem) {
   .hero-art {
-    height: 23.75rem; /* 380px — Lovable ≤1023 */
+    height: 23.75rem; /* 380px - Lovable ≤1023 */
   }
 }
 
-/* —— Project covers —— */
+/* -- Project covers -- */
 .project-real-media {
   position: relative;
   overflow: hidden;

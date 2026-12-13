@@ -20,7 +20,7 @@ loop_count="$(printf '%s' "${input}" | jq -r '.loop_count // 0')"
 status="$(printf '%s' "${input}" | jq -r '.status // "completed"')"
 transcript_path="$(printf '%s' "${input}" | jq -r '.transcript_path // empty')"
 
-# Usuário abortou ou erro — não auto-continuar.
+# Usuário abortou ou erro - não auto-continuar.
 if [[ "${status}" == "aborted" || "${status}" == "error" ]]; then
   printf '%s\n' '{}'
   exit 0
@@ -137,7 +137,7 @@ is_cycle_intent() {
   if is_auto_cycle_followup "${text}"; then
     return 0
   fi
-  # Só comando/skill explícitos — não bastar mencionar "task-cycle" numa pergunta
+  # Só comando/skill explícitos - não bastar mencionar "task-cycle" numa pergunta
   if printf '%s' "${text}" | grep -qiE '(^|[[:space:]])/task-cycle([[:space:][:punct:]]|$)'; then
     return 0
   fi
@@ -211,7 +211,7 @@ emit_followup_gated() {
 
   if [[ -n "${last_user}" ]]; then
     if ! is_cycle_intent "${last_user}"; then
-      # Pergunta avulsa / outro assunto — não sequestrar o chat
+      # Pergunta avulsa / outro assunto - não sequestrar o chat
       emit_followup ""
     fi
     # Turno atual já é resposta ao auto-followup deste passo → não reenviar

@@ -50,7 +50,7 @@ Aliases de id: `24` → `TASK-024`, `TASK-024` → `TASK-024`.
 - Teto opcional em `all`: `$task-cycle all --max 12` limita a 12 tarefas nesta execução; `--max 0` reforça “sem teto”.
 - `batch N` sempre tem teto N (não confundir com `all`).
 - Se a última tentativa permitida ainda exigir correções: `BLOCKED`, registrar motivo, **não** enfraquecer critérios.
-- Sequencial por padrão. Paralelismo só com deps OK, arquivos sem conflito e coordenação de `TASKS.md` — **não** habilitar por padrão.
+- Sequencial por padrão. Paralelismo só com deps OK, arquivos sem conflito e coordenação de `TASKS.md` - **não** habilitar por padrão.
 
 ## Elegibilidade (seleção)
 
@@ -109,7 +109,7 @@ Phases: `idle` | `developing` | `awaiting_review` | `awaiting_fixes` | `approved
 
 1. Validar deps + limites do run.
 2. Handoff `developing`; TASK `IN_PROGRESS`.
-3. **Developer** — novo subagente `task-developer`. Proibido commit/push.
+3. **Developer** - novo subagente `task-developer`. Proibido commit/push.
 4. Se `awaiting_review` → novo subagente `task-reviewer`. Use uma sessão independente em cada rodada.
 5. Se o DoD exigir QA especializado, delegue a `task-qa` após a implementação e envie seus achados ao Reviewer.
 6. Reviewer:
@@ -127,7 +127,7 @@ Após `idle` + `gcpDone=true`:
 3. Senão, selecionar próxima elegível; se nenhuma → encerrar (`stopReason=backlog_exhausted`).
 4. Continuar no mesmo turno enquanto o modo solicitado permitir.
 
-**Não** executar o backlog automaticamente só por configurar o workflow — só quando o usuário invocar o modo.
+**Não** executar o backlog automaticamente só por configurar o workflow - só quando o usuário invocar o modo.
 
 ## status
 

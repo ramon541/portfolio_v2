@@ -1,5 +1,5 @@
 /*
- * Responsive layout tokens — Lovable Portfólio v2 @ ba27f721…
+ * Responsive layout tokens - Lovable Portfólio v2 @ ba27f721…
  * SSOT matrix: docs/development/LOVABLE-RESP.md (TASK-004).
  *
  * Strategy: Next = mobile-first (rule 21). Lovable CSS = desktop-first max-width.
@@ -16,12 +16,12 @@
  */
 
 :root {
-  /* —— Breakpoint primitives (min-width / rem @ 16px root) —— */
+  /* -- Breakpoint primitives (min-width / rem @ 16px root) -- */
   /* Names match LOVABLE-RESP §1 + @theme; MQs below use rem literals (CSS vars invalid in @media). */
-  --breakpoint-ramon-xs: 24.375rem; /* 390 — custom ≠ sm */
-  --breakpoint-md: 48rem; /* 768 — ≈ Tailwind md / Lovable max 767 */
-  --breakpoint-lg: 64rem; /* 1024 — ≈ Tailwind lg / Lovable max 1023 */
-  --breakpoint-ramon-xl: 75rem; /* 1200 — custom ≠ xl */
+  --breakpoint-ramon-xs: 24.375rem; /* 390 - custom ≠ sm */
+  --breakpoint-md: 48rem; /* 768 - ≈ Tailwind md / Lovable max 767 */
+  --breakpoint-lg: 64rem; /* 1024 - ≈ Tailwind lg / Lovable max 1023 */
+  --breakpoint-ramon-xl: 75rem; /* 1200 - custom ≠ xl */
 
   /* Lovable max-width counterparts (documentation / desktop-first tooling) */
   --breakpoint-lovable-xs-max: 24.3125rem; /* 389 */
@@ -29,12 +29,12 @@
   --breakpoint-lovable-md-max: 63.9375rem; /* 1023 */
   --breakpoint-lovable-lg-max: 74.9375rem; /* 1199 */
 
-  /* —— Semantic layout (mobile-first defaults = LOV-RESP-004) —— */
+  /* -- Semantic layout (mobile-first defaults = LOV-RESP-004) -- */
   --container-max: 75rem; /* 1200px */
   --layout-gutter: var(--space-4); /* 16px */
-  --section-spacing-start: var(--space-8); /* 32 — projects mobile */
+  --section-spacing-start: var(--space-8); /* 32 - projects mobile */
   --section-spacing-end: var(--space-16); /* 64 */
-  --section-spacing-y: var(--space-16); /* 64 — expertise/contact mobile */
+  --section-spacing-y: var(--space-16); /* 64 - expertise/contact mobile */
   --layout-grid-gap: var(--space-6); /* 24 */
   --header-height: 4.5rem; /* 72px */
 }
@@ -49,11 +49,11 @@
 /* LOV-RESP-002/001 band (≥768): desktop section rhythm + header + gutter 32 */
 @media (min-width: 48rem) {
   :root {
-    --layout-gutter: var(--space-8); /* 32px — Lovable ≤1199 */
-    --section-spacing-start: 4.5rem; /* 72px — projects desktop */
+    --layout-gutter: var(--space-8); /* 32px - Lovable ≤1199 */
+    --section-spacing-start: 4.5rem; /* 72px - projects desktop */
     --section-spacing-end: var(--space-24); /* 96px */
     --section-spacing-y: var(--space-24); /* 96px */
-    --layout-grid-gap: var(--space-12); /* 48px — section/contact gaps @1199 */
+    --layout-grid-gap: var(--space-12); /* 48px - section/contact gaps @1199 */
     --header-height: 5.5rem; /* 88px */
   }
 }

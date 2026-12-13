@@ -1,4 +1,4 @@
-# Review — TASK-026
+# Review - TASK-026
 
 **Tarefa:** Contact Section (mailto)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -16,7 +16,7 @@
 - `src/components/layout/portfolio-shell.tsx` (Hero → … → About → Contact; stub `#contact` removido)
 - Conteúdo: `copy[locale].contact` + `profile.email` + `linksPending` em `src/content/portfolio.ts`
 - Lovable MCP: `get_project` + `read_file` `sections.tsx` / `styles.css` @ SSOT `91ca9ee99589a10381055b6a6aaf906457c3f0ae`
-- Rules: `18`, `21`, `12`, `08` (sem form — DEC-005 / TECH-014)
+- Rules: `18`, `21`, `12`, `08` (sem form - DEC-005 / TECH-014)
 
 ---
 
@@ -35,8 +35,8 @@
 | Tokens semânticos; sem hex locais | **PASS** | `contact.css` usa vars; sem hex ad hoc |
 | Arquitetura (`01`/`06`/`07`/`12`) | **PASS** | Organism `features/home`; Server + client leaf; CSS de seção; `Container`/`Heading`/`Button`/`PendingButton`; mailto estático (sem superfície de input) |
 | Sem redesign / inventar copy | **PASS** | Markup e textos = Lovable `Contact` / `portfolio.ts` |
-| `yarn lint` | **PASS** | Reexecutado nesta sessão — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0 Turbopack; rotas OK |
+| `yarn lint` | **PASS** | Reexecutado nesta sessão - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0 Turbopack; rotas OK |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + CDP/browser nesta sessão |
 
 ---
@@ -53,7 +53,7 @@ Fonte Lovable: `Contact` em `src/components/portfolio/sections.tsx` + `.contact-
 | LinkedIn | `PendingButton` + `t.contact.linkedin` | `ContactLinkedInPending` |
 | Meta | e-mail mailto + `PendingButton` GitHub | Idem (`ContactGitHubPending`) |
 | Form | Ausente | Ausente (DEC-005) |
-| CSS strategy | Desktop-first `max-width` 800/600/360 | Mobile-first `min-width` 601/801 + `max-width` 360 — bandas equivalentes |
+| CSS strategy | Desktop-first `max-width` 800/600/360 | Mobile-first `min-width` 601/801 + `max-width` 360 - bandas equivalentes |
 | Desktop h2 | 46px | Idem (≥801) |
 | ≤800 h2 | 38px | Idem (601–800) |
 | ≤600 | wrap gap 12; h2 33; meta 11px | Idem (≤600) |
@@ -74,8 +74,8 @@ Servidor `yarn start --port 3230` (depois 3235) após `yarn build` desta sessão
 | 600 | 33 | wrap / 12 | wrap / 12 / 11 | não |
 | 601 | 38 | nowrap / 20 | nowrap / 35 / 12 | não |
 | 800 | 38 | nowrap / 20 | nowrap / 35 / 12 | não |
-| 801 | 46 | — | — | não |
-| 1440 | 46 | — | — | não |
+| 801 | 46 | - | - | não |
+| 1440 | 46 | - | - | não |
 
 - mailto CTA + e-mail: `mailto:ramondiasmonteiro@gmail.com`; CTA height 48; forms=0; pending=2  
 - Light bandBg lab~100; dark lab~8  
@@ -95,9 +95,9 @@ Servidor `yarn start --port 3230` (depois 3235) após `yarn build` desta sessão
 
 ## Observações (não bloqueantes)
 
-1. Client leaf `contact-pending.tsx` — correto (ícones brand não serializam Server→Client); padrão alinhado ao HeroSocial.
-2. Mobile-first inversion das media queries Lovable — bandas 320–360 / ≤600 / 601–800 / ≥801 fiéis.
-3. `emailPending` no copy permanece unused (também não usado no Contact Lovable — e-mail real via `profile.email`).
+1. Client leaf `contact-pending.tsx` - correto (ícones brand não serializam Server→Client); padrão alinhado ao HeroSocial.
+2. Mobile-first inversion das media queries Lovable - bandas 320–360 / ≤600 / 601–800 / ≥801 fiéis.
+3. `emailPending` no copy permanece unused (também não usado no Contact Lovable - e-mail real via `profile.email`).
 
 ---
 
@@ -109,4 +109,4 @@ Nenhuma (REV-* vazio).
 
 ## Veredito
 
-**DONE** — Contact Section fiel ao Lovable @ `91ca9ee…` (heading 07, contact-band, mailto CTA + e-mail visível, PendingButton LinkedIn/GitHub, sem form); feature `home` + wiring após About; seções anteriores intactas; lint/build OK; reveal deferido corretamente. `/gcp` autorizado pelo workflow.
+**DONE** - Contact Section fiel ao Lovable @ `91ca9ee…` (heading 07, contact-band, mailto CTA + e-mail visível, PendingButton LinkedIn/GitHub, sem form); feature `home` + wiring após About; seções anteriores intactas; lint/build OK; reveal deferido corretamente. `/gcp` autorizado pelo workflow.

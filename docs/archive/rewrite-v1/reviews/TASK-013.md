@@ -1,4 +1,4 @@
-# Review — TASK-013
+# Review - TASK-013
 
 **Tarefa:** PendingButton compartilhado  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -37,8 +37,8 @@
 | Arquitetura (`06` / `16`) | PASS | Molecule em `shared/` sobre atom `ui/Button`; `cn()` para `className` |
 | Fidelidade (`18`) | PASS | Markup/comportamento/CSS intrínseco = Lovable; overrides de contexto deferidos (escopo) |
 | Client mínimo (`useState`) | PASS | `"use client"` só pelo toggle |
-| `yarn lint` | PASS | Reexecutado pelo Reviewer — exit 0 |
-| `yarn build` | PASS | Reexecutado pelo Reviewer — exit 0 (Next 16.5.0 Turbopack; `/`, `/pt`, `/en`, cases OK) |
+| `yarn lint` | PASS | Reexecutado pelo Reviewer - exit 0 |
+| `yarn build` | PASS | Reexecutado pelo Reviewer - exit 0 (Next 16.5.0 Turbopack; `/`, `/pt`, `/en`, cases OK) |
 | DoD: fonte vs Lovable, a11y status, tokens, lint/build, sem links inventados | PASS | Conferido independentemente |
 
 ---
@@ -54,7 +54,7 @@ Fonte Lovable: `PendingButton` em `src/components/portfolio/sections.tsx` + `.pe
 | Ícones | `<Icon />` + `<ArrowUpRight />` | Idem + `aria-hidden` |
 | Mensagem | `role="status"` condicional | Idêntico |
 | CSS intrínseco | relative/inline-flex; message absolute top+6px; 180–240px; pad 10/14; 12px; card/border/shadow-soft; radius 6px | Byte-a-byte equivalente |
-| Overrides hero/about | `.hero-actions` / `.hero-social` / `.about-text` | Fora do escopo (TASK-019/025/026) — correto |
+| Overrides hero/about | `.hero-actions` / `.hero-social` / `.about-text` | Fora do escopo (TASK-019/025/026) - correto |
 
 ---
 
@@ -62,7 +62,7 @@ Fonte Lovable: `PendingButton` em `src/components/portfolio/sections.tsx` + `.pe
 
 1. `aria-expanded` e `aria-hidden` nos ícones são melhorias a11y sem impacto visual (regra `11`); Lovable não as tinha.
 2. Prop `className` via `cn` facilita composição nas features futuras sem alterar o default visual.
-3. Sem demo na página — aceitável; wiring = TASK-019/025/026.
+3. Sem demo na página - aceitável; wiring = TASK-019/025/026.
 4. Overrides de contexto (altura/padding/font do hero CTA, social muted, about margin) permanecem nas tasks de seção, como previsto.
 
 ---
@@ -75,4 +75,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — `PendingButton` em `shared/` sobre `ui/Button` ghost, toggle com `role="status"`, CSS intrínseco idêntico ao Lovable @ `91ca9ee…`, tokens semânticos, a11y do status/teclado OK, sem URLs inventadas nem wiring de seções; lint/build reexecutados com sucesso.
+**DONE** - `PendingButton` em `shared/` sobre `ui/Button` ghost, toggle com `role="status"`, CSS intrínseco idêntico ao Lovable @ `91ca9ee…`, tokens semânticos, a11y do status/teclado OK, sem URLs inventadas nem wiring de seções; lint/build reexecutados com sucesso.

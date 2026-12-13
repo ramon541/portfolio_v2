@@ -1,4 +1,4 @@
-# Review — TASK-017
+# Review - TASK-017
 
 **Tarefa:** Preferences (idioma + tema)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -39,4 +39,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Preferences LOV-UX-005/006 alinhados ao Lovable @ ba27f721… com path locale (DEC-V2-010); sem UI System; smoke CDP OK.
+**DONE** - Preferences LOV-UX-005/006 alinhados ao Lovable @ ba27f721… com path locale (DEC-V2-010); sem UI System; smoke CDP OK.

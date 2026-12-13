@@ -1,4 +1,4 @@
-# Review — TASK-007
+# Review - TASK-007
 
 **Tarefa:** Fontes oficiais (Space Grotesk / Geist / Geist Mono)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,12 +10,12 @@
 
 ## Escopo revisado
 
-- `src/config/fonts.ts` — SSOT `next/font` (Geist, Space Grotesk, Geist Mono)
-- `src/styles/base.css` — `h1–h3` → `--font-display`; body → `font-sans`
-- `src/styles/tokens.css` — remoção de `--ramon-font-*` em `:root` (cascade `next/font`)
-- `src/styles/theme.css` — `@theme` `--font-sans|display|mono` → `--ramon-font-*`
-- `src/app/layout.tsx` — `fontVariables` no `<html>`
-- `src/components/shared/scaffold-placeholder.tsx` — `h1` sem `font-display` redundante
+- `src/config/fonts.ts` - SSOT `next/font` (Geist, Space Grotesk, Geist Mono)
+- `src/styles/base.css` - `h1–h3` → `--font-display`; body → `font-sans`
+- `src/styles/tokens.css` - remoção de `--ramon-font-*` em `:root` (cascade `next/font`)
+- `src/styles/theme.css` - `@theme` `--font-sans|display|mono` → `--ramon-font-*`
+- `src/app/layout.tsx` - `fontVariables` no `<html>`
+- `src/components/shared/scaffold-placeholder.tsx` - `h1` sem `font-display` redundante
 - Critérios: SSOT em `config/fonts.ts`; display só onde Lovable aplica (hero id / h1–h3)
 - DoD: Network/fonts + build
 - Rules: `15`, `01`, `18`, `19`, `20`
@@ -45,7 +45,7 @@
 | Sem Inter / JetBrains | PASS | CDP `hasInter`/`hasJetBrains`=false; sem `fonts.googleapis` link; grep `src/` só comentário de exclusão |
 | Cascade `--ramon-font-*` | PASS | `tokens.css` não redefine famílias; CDP vars no `html` = stacks next/font; `@theme` mapeia `--font-*` → `--ramon-font-*` |
 
-### CDP smoke (Reviewer) — `http://127.0.0.1:3458/`
+### CDP smoke (Reviewer) - `http://127.0.0.1:3458/`
 
 | Elemento | `font-family` computed |
 |---|---|
@@ -73,17 +73,17 @@
 
 ## Diff do Developer (ciclo 1)
 
-- `src/config/fonts.ts` — formaliza SSOT (`fontBody` alias `fontSans`; comentários)
-- `src/styles/base.css` — `h1–h3` → `var(--font-display)` (parity Lovable)
-- `src/styles/tokens.css` — remove strings `--ramon-font-*` que sobrescreviam a cascade
-- `src/components/shared/scaffold-placeholder.tsx` — remove `font-display` redundante no `h1`
-- `docs/development/TASKS.md` / handoff — registro Developer
+- `src/config/fonts.ts` - formaliza SSOT (`fontBody` alias `fontSans`; comentários)
+- `src/styles/base.css` - `h1–h3` → `var(--font-display)` (parity Lovable)
+- `src/styles/tokens.css` - remove strings `--ramon-font-*` que sobrescreviam a cascade
+- `src/components/shared/scaffold-placeholder.tsx` - remove `font-display` redundante no `h1`
+- `docs/development/TASKS.md` / handoff - registro Developer
 
 ---
 
 ## Observações (não bloqueantes)
 
-1. Usos explícitos extras Lovable (`.hero-role`, menu mobile `font-display`, `.project-subtitle`, etc.) ainda não existem no Next — cabem nas TASKS de seção/chrome.
+1. Usos explícitos extras Lovable (`.hero-role`, menu mobile `font-display`, `.project-subtitle`, etc.) ainda não existem no Next - cabem nas TASKS de seção/chrome.
 2. `#hero-title` só aparece com TASK-020; cobertura tipográfica já garantida pela regra `h1`.
 3. Remoção de `letter-spacing: -0.02em` nos headings base aproxima Lovable (`--type-tracking: 0` em h1).
 
@@ -97,4 +97,4 @@ Nenhuma (sem `REV-*`).
 
 ## Veredito
 
-**DONE** — critérios e DoD PASS. SSOT tipográfica em `src/config/fonts.ts` via `next/font`; display em h1–h3 alinhado ao Lovable (inclui futuro `#hero-title`); cascade `--ramon-font-*` correta; lint/build OK; Network woff2 200 + CDP computed styles verificados.
+**DONE** - critérios e DoD PASS. SSOT tipográfica em `src/config/fonts.ts` via `next/font`; display em h1–h3 alinhado ao Lovable (inclui futuro `#hero-title`); cascade `--ramon-font-*` correta; lint/build OK; Network woff2 200 + CDP computed styles verificados.

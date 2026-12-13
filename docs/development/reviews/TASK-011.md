@@ -1,4 +1,4 @@
-# Review — TASK-011
+# Review - TASK-011
 
 **Tarefa:** Brand + favicon  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,9 +10,9 @@
 
 ## Escopo revisado
 
-- `src/components/shared/brand.tsx` — combinada + `symbolOnly` (inline SVG)
-- `src/styles/components/brand.css` — `.brand-mark` / `.brand-symbol` / `.brand-wordmark`
-- `src/app/globals.css` — import brand.css
+- `src/components/shared/brand.tsx` - combinada + `symbolOnly` (inline SVG)
+- `src/styles/components/brand.css` - `.brand-mark` / `.brand-symbol` / `.brand-wordmark`
+- `src/app/globals.css` - import brand.css
 - Smoke `brand-smoke.tsx` (inline vs kit assets)
 - Favicons: `src/app/layout.tsx` (já TASK-002; revalidado)
 - Critérios: geometria kit/Lovable; sem filtros inventados
@@ -42,4 +42,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Brand inline fiel ao Lovable/kit (geometria + tokens, sem filtros); favicons já corretos; smoke + lint/build OK. Chrome Header/Footer = TASK-016/018.
+**DONE** - Brand inline fiel ao Lovable/kit (geometria + tokens, sem filtros); favicons já corretos; smoke + lint/build OK. Chrome Header/Footer = TASK-016/018.

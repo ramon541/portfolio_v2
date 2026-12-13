@@ -12,7 +12,7 @@ import { getContent } from "@/features/portfolio/content";
 import { isReview } from "@/features/portfolio/presentation";
 
 /**
- * Contact — Lovable `PortfolioHome` contact block @ ba27f721…
+ * Contact - Lovable `PortfolioHome` contact block @ ba27f721…
  * WhatsApp primary via contacts layer; directory only for configured / review channels.
  * No contact form (DEC-V2-012).
  */
@@ -134,7 +134,7 @@ function ContactDirectory({ locale }: { locale: Locale }) {
   );
 }
 
-/** Inline WhatsApp glyph — avoids new dep; parity FaWhatsapp silhouette. */
+/** Inline WhatsApp glyph - avoids new dep; parity FaWhatsapp silhouette. */
 function WhatsAppIcon() {
   return (
     <svg
@@ -150,7 +150,7 @@ function WhatsAppIcon() {
   );
 }
 
-/** Brand icons removed from lucide-react — inline silhouettes match Lovable directory. */
+/** Brand icons removed from lucide-react - inline silhouettes match Lovable directory. */
 function LinkedInIcon() {
   return (
     <svg

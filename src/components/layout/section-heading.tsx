@@ -12,7 +12,7 @@ type SectionHeadingProps = {
 };
 
 /**
- * Section intro — Lovable `.section-heading` (label + h2 + optional description).
+ * Section intro - Lovable `.section-heading` (label + h2 + optional description).
  */
 export function SectionHeading({
   label,

@@ -1,4 +1,4 @@
-# ramon. — Brand Kit v1.0
+# ramon. - Brand Kit v1.0
 
 Identidade Hidden Identity / Cyber Cyan.
 

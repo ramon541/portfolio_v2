@@ -1,4 +1,4 @@
-# task-cycle — referência rápida
+# task-cycle - referência rápida
 
 ## Seleção de elegíveis
 
@@ -23,4 +23,4 @@ CHANGES_REQUESTED / awaiting_fixes (retomar)
 
 ## Reuso em outros projetos
 
-A skill/hook/agentes são genéricos. Cada repo define backlog (`TASKS.md`), rules de domínio e SSOT visual nas próprias rules — a orquestração não embute referências de um protótipo específico.
+A skill/hook/agentes são genéricos. Cada repo define backlog (`TASKS.md`), rules de domínio e SSOT visual nas próprias rules - a orquestração não embute referências de um protótipo específico.

@@ -1,4 +1,4 @@
-# Review — TASK-016
+# Review - TASK-016
 
 **Tarefa:** Header + nav ativa + skip + menu  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,8 +10,8 @@
 
 ## Escopo revisado
 
-- `src/components/layout/header.tsx` — Lovable `PortfolioHeader` @ `ba27f721…`
-- `src/components/layout/preferences-slot.tsx` — placeholders (UI = TASK-017)
+- `src/components/layout/header.tsx` - Lovable `PortfolioHeader` @ `ba27f721…`
+- `src/components/layout/preferences-slot.tsx` - placeholders (UI = TASK-017)
 - `src/features/portfolio/hooks/use-active-section.ts`, `use-nav-collapse.ts`
 - `src/styles/components/header.css` + import em `globals.css`; `scroll-padding-top` em `base.css`
 - Scaffold: `scaffold-placeholder.tsx` (`main#main-content` + section stubs), `header-smoke.tsx`
@@ -43,13 +43,13 @@ Nenhuma.
 
 ### Observações (não bloqueantes)
 
-- `sheet.tsx` ganhou `showClose` opcional, mas o menu usa Dialog (parity Lovable) — mudança preparatória sem impacto no DoD.
+- `sheet.tsx` ganhou `showClose` opcional, mas o menu usa Dialog (parity Lovable) - mudança preparatória sem impacto no DoD.
 - Preferences reais = TASK-017; Header no scaffold home até TASK-019.
 
 ---
 
 ## Veredito
 
-**DONE** — Header LOV-UX-001–004 + Expertise alinhados ao Lovable @ `ba27f721…`; PreferencesSlot reservado para TASK-017; chrome global em cases = TASK-019.
+**DONE** - Header LOV-UX-001–004 + Expertise alinhados ao Lovable @ `ba27f721…`; PreferencesSlot reservado para TASK-017; chrome global em cases = TASK-019.
 
-**Commits `/gcp`:** `1b51ccb` (feat), `4bb91dd` (docs review), `3c53063` (docs progresso), `a3a0ddc` (evidência CDP) — em `origin/rewrite-v2`; sem trailers de IA.
+**Commits `/gcp`:** `1b51ccb` (feat), `4bb91dd` (docs review), `3c53063` (docs progresso), `a3a0ddc` (evidência CDP) - em `origin/rewrite-v2`; sem trailers de IA.

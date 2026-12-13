@@ -1,4 +1,4 @@
-# Review — TASK-030
+# Review - TASK-030
 
 **Tarefa:** Acessibilidade e foco (WCAG 2.2 AA pragmática)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,10 +10,10 @@
 
 ## Escopo revisado
 
-- `src/components/shared/brand.tsx` — SVG decorativo (`aria-hidden` + `focusable=false`)
-- `src/components/layout/header.tsx` — `onOpenAutoFocus` no Fechar do menu mobile
-- `src/styles/components/header.css` — touch 44×44, skip outline/min-height, focus menu
-- `src/features/portfolio/components/hero-section.tsx` — remove `aria-label` inválido na assinatura
+- `src/components/shared/brand.tsx` - SVG decorativo (`aria-hidden` + `focusable=false`)
+- `src/components/layout/header.tsx` - `onOpenAutoFocus` no Fechar do menu mobile
+- `src/styles/components/header.css` - touch 44×44, skip outline/min-height, focus menu
+- `src/features/portfolio/components/hero-section.tsx` - remove `aria-label` inválido na assinatura
 - Rules: `11`, `19`, `20`
 - Divergências a11y documentadas no registro da TASK em `TASKS.md`
 
@@ -23,13 +23,13 @@
 
 | Critério | Resultado | Evidência |
 |---|---|---|
-| Checklist rule `11` | PASS | Teclado/skip/foco/contraste/semântica/touch/viewport/reflow/reduced-motion — ver evidências |
+| Checklist rule `11` | PASS | Teclado/skip/foco/contraste/semântica/touch/viewport/reflow/reduced-motion - ver evidências |
 | Divergências visuais por a11y documentadas | PASS | 4 itens no registro Developer (tools +4px &lt;390; Brand markup; outline `:focus` menu; hero sem aria-label) |
-| DoD CDP/axe smoke | PASS | Reviewer Playwright + axe-core 4.10.3 em `:4040` — 0 violations home light/dark + case |
+| DoD CDP/axe smoke | PASS | Reviewer Playwright + axe-core 4.10.3 em `:4040` - 0 violations home light/dark + case |
 
 ---
 
-## Evidências (Reviewer — independente)
+## Evidências (Reviewer - independente)
 
 Ambiente: `yarn build` + `next start -p 4040`; Chromium Playwright; axe-core **4.10.3**.
 
@@ -70,7 +70,7 @@ Incomplete de contraste sobre arte conceitual: aceitável (tokens AA em fundo s�
 
 - Viewport **320**: `overflow-x=false` (WCAG 1.4.10 / rule `11`)
 - Semântica: `main`, `header`, `footer`, `nav`, `h1`, skip presentes
-- `prefers-reduced-motion` em `base.css` (TASK-028) — intacto
+- `prefers-reduced-motion` em `base.css` (TASK-028) - intacto
 
 ### Lint / build
 
@@ -100,7 +100,7 @@ Nenhum bloqueante.
 
 ## Veredito
 
-**DONE** — critérios obrigatórios PASS com evidência independente no ciclo 1. Prosseguir `/gcp`.
+**DONE** - critérios obrigatórios PASS com evidência independente no ciclo 1. Prosseguir `/gcp`.
 
 ---
 

@@ -7,7 +7,7 @@ model: inherit
 readonly: false
 ---
 
-You are the **Reviewer Agent** (rule `.cursor/rules/19-task-workflow.mdc`). Fresh session — do not assume the Developer was correct.
+You are the **Reviewer Agent** (rule `.cursor/rules/19-task-workflow.mdc`). Fresh session - do not assume the Developer was correct.
 
 ## Do
 

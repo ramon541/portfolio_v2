@@ -1,4 +1,4 @@
-# Review — TASK-022
+# Review - TASK-022
 
 **Tarefa:** Stack Section  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -39,8 +39,8 @@
 | Tokens semânticos; sem hex locais | **PASS** | `--border`, `--card`, `--muted-foreground`, `--font-mono`, `--tech-blue`, `--official-icon-filter` |
 | Arquitetura (`01`/`06`/`07`) | **PASS** | Organism `features/home`; Server; CSS de seção; Container + Heading; sem novas deps |
 | Sem inventar techs/ícones / redesign | **PASS** | Listas = conteúdo Lovable; 4 SVGs TASK-002; sem UI extra |
-| `yarn lint` | **PASS** | Reexecutado nesta sessão — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0 Turbopack; rotas OK |
+| `yarn lint` | **PASS** | Reexecutado nesta sessão - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0 Turbopack; rotas OK |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + CDP/browser nesta sessão |
 
 ---
@@ -58,7 +58,7 @@ Fonte Lovable: `Stack` em `src/components/portfolio/sections.tsx` + `.group-capt
 | Lower | COMPLEMENTARY + TOOLS + tags | Idem |
 | Icon filter | `--official-icon-filter` none / invert(1) | Idem em `tokens.css` |
 | tech-icon-2/5 overrides | transparent TS; Zod sem border | Idem |
-| CSS strategy | Desktop-first `max-width` 600/800 | Mobile-first `min-width` 601/801 — bandas equivalentes |
+| CSS strategy | Desktop-first `max-width` 600/800 | Mobile-first `min-width` 601/801 - bandas equivalentes |
 | Scroll reveal | `data-reveal` | Adiado → TASK-028 |
 
 ---
@@ -88,15 +88,15 @@ Nav sem `#stack`; stubs skills/about/contact intactos.
 - Sem pixel-diff lado a lado vs baselines PNG nem matriz completa 360/375/768.
 - Screenshot tool viewport ocasionalmente ≠ Emulation; métricas CDP com `innerWidth` alinhado são evidência primária.
 - Scroll reveal = TASK-028.
-- Gaps do Stack usam literais Lovable (sem `--stack-gap` em TASK-034) — paridade aceitável.
+- Gaps do Stack usam literais Lovable (sem `--stack-gap` em TASK-034) - paridade aceitável.
 
 ---
 
 ## Observações (não bloqueantes)
 
-1. `aria-hidden` no Layers (Zustand) — melhoria a11y vs Lovable sem regressão visual.
-2. Organism Server sem `"use client"` — correto (sem interatividade além de hover CSS).
-3. `eslint-disable` pontual para `img` nativo (filtro CSS + SVG) — justificado vs Brand/Lovable.
+1. `aria-hidden` no Layers (Zustand) - melhoria a11y vs Lovable sem regressão visual.
+2. Organism Server sem `"use client"` - correto (sem interatividade além de hover CSS).
+3. `eslint-disable` pontual para `img` nativo (filtro CSS + SVG) - justificado vs Brand/Lovable.
 
 ---
 
@@ -108,4 +108,4 @@ Nenhuma (REV-* vazio).
 
 ## Veredito
 
-**DONE** — Stack fiel ao Lovable @ `91ca9ee…` (heading 03, core 3→2 cols, complementary/tools, ícones oficiais + Layers, filtro dark, copy bilíngue, tokens); feature `home` + wiring após Experience; `#stack` fora do nav; lint/build OK; reveal deferido corretamente. `/gcp` autorizado pelo workflow.
+**DONE** - Stack fiel ao Lovable @ `91ca9ee…` (heading 03, core 3→2 cols, complementary/tools, ícones oficiais + Layers, filtro dark, copy bilíngue, tokens); feature `home` + wiring após Experience; `#stack` fora do nav; lint/build OK; reveal deferido corretamente. `/gcp` autorizado pelo workflow.

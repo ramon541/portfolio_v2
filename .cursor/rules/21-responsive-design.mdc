@@ -1,5 +1,5 @@
 ---
-description: Responsividade obrigatória — mobile-first, fluid/intrinsic layout, breakpoints Lovable, overflow, viewports 320–4K
+description: Responsividade obrigatória - mobile-first, fluid/intrinsic layout, breakpoints Lovable, overflow, viewports 320–4K
 globs: "**/*.{tsx,css},**/globals.css,**/styles/**/*,**/components/**/*,**/features/**/*,**/app/**/*"
 alwaysApply: false
 ---
@@ -26,14 +26,14 @@ SSOT visual: Lovable (regra `18`). Esta regra é a SSOT de **estratégia respons
 
 ## Responsive tokens
 
-Centralizar decisões recorrentes (gutter, max-width, section spacing/gap, grid-gap, header-height…) — candidato: `src/styles/tokens/responsive.css` — **sem duplicar** `spacing`/`typography`. Expor via `@theme`. Nomes semânticos (`layout-gutter`, `section-spacing`…). Valores = Lovable ou derivados documentados. Fluid (`clamp`/`min`/`max`) com teto em viewports grandes; tipografia fluida preserva zoom do usuário (não só `vw`).
+Centralizar decisões recorrentes (gutter, max-width, section spacing/gap, grid-gap, header-height…) - candidato: `src/styles/tokens/responsive.css` - **sem duplicar** `spacing`/`typography`. Expor via `@theme`. Nomes semânticos (`layout-gutter`, `section-spacing`…). Valores = Lovable ou derivados documentados. Fluid (`clamp`/`min`/`max`) com teto em viewports grandes; tipografia fluida preserva zoom do usuário (não só `vw`).
 
 ## Layout
 
 - Preferir Flex/Grid + `minmax`/`auto-fit`/`min(100%, …)`/`min-width: 0` quando reproduzirem o Lovable.
 - Colunas fixas do protótipo → não forçar `auto-fit`.
 - Container Queries (`@container`) para cards/compostos cujo layout depende do **container**, não da viewport.
-- Reutilizar `Container` / `Section` / `Stack` / `Grid` / `SectionHeading` com tokens — sem wrappers de uma classe.
+- Reutilizar `Container` / `Section` / `Stack` / `Grid` / `SectionHeading` com tokens - sem wrappers de uma classe.
 - ≥1920 / ultrawide / 4K: `max-width` por finalidade (conteúdo, texto, galeria); full-bleed só onde o design prevê; sem crescimento indefinido de texto/cards/espaços.
 
 ## Navegação, mídia, viewport
@@ -54,7 +54,7 @@ Interface responsivamente concluída só se: ≥320px; intermediários; tablet/l
 
 **Antes:** Lovable (breakpoints, tipo, espaço, reorg, nav, bugs) → tokens → layout compartilhado → estratégia. Bugs Lovable: registrar; corrigir a11y/overflow/overlap **sem** redesenhar. Sem referência para uma largura: derivar dos padrões existentes e documentar.
 
-**Depois:** validar 320, representativos, intermediários, breakpoints afetados; overflow/overlap/corte; a11y; listar resoluções **efetivamente** testadas + limitações; `READY_FOR_REVIEW` — sem autoaprovar.
+**Depois:** validar 320, representativos, intermediários, breakpoints afetados; overflow/overlap/corte; a11y; listar resoluções **efetivamente** testadas + limitações; `READY_FOR_REVIEW` - sem autoaprovar.
 
 **Reviewer:** verificação independente (não só evidências do Developer); registrar viewports/orientações/cenários/screenshots/divergências.
 

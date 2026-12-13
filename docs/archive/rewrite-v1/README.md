@@ -1,4 +1,4 @@
-# Arquivo — rewrite v1 (SSOT antigo)
+# Arquivo - rewrite v1 (SSOT antigo)
 
 Snapshot do ciclo de implementação baseado no protótipo Lovable anterior (**Portfólio, Ramon Dias** · `bilingual-work-and-wonder` · commit SSOT `91ca9ee…`).
 

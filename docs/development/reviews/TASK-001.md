@@ -1,4 +1,4 @@
-# Review — TASK-001
+# Review - TASK-001
 
 **Tarefa:** Versionar brand kit + vincular SSOT Lovable v2  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -28,7 +28,7 @@
 | Kit não ignorado pelo git (ou cópia SSOT em `docs/brand`) | PASS | `git ls-files ramon-brand-kit-v1/` → **78** paths tracked; `git check-ignore` no kit → exit 1 (não ignorado); `.gitignore` sem regra para `ramon-brand-kit` |
 | `LOVABLE-AUDIT` + `docs/brand` + rules apontam Lovable v2 + kit | PASS | Project ID + commit idênticos em `LOVABLE-AUDIT`, `docs/brand`, `TASKS`, `SSOT-RESET`, `baselines/README`, rule `00`; kit citado em `00`/`01`/`15`/`18`/`docs/brand`; regra `14` nomeia **Portfólio, Ramon Dias v2** |
 | Arquivo v1 explicitamente não-SSOT | PASS | `docs/archive/rewrite-v1/README.md` (“Não use este arquivo como referência de UI/UX”); `18` (“não são SSOT”); `00`, `TASKS`, `LOVABLE-AUDIT`, `docs/brand`, `baselines/README` |
-| DoD: sem drift Project ID/commit vs Lovable | PASS | MCP `get_project` → `id=cd23562f-…`, `name=Portfólio, Ramon Dias v2`, `latest_commit_sha=ba27f72172ee447ce09385c1d19ffcbc7da4e7be` — match exato com docs/rules |
+| DoD: sem drift Project ID/commit vs Lovable | PASS | MCP `get_project` → `id=cd23562f-…`, `name=Portfólio, Ramon Dias v2`, `latest_commit_sha=ba27f72172ee447ce09385c1d19ffcbc7da4e7be` - match exato com docs/rules |
 
 ---
 
@@ -43,15 +43,15 @@
 | Rule `00` | igual | igual | kit + arquivo v1 não-SSOT |
 | `SSOT-RESET.md` / `baselines/README` | igual | igual | kit / não-SSOT v1 |
 
-IDs do arquivo v1 (`16d2d058-…`, `91ca9ee…`) permanecem **somente** sob `docs/archive/rewrite-v1/` — esperado.
+IDs do arquivo v1 (`16d2d058-…`, `91ca9ee…`) permanecem **somente** sob `docs/archive/rewrite-v1/` - esperado.
 
 ---
 
 ## Diff do Developer (ciclo 1)
 
-- `docs/brand/README.md` — embute Project ID/commit; declara kit versionado; marca arquivo v1 não-SSOT  
-- `.cursor/rules/14-ai-workflow.mdc` — “Portfólio, Ramon Dias” → “Portfólio, Ramon Dias v2”  
-- `docs/development/TASKS.md` — status/registro Developer  
+- `docs/brand/README.md` - embute Project ID/commit; declara kit versionado; marca arquivo v1 não-SSOT  
+- `.cursor/rules/14-ai-workflow.mdc` - “Portfólio, Ramon Dias” → “Portfólio, Ramon Dias v2”  
+- `docs/development/TASKS.md` - status/registro Developer  
 
 Nenhuma alteração de código de produto.
 
@@ -60,7 +60,7 @@ Nenhuma alteração de código de produto.
 ## Observações (não bloqueantes)
 
 1. O kit já estava tracked (78 arquivos); o valor da TASK é coerência documental + correção da regra `14` + SSOT embutido em `docs/brand`.  
-2. `run-state.json` modificado no working tree é do orquestrador — fora do escopo de aprovação desta TASK.
+2. `run-state.json` modificado no working tree é do orquestrador - fora do escopo de aprovação desta TASK.
 
 ---
 
@@ -72,4 +72,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — os três critérios obrigatórios PASS com verificação independente (`git ls-files` / `check-ignore`, grep de cross-refs, MCP `get_project` sem drift de Project ID/commit).
+**DONE** - os três critérios obrigatórios PASS com verificação independente (`git ls-files` / `check-ignore`, grep de cross-refs, MCP `get_project` sem drift de Project ID/commit).

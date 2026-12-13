@@ -1,6 +1,6 @@
 # Publicação / domínio / sitemap (TASK-036)
 
-Estado preparado no Next App Router. **Domínio live ainda não informado** — sem deploy de produção neste ciclo.
+Estado preparado no Next App Router. **Domínio live ainda não informado** - sem deploy de produção neste ciclo.
 
 ## Origem canônica
 
@@ -8,7 +8,7 @@ Estado preparado no Next App Router. **Domínio live ainda não informado** — 
 |---|---|
 | Env | `NEXT_PUBLIC_SITE_URL` (ver `.env.example`) |
 | Fallback local | `http://localhost:3000` (`LOCAL_SITE_URL`) |
-| Preview Lovable | **Proibido** como domínio definitivo — `parseSiteUrl` rejeita `*.lovable.app` / `*.lovable.dev` / `id-preview` |
+| Preview Lovable | **Proibido** como domínio definitivo - `parseSiteUrl` rejeita `*.lovable.app` / `*.lovable.dev` / `id-preview` |
 
 Helpers: `src/config/site.ts` (`getSiteUrl`, `isSiteUrlConfigured`, `parseSiteUrl`, `absoluteUrl`).
 
@@ -23,7 +23,7 @@ Helpers: `src/config/site.ts` (`getSiteUrl`, `isSiteUrlConfigured`, `parseSiteUr
 ### Presentation (DEC-V2-011)
 
 - Default **`review`**: meta `noindex, nofollow` + `robots.txt` `Disallow: /` (Sitemap ainda anunciado para smoke/prep).
-- Flip para **`public`**: alteração explícita em `portfolioPresentation.mode` **somente** com autorização de produção — fora do escopo automático desta preparação.
+- Flip para **`public`**: alteração explícita em `portfolioPresentation.mode` **somente** com autorização de produção - fora do escopo automático desta preparação.
 
 ## URLs documentadas
 
@@ -31,9 +31,9 @@ Helpers: `src/config/site.ts` (`getSiteUrl`, `isSiteUrlConfigured`, `parseSiteUr
 
 | Item | Status |
 |---|---|
-| Domínio Next de produção | **Gap** — não informado pelo responsável |
-| Publish Lovable | **Não** (`is_published: false`; preview 401 — IMP-V2-001) |
-| Deploy hosting (Vercel/etc.) | **Não executado** — requer URL/domínio explícito |
+| Domínio Next de produção | **Gap** - não informado pelo responsável |
+| Publish Lovable | **Não** (`is_published: false`; preview 401 - IMP-V2-001) |
+| Deploy hosting (Vercel/etc.) | **Não executado** - requer URL/domínio explícito |
 
 ### Locais / preparados (smoke)
 
@@ -45,7 +45,7 @@ Com `yarn build && yarn start` (porta padrão `3000`, sem `NEXT_PUBLIC_SITE_URL`
 | `http://localhost:3000/robots.txt` | `Disallow: /` + `Sitemap: http://localhost:3000/sitemap.xml` (mode `review`) |
 | `http://localhost:3000/` (head) | `link rel="canonical"` → `http://localhost:3000/` · hreflang pt-BR/en/x-default |
 
-Com origem configurada (exemplo de formato — **não** é domínio real do projeto):
+Com origem configurada (exemplo de formato - **não** é domínio real do projeto):
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://example.com yarn build && yarn start

@@ -16,12 +16,12 @@ export interface SiteShellProps {
 }
 
 /**
- * App chrome shell — Lovable `__root` RootComponent @ ba27f721…
+ * App chrome shell - Lovable `__root` RootComponent @ ba27f721…
  * Header + page outlet (`main`) + Footer. Document shell (html/lang/fonts/
  * anti-FOUC/ThemeProvider) stays in `app/layout.tsx`.
  *
  * RSC wrapper: only Header/Footer leaves are client.
- * Not used on not-found/error (parity Lovable — fallback pages are bare `main`).
+ * Not used on not-found/error (parity Lovable - fallback pages are bare `main`).
  */
 export function SiteShell({ locale, pathname, children }: SiteShellProps) {
   return (

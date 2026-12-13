@@ -1,4 +1,4 @@
-# Review — TASK-024
+# Review - TASK-024
 
 **Tarefa:** About Section  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -42,4 +42,4 @@ Nenhum aberto.
 
 ## Veredito
 
-**DONE** — critérios obrigatórios PASS. Prosseguir `/gcp`.
+**DONE** - critérios obrigatórios PASS. Prosseguir `/gcp`.

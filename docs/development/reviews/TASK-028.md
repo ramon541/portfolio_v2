@@ -1,4 +1,4 @@
-# Review — TASK-028
+# Review - TASK-028
 
 **Tarefa:** Motion / reduced-motion  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,9 +10,9 @@
 
 ## Escopo revisado
 
-- `src/styles/tokens.css` — `--motion-ease`
-- `src/styles/base.css` — wipe global `prefers-reduced-motion` (LOV-RESP-005 / LOV-UX-008)
-- `src/styles/components/{projects,contact,hero}.css` — fallbacks/tokens alinhados; remoção de overrides locais redundantes/`transform: none` extra
+- `src/styles/tokens.css` - `--motion-ease`
+- `src/styles/base.css` - wipe global `prefers-reduced-motion` (LOV-RESP-005 / LOV-UX-008)
+- `src/styles/components/{projects,contact,hero}.css` - fallbacks/tokens alinhados; remoção de overrides locais redundantes/`transform: none` extra
 - `docs/development/baselines/evidence/task-028-motion-cdp.json`
 - `docs/development/LOVABLE-RESP.md` (G8 RESOLVED)
 - Rules: `18`, `19`, `21` (LOV-RESP-005), `11` (reduced-motion)
@@ -29,7 +29,7 @@
 
 ---
 
-## Evidências (Reviewer — independente)
+## Evidências (Reviewer - independente)
 
 ### SSOT Lovable `ba27f72172ee447ce09385c1d19ffcbc7da4e7be`
 
@@ -80,22 +80,22 @@ Nenhum bloqueante.
 
 ### Observações (não-REV)
 
-- `.project-copy h3 svg` no Next usa `var(--motion-ease)`; Lovable usa só `var(--motion-quick)`. Mesma duração/efeito hover — não é animação extra.
+- `.project-copy h3 svg` no Next usa `var(--motion-ease)`; Lovable usa só `var(--motion-quick)`. Mesma duração/efeito hover - não é animação extra.
 - Probe `animate-in` sob `no-preference` resolve `enter`/`0.15s` (tw-animate / Sheet pré-existente TASK-010). Wipe em reduce cobre (LOV-RESP-005). Lovable também importa `tw-animate-css`.
-- `.next-case > svg` / `.contact-channels a` ausentes na home sem env/canais — wipe global cobre quando presentes.
+- `.next-case > svg` / `.contact-channels a` ausentes na home sem env/canais - wipe global cobre quando presentes.
 
 ---
 
 ## Limitações
 
 - CDP na home `/pt` (1440×900); case page não amostrada nesta review (transitions `next-case` já no CSS + wipe global).
-- Preview Lovable público 401 — SSOT via MCP `read_file`/`grep_files` no commit pinado.
+- Preview Lovable público 401 - SSOT via MCP `read_file`/`grep_files` no commit pinado.
 
 ---
 
 ## Veredito
 
-**DONE** — critérios obrigatórios PASS com evidência independente no ciclo 1. Prosseguir `/gcp`.
+**DONE** - critérios obrigatórios PASS com evidência independente no ciclo 1. Prosseguir `/gcp`.
 
 ---
 

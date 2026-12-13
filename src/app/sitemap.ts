@@ -5,7 +5,7 @@ import { absoluteUrl, getSiteUrl } from "@/config/site";
 import { projectIds } from "@/features/portfolio/content";
 
 /**
- * App Router sitemap — routes prepared for production indexing.
+ * App Router sitemap - routes prepared for production indexing.
  * Origin from `NEXT_PUBLIC_SITE_URL` (fallback localhost); never Lovable preview.
  * Indexability still gated by presentation mode + robots.txt (DEC-V2-011).
  */

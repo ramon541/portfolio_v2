@@ -1,7 +1,7 @@
-# Review — TASK-034
+# Review - TASK-034
 
 **Tarefa:** Contacts reais (env) sem vazar segredos  
-**Revisor:** Reviewer Agent (task-cycle, sessão independente — não resume Developer)  
+**Revisor:** Reviewer Agent (task-cycle, sessão independente - não resume Developer)  
 **Data:** 2026-12-07  
 **Tentativa:** 1  
 **Resultado:** DONE
@@ -10,10 +10,10 @@
 
 ## Escopo revisado
 
-- `.env.example` — keys vazias; exemplo E.164 só em comentário sintético
-- `.gitignore` — `.env*` + `!.env.example` (comentário IMP-V2-005)
-- `src/features/portfolio/contacts.ts` — canais só via `NEXT_PUBLIC_*`; sem fallback hardcoded
-- `docs/development/TASKS.md` / `LOVABLE-AUDIT.md` — IMP-V2-002 / IMP-V2-005
+- `.env.example` - keys vazias; exemplo E.164 só em comentário sintético
+- `.gitignore` - `.env*` + `!.env.example` (comentário IMP-V2-005)
+- `src/features/portfolio/contacts.ts` - canais só via `NEXT_PUBLIC_*`; sem fallback hardcoded
+- `docs/development/TASKS.md` / `LOVABLE-AUDIT.md` - IMP-V2-002 / IMP-V2-005
 - Rules: `12`, `19`, `20`
 
 ---
@@ -28,7 +28,7 @@
 
 ---
 
-## Evidências (Reviewer — independente)
+## Evidências (Reviewer - independente)
 
 ### Security
 
@@ -63,7 +63,7 @@ Nenhum bloqueante (`REV-*`).
 ### Observações (não-REV)
 
 - Contagem de `.contact-channel-disabled` no HTML RSC pode ser >4 (payload duplicado); ausência de `<a class="contact-channel">` é o sinal confiável.
-- `docs/archive/rewrite-v1/` ainda cita e-mail legado — fora do escopo rewrite-v2 / SSOT atual; não introduzido por esta TASK.
+- `docs/archive/rewrite-v1/` ainda cita e-mail legado - fora do escopo rewrite-v2 / SSOT atual; não introduzido por esta TASK.
 
 ---
 
@@ -76,4 +76,4 @@ Nenhum bloqueante (`REV-*`).
 
 ## Veredito
 
-**DONE** — critérios e DoD atendidos com evidência independente do Reviewer.
+**DONE** - critérios e DoD atendidos com evidência independente do Reviewer.

@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 
 /**
- * Tipografia oficial (SSOT) — brand kit ramon. v1 + Lovable Portfólio v2.
+ * Tipografia oficial (SSOT) - brand kit ramon. v1 + Lovable Portfólio v2.
  *
  * Famílias:
  * - Space Grotesk → display (headings / identificação hero, ex. `#hero-title`)
@@ -13,10 +13,10 @@ import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
  *
  * Perf (TASK-031): self-host + `display: "swap"` + `adjustFontFallback`
  * (métricas de fallback → menos CLS). As três famílias entram no root layout
- * (body / headings / labels técnicos) — preload default mantido.
+ * (body / headings / labels técnicos) - preload default mantido.
  */
 
-/** Corpo — Geist */
+/** Corpo - Geist */
 export const fontBody = Geist({
   subsets: ["latin"],
   variable: "--ramon-font-body",
@@ -25,7 +25,7 @@ export const fontBody = Geist({
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-/** Display — Space Grotesk (Lovable: h1–h3 + usos explícitos; hero `#hero-title`) */
+/** Display - Space Grotesk (Lovable: h1–h3 + usos explícitos; hero `#hero-title`) */
 export const fontDisplay = Space_Grotesk({
   subsets: ["latin"],
   variable: "--ramon-font-display",
@@ -34,7 +34,7 @@ export const fontDisplay = Space_Grotesk({
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-/** Técnica — Geist Mono */
+/** Técnica - Geist Mono */
 export const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--ramon-font-mono",

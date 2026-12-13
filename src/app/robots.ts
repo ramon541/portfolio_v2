@@ -4,7 +4,7 @@ import { getSiteUrl, isSiteUrlConfigured } from "@/config/site";
 import { isReview } from "@/features/portfolio/presentation";
 
 /**
- * robots.txt — aligned to presentation mode (DEC-V2-011).
+ * robots.txt - aligned to presentation mode (DEC-V2-011).
  * `review` (default): Disallow all (parity noindex).
  * `public`: Allow + Sitemap when a real origin is configured via env.
  */
@@ -34,7 +34,7 @@ export default function robots(): MetadataRoute.Robots {
     try {
       result.host = new URL(base).host;
     } catch {
-      // ignore — host is optional
+      // ignore - host is optional
     }
   }
 

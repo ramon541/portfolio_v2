@@ -1,4 +1,4 @@
-# Review — TASK-013
+# Review - TASK-013
 
 **Tarefa:** Layout Container / Section / Heading  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,10 +10,10 @@
 
 ## Escopo revisado
 
-- `Container` — max 1200 + gutters tokens + `portfolio-container`
-- `Section` — spacing tokens (`y` / `projects`)
+- `Container` - max 1200 + gutters tokens + `portfolio-container`
+- `Section` - spacing tokens (`y` / `projects`)
 - `SectionLabel` / `SectionHeading` / `Stack`
-- `src/styles/components/layout.css` — label/heading/technical (Lovable @ ba27f721…)
+- `src/styles/components/layout.css` - label/heading/technical (Lovable @ ba27f721…)
 - Smoke `layout-smoke.tsx`
 - Critérios: classes/tokens alinhados; sem redesign
 - DoD: smoke 320–1440
@@ -40,4 +40,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Primitives de layout alinhados ao Lovable + tokens TASK-009; smoke 320/1440 OK.
+**DONE** - Primitives de layout alinhados ao Lovable + tokens TASK-009; smoke 320/1440 OK.

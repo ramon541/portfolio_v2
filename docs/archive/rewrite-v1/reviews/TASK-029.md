@@ -1,4 +1,4 @@
-# Review — TASK-029
+# Review - TASK-029
 
 **Tarefa:** SEO metadata bilíngue  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -30,10 +30,10 @@
 | Cases `noindex, follow` | **PASS** | `/pt/projects/mobile` e `/en/projects/engineering`: `meta name="robots" content="noindex, follow"` |
 | Titles / OG / locale parity | **PASS** | Ver smoke head abaixo; `og:locale` `pt_BR`/`en_US`; `og:type=website`; `twitter:card=summary_large_image` |
 | Sem OG images inventadas | **PASS** | Sem `og:image` / `twitter:image` no HTML das rotas inspecionadas |
-| Root `/` title override | **PASS** | Title `Ramon Dias — Portfólio de Engenharia Mobile` (Lovable `index.tsx`) + description portfolioHead PT |
+| Root `/` title override | **PASS** | Title `Ramon Dias - Portfólio de Engenharia Mobile` (Lovable `index.tsx`) + description portfolioHead PT |
 | Arquitetura Metadata API | **PASS** | Mapper em `lib/` (sem Next em `content/`); root layout/`siteConfig` permanece scaffold `__root` |
-| `yarn lint` | **PASS** | Reexecutado nesta sessão — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0 Turbopack; exit 0 |
+| `yarn lint` | **PASS** | Reexecutado nesta sessão - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0 Turbopack; exit 0 |
 | DoD Reviewer inspeciona head | **PASS** | Prod `yarn start --port 3345`; heads de `/` `/pt` `/en` + cases |
 
 ---
@@ -60,11 +60,11 @@ Servidor `yarn start --port 3345` após `yarn build` desta sessão.
 
 | Rota | title | description locale | og:locale | robots |
 |---|---|---|---|---|
-| `/` | Portfólio de Engenharia Mobile | PT portfolioHead | pt_BR | — |
-| `/pt` | Desenvolvimento Mobile e Engenharia de Software | PT portfolioHead | pt_BR | — |
-| `/en` | Mobile Developer & Software Engineering | EN portfolioHead | en_US | — |
-| `/pt/projects/mobile` | Pulse — Ramon Dias | Pulse PT | pt_BR | noindex, follow |
-| `/en/projects/engineering` | Nexus — Ramon Dias | Nexus EN | en_US | noindex, follow |
+| `/` | Portfólio de Engenharia Mobile | PT portfolioHead | pt_BR | - |
+| `/pt` | Desenvolvimento Mobile e Engenharia de Software | PT portfolioHead | pt_BR | - |
+| `/en` | Mobile Developer & Software Engineering | EN portfolioHead | en_US | - |
+| `/pt/projects/mobile` | Pulse - Ramon Dias | Pulse PT | pt_BR | noindex, follow |
+| `/en/projects/engineering` | Nexus - Ramon Dias | Nexus EN | en_US | noindex, follow |
 
 ---
 
@@ -78,8 +78,8 @@ Servidor `yarn start --port 3345` após `yarn build` desta sessão.
 
 ## Observações (não bloqueantes)
 
-1. `twitter:title` / `twitter:description` são preenchidos pelo mapper Next; Lovable só declara `twitter:card` — conteúdo alinhado ao OG, sem asset inventado.
-2. Prefixos `Estrutura do case —` / `Case study structure —` do `portfolioHead(..., true)` são sobrescritos pelo title do projeto (parity Lovable route map).
+1. `twitter:title` / `twitter:description` são preenchidos pelo mapper Next; Lovable só declara `twitter:card` - conteúdo alinhado ao OG, sem asset inventado.
+2. Prefixos `Estrutura do case -` / `Case study structure -` do `portfolioHead(..., true)` são sobrescritos pelo title do projeto (parity Lovable route map).
 
 ---
 
@@ -91,4 +91,4 @@ Nenhuma (REV-* vazio).
 
 ## Veredito
 
-**DONE** — Metadata API parity com `portfolioHead` @ `91ca9ee…` para home PT/EN, `/` com override de título, e cases com `noindex, follow`; lint/build/head reexecutados com sucesso nesta sessão.
+**DONE** - Metadata API parity com `portfolioHead` @ `91ca9ee…` para home PT/EN, `/` com override de título, e cases com `noindex, follow`; lint/build/head reexecutados com sucesso nesta sessão.

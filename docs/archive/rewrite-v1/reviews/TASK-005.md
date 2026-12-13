@@ -1,4 +1,4 @@
-# Review — TASK-005
+# Review - TASK-005
 
 **Tarefa:** Inicializar shadcn/ui (CSS variables)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -31,8 +31,8 @@
 | Prep CSS (defaults temporários OK) | PASS | `globals.css` importa `tailwindcss`, `tw-animate-css`, `shadcn/tailwind.css`; scaffold `:root`/`.dark` + `@theme inline` + `@custom-variant dark`; comentário explícito de tokens temporários até TASK-006 |
 | Sem dezenas de UI / sem Button+Sheet prematuros | PASS | `shadcn info` → “No components installed”; `src/components/ui/` só `.gitkeep` |
 | Sem upgrade não autorizado Next/React/TW | PASS | `next@16.5.0`, `react@19.3.1`, `react-dom@19.3.1`, `tailwindcss@4.3.3` inalterados; só `shadcn` + `tw-animate-css` em `devDependencies` |
-| `yarn lint` | PASS | Reexecutado pelo Reviewer — exit 0 |
-| `yarn build` | PASS | Reexecutado pelo Reviewer — exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
+| `yarn lint` | PASS | Reexecutado pelo Reviewer - exit 0 |
+| `yarn build` | PASS | Reexecutado pelo Reviewer - exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
 | DoD: init + `cn` + build | PASS | Critérios de aceite TASK-005 todos PASS |
 
 ---
@@ -57,10 +57,10 @@ Deps de init: `shadcn@^4.24.1`, `tw-animate-css@^1.4.0` (devDependencies).
 
 ## Observações (não bloqueantes)
 
-1. Tokens/oklch neutral do scaffold shadcn são temporários — esperado; substituição na TASK-006.
-2. Dark via classe `.dark` sem ThemeProvider ainda — TASK-008.
-3. Init manual (CLI interativo força presets) documentado pelo Developer — coerente com resultado final alinhado às rules.
-4. Regra `16` ainda diz “Ainda não inicializado” no texto da rule — docs de regra fora do escopo desta TASK.
+1. Tokens/oklch neutral do scaffold shadcn são temporários - esperado; substituição na TASK-006.
+2. Dark via classe `.dark` sem ThemeProvider ainda - TASK-008.
+3. Init manual (CLI interativo força presets) documentado pelo Developer - coerente com resultado final alinhado às rules.
+4. Regra `16` ainda diz “Ainda não inicializado” no texto da rule - docs de regra fora do escopo desta TASK.
 
 ---
 
@@ -72,4 +72,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — shadcn/ui inicializado com App Router/RSC/CSS variables/TW4/new-york, `cn()` disponível, CSS preparado sem catálogo prematuro, lint/build reexecutados com sucesso, stack pinada preservada.
+**DONE** - shadcn/ui inicializado com App Router/RSC/CSS variables/TW4/new-york, `cn()` disponível, CSS preparado sem catálogo prematuro, lint/build reexecutados com sucesso, stack pinada preservada.

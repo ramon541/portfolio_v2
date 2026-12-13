@@ -1,4 +1,4 @@
-# Review — TASK-014
+# Review - TASK-014
 
 **Tarefa:** Graphics EvolutionLines + ProjectMedia  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -11,7 +11,7 @@
 ## Escopo revisado
 
 - `EvolutionLines`, `ProjectGraphic`, `ProjectMedia`, `EvidenceGallery`
-- `src/styles/components/graphics.css` — hero-art mobile reduzido + covers
+- `src/styles/components/graphics.css` - hero-art mobile reduzido + covers
 - Smoke `graphics-smoke.tsx`
 - Critérios: mobile reduzido; legendas honestas (conceitual vs real)
 - DoD: visual hero/projects (smoke)
@@ -38,4 +38,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Evolution Lines + ProjectMedia conceitual com mobile reduzido LOV-RESP e legendas honestas; smoke CDP OK. Hero/Projects sections = TASK-020/021.
+**DONE** - Evolution Lines + ProjectMedia conceitual com mobile reduzido LOV-RESP e legendas honestas; smoke CDP OK. Hero/Projects sections = TASK-020/021.

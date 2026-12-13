@@ -1,10 +1,10 @@
 ---
-description: Tailwind CSS v4 — CSS-first, utilitários semânticos, responsividade e integração com o Design System
+description: Tailwind CSS v4 - CSS-first, utilitários semânticos, responsividade e integração com o Design System
 globs: "**/*.{css,tsx},**/globals.css,**/styles/**/*"
 alwaysApply: false
 ---
 
-# Tailwind CSS v4 — estilização e responsividade
+# Tailwind CSS v4 - estilização e responsividade
 
 Versão: **4.3.3** (+ `@tailwindcss/turbopack`). Abordagem **CSS-first** obrigatória.
 
@@ -14,7 +14,7 @@ Não usar escalas/paletas genéricas do Tailwind ou shadcn no lugar da identidad
 
 ## Entry e mapeamento
 
-- `app/globals.css` (ou `src/app/globals.css`): ponto de entrada — importa módulos na ordem correta; **sem duplicar** tokens.
+- `app/globals.css` (ou `src/app/globals.css`): ponto de entrada - importa módulos na ordem correta; **sem duplicar** tokens.
 - `styles/theme.css`: mapeia Design Tokens → namespaces Tailwind via `@theme` / `@theme inline`.
 - Preservar imports exigidos pelo shadcn (ex.: `shadcn/tailwind.css` quando inicializado).
 

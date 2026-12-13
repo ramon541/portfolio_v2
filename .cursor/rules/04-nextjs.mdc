@@ -1,5 +1,5 @@
 ---
-description: Next.js 16 App Router — RSC, cacheComponents, Server Actions e roteamento
+description: Next.js 16 App Router - RSC, cacheComponents, Server Actions e roteamento
 globs: "**/app/**/*.{ts,tsx},**/features/**/*.{ts,tsx},next.config.*"
 alwaysApply: false
 ---

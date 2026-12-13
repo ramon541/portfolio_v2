@@ -1,5 +1,5 @@
 /**
- * Brand — Lovable Portfólio v2 `src/components/portfolio/brand.tsx` @ ba27f721…
+ * Brand - Lovable Portfólio v2 `src/components/portfolio/brand.tsx` @ ba27f721…
  * Inline SVG geometry from kit combinada/símbolo; letters `--logo`, period `--primary`.
  * No CSS filters; no <img>. Header = combinada; footer = symbolOnly.
  */

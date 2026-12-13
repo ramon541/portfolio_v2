@@ -1,18 +1,18 @@
 /*
- * Experience band — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Experience band - Lovable Portfólio v2 styles.css @ ba27f721…
  * Mobile-first (rule 21). Qualitative timeline; pending-note in review only.
  */
 
 .experience-band {
   background: var(--secondary);
-  padding-block: var(--space-16); /* 64 — Lovable ≤767 */
+  padding-block: var(--space-16); /* 64 - Lovable ≤767 */
   border-block: 1px solid var(--border);
 }
 
 .experience-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem; /* 40 — Lovable ≤767 */
+  gap: 2.5rem; /* 40 - Lovable ≤767 */
 }
 
 .experience-intro > p:not(.section-label) {
@@ -21,7 +21,7 @@
 }
 
 .experience-intro .experience-note {
-  margin-top: 1.5rem; /* 24 — Lovable ≤767 */
+  margin-top: 1.5rem; /* 24 - Lovable ≤767 */
   max-width: none;
 }
 
@@ -62,8 +62,8 @@
 .experience-item {
   position: relative;
   display: grid;
-  grid-template-columns: 1.75rem 1fr; /* 28 — Lovable ≤389 */
-  gap: 0.75rem; /* 12 — Lovable ≤389 */
+  grid-template-columns: 1.75rem 1fr; /* 28 - Lovable ≤389 */
+  gap: 0.75rem; /* 12 - Lovable ≤389 */
   padding-bottom: 1.75rem; /* 28 */
   margin-bottom: 1.75rem;
   border-bottom: 1px solid var(--border);
@@ -92,7 +92,7 @@
 
 .experience-item h4 {
   margin: 0;
-  font-size: 1rem; /* 16 — Lovable h4 */
+  font-size: 1rem; /* 16 - Lovable h4 */
   font-weight: 600;
   line-height: 1.5;
   color: var(--foreground);
@@ -112,7 +112,7 @@
   display: inline-flex;
   max-width: 28rem; /* 448 */
   margin-top: 1.5rem; /* 24 */
-  margin-left: 2rem; /* 32 — align with path */
+  margin-left: 2rem; /* 32 - align with path */
   padding: 0.5rem 0.75rem; /* 8 12 */
   border: 1px solid var(--border);
   border-radius: var(--radius-md);

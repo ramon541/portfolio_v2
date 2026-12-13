@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Componentes e Atomic Design
 
-Atomic Design é metodologia complementar à Feature-Based — **não** criar pastas rígidas `atoms/molecules/organisms`.
+Atomic Design é metodologia complementar à Feature-Based - **não** criar pastas rígidas `atoms/molecules/organisms`.
 
 ## Mapeamento
 
@@ -24,7 +24,7 @@ Organismos de domínio ficam na feature. Responsabilidade e reuso concreto > cla
 
 - Nome PascalCase, SRP, props tipadas, comportamento previsível, HTML semântico, a11y.
 - `className` + `cn()` para composição.
-- Variantes visuais (`variant`, `size`, `density`) — sem regras de negócio.
+- Variantes visuais (`variant`, `size`, `density`) - sem regras de negócio.
 - Consumir tokens semânticos; sem condicionais JS de tema quando CSS tokens bastarem.
 
 ```tsx
@@ -40,11 +40,11 @@ Organismos de domínio ficam na feature. Responsabilidade e reuso concreto > cla
 2. Já existe no projeto Next?
 3. Existe no shadcn/ui como base técnica? (regra `16`)
 4. Composição resolve?
-5. Só então implementar — aparência = protótipo, não default shadcn.
+5. Só então implementar - aparência = protótipo, não default shadcn.
 
 ## Layout
 
-Criar `Container`, `Section`, `Stack`, `Inline`, `Grid`, `SectionHeading` só com padrão/contrato real — não wrappers de uma única classe. Consumir tokens responsivos; estratégia mobile-first / intrinsic / CQ: regra `21`.
+Criar `Container`, `Section`, `Stack`, `Inline`, `Grid`, `SectionHeading` só com padrão/contrato real - não wrappers de uma única classe. Consumir tokens responsivos; estratégia mobile-first / intrinsic / CQ: regra `21`.
 
 ```tsx
 <Section>

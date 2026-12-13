@@ -1,10 +1,10 @@
 /*
- * About band — Lovable Portfólio v2 styles.css @ 8007420…
+ * About band - Lovable Portfólio v2 styles.css @ 8007420…
  * Mobile-first (rule 21). Photo | copy | principles + knowledge row.
  */
 
 .about-band {
-  padding-block: var(--space-12); /* 48 — mobile compact (UI refinement) */
+  padding-block: var(--space-12); /* 48 - mobile compact (UI refinement) */
   border-block: 1px solid var(--border);
   background: var(--card);
 }
@@ -12,13 +12,13 @@
 .about-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem; /* 32 — mobile compact */
+  gap: 2rem; /* 32 - mobile compact */
   align-items: start;
 }
 
 .about-photo {
   margin: 0;
-  width: min(100%, 22.5rem); /* 360 — Lovable ≤767 */
+  width: min(100%, 22.5rem); /* 360 - Lovable ≤767 */
 }
 
 .about-photo-frame {
@@ -30,7 +30,7 @@
 }
 
 .about-intro {
-  font-size: 1rem; /* 16 — Lovable ≤767 */
+  font-size: 1rem; /* 16 - Lovable ≤767 */
   margin-top: 1.5rem; /* 24 */
   line-height: 1.6;
   color: var(--foreground);
@@ -44,7 +44,7 @@
 .principle {
   display: flex;
   gap: 1.5rem; /* 24 */
-  padding-block: 1.25rem; /* 20 — mobile compact */
+  padding-block: 1.25rem; /* 20 - mobile compact */
   border-bottom: 1px solid var(--border);
 }
 
@@ -71,11 +71,11 @@
 
 .knowledge-row {
   display: grid;
-  grid-template-columns: 1.5rem 1fr; /* 24 — Lovable ≤1023 */
-  gap: 0.75rem 1rem; /* 12 16 — Lovable ≤767 */
+  grid-template-columns: 1.5rem 1fr; /* 24 - Lovable ≤1023 */
+  gap: 0.75rem 1rem; /* 12 16 - Lovable ≤767 */
   align-items: start;
   border-top: 1px solid var(--border);
-  padding-top: 1.5rem; /* 24 — mobile compact */
+  padding-top: 1.5rem; /* 24 - mobile compact */
   margin-top: 1.5rem; /* 24 */
 }
 
@@ -98,14 +98,14 @@
 }
 
 @media (min-width: 48rem) {
-  /* ≥768 — Lovable tablet: photo + copy; principles full width */
+  /* ≥768 - Lovable tablet: photo + copy; principles full width */
   .about-band {
     padding-block: 6rem; /* 96 */
   }
 
   .about-layout {
     grid-template-columns: minmax(13.75rem, 5fr) minmax(0, 7fr); /* Lovable ≤1023 */
-    gap: 3rem; /* 48 — Lovable ≤1199 */
+    gap: 3rem; /* 48 - Lovable ≤1199 */
   }
 
   .principle {
@@ -132,7 +132,7 @@
 }
 
 @media (min-width: 64rem) {
-  /* ≥1024 — Lovable desktop: photo | copy | principles */
+  /* ≥1024 - Lovable desktop: photo | copy | principles */
   .about-layout {
     grid-template-columns:
       minmax(13.75rem, 4fr) minmax(0, 4fr) minmax(0, 4fr);
@@ -153,8 +153,8 @@
 }
 
 @media (min-width: 75rem) {
-  /* ≥1200 — Lovable desktop gap (base styles.css) */
+  /* ≥1200 - Lovable desktop gap (base styles.css) */
   .about-layout {
-    gap: 3rem; /* 48 — parity Lovable base */
+    gap: 3rem; /* 48 - parity Lovable base */
   }
 }

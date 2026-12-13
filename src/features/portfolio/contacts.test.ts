@@ -12,7 +12,7 @@ import { approvedHttps } from "@/features/portfolio/presentation";
 
 /**
  * Rules-parity tests for contacts helpers.
- * Fixtures are synthetic (example / RFC placeholders) — never real professional channels.
+ * Fixtures are synthetic (example / RFC placeholders) - never real professional channels.
  */
 
 describe("contactEnvKeys", () => {

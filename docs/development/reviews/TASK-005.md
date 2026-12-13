@@ -1,4 +1,4 @@
-# Review — TASK-005
+# Review - TASK-005
 
 **Tarefa:** Confirmar DEC i18n (path vs `?lang=`)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -41,25 +41,25 @@
 | Hash preservado no switch (LOV-UX-006) | PASS | `preferences.tsx` `changeLanguage`: `navigate({ hash: location.hash, resetScroll: false, … })` + scroll correction |
 | 404 localizado via `search.lang` | PASS | `__root.tsx` `NotFoundComponent` / `ErrorComponent` |
 | Next scaffold = path locale | PASS | `LOCALES=["pt","en"]`; `src/app/[locale]/page.tsx` + `generateStaticParams`; root `/` = PT |
-| Path Next alinhado à doc App Router | PASS | `node_modules/next/dist/docs/app/guides/internationalization.md` — sub-path `/[lang]/…` |
+| Path Next alinhado à doc App Router | PASS | `node_modules/next/dist/docs/app/guides/internationalization.md` - sub-path `/[lang]/…` |
 | Segmento case `projects` (≠ Lovable `projetos`) | PASS | Explicitamente documentado como adaptação App Router (não espelho literal) |
 
 ---
 
 ## Diff do Developer (ciclo 1)
 
-- `docs/development/TASKS.md` — DEC-V2-010 outcome, rotas alvo, ponte TASK-015, status READY_FOR_REVIEW
-- `docs/development/LOVABLE-AUDIT.md` — rotas LOV-UI-* + DEC Decidido
-- `src/config/locale.ts` — comentário referencia DEC-V2-010 (sem mudança de runtime)
+- `docs/development/TASKS.md` - DEC-V2-010 outcome, rotas alvo, ponte TASK-015, status READY_FOR_REVIEW
+- `docs/development/LOVABLE-AUDIT.md` - rotas LOV-UI-* + DEC Decidido
+- `src/config/locale.ts` - comentário referencia DEC-V2-010 (sem mudança de runtime)
 
-Sem alteração de comportamento de produto — coerente com escopo DOCS/DEC. Comment-only em `locale.ts` aceitável.
+Sem alteração de comportamento de produto - coerente com escopo DOCS/DEC. Comment-only em `locale.ts` aceitável.
 
 ---
 
 ## Observações (não bloqueantes)
 
-1. Lovable `changeLanguage` escreve `lang: "pt-BR"` ao voltar para PT, mas `validatePortfolioSearch` descarta qualquer valor ≠ `"en"` — URL efetiva PT fica sem query (omitido = PT). A tabela DEC descreve corretamente o carrier público.
-2. Next guide ilustra redirect de `/` → `/{locale}`; este projeto mantém `/` como PT default sem redirect — escolha documentada e compatível com o DoD (não exige mirror 1:1 do mecanismo Lovable).
+1. Lovable `changeLanguage` escreve `lang: "pt-BR"` ao voltar para PT, mas `validatePortfolioSearch` descarta qualquer valor ≠ `"en"` - URL efetiva PT fica sem query (omitido = PT). A tabela DEC descreve corretamente o carrier público.
+2. Next guide ilustra redirect de `/` → `/{locale}`; este projeto mantém `/` como PT default sem redirect - escolha documentada e compatível com o DoD (não exige mirror 1:1 do mecanismo Lovable).
 3. Implementação de rotas (TASK-015) e switcher/hash (TASK-017) corretamente fora de escopo.
 
 ---
@@ -72,4 +72,4 @@ Nenhuma (sem `REV-*`).
 
 ## Veredito
 
-**DONE** — critérios e DoD PASS. DEC-V2-010 fechada com **default path** documentado; Lovable confirmado como search `?lang=`; Next path `/pt`/`/en` coerente com scaffold e guia oficial de i18n; rotas alvo suficientes para TASK-015.
+**DONE** - critérios e DoD PASS. DEC-V2-010 fechada com **default path** documentado; Lovable confirmado como search `?lang=`; Next path `/pt`/`/en` coerente com scaffold e guia oficial de i18n; rotas alvo suficientes para TASK-015.

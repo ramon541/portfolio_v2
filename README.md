@@ -1,4 +1,4 @@
-# ramon. — Portfólio
+# ramon. - Portfólio
 
 Portfólio profissional de **Ramon Dias** (Software Engineer · Mobile Engineering), com foco em apresentação de trabalhos selecionados, autoridade técnica e conversão via canais profissionais.
 
@@ -99,10 +99,10 @@ Abra [http://localhost:3000](http://localhost:3000).
 
 Keys documentadas em [`.env.example`](.env.example):
 
-- `NEXT_PUBLIC_SITE_URL` — origem canônica (sitemap, robots, metadata)
-- `NEXT_PUBLIC_WHATSAPP_E164` — WhatsApp (E.164, só dígitos)
+- `NEXT_PUBLIC_SITE_URL` - origem canônica (sitemap, robots, metadata)
+- `NEXT_PUBLIC_WHATSAPP_E164` - WhatsApp (E.164, só dígitos)
 - `NEXT_PUBLIC_LINKEDIN_URL` · `NEXT_PUBLIC_GITHUB_URL` · `NEXT_PUBLIC_CONTACT_EMAIL`
-- `NEXT_PUBLIC_RESUME_URL` (PT) e `NEXT_PUBLIC_RESUME_URL_EN` (EN) — substituições opcionais dos links publicados no Reactive Resume.
+- `NEXT_PUBLIC_RESUME_URL` (PT) e `NEXT_PUBLIC_RESUME_URL_EN` (EN) - substituições opcionais dos links publicados no Reactive Resume.
 
 Configure essas variáveis no host (ex.: Dokploy) ou em `.env.local`. Os valores `NEXT_PUBLIC_*` são incorporados durante o build.
 
@@ -127,10 +127,10 @@ Kit oficial: [`ramon-brand-kit-v1/`](ramon-brand-kit-v1/) · assets de produçã
 
 ## Documentação
 
-- [`docs/development/TASKS.md`](docs/development/TASKS.md) — backlog e progresso
-- [`docs/development/PUBLISH.md`](docs/development/PUBLISH.md) — publicação / domínio / SEO
-- [`docs/development/LOVABLE-AUDIT.md`](docs/development/LOVABLE-AUDIT.md) — SSOT visual e auditoria
-- [`docs/development/baselines/`](docs/development/baselines/) — capturas de regressão visual
+- [`docs/development/TASKS.md`](docs/development/TASKS.md) - backlog e progresso
+- [`docs/development/PUBLISH.md`](docs/development/PUBLISH.md) - publicação / domínio / SEO
+- [`docs/development/LOVABLE-AUDIT.md`](docs/development/LOVABLE-AUDIT.md) - SSOT visual e auditoria
+- [`docs/development/baselines/`](docs/development/baselines/) - capturas de regressão visual
 
 ## Licença
 

@@ -1,4 +1,4 @@
-# Review — TASK-017
+# Review - TASK-017
 
 **Tarefa:** Footer  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,7 +10,7 @@
 
 ## Escopo revisado
 
-- `src/components/layout/footer.tsx` (novo — Brand + copyright/rights + CTA topo)
+- `src/components/layout/footer.tsx` (novo - Brand + copyright/rights + CTA topo)
 - `src/styles/footer.css` (parity Lovable + wrap mobile-first ≤600)
 - `src/components/layout/portfolio-shell.tsx` (Footer wired)
 - `src/app/[locale]/projects/[slug]/page.tsx` (Footer nas cases)
@@ -28,7 +28,7 @@
 | Commit SSOT Lovable confirmado | **PASS** | `get_project` → `latest_commit_sha` = `91ca9ee99589a10381055b6a6aaf906457c3f0ae` |
 | Markup Footer vs Lovable (LOV-UI-022) | **PASS** | `Container as="footer"` + Brand + subtítulo EN hardcoded + `span` copyright/rights + `Button outline icon` → `a#main`; parity `portfolio.tsx` Footer |
 | Back-to-top `#main` (LOV-UX-012) | **PASS** | `href="#main"`; smoke CDP `/en` → `location.hash === "#main"`; `main#main` presente no shell e nas cases |
-| Copy bilíngue `rights` / `top` | **PASS** | PT: “Feito com intenção…” / “Voltar ao topo”; EN: “Made with intention…” / “Back to top” — content SSOT, sem inventar |
+| Copy bilíngue `rights` / `top` | **PASS** | PT: “Feito com intenção…” / “Voltar ao topo”; EN: “Made with intention…” / “Back to top” - content SSOT, sem inventar |
 | Subtítulo “Mobile Developer / Software Engineering” | **PASS** | Hardcoded EN idêntico ao Lovable (não locale content) |
 | Wrap ≤600: copyright `order:3` full-width | **PASS** | CDP 320/599: `flex-wrap:wrap`, `order:3`, `width` full; CTA `margin-left: auto` |
 | Desktop ≥600: nowrap + gaps | **PASS** | CDP 600/1440: `nowrap`, gap `24px`, pad `36px`, brand `99px`, `margin-right: 35px` no span |
@@ -38,8 +38,8 @@
 | Fidelidade visual (`18`) | **PASS** | CSS tokens `--muted-foreground` / `--font-mono`; brand 99px; tipografia 9/10px parity Lovable |
 | Responsivo (`21`) | **PASS** | Mobile-first; sem overflow 320–1440; boundary 1px @600 documentado (ladder TASK-034) |
 | Cache Components year workaround | **PASS** (não bloqueante) | `getCopyrightYear` + `"use cache"` / `cacheLife("max")`; build OK; ano 2026 renderizado |
-| `yarn lint` | **PASS** | Reexecutado — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0; rotas `/`, `/pt`, `/en`, cases |
+| `yarn lint` | **PASS** | Reexecutado - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0; rotas `/`, `/pt`, `/en`, cases |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + smoke CDP nesta sessão |
 
 ---
@@ -77,11 +77,11 @@ Servidor `yarn start --port 3021` após build.
 
 ## Observações (não bloqueantes)
 
-1. Boundary 1px @600: Lovable `max-width:600` ainda wrap; Next `min-width:37.5rem` já desktop — herdado do ladder mobile-first TASK-034 (igual Header/Container).
-2. Ano via `"use cache"` + `cacheLife("max")` — workaround necessário com Cache Components; build OK e documentado.
+1. Boundary 1px @600: Lovable `max-width:600` ainda wrap; Next `min-width:37.5rem` já desktop - herdado do ladder mobile-first TASK-034 (igual Header/Container).
+2. Ano via `"use cache"` + `cacheLife("max")` - workaround necessário com Cache Components; build OK e documentado.
 3. Sem pixel-perfect vs baselines PNG nesta TASK (escopo shell Footer).
-4. Metadata “Create Next App” — TASK-029.
-5. Polish root layout (composição global) — TASK-018.
+4. Metadata “Create Next App” - TASK-029.
+5. Polish root layout (composição global) - TASK-018.
 
 ---
 
@@ -93,4 +93,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Footer alinhado ao Lovable @ `91ca9ee…` (LOV-UI-022 / LOV-UX-012): Brand, copy bilíngue, back-to-top `#main`, wrap ≤600, wiring shell/cases, a11y do CTA; lint/build e smoke CDP reexecutados com sucesso. Workaround de ano Cache Components aceito (não fail).
+**DONE** - Footer alinhado ao Lovable @ `91ca9ee…` (LOV-UI-022 / LOV-UX-012): Brand, copy bilíngue, back-to-top `#main`, wrap ≤600, wiring shell/cases, a11y do CTA; lint/build e smoke CDP reexecutados com sucesso. Workaround de ano Cache Components aceito (não fail).

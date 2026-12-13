@@ -1,4 +1,4 @@
-# Review — TASK-003
+# Review - TASK-003
 
 **Tarefa:** Baselines preview / evidências visuais v2  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -17,7 +17,7 @@
 - IMP-V2-001 + honestidade Next interim
 - SSOT Lovable `ba27f72172ee447ce09385c1d19ffcbc7da4e7be`
 - Rules: `18`, `19`; DoD TASK-032 (baselines utilizáveis)
-- Medição **somente shell** (`identify` / `md5sum` / PIL) — sem IDE `browser_take_screenshot` / CDP `Page.captureScreenshot` antes da medição
+- Medição **somente shell** (`identify` / `md5sum` / PIL) - sem IDE `browser_take_screenshot` / CDP `Page.captureScreenshot` antes da medição
 
 ---
 
@@ -33,7 +33,7 @@
 
 ---
 
-## Evidências — tentativa 3 (disco, shell-only)
+## Evidências - tentativa 3 (disco, shell-only)
 
 ### Dimensões (`identify`) + MD5 (`md5sum`) vs README
 
@@ -60,7 +60,7 @@ Claims Developer (`light/w1440` `17443ad8…`, `dark/w1440` `de6d7e5d…`, w375 
 | `light/projects-1440.png` | **1091.80** | False | **PASS** |
 | `dark/projects-1440.png` | **1450.77** | False | **PASS** |
 
-`w768` (half-split 384): light mse≈2218 / dark≈2155 — não tileados; dims 768×1024.
+`w768` (half-split 384): light mse≈2218 / dark≈2155 - não tileados; dims 768×1024.
 
 ### Temas (corner median + amostragem accent)
 
@@ -74,7 +74,7 @@ Claims Developer (`light/w1440` `17443ad8…`, `dark/w1440` `de6d7e5d…`, w375 
 - Evidence files: `preview-401-headers.txt` HTTP/2 **401**; `published-404-headers.txt` HTTP/2 **404** (`project_not_found`)
 - Visão (Read PNG): `w1440` light/dark desktop contínuo sem colunas @566; `w375` mobile hamburger; `hero-mcp-official` desktop Lovable
 - MCP `get_project`: `is_published: false`; `latest_commit_sha` = SSOT `ba27f72172ee447ce09385c1d19ffcbc7da4e7be`
-- README: matriz = **Next interim**; `hero-mcp-official` = única evidência oficial Lovable — coerente com IMP-V2-001
+- README: matriz = **Next interim**; `hero-mcp-official` = única evidência oficial Lovable - coerente com IMP-V2-001
 
 ### Nota (não bloqueante)
 
@@ -84,15 +84,15 @@ Claims Developer (`light/w1440` `17443ad8…`, `dark/w1440` `de6d7e5d…`, w375 
 
 ## Issues
 
-### REV-001 — high — **RESOLVIDO**
+### REV-001 - high - **RESOLVIDO**
 
 Matriz `w768`/`w1440` light/dark: dims 768×1024 / 1440×900; anti-tile mse@566 ≫ 0; temas brand OK.
 
-### REV-002 — medium — **RESOLVIDO**
+### REV-002 - medium - **RESOLVIDO**
 
 Tabela README dims+MD5 = disco (9/9) no instante da review.
 
-### REV-003 — low — **RESOLVIDO** (reconfirmado)
+### REV-003 - low - **RESOLVIDO** (reconfirmado)
 
 `projects-1440` light/dark: mse@566 ≈ 1092 / 1451; MD5 = README.
 
@@ -100,13 +100,13 @@ Tabela README dims+MD5 = disco (9/9) no instante da review.
 
 ## Histórico
 
-### Tentativa 1 — CHANGES_REQUESTED
+### Tentativa 1 - CHANGES_REQUESTED
 - REV-001/002/003 abertos (tile @566; README drift; projects tileados)
 
-### Tentativa 2 — CHANGES_REQUESTED
+### Tentativa 2 - CHANGES_REQUESTED
 - REV-003 fechado; REV-001/002 persistiram (overwrite IDE pós-captura)
 
-### Tentativa 3 — DONE
+### Tentativa 3 - DONE
 - REV-001/002/003 resolvidos com evidência shell-only no disco final
 
 ---
@@ -122,4 +122,4 @@ Tabela README dims+MD5 = disco (9/9) no instante da review.
 
 ## Veredito
 
-**DONE** — ciclo 3 (teto `maxCorrectionCycles`). Critérios e DoD PASS com evidência shell-only; `/gcp` executado (assets + docs + push). Matriz Next interim utilizável na TASK-032 sob IMP-V2-001.
+**DONE** - ciclo 3 (teto `maxCorrectionCycles`). Critérios e DoD PASS com evidência shell-only; `/gcp` executado (assets + docs + push). Matriz Next interim utilizável na TASK-032 sob IMP-V2-001.

@@ -1,7 +1,7 @@
-# Review — TASK-035
+# Review - TASK-035
 
 **Tarefa:** Presentation review vs public (se DEC-V2-011)  
-**Revisor:** Reviewer Agent (task-cycle, sessão independente — não resume Developer)  
+**Revisor:** Reviewer Agent (task-cycle, sessão independente - não resume Developer)  
 **Data:** 2026-12-07  
 **Tentativa:** 1  
 **Resultado:** DONE
@@ -10,10 +10,10 @@
 
 ## Escopo revisado
 
-- `src/features/portfolio/presentation.ts` — API review/public + comentário DEC-V2-011
-- `src/features/portfolio/presentation.test.ts` — testes de regra (default, `isReview`, `indexingPolicy`, `approvedHttps`)
-- `docs/development/TASKS.md` — outcome DEC-V2-011 + registro Developer
-- `docs/development/LOVABLE-AUDIT.md` — DEC-V2-011 Decidido (default review)
+- `src/features/portfolio/presentation.ts` - API review/public + comentário DEC-V2-011
+- `src/features/portfolio/presentation.test.ts` - testes de regra (default, `isReview`, `indexingPolicy`, `approvedHttps`)
+- `docs/development/TASKS.md` - outcome DEC-V2-011 + registro Developer
+- `docs/development/LOVABLE-AUDIT.md` - DEC-V2-011 Decidido (default review)
 - Consumers existentes: Metadata API / layout robots / avisos `isReview` (Projects, Experience, Contact, About, Footer, Case)
 - Rules: `10`, `12`, `13`, `19`, `20`
 
@@ -23,17 +23,17 @@
 
 | Critério | Resultado | Evidência |
 |---|---|---|
-| DEC-V2-011 fechada | PASS | TASKS tabela DECs + outcome documentado (default `review`); LOVABLE-AUDIT `Decidido (default review · TASK-035)` — deixou de ser `Pendente` |
+| DEC-V2-011 fechada | PASS | TASKS tabela DECs + outcome documentado (default `review`); LOVABLE-AUDIT `Decidido (default review · TASK-035)` - deixou de ser `Pendente` |
 | Parity Lovable `presentation.ts` | PASS | MCP Lovable @ `ba27f721…` ≡ Next: `PresentationMode`, `portfolioPresentation.mode: "review"`, `isReview`, `indexingPolicy` (`noindex, nofollow` / `index, follow`), `approvedHttps` |
 | DoD testes de regra + smoke | PASS | Reviewer: Vitest + smoke HTTP abaixo |
 
 ---
 
-## Evidências (Reviewer — independente)
+## Evidências (Reviewer - independente)
 
 ### Parity Lovable (MCP)
 
-`src/lib/portfolio/presentation.ts` @ `ba27f72172ee447ce09385c1d19ffcbc7da4e7be` — mesma API e default `review` que `src/features/portfolio/presentation.ts`.
+`src/lib/portfolio/presentation.ts` @ `ba27f72172ee447ce09385c1d19ffcbc7da4e7be` - mesma API e default `review` que `src/features/portfolio/presentation.ts`.
 
 ### Runner / build
 
@@ -79,4 +79,4 @@ Nenhum bloqueante (`REV-*`).
 
 ## Veredito
 
-**DONE** — DEC fechada, parity Lovable confirmada, DoD (Vitest + smoke) atendido com evidência independente.
+**DONE** - DEC fechada, parity Lovable confirmada, DoD (Vitest + smoke) atendido com evidência independente.

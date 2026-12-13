@@ -1,7 +1,7 @@
-# Review — TASK-036
+# Review - TASK-036
 
 **Tarefa:** Publicação / domínio / sitemap (quando autorizado)  
-**Revisor:** Reviewer Agent (task-cycle, sessão independente — não resume Developer 10433b11)  
+**Revisor:** Reviewer Agent (task-cycle, sessão independente - não resume Developer 10433b11)  
 **Data:** 2026-12-07  
 **Tentativa:** 1  
 **Resultado:** DONE
@@ -10,12 +10,12 @@
 
 ## Escopo revisado
 
-- `src/config/site.ts` + `src/config/site.test.ts` — `parseSiteUrl` / `getSiteUrl` / `absoluteUrl`; rejeição Lovable preview
-- `src/app/sitemap.ts` + `src/app/robots.ts` — App Router discovery
-- `src/app/layout.tsx` + `src/lib/portfolio-metadata.ts` — `metadataBase`, canonical, hreflang
-- `.env.example` — `NEXT_PUBLIC_SITE_URL` (vazio; placeholder não-canônico)
-- `docs/development/PUBLISH.md` — gap live + URLs locais preparadas
-- `docs/development/LOVABLE-AUDIT.md` — ponte IMP-V2-001 / checklist publish
+- `src/config/site.ts` + `src/config/site.test.ts` - `parseSiteUrl` / `getSiteUrl` / `absoluteUrl`; rejeição Lovable preview
+- `src/app/sitemap.ts` + `src/app/robots.ts` - App Router discovery
+- `src/app/layout.tsx` + `src/lib/portfolio-metadata.ts` - `metadataBase`, canonical, hreflang
+- `.env.example` - `NEXT_PUBLIC_SITE_URL` (vazio; placeholder não-canônico)
+- `docs/development/PUBLISH.md` - gap live + URLs locais preparadas
+- `docs/development/LOVABLE-AUDIT.md` - ponte IMP-V2-001 / checklist publish
 - Rules: `10`, `12`, `19`, `20`
 
 ---
@@ -26,11 +26,11 @@
 |---|---|---|
 | Autorização explícita (fila) | PASS | `run-state.json` mode `batch`, `taskQueue` inclui `TASK-036`; handoff `awaiting_review` ciclo 1; fila `/task-cycle` = autorização do workflow |
 | Sem vazar preview como domínio definitivo | PASS | `parseSiteUrl` rejeita `*.lovable.app` / `*.lovable.dev` / `id-preview`; Vitest cobre preview; smoke robots/sitemap/canonical só `localhost:3000`; PUBLISH marca preview como não canônico |
-| DoD — URLs live documentadas ou gap honesto | PASS | [PUBLISH.md](../PUBLISH.md): domínio live **Gap**; deploy/publish **Não**; URLs locais/preparadas documentadas |
+| DoD - URLs live documentadas ou gap honesto | PASS | [PUBLISH.md](../PUBLISH.md): domínio live **Gap**; deploy/publish **Não**; URLs locais/preparadas documentadas |
 
 ---
 
-## Evidências (Reviewer — independente)
+## Evidências (Reviewer - independente)
 
 ### Runner / build
 
@@ -55,7 +55,7 @@ Leak check (`lovable.app|lovable.dev|id-preview`) em HTML/robots/sitemap: **ause
 ### Autorização / gap
 
 - Sem inventar domínio de produção; fallback `LOCAL_SITE_URL` documentado.
-- Presentation permanece `review` (DEC-V2-011) — robots disallow alinhado.
+- Presentation permanece `review` (DEC-V2-011) - robots disallow alinhado.
 - Sem deploy live neste ciclo (honesto).
 
 ---
@@ -66,8 +66,8 @@ Nenhum bloqueante (`REV-*`).
 
 ### Observações (não-REV)
 
-- Canonical HTML sem trailing slash (`http://localhost:3000`) vs sitemap `http://localhost:3000/` — normalização Next vs entry explícita; não inventa domínio nem afeta critério.
-- Porta smoke `5036` ≠ origem bakeada `3000` — esperado sem env no build (documentado no Developer).
+- Canonical HTML sem trailing slash (`http://localhost:3000`) vs sitemap `http://localhost:3000/` - normalização Next vs entry explícita; não inventa domínio nem afeta critério.
+- Porta smoke `5036` ≠ origem bakeada `3000` - esperado sem env no build (documentado no Developer).
 
 ---
 
@@ -80,4 +80,4 @@ Nenhum bloqueante (`REV-*`).
 
 ## Veredito
 
-**DONE** — autorização de fila ok; preview rejeitado; sitemap/robots/canonical preparados; gap de URL live documentado com evidência independente.
+**DONE** - autorização de fila ok; preview rejeitado; sitemap/robots/canonical preparados; gap de URL live documentado com evidência independente.

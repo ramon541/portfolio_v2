@@ -18,7 +18,7 @@ import {
 } from "@/features/portfolio/project-state";
 
 /**
- * Projects — Lovable `PortfolioHome` projects block @ ba27f721…
+ * Projects - Lovable `PortfolioHome` projects block @ ba27f721…
  * Project cards link to their localized cases via DEC-V2-010 paths.
  */
 export function ProjectsSection({ locale }: { locale: Locale }) {
@@ -110,7 +110,7 @@ function ProjectEntry({
           <Link
             className="project-art-link"
             href={destination}
-            aria-label={`${data.name} — ${t.projects.view}`}
+            aria-label={`${data.name} - ${t.projects.view}`}
           >
             <ProjectMedia project={project} locale={locale} />
           </Link>

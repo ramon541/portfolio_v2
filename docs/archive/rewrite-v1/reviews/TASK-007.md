@@ -1,4 +1,4 @@
-# Review — TASK-007
+# Review - TASK-007
 
 **Tarefa:** Configurar fontes oficiais (`next/font`)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -38,8 +38,8 @@
 | Body/base tokenizados | PASS | `body` → `font-sans`; headings → `--font-display` |
 | Arquitetura (`01` / `04`) | PASS | Fontes em `src/config/`; layout Server Component; `next/font` (regra `09`) |
 | Escopo respeitado | PASS | Sem ThemeProvider, sem layout global de seções, sem redesign |
-| `yarn lint` | PASS | Reexecutado pelo Reviewer — exit 0 |
-| `yarn build` | PASS | Reexecutado pelo Reviewer — exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
+| `yarn lint` | PASS | Reexecutado pelo Reviewer - exit 0 |
+| `yarn build` | PASS | Reexecutado pelo Reviewer - exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
 | DoD: fontes oficiais via `next/font`, sem Geist/CDN | PASS | Famílias + wiring + lint/build conferidos independentemente |
 
 ---
@@ -61,8 +61,8 @@ Fonte Lovable: `src/styles.css` @ `91ca9ee99589a10381055b6a6aaf906457c3f0ae`.
 
 ## Observações (não bloqueantes)
 
-1. Eixos variáveis cobrem os pesos Lovable (Inter 400–600, Space Grotesk 400–700, JetBrains Mono 400–500) sem subset discreto — aceitável; TASK-031 pode afinar se necessário.
-2. `README.md` do scaffold ainda menciona Geist — fora do escopo tipográfico.
+1. Eixos variáveis cobrem os pesos Lovable (Inter 400–600, Space Grotesk 400–700, JetBrains Mono 400–500) sem subset discreto - aceitável; TASK-031 pode afinar se necessário.
+2. `README.md` do scaffold ainda menciona Geist - fora do escopo tipográfico.
 3. Página mínima ainda rotula “TASK-006”; prova tipográfica via `font-mono` / `font-display` permanece válida.
 4. Pixel-perfect de seções tipográficas fica para tarefas de UI / TASK-032.
 
@@ -76,4 +76,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Fontes oficiais Inter / Space Grotesk / JetBrains Mono configuradas via `next/font` em `src/config/fonts.ts`, aplicadas no layout com CSS variables, Geist e CDN removidos do app, alinhamento LOV-TOKEN-010–014 confirmado vs Lovable SSOT `91ca9ee…`, lint/build reexecutados com sucesso.
+**DONE** - Fontes oficiais Inter / Space Grotesk / JetBrains Mono configuradas via `next/font` em `src/config/fonts.ts`, aplicadas no layout com CSS variables, Geist e CDN removidos do app, alinhamento LOV-TOKEN-010–014 confirmado vs Lovable SSOT `91ca9ee…`, lint/build reexecutados com sucesso.

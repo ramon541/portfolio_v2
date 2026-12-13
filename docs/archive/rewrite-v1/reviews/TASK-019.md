@@ -1,4 +1,4 @@
-# Review — TASK-019
+# Review - TASK-019
 
 **Tarefa:** Hero Section  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -37,8 +37,8 @@
 | Reorg colunas ≤600 / ≥1600 | **PASS** | @599 `display:block`; @600 `1.2fr 0.8fr`; @1600 pad 90 / gap 50 / h1 72 / scene 460 / bottom MT 70 |
 | Identity-scene / hero-bottom sem overlap indevido | **PASS** | CDP overlap=false em 320/599/600/800/1100/1440/1600; scene inView + monogram `/brand/ramon-monogram.svg` @1600 |
 | Arquitetura (`06`/`04`/`05`) | **PASS** | Organism na feature; Server Component; client só `HeroSocial` + PendingButton; Container `as="section"` |
-| `yarn lint` | **PASS** | Reexecutado nesta sessão — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK |
+| `yarn lint` | **PASS** | Reexecutado nesta sessão - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + CDP/browser nesta sessão |
 
 ---
@@ -55,7 +55,7 @@ Fonte Lovable: `Hero` em `src/components/portfolio/sections.tsx` + `.hero*` / `.
 | Social | PendingButton GitHub/LinkedIn + lucide brand icons | Idem; ícones em `social-icons.tsx` (lucide 1.x removeu brands) |
 | Identity-scene | RD/001, axes, plus, orbit, Brand mark, platforms, caption, 23°/46° | Idem |
 | Hero-bottom | foot[0] / principles / scroll+ArrowDown | Idem; principles ocultos &lt;1100 |
-| CSS strategy | Desktop-first `max-width` | Mobile-first `min-width` (regra `21` / TASK-034) — bandas equivalentes; boundary 1px nos exatos 600/800/1100/1600 |
+| CSS strategy | Desktop-first `max-width` | Mobile-first `min-width` (regra `21` / TASK-034) - bandas equivalentes; boundary 1px nos exatos 600/800/1100/1600 |
 | Animações entrada | editorial/identity/orbit | Adiadas → TASK-028 |
 
 ---
@@ -83,7 +83,7 @@ Screenshots Reviewer: `review-hero-320.png`, `review-hero-1600.png`, `review-her
 ## Não comparado / limitações
 
 - Sem pixel-diff lado a lado vs baselines PNG 375/768/1440 nem matriz completa 360/375/768/1920.
-- Boundary 1px (`min-width` vs Lovable `max-width`) nos exatamente 600/800/1100/1600 — herdado da estratégia mobile-first (TASK-034); interiores das faixas OK.
+- Boundary 1px (`min-width` vs Lovable `max-width`) nos exatamente 600/800/1100/1600 - herdado da estratégia mobile-first (TASK-034); interiores das faixas OK.
 - Animações hero = TASK-028.
 - Screenshot tool viewport ≠ Emulation ocasionalmente; métricas CDP são a evidência primária de layout.
 
@@ -91,9 +91,9 @@ Screenshots Reviewer: `review-hero-320.png`, `review-hero-1600.png`, `review-her
 
 ## Observações (não bloqueantes)
 
-1. `HeroSocial` isola o client boundary para passar ícones a PendingButton (Server Components não passam function components) — correto (`04`/`05`).
+1. `HeroSocial` isola o client boundary para passar ícones a PendingButton (Server Components não passam function components) - correto (`04`/`05`).
 2. `main` com `overflow-x-clip` no shell = parity Lovable (`styles.css` base `main`).
-3. Stack/AI ausentes do shell — coerente com `sectionIds`/nav atuais (stubs só seções navegáveis).
+3. Stack/AI ausentes do shell - coerente com `sectionIds`/nav atuais (stubs só seções navegáveis).
 
 ---
 
@@ -105,4 +105,4 @@ Nenhuma (REV-* vazio).
 
 ## Veredito
 
-**DONE** — Hero pixel-faithful estático ao Lovable @ `91ca9ee…` (copy, CTAs, social pending, identity-scene, hero-bottom); feature `home` + tokens/CSS; responsivo 320/stack/hero-large e sem overlap verificados por CDP; lint/build OK; animações deferidas corretamente. `/gcp` autorizado pelo workflow.
+**DONE** - Hero pixel-faithful estático ao Lovable @ `91ca9ee…` (copy, CTAs, social pending, identity-scene, hero-bottom); feature `home` + tokens/CSS; responsivo 320/stack/hero-large e sem overlap verificados por CDP; lint/build OK; animações deferidas corretamente. `/gcp` autorizado pelo workflow.

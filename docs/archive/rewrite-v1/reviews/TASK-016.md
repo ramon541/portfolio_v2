@@ -1,4 +1,4 @@
-# Review — TASK-016
+# Review - TASK-016
 
 **Tarefa:** Preferences (PT/EN + tema)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,7 +10,7 @@
 
 ## Escopo revisado
 
-- `src/components/shared/preferences.tsx` (novo — client PT/EN + Moon/Sun)
+- `src/components/shared/preferences.tsx` (novo - client PT/EN + Moon/Sun)
 - `src/components/shared/preferences-slot.tsx` (preenchido com `Preferences`)
 - `src/components/layout/header.tsx` (`PreferencesSlot locale={locale}`)
 - `src/styles/header.css` (remoção do placeholder `.preferences-slot`)
@@ -37,8 +37,8 @@
 | Arquitetura shared (`06`) | **PASS** | Client em `components/shared/`; Header só passa `locale`; sem inventar tema de marca |
 | Theming (`17`) | **PASS** | Integra `ThemeProvider`/`ramon-theme`; não manipula `.dark` direto; light/dark do Lovable |
 | Fidelidade visual (`18`) | **PASS** | Estrutura/CSS alinhados ao Lovable Preferences; ícones Lucide Moon/Sun; gaps responsivos header herdados |
-| `yarn lint` | **PASS** | Reexecutado — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0; rotas `/`, `/pt`, `/en`, cases |
+| `yarn lint` | **PASS** | Reexecutado - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0; rotas `/`, `/pt`, `/en`, cases |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + smoke CDP (locale/tema/path/redirect/320) nesta sessão |
 
 ---
@@ -51,7 +51,7 @@ Fonte Lovable: `src/components/portfolio/preferences.tsx` + CSS Preferences @ `9
 |---|---|---|
 | Layout PT / EN + divider + icon button | `.preferences` + `.language-switch` + `.control-divider` + ghost icon | Idem (CSS em `header.css`) |
 | Locale storage | `localStorage.setItem("ramon-locale", locale)` + `lang` | Idem via `LOCALE_STORAGE_KEY` |
-| Theme persistence | `classList` + `setItem("ramon-theme", …)` | `setTheme` → ThemeProvider (`ramon-theme`) — integração correta TASK-008 |
+| Theme persistence | `classList` + `setItem("ramon-theme", …)` | `setTheme` → ThemeProvider (`ramon-theme`) - integração correta TASK-008 |
 | Links locale | `Link to="/pt"` / `"/en"` (home only) | `localeHref` preserva path (critério explícito da TASK) |
 | Ícone | `useState(dark)` pós-mount Moon/Sun | CSS `.dark` visibility (evita mismatch de hidratação; mesma aparência) |
 | a11y tema | `aria-label`/`title` = `copy[locale].theme` | Idem |
@@ -76,11 +76,11 @@ Servidor `yarn start --port 3020` após build.
 
 ## Observações (não bloqueantes)
 
-1. Lovable navega só para `/pt`\|`/en`; Next preserva path — intencional (critério de aceite).
-2. Default `system`/`prefers-color-scheme` permanece no ThemeProvider sem UI — parity TASK-008 + escopo “sem terceira opção”.
-3. Em `/` o switcher aponta para `/pt`\|`/en` (não permanece em `/`) — documentado pelo Developer; aceitável.
+1. Lovable navega só para `/pt`\|`/en`; Next preserva path - intencional (critério de aceite).
+2. Default `system`/`prefers-color-scheme` permanece no ThemeProvider sem UI - parity TASK-008 + escopo “sem terceira opção”.
+3. Em `/` o switcher aponta para `/pt`\|`/en` (não permanece em `/`) - documentado pelo Developer; aceitável.
 4. Sem pixel-perfect vs baselines PNG nesta TASK (escopo controles Header).
-5. Metadata “Create Next App” — TASK-029.
+5. Metadata “Create Next App” - TASK-029.
 
 ---
 
@@ -92,4 +92,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Preferences PT/EN + toggle sol/lua alinhados ao Lovable @ `91ca9ee…` (LOV-UI-024 / LOV-UX-004–005); persistência `ramon-locale` + ThemeProvider `ramon-theme`; PreferencesSlot preenchido; a11y OK; sem UI de tema system; lint/build e smoke CDP reexecutados com sucesso. TECH-005 → RESOLVED.
+**DONE** - Preferences PT/EN + toggle sol/lua alinhados ao Lovable @ `91ca9ee…` (LOV-UI-024 / LOV-UX-004–005); persistência `ramon-locale` + ThemeProvider `ramon-theme`; PreferencesSlot preenchido; a11y OK; sem UI de tema system; lint/build e smoke CDP reexecutados com sucesso. TECH-005 → RESOLVED.

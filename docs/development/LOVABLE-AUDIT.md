@@ -1,4 +1,4 @@
-# Auditoria — Portfólio, Ramon Dias v2 (Lovable)
+# Auditoria - Portfólio, Ramon Dias v2 (Lovable)
 
 **Data:** 2026-12-06  
 **Auditor:** Planner (Cursor)  
@@ -32,9 +32,9 @@
 | MCP `get_project` / `list_files` / `read_file` / `grep_files` @ SSOT | OK |
 | `docs/portfolio-handoff.md`, `content.ts`, `home.tsx`, `shell.tsx`, `__root.tsx`, `navigation.ts`, north-star | OK |
 | Brand kit `ramon-brand-kit-v1/` (LEIA-ME, tokens CSS/JSON, logos, manual PDF) | OK |
-| Preview HTML `id-preview` | Provável auth — capturar baselines quando possível |
-| URL pública | **Ausente** — projeto não publicado |
-| Arquivo v1 | `docs/archive/rewrite-v1/` — **não** é SSOT |
+| Preview HTML `id-preview` | Provável auth - capturar baselines quando possível |
+| URL pública | **Ausente** - projeto não publicado |
+| Arquivo v1 | `docs/archive/rewrite-v1/` - **não** é SSOT |
 
 ---
 
@@ -80,7 +80,7 @@
 | LOV-UI-026 | Case study page | `features/projects` |
 | LOV-UI-027 | Button `editorial*` | `components/ui` |
 
-shadcn usados de fato: Button, Dialog (menu). Demais UI kit Lovable = ruído scaffold — **não** portar em massa.
+shadcn usados de fato: Button, Dialog (menu). Demais UI kit Lovable = ruído scaffold - **não** portar em massa.
 
 ---
 
@@ -89,7 +89,7 @@ shadcn usados de fato: Button, Dialog (menu). Demais UI kit Lovable = ruído sca
 ### Brand kit (SSOT de marca)
 
 Ver `docs/brand/README.md` + `ramon-brand-kit-v1/tokens/*`.  
-Next (TASK-006): `src/styles/tokens.css` + `theme.css` — **HEX/sRGB do kit**.
+Next (TASK-006): `src/styles/tokens.css` + `theme.css` - **HEX/sRGB do kit**.
 
 | Família | Uso |
 |---|---|
@@ -149,7 +149,7 @@ Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 página
 | LOV-UX-001 | Skip link → `#main-content` |
 | LOV-UX-002 | Nav ativa por seção (reading line sob header) |
 | LOV-UX-003 | Menu mobile: Escape, focus return, scroll após fechar |
-| LOV-UX-004 | Collapse nav por medida real (ResizeObserver) — não só breakpoint |
+| LOV-UX-004 | Collapse nav por medida real (ResizeObserver) - não só breakpoint |
 | LOV-UX-005 | Tema light/dark toggle; system só como inicial; `ramon-theme` + anti-FOUC |
 | LOV-UX-006 | Idioma PT/EN preservando hash/posição |
 | LOV-UX-007 | WhatsApp `wa.me` + mensagem localizada; nova aba; envio manual |
@@ -205,11 +205,11 @@ Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 página
 
 | ID | Descrição | Impacto |
 |---|---|---|
-| IMP-V2-001 | Projeto Lovable **não publicado** (preview 401 / publish 404) — matriz TASK-003 = Next interim + MCP hero; re-capturar Lovable quando público | TASK-003 / TASK-032 / TASK-036 |
-| IMP-V2-002 | Canais LinkedIn/GitHub/e-mail/currículo sem dados | Contato parcial — env keys prontas; valores humanos pendentes (TASK-034) |
+| IMP-V2-001 | Projeto Lovable **não publicado** (preview 401 / publish 404) - matriz TASK-003 = Next interim + MCP hero; re-capturar Lovable quando público | TASK-003 / TASK-032 / TASK-036 |
+| IMP-V2-002 | Canais LinkedIn/GitHub/e-mail/currículo sem dados | Contato parcial - env keys prontas; valores humanos pendentes (TASK-034) |
 | IMP-V2-003 | Evidências de cases / mídias reais ausentes | Cases honestos (conceitual) |
 | IMP-V2-004 | Empresa/cargos/períodos não divulgáveis ainda | Experiência qualitativa |
-| IMP-V2-005 | Número WhatsApp não deve vazar em docs públicos | Mitigado — só `NEXT_PUBLIC_WHATSAPP_E164` / `.env.local`; `.env.example` sem número (TASK-034) |
+| IMP-V2-005 | Número WhatsApp não deve vazar em docs públicos | Mitigado - só `NEXT_PUBLIC_WHATSAPP_E164` / `.env.local`; `.env.example` sem número (TASK-034) |
 
 ---
 
@@ -232,4 +232,4 @@ Matriz QA Lovable: 320→2560 (13 larguras) × 2 temas × 2 idiomas × 3 página
 - [x] Breakpoints e gaps Next mapeados  
 - [x] Matriz LOV-RESP completa + gaps tokens Next (TASK-004 → [LOVABLE-RESP.md](./LOVABLE-RESP.md))  
 - [ ] Baselines PNG light/dark multi-viewport (TASK)  
-- [ ] Publicação Lovable ou procedimento de preview estável (TASK-036 — Next sitemap/robots/canonical preparados; domínio live pendente — [PUBLISH.md](./PUBLISH.md))
+- [ ] Publicação Lovable ou procedimento de preview estável (TASK-036 - Next sitemap/robots/canonical preparados; domínio live pendente - [PUBLISH.md](./PUBLISH.md))

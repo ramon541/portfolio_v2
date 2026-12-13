@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Button — shadcn technical base + Lovable editorial variants (TASK-010).
+ * Button - shadcn technical base + Lovable editorial variants (TASK-010).
  * Focus ring uses `--ring` (outline offset 5px, parity base.css / Lovable).
  */
 const buttonVariants = cva(
@@ -31,7 +31,7 @@ const buttonVariants = cva(
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
-        /** Hero / contact CTAs — Lovable `.hero-actions .editorial-button` min-height 48 */
+        /** Hero / contact CTAs - Lovable `.hero-actions .editorial-button` min-height 48 */
         lg: "h-[var(--hero-action-height)] min-h-[var(--hero-action-height)] rounded-md px-6 text-sm shadow-none",
         icon: "size-11",
       },

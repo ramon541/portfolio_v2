@@ -1,4 +1,4 @@
-# Review — TASK-015
+# Review - TASK-015
 
 **Tarefa:** Header responsivo  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,9 +10,9 @@
 
 ## Escopo revisado
 
-- `src/components/layout/header.tsx` (novo — client)
-- `src/components/layout/portfolio-shell.tsx` (novo — server shell + stubs)
-- `src/components/shared/preferences-slot.tsx` (novo — slot TASK-016)
+- `src/components/layout/header.tsx` (novo - client)
+- `src/components/layout/portfolio-shell.tsx` (novo - server shell + stubs)
+- `src/components/shared/preferences-slot.tsx` (novo - slot TASK-016)
 - `src/config/nav.ts` (`sectionIds` server-safe)
 - `src/styles/header.css` + import em `src/app/globals.css`
 - Páginas: `src/app/page.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/projects/[slug]/page.tsx`
@@ -42,8 +42,8 @@
 | Arquitetura (`06` / LOV-UI-021) | **PASS** | Header em `components/layout/`; client só no Header; shell server; `sectionIds` em `config/` |
 | shadcn Sheet (`16`) | **PASS** | Reuso Button/Sheet TASK-009; sem redesenhar primitivo |
 | Mobile-first / tokens (`21`) | **PASS** | `header.css` mobile-first; alturas/gaps via tokens TASK-034 |
-| `yarn lint` | **PASS** | Reexecutado — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0; rotas `/`, `/pt`, `/en`, cases |
+| `yarn lint` | **PASS** | Reexecutado - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0; rotas `/`, `/pt`, `/en`, cases |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + CDP 320–1440 refeitos nesta sessão |
 
 ---
@@ -60,7 +60,7 @@ Fonte Lovable: `src/components/portfolio/header.tsx` + `src/styles.css` @ `91ca9
 | Compact nav | `max-width: 1100` gap 20 / mr 15 | `min-width: 68.75rem` full; abaixo compact |
 | Observer | rootMargin `-20% 0px -55% 0px` | Idem |
 | Skip / Sheet / Brand | skip `#main`; Sheet Title/Desc; Brand link | Idem (+ `aria-label` no mobile-nav) |
-| Preferences | `<Preferences />` | Slot vazio (TASK-016) — autorizado |
+| Preferences | `<Preferences />` | Slot vazio (TASK-016) - autorizado |
 
 ---
 
@@ -75,17 +75,17 @@ Servidor `yarn start --port 3015` após build. Viewports: 320, 799, 800, 1099, 1
 | 800 | 88 / desktop | gap 20 / mr 15 | false |
 | 1099 | 88 / desktop | gap 20 / mr 15 (compact) | false |
 | 1100+ / 1440 | 88 / desktop | gap 30 / mr 40 | false |
-| Case page | Header `casePage` | hrefs `/pt#…`; Brand `/pt` | — |
+| Case page | Header `casePage` | hrefs `/pt#…`; Brand `/pt` | - |
 
 ---
 
 ## Observações (não bloqueantes)
 
-1. Boundary 1px @800/@1100 (ladder `min-width` vs Lovable `max-width`) — herdado TASK-034; documentado.
+1. Boundary 1px @800/@1100 (ladder `min-width` vs Lovable `max-width`) - herdado TASK-034; documentado.
 2. `:focus` do skip via CDP programmatic não elevou `top:12px` de forma confiável; regra CSS presente e idêntica ao Lovable.
 3. Preferences UI completa = TASK-016.
 4. Seções = stubs com ids (Fase 5); sem pixel-perfect vs baselines PNG nesta TASK.
-5. Metadata scaffold (“Create Next App”) — TASK-029.
+5. Metadata scaffold (“Create Next App”) - TASK-029.
 
 ---
 
@@ -97,4 +97,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Header sticky + nav desktop + Sheet mobile + skip link + IntersectionObserver alinhados ao Lovable @ `91ca9ee…` (LOV-UI-021 / LOV-UX-001–003); tokens 73/88 e compactação ≤1100; Preferences como slot; lint/build e smoke CDP reexecutados com sucesso.
+**DONE** - Header sticky + nav desktop + Sheet mobile + skip link + IntersectionObserver alinhados ao Lovable @ `91ca9ee…` (LOV-UI-021 / LOV-UX-001–003); tokens 73/88 e compactação ≤1100; Preferences como slot; lint/build e smoke CDP reexecutados com sucesso.

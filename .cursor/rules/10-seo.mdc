@@ -24,7 +24,7 @@ Usar recursos nativos do Next.js App Router.
 
 ## Rich results
 
-- JSON-LD apenas com dados verificáveis (Person, ProfessionalService, Project — quando aplicável).
+- JSON-LD apenas com dados verificáveis (Person, ProfessionalService, Project - quando aplicável).
 - Alt text em imagens informativas; decorativas tratadas corretamente.
 
 ## Proibido

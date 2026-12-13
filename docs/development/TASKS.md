@@ -1,4 +1,4 @@
-# TASKS — Portfólio Ramon Dias (Next.js) · rewrite-v2
+# TASKS - Portfólio Ramon Dias (Next.js) · rewrite-v2
 
 **Projeto Next:** `portfolio_v2`  
 **Branch:** `rewrite-v2`  
@@ -8,7 +8,7 @@
 **Marca:** [docs/brand/README.md](../brand/README.md) · kit `ramon-brand-kit-v1/`  
 **Auditoria:** [LOVABLE-AUDIT.md](./LOVABLE-AUDIT.md)  
 **Reviews:** [reviews/](./reviews/)  
-**Arquivo v1:** [docs/archive/rewrite-v1/](../archive/rewrite-v1/) — **não** usar como SSOT visual  
+**Arquivo v1:** [docs/archive/rewrite-v1/](../archive/rewrite-v1/) - **não** usar como SSOT visual  
 **Workflow:** `.cursor/rules/19-task-workflow.mdc` · skill `task-cycle` (modo `all` = sem teto)
 
 ---
@@ -111,11 +111,11 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 
 | ID | Descrição | Status |
 |---|---|---|
-| IMP-V2-001 | Lovable não publicado — preview `id-preview` HTTP **401**; app publicado **404**. Matriz TASK-003 = Next interim (Playwright anti-tile) + `hero-mcp-official.png` (MCP). IDE CDP 1440 tileia ~566px. Re-capturar do Lovable quando público/auth headless estável | Mitigado (parcial) |
+| IMP-V2-001 | Lovable não publicado - preview `id-preview` HTTP **401**; app publicado **404**. Matriz TASK-003 = Next interim (Playwright anti-tile) + `hero-mcp-official.png` (MCP). IDE CDP 1440 tileia ~566px. Re-capturar do Lovable quando público/auth headless estável | Mitigado (parcial) |
 | IMP-V2-002 | LinkedIn / GitHub / e-mail / currículo sem dados | Aberto (env keys prontas; valores humanos pendentes) |
 | IMP-V2-003 | Evidências/mídias reais dos cases ausentes | Aberto |
 | IMP-V2-004 | Empresa/cargos/períodos não divulgáveis | Aberto |
-| IMP-V2-005 | WhatsApp só em config/env — não em docs | Mitigado (política env + `.env.example` vazio + gitignore) |
+| IMP-V2-005 | WhatsApp só em config/env - não em docs | Mitigado (política env + `.env.example` vazio + gitignore) |
 
 ---
 
@@ -145,9 +145,9 @@ Ver regra `19`. Status: `PENDING` · `IN_PROGRESS` · `READY_FOR_REVIEW` · `IN_
 
 ---
 
-## Fase 0 — Fundação SSOT
+## Fase 0 - Fundação SSOT
 
-### TASK-001 — Versionar brand kit + vincular SSOT Lovable v2
+### TASK-001 - Versionar brand kit + vincular SSOT Lovable v2
 
 **Status:** DONE  
 **Fase:** 0 · **Prioridade:** P0 · **Complexidade:** S · **Tipo:** DOCS/CONFIG  
@@ -183,7 +183,7 @@ Reviewer confirma referências cruzadas sem drift de project ID/commit.
 
 ---
 
-### TASK-002 — Exportar logos/favicons do kit para `public/`
+### TASK-002 - Exportar logos/favicons do kit para `public/`
 
 **Status:** DONE
 **Fase:** 0 · **Prioridade:** P0 · **Complexidade:** S · **Tipo:** ASSETS/DOCS
@@ -207,8 +207,8 @@ Diff de assets + lint paths; Reviewer confere origem kit.
 - **Arquivos:** `public/brand/*`, `public/favicon-light.svg`, `public/favicon-dark.svg`, `public/favicon-light.ico`, `public/favicon-dark.ico`, `public/favicon-light-32.png`, `public/favicon-dark-32.png`, `public/brand/README.md`, `docs/brand/README.md`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
 - **Decisões técnicas:** Paths públicos estáveis espelham nomes do kit (`ramon-combinada-*`, `ramon-simbolo-*`); favicons primários na raiz como Lovable (`/favicon-light.svg` / `/favicon-dark.svg`); ICO/32 são companions oficiais do kit (não inventados); componente React Brand permanece na TASK-011.
 - **Verificações:** `cmp` byte-a-byte kit→`public` (SVG combinada/símbolo/favicon light+dark); `sha256` prefixos registrados; `layout.tsx` icons = Lovable `__root` links; sem alteração de código TS/TSX → lint/build não reexecutados.
-- **Commits:** nenhum (ciclo automático — Developer sem commit)
-- **Evidências:** `cmp` OK em 6 SVGs; sha256[:16] — favicon-light `59b5f4ddbe2c5a82`, favicon-dark `0a12dad5a67dc3cd`, combinada-light `6109fd3e60e482ab`, combinada-dark `b30026bf1b6de80b`, simbolo-light `555a655a7f5da292`, simbolo-dark `5cec8a83079434c9`; Lovable MCP `read_file` `__root.tsx` @ `ba27f721…` confirma `/favicon-light.svg` + `/favicon-dark.svg`.
+- **Commits:** nenhum (ciclo automático - Developer sem commit)
+- **Evidências:** `cmp` OK em 6 SVGs; sha256[:16] - favicon-light `59b5f4ddbe2c5a82`, favicon-dark `0a12dad5a67dc3cd`, combinada-light `6109fd3e60e482ab`, combinada-dark `b30026bf1b6de80b`, simbolo-light `555a655a7f5da292`, simbolo-dark `5cec8a83079434c9`; Lovable MCP `read_file` `__root.tsx` @ `ba27f721…` confirma `/favicon-light.svg` + `/favicon-dark.svg`.
 - **Limitações:** Variantes sky/cyber/preto/branco e assinatura não copiadas (permanecem no kit; não usadas pelo Lovable no chrome); Brand React inline = TASK-011.
 - **Bloqueios:** nenhum
 - **Próximo estado sugerido:** READY_FOR_REVIEW
@@ -223,7 +223,7 @@ Diff de assets + lint paths; Reviewer confere origem kit.
 
 ---
 
-### TASK-003 — Baselines preview / evidências visuais v2
+### TASK-003 - Baselines preview / evidências visuais v2
 
 **Status:** DONE · **Fase:** 0 · **P1** · **Deps:** TASK-001  
 
@@ -255,23 +255,23 @@ Baselines utilizáveis pelo Reviewer na TASK-032. Ciclo 3: Chromium CDP anti-til
 - **Evidências:** MCP unpublished + SSOT SHA; curl 401/404; `identify`/`md5sum`; PIL faixas 566 bit-idênticas em light/dark `w1440.png` (mse=0); `w768` 768×900 tiled; `hero-mcp-official` 1920×1080 ok; drift MD5 mid-review
 - **Commits:** nenhum (`/gcp` não executado)
 
-#### Registro (Developer) — ciclo 2
+#### Registro (Developer) - ciclo 2
 
 - **Ciclo:** 2 (correção REV-001 / REV-002 / REV-003)
-- **Resumo:** Regenerou matriz + `projects-1440` via Chromium CDP; README atualizado. Artefatos finais no disco foram sobrescritos por tooling IDE (~566 tile) antes da review — falhou re-review.
+- **Resumo:** Regenerou matriz + `projects-1440` via Chromium CDP; README atualizado. Artefatos finais no disco foram sobrescritos por tooling IDE (~566 tile) antes da review - falhou re-review.
 - **Limitações:** Overwrite pós-captura (README mtime < PNG mtime)
 - **Review:** `docs/development/reviews/TASK-003.md`
 
-#### Registro (Reviewer) — ciclo 2
+#### Registro (Reviewer) - ciclo 2
 
 - **Ciclo:** 2 → `CHANGES_REQUESTED`
 - **Veredito:** CHANGES_REQUESTED
-- **Issues:** REV-001 (high) ainda aberto — `w1440` light/dark mse@566=0 no disco final; REV-002 (medium) README ≠ disco; REV-003 **RESOLVIDO** (`projects-1440` ok)
+- **Issues:** REV-001 (high) ainda aberto - `w1440` light/dark mse@566=0 no disco final; REV-002 (medium) README ≠ disco; REV-003 **RESOLVIDO** (`projects-1440` ok)
 - **Evidências:** `identify`/`md5sum`/PIL; overwrite pós-doc
 - **Commits:** nenhum (`/gcp` não executado)
 - **Nota:** ciclo 3 = último antes do teto `maxCorrectionCycles=3`
 
-#### Registro (Developer) — ciclo 3
+#### Registro (Developer) - ciclo 3
 
 - **Ciclo:** 3 (correção REV-001 / REV-002; REV-003 já ok)
 - **Resumo:** Recapturou matriz `w{375,768,1440}` light/dark em `/tmp/task003-stable` via Chromium headless + CDP Emulation/`Page.captureScreenshot`; validou dims **375×812 / 768×1024 / 1440×900** + anti-tile mse@566 ≫ 0; `install -m 444` para baselines; reescreveu README com `identify`+`md5sum` do disco final; preservou `projects-1440` e `hero-mcp-official`. Sem produto.
@@ -283,18 +283,18 @@ Baselines utilizáveis pelo Reviewer na TASK-032. Ciclo 3: Chromium CDP anti-til
 - **Próximo estado sugerido:** READY_FOR_REVIEW
 - **Review:** `docs/development/reviews/TASK-003.md`
 
-#### Registro (Reviewer) — ciclo 3
+#### Registro (Reviewer) - ciclo 3
 
 - **Ciclo:** 3 → `DONE`
 - **Veredito:** DONE
 - **Issues:** REV-001/002/003 **RESOLVIDOS**
-- **Evidências:** shell-only `identify`/`md5sum`/PIL — dims 375×812 / 768×1024 / 1440×900; README MD5 9/9 = disco; mse@566 light/w1440≈2087 dark/w1440≈2054 projects≈1092/1451; temas `#F7F7F7`/`#0369a1` e `#101010`/`#22d3ee`; MCP unpublished + SSOT `ba27f721…`; `hero-mcp-official` 1920×1080 preservado
+- **Evidências:** shell-only `identify`/`md5sum`/PIL - dims 375×812 / 768×1024 / 1440×900; README MD5 9/9 = disco; mse@566 light/w1440≈2087 dark/w1440≈2054 projects≈1092/1451; temas `#F7F7F7`/`#0369a1` e `#101010`/`#22d3ee`; MCP unpublished + SSOT `ba27f721…`; `hero-mcp-official` 1920×1080 preservado
 - **Review:** `docs/development/reviews/TASK-003.md`
 - **Commits:** `970431b` · `3ffde89` · `36fd866` · `ff5d135` · `d5bf653` · `88db5cc` · `4f963b0`
 
 ---
 
-### TASK-004 — Auditoria responsiva Lovable v2
+### TASK-004 - Auditoria responsiva Lovable v2
 
 **Status:** DONE  
 **Fase:** 0 · **Prioridade:** P0 · **Complexidade:** M · **Tipo:** DOCS  
@@ -316,21 +316,21 @@ Alimenta TASK-009 e critérios de TASK-032.
 - **Resumo:** Matriz LOV-RESP completa em anexo (MQs 1199/1023/767/389 + reduced-motion; gutters 48/32/20/16; max 1200; grid 12-col real vs intenção 12/8/4; hero compacto + Evolution Lines reduzido ≤767/389). Gaps G1–G10 vs Next/kit documentados para TASK-009/032.
 - **Arquivos:** `docs/development/LOVABLE-RESP.md`, `docs/development/LOVABLE-AUDIT.md`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
 - **Evidências:** MCP `get_project` (SHA = SSOT); `grep_files`/`read_file` `src/styles.css` @ `ba27f721…` (MQs L1477–1848, container L217–220, hero-art mobile L1594–1604); handoff; `graphics.tsx` sizes; `shell.tsx` ResizeObserver; Next `Container` `px-6` + ausência de `tokens/responsive.css`
-- **Limitações:** Sem baselines PNG/CDP de preview (TASK-003 / IMP-V2-001); “8/4” só no handoff — CSS não usa `repeat(8|4)`
+- **Limitações:** Sem baselines PNG/CDP de preview (TASK-003 / IMP-V2-001); “8/4” só no handoff - CSS não usa `repeat(8|4)`
 - **Review:** `docs/development/reviews/TASK-004.md`
 
 #### Registro (Reviewer)
 
 - **Veredito:** DONE (ciclo 1)
 - **Review:** `docs/development/reviews/TASK-004.md`
-- **Evidências:** MCP `get_project` SHA = SSOT; `styles.css` MQs/gutters/hero/Evolution Lines @ `ba27f721…`; handoff 12/8/4 + matriz 156; Next `Container`/`base.css`/kit — G1–G10 confirmados
+- **Evidências:** MCP `get_project` SHA = SSOT; `styles.css` MQs/gutters/hero/Evolution Lines @ `ba27f721…`; handoff 12/8/4 + matriz 156; Next `Container`/`base.css`/kit - G1–G10 confirmados
 - **Issues:** nenhuma
 
 ---
 
 
 
-### TASK-005 — Confirmar DEC i18n (path vs `?lang=`)
+### TASK-005 - Confirmar DEC i18n (path vs `?lang=`)
 
 **Status:** DONE  
 **Fase:** 0 · **Prioridade:** P0 · **Complexidade:** S · **Tipo:** DOCS/DEC  
@@ -339,7 +339,7 @@ Alimenta TASK-009 e critérios de TASK-032.
 
 
 #### Objetivo
-Fechar DEC-V2-010: path `/pt` `/en` (legado Next) vs search Lovable — com parity de copy e preservação de hash.
+Fechar DEC-V2-010: path `/pt` `/en` (legado Next) vs search Lovable - com parity de copy e preservação de hash.
 
 #### Critérios
 - [x] DEC registrada em TASKS  
@@ -348,9 +348,9 @@ Fechar DEC-V2-010: path `/pt` `/en` (legado Next) vs search Lovable — com pari
 #### DoD
 DEC aprovada pelo responsável (ou default path documentado).
 
-#### DEC-V2-010 — Outcome
+#### DEC-V2-010 - Outcome
 
-**Decisão:** path locale no App Router (`/pt`, `/en`) — **default path documentado** (responsável indisponível; DoD permite).
+**Decisão:** path locale no App Router (`/pt`, `/en`) - **default path documentado** (responsável indisponível; DoD permite).
 
 | Dimensão | Lovable v2 (SSOT UI) | Next (alvo rewrite-v2) |
 |---|---|---|
@@ -364,10 +364,10 @@ DEC aprovada pelo responsável (ou default path documentado).
 | Persistência | URL search | path + `localStorage ramon-locale` (TASK-017; já previsto no scaffold) |
 
 **Rationale (default path):**
-1. **App Router / SEO** — URLs estáveis por idioma, `generateStaticParams`, metadata/hreflang por path (TASK-029); search `?lang=` é frágil para indexação e compartilhamento.
-2. **Parity de copy** — mesmo inventário bilíngue Lovable; só muda o *carrier* do locale (path vs search), não o conteúdo.
-3. **Scaffold existente** — `src/app/[locale]/`, `config/locale.ts` (`LOCALES=["pt","en"]`) já alinhados ao path; reverter para search seria regressão arquitetural sem ganho de fidelidade visual.
-4. **Hash** — preservável no switcher path (como no v1); Lovable preserva via TanStack `navigate({ hash })` — comportamento UX equivalente obrigatório na TASK-017.
+1. **App Router / SEO** - URLs estáveis por idioma, `generateStaticParams`, metadata/hreflang por path (TASK-029); search `?lang=` é frágil para indexação e compartilhamento.
+2. **Parity de copy** - mesmo inventário bilíngue Lovable; só muda o *carrier* do locale (path vs search), não o conteúdo.
+3. **Scaffold existente** - `src/app/[locale]/`, `config/locale.ts` (`LOCALES=["pt","en"]`) já alinhados ao path; reverter para search seria regressão arquitetural sem ganho de fidelidade visual.
+4. **Hash** - preservável no switcher path (como no v1); Lovable preserva via TanStack `navigate({ hash })` - comportamento UX equivalente obrigatório na TASK-017.
 
 **Fora de escopo desta DEC:** implementar rotas (TASK-015); Preferences switcher (TASK-017); redirect opcional `?lang=en`→`/en` (YAGNI).
 
@@ -384,7 +384,7 @@ DEC aprovada pelo responsável (ou default path documentado).
 | `/en/projects/terra-valor` | `en` | Case Terra Valor EN |
 | `not-found` (por locale) | `pt` \| `en` | 404 localizado |
 
-Locale inválido ou slug fora de `{cinemap,terra-valor}` → `notFound()`. Sem Pulse/Nexus. Segmento de case em inglês (`projects`) sob prefixo de locale — adaptação App Router; path Lovable `/projetos/*` não é espelhado literalmente.
+Locale inválido ou slug fora de `{cinemap,terra-valor}` → `notFound()`. Sem Pulse/Nexus. Segmento de case em inglês (`projects`) sob prefixo de locale - adaptação App Router; path Lovable `/projetos/*` não é espelhado literalmente.
 
 #### Registro (Developer)
 
@@ -392,10 +392,10 @@ Locale inválido ou slug fora de `{cinemap,terra-valor}` → `notFound()`. Sem P
 - **Resumo:** Fechou DEC-V2-010 com **default path** (`/pt`,`/en`); mapeou rotas Lovable search→Next path; definiu tabela de rotas alvo para TASK-015 com parity de copy e requisito de preservação de hash.  
 - **Arquivos:** `docs/development/TASKS.md`, `docs/development/LOVABLE-AUDIT.md`, `src/config/locale.ts`, `.cursor/workflow/handoff.json`  
 - **Decisões técnicas:** Path locale (não `?lang=`); códigos path `pt`/`en` ↔ conteúdo/html `pt-BR`/`en`; cases sob `/[locale]/projects/{cinemap\|terra-valor}`; `/` permanece PT.  
-- **Verificações:** MCP Lovable @ `ba27f721…` — `settings.ts` (`validatePortfolioSearch`), `preferences.tsx` (`search.lang` + hash), `__root.tsx`, `projetos.cinemap.tsx`, `index.tsx`, `AGENTS.md` (search state); Next — `src/config/locale.ts`, `src/app/[locale]/page.tsx`, `src/app/page.tsx`, stubs cases.  
-- **Commits:** nenhum (ciclo automático — Developer sem commit)  
+- **Verificações:** MCP Lovable @ `ba27f721…` - `settings.ts` (`validatePortfolioSearch`), `preferences.tsx` (`search.lang` + hash), `__root.tsx`, `projetos.cinemap.tsx`, `index.tsx`, `AGENTS.md` (search state); Next - `src/config/locale.ts`, `src/app/[locale]/page.tsx`, `src/app/page.tsx`, stubs cases.  
+- **Commits:** nenhum (ciclo automático - Developer sem commit)  
 - **Evidências:** Lovable idioma = search; Next scaffold = path; DoD “default path documentado” aplicado.  
-- **Limitações:** Sem aprovação humana explícita do responsável — default path por DoD; rotas não implementadas (TASK-015); switcher/hash runtime = TASK-017.  
+- **Limitações:** Sem aprovação humana explícita do responsável - default path por DoD; rotas não implementadas (TASK-015); switcher/hash runtime = TASK-017.  
 - **Bloqueios:** nenhum  
 - **Próximo estado sugerido:** READY_FOR_REVIEW  
 - **Review:** `docs/development/reviews/TASK-005.md`  
@@ -404,14 +404,14 @@ Locale inválido ou slug fora de `{cinemap,terra-valor}` → `notFound()`. Sem P
 
 - **Veredito:** DONE  
 - **Issues:** nenhuma  
-- **Evidências:** MCP Lovable @ `ba27f721…` — `settings.ts`, `preferences.tsx` (hash), `__root.tsx`, `AGENTS.md`; Next `locale.ts` + `app/[locale]`; guia `next/dist/docs/app/guides/internationalization.md`  
+- **Evidências:** MCP Lovable @ `ba27f721…` - `settings.ts`, `preferences.tsx` (hash), `__root.tsx`, `AGENTS.md`; Next `locale.ts` + `app/[locale]`; guia `next/dist/docs/app/guides/internationalization.md`  
 - **Commits:** `f5e2756` (docs DEC), `03e75ee` (docs aprovação)  
 
 ---
 
-## Fase 2 — Design System
+## Fase 2 - Design System
 
-### TASK-006 — Extrair Design Tokens
+### TASK-006 - Extrair Design Tokens
 
 **Status:** DONE · **Fase:** 2 · **P0** · **Deps:** TASK-001
 
@@ -433,7 +433,7 @@ Smoke visual tokens; lint/build.
 - **Arquivos:** `src/styles/tokens.css`, `src/styles/theme.css`, `src/styles/base.css`, `src/app/globals.css`, `docs/development/LOVABLE-AUDIT.md`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
 - **Decisões técnicas:** HEX/sRGB do kit como SSOT de cor no Next; Lovable `styles.css` usa OKLCH equivalentes (comentário oficial); sem inventar conversão; `@theme inline` mapeia `accent-text`/`brand`/`logo`/`primary-hover`/`primary-active`; dark via `.dark` + `[data-theme=dark]`; kit em `ramon-brand-kit-v1/` permanece fonte canônica versionada (cópia adaptada em `src/styles`).
 - **Verificações:** `yarn lint`; `yarn build`; CDP smoke `/` light+dark (computed tokens).
-- **Commits:** nenhum (ciclo automático — Developer sem commit)
+- **Commits:** nenhum (ciclo automático - Developer sem commit)
 - **Evidências:** light `--background:#f7f7f7` `--primary/#accent-text:#0369a1` `--brand:#22d3ee` `--logo:#111` `--primary-hover:#075985` `--primary-active:#0c4a6e`; dark `--background:#101010` `--primary/#accent-text/#brand:#22d3ee` `--logo:#f5f5f5` `--primary-hover:#67e8f9` `--primary-active:#06b6d4`; bodyBg light `rgb(247,247,247)` / dark `rgb(16,16,16)`; eyebrow `text-accent-text` → `rgb(3,105,161)`; lint exit 0; build exit 0 (Next 16.5.0).
 - **Limitações:** `--overlay` / motion Lovable não portados (fora dos critérios; chrome/motion em TASK-008/028); breakpoints responsivos = TASK-009; fontes `next/font` já presentes (TASK-007 formal); zinc-* default Tailwind ainda no layer theme (não usado como identidade).
 - **Bloqueios:** nenhum
@@ -450,7 +450,7 @@ Smoke visual tokens; lint/build.
 
 ---
 
-### TASK-007 — Fontes oficiais
+### TASK-007 - Fontes oficiais
 
 **Status:** DONE · **Fase:** 2 · **P0** · **Deps:** TASK-001  
 
@@ -472,7 +472,7 @@ Network/fonts + build.
 - **Decisões técnicas:** Variáveis `--ramon-font-body|display|mono` são propriedade exclusiva do `next/font` (className no `<html>`); `@theme` mapeia para `font-sans|display|mono`; corpo = Geist; display = Space Grotesk em h1–h3 (parity Lovable `styles.css` + hero `#hero-title`); mono = Geist Mono; removidas strings de família em `tokens.css` para não sobrescrever a cascade.  
 - **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); `yarn start` + curl CSS/`woff2` 200; `@font-face` Geist / Space Grotesk / Geist Mono self-hosted; sem Inter/JetBrains/`fonts.googleapis` em `src/` (exceto comentário de exclusão)  
 - **Evidências:** html com 3 `*_variable` next/font; CSS `--ramon-font-body|display|mono`; Network `/_next/static/media/*.woff2` 200; body/h1/mono resolvem famílias oficiais  
-- **Limitações:** Hero Section (TASK-020) ainda não monta `#hero-title` — regra de display já cobre h1; usos explícitos extras Lovable (`.hero-role`, menu, etc.) entram com seções; sem commit/push (ciclo automático); sem comparação pixel-perfect tipográfica vs preview  
+- **Limitações:** Hero Section (TASK-020) ainda não monta `#hero-title` - regra de display já cobre h1; usos explícitos extras Lovable (`.hero-role`, menu, etc.) entram com seções; sem commit/push (ciclo automático); sem comparação pixel-perfect tipográfica vs preview  
 - **Review:** `docs/development/reviews/TASK-007.md`  
 
 #### Registro (Reviewer)
@@ -485,7 +485,7 @@ Network/fonts + build.
 
 ---
 
-### TASK-008 — ThemeProvider + anti-FOUC
+### TASK-008 - ThemeProvider + anti-FOUC
 
 **Status:** DONE · **Fase:** 2 · **P0** · **Deps:** TASK-006  
 
@@ -504,7 +504,7 @@ CDP smoke tema.
 - **Ciclo:** 1  
 - **Resumo:** Alinhou anti-FOUC ao ScriptOnce Lovable (`p==='dark'||(p!=='light'&&prefers-color-scheme)`); `ThemeProvider` next-themes (`ramon-theme`, `.dark`, system só default, themes light/dark); helpers `readThemePreference`/`resolveTheme`/`nextTheme` parity Lovable settings. Sem UI de tema (TASK-017).  
 - **Arquivos:** `src/components/providers/theme-config.ts`, `src/components/providers/theme-provider.tsx`, `src/app/layout.tsx` (já wired), `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
-- **Verificações:** `yarn lint` 0; `yarn build` 0; CDP `localhost:3470` — `ramon-theme=dark` reload → `.dark` + bg `#101010` / primary `#22d3ee`; `light` reload → sem `.dark` + bg `#f7f7f7` / primary `#0369a1`; sem seletor System no DOM  
+- **Verificações:** `yarn lint` 0; `yarn build` 0; CDP `localhost:3470` - `ramon-theme=dark` reload → `.dark` + bg `#101010` / primary `#22d3ee`; `light` reload → sem `.dark` + bg `#f7f7f7` / primary `#0369a1`; sem seletor System no DOM  
 - **Limitações:** Toggle Preferences = TASK-017; sem commit/push  
 - **Review:** `docs/development/reviews/TASK-008.md`  
 
@@ -518,7 +518,7 @@ CDP smoke tema.
 
 ---
 
-### TASK-009 — Responsive tokens + breakpoints v2
+### TASK-009 - Responsive tokens + breakpoints v2
 
 **Status:** DONE · **Fase:** 2 · **P0** · **Deps:** TASK-004, TASK-006  
 
@@ -551,9 +551,9 @@ Reviewer valida contra TASK-004.
 
 ---
 
-## Fase 3 — Primitivos e conteúdo
+## Fase 3 - Primitivos e conteúdo
 
-### TASK-010 — Button editorial + Sheet/Dialog menu
+### TASK-010 - Button editorial + Sheet/Dialog menu
 
 **Status:** DONE · **Fase:** 3 · **P0** · **Deps:** TASK-006  
 
@@ -587,7 +587,7 @@ Story/smoke + lint.
 
 ---
 
-### TASK-011 — Brand + favicon
+### TASK-011 - Brand + favicon
 
 **Status:** DONE · **Fase:** 3 · **P0** · **Deps:** TASK-002, TASK-006  
 
@@ -604,8 +604,8 @@ Comparação visual vs kit.
 #### Progresso
 - **Resumo:** Portou `Brand` Lovable (combinada + `symbolOnly`) para `components/shared` com fills `--logo` / `--primary`; CSS `.brand-mark`/`.brand-wordmark`; favicons já em `layout.tsx` (TASK-002); smoke scaffold vs assets kit.
 - **Arquivos:** `src/components/shared/brand.tsx`, `src/styles/components/brand.css`, `src/app/globals.css`, `src/components/shared/brand-smoke.tsx`, `src/components/shared/scaffold-placeholder.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
-- **Decisões técnicas:** Inline SVG (sem `img`+filtro) — parity Lovable `brand.tsx` @ ba27f721…; paths idênticos ao kit combinada/símbolo; ponto separado com `var(--primary)`; favicons SVG light/dark via Metadata API (sem alteração nesta TASK — já corretos).
-- **Verificações:** `node` path cmp kit↔Brand (mono/word+period true); `yarn lint` exit 0; `yarn build` exit 0; CDP smoke `:3482` — viewBox combinada `829.828×147`, symbol `505×366`, fills `var(--logo)`/`var(--primary)`, 0 filters, favicons `/favicon-light.svg` + `/favicon-dark.svg`.
+- **Decisões técnicas:** Inline SVG (sem `img`+filtro) - parity Lovable `brand.tsx` @ ba27f721…; paths idênticos ao kit combinada/símbolo; ponto separado com `var(--primary)`; favicons SVG light/dark via Metadata API (sem alteração nesta TASK - já corretos).
+- **Verificações:** `node` path cmp kit↔Brand (mono/word+period true); `yarn lint` exit 0; `yarn build` exit 0; CDP smoke `:3482` - viewBox combinada `829.828×147`, symbol `505×366`, fills `var(--logo)`/`var(--primary)`, 0 filters, favicons `/favicon-light.svg` + `/favicon-dark.svg`.
 - **Issues:** nenhuma
 - **Evidências:** path match kit SVG; CDP dark: logo `#f5f5f5` / period `#22d3ee`; screenshot smoke inline ≈ kit assets; Lovable MCP `brand.tsx` + styles `.brand-mark` width 160/140.
 - **Limitações:** Header/Footer wiring = TASK-016/018; companions ICO/PNG-32 não ligados no metadata (Lovable também só SVG + prefers-color-scheme).
@@ -617,12 +617,12 @@ Comparação visual vs kit.
 
 
 
-### TASK-012 — Conteúdo bilíngue
+### TASK-012 - Conteúdo bilíngue
 
 **Status:** DONE · **Fase:** 3 · **P0** · **Deps:** TASK-001  
 
 #### Objetivo
-Portar `content`, cases, projectRecords, contacts schema, experience model — sem inventar dados.
+Portar `content`, cases, projectRecords, contacts schema, experience model - sem inventar dados.
 
 #### Critérios
 - [x] PT/EN parity Lovable  
@@ -646,7 +646,7 @@ Diff de strings vs Lovable amostral; build.
 ---
 
 
-### TASK-013 — Layout primitives
+### TASK-013 - Layout primitives
 
 **Status:** DONE · **Fase:** 3 · **P1** · **Deps:** TASK-006, TASK-007, TASK-009  
 
@@ -671,7 +671,7 @@ Smoke layout 320–1440.
 
 ---
 
-### TASK-014 — Graphics
+### TASK-014 - Graphics
 
 **Status:** DONE · **Fase:** 3 · **P1** · **Deps:** TASK-006  
 
@@ -696,14 +696,14 @@ Visual hero/projects.
 
 ---
 
-## Fase 4 — Chrome e rotas
+## Fase 4 - Chrome e rotas
 
-### TASK-015 — Rotas App Router
+### TASK-015 - Rotas App Router
 
 **Status:** DONE · **Fase:** 4 · **P0** · **Deps:** TASK-005, TASK-012  
 
 #### Objetivo
-Home + cases CineMap/Terra Valor + 404/error localizados conforme DEC-V2-010 (**path** `/pt` `/en` — ver rotas alvo na TASK-005).
+Home + cases CineMap/Terra Valor + 404/error localizados conforme DEC-V2-010 (**path** `/pt` `/en` - ver rotas alvo na TASK-005).
 
 #### Critérios
 - [x] Rotas estáveis (`/`, `/pt`, `/en`, `/[locale]/projects/{cinemap,terra-valor}`, not-found)  
@@ -725,7 +725,7 @@ Build routes + navegação smoke.
 ---
 
 
-### TASK-016 — Header
+### TASK-016 - Header
 
 **Status:** DONE · **Fase:** 4 · **P0** · **Deps:** TASK-010, TASK-011, TASK-013, TASK-015  
 
@@ -743,7 +743,7 @@ CDP teclado/menu + visual.
 - **Resumo:** Implementou Header Lovable @ ba27f721…: skip `#main-content`, Brand combinada, nav 5 itens (incl. Expertise), active section (reading line), collapse por ResizeObserver, menu Dialog com Escape/focus return/scroll pós-fechar; PreferencesSlot placeholder (TASK-017).
 - **Arquivos:** `src/components/layout/header.tsx`, `src/components/layout/preferences-slot.tsx`, `src/features/portfolio/hooks/{use-active-section,use-nav-collapse}.ts`, `src/styles/components/header.css`, `src/app/globals.css`, `src/components/shared/{scaffold-placeholder,header-smoke}.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
 - **Decisões técnicas:** Dialog Radix (parity Lovable `onCloseAutoFocus`) em vez de Sheet com close duplicado; PreferencesSlot reserva largura para medida; Header no scaffold até TASK-019; cases ainda sem chrome (shell).
-- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0; CDP `:3491` — skip→`#main-content`; nav 5 + Expertise (`/pt#…`); collapse 390 (`data-nav-collapsed=true`, trigger flex); menu Dialog 5 links + Fechar; Escape → foco em Abrir menu; scroll experience → `aria-current=location` em Experiência (reading line ~105); desktop 1440 `collapsed=false`, trigger none, headerH 89, brand 160px.
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0; CDP `:3491` - skip→`#main-content`; nav 5 + Expertise (`/pt#…`); collapse 390 (`data-nav-collapsed=true`, trigger flex); menu Dialog 5 links + Fechar; Escape → foco em Abrir menu; scroll experience → `aria-current=location` em Experiência (reading line ~105); desktop 1440 `collapsed=false`, trigger none, headerH 89, brand 160px.
 - **Issues:** nenhuma
 - **Evidências:** CDP Runtime.evaluate + a11y snapshot menu; LOV-UX-001–004
 - **Limitações:** Toggle idioma/tema = TASK-017; Header só no scaffold home (não em cases) até TASK-019; seções reais = TASK-020+
@@ -753,15 +753,15 @@ CDP teclado/menu + visual.
 
 - **Veredito:** DONE (ciclo 1)
 - **Review:** `docs/development/reviews/TASK-016.md`
-- **Evidências:** Reviewer independente CDP `:3516` — skip→`#main-content`; Escape/focus return; scroll menu→`#experience` + `aria-current`; collapse 390/1440; lint/build 0; LOV-UX-001–004 PASS
+- **Evidências:** Reviewer independente CDP `:3516` - skip→`#main-content`; Escape/focus return; scroll menu→`#experience` + `aria-current`; collapse 390/1440; lint/build 0; LOV-UX-001–004 PASS
 - **Issues:** nenhuma
-- **Commits:** `1b51ccb` (feat), `4bb91dd` (docs review), `3c53063` (docs progresso) — pushed; `gcpDone` já true no ciclo
+- **Commits:** `1b51ccb` (feat), `4bb91dd` (docs review), `3c53063` (docs progresso) - pushed; `gcpDone` já true no ciclo
 - **Nota:** Handoff pós-gcp avançou para TASK-017 (`developing`); esta sessão não inicia nem altera produto da TASK-017
 
 ---
 
 
-### TASK-017 — Preferences
+### TASK-017 - Preferences
 
 **Status:** DONE · **Fase:** 4 · **P0** · **Deps:** TASK-008, TASK-010, TASK-015  
 
@@ -779,7 +779,7 @@ Smoke locale/tema.
 - **Resumo:** Preferences no Header: PT/EN via path (`switchLocalePath`) com hash + scroll; tema light/dark via `setTheme` (sem UI System); `ramon-locale` / `ramon-theme`; labels a11y Lovable.
 - **Arquivos:** `src/components/shared/preferences.tsx`, `preferences-smoke.tsx`, `src/config/locale.ts` (`switchLocalePath`), `header.tsx`, `scaffold-placeholder.tsx`, TASKS, handoff
 - **Decisões técnicas:** Locale path DEC-V2-010 (não search `lang`); toggle tema sempre persiste light|dark; slot preenchido (fim dos placeholders).
-- **Verificações:** `yarn lint`/`yarn build` exit 0; CDP `:3492` — dark→light → `ramon-theme=light`; `/pt#experience`→`/en#experience` scrollY estável; skip EN; sem System UI.
+- **Verificações:** `yarn lint`/`yarn build` exit 0; CDP `:3492` - dark→light → `ramon-theme=light`; `/pt#experience`→`/en#experience` scrollY estável; skip EN; sem System UI.
 - **Issues:** nenhuma
 - **Evidências:** CDP Runtime.evaluate language+theme
 - **Limitações:** Shell global Header ainda no scaffold (TASK-019)
@@ -789,7 +789,7 @@ Smoke locale/tema.
 
 - **Veredito:** DONE (ciclo 1)
 - **Review:** `docs/development/reviews/TASK-017.md`
-- **Evidências:** Reviewer CDP `:3535` — dark→light `ramon-theme=light` bg `#f7f7f7`; `/pt#experience`→`/en#experience` scrollY 3276; EN labels; `hasSystem=false`; `switchLocalePath` unit OK; lint/build 0
+- **Evidências:** Reviewer CDP `:3535` - dark→light `ramon-theme=light` bg `#f7f7f7`; `/pt#experience`→`/en#experience` scrollY 3276; EN labels; `hasSystem=false`; `switchLocalePath` unit OK; lint/build 0
 - **Issues:** nenhuma
 - **Commits:** `1df60f8` (feat), `d3979c0` (docs), (review evidence via follow-up)
 
@@ -797,7 +797,7 @@ Smoke locale/tema.
 
 
 
-### TASK-018 — Footer
+### TASK-018 - Footer
 
 **Status:** DONE · **Fase:** 4 · **P1** · **Deps:** TASK-011, TASK-012  
 
@@ -825,13 +825,13 @@ Visual footer light/dark.
 
 - **Veredito:** DONE (ciclo 1)
 - **Review:** `docs/development/reviews/TASK-018.md`
-- **Evidências:** CDP — `.brand-symbol` presente / `.brand-mark` ausente; PT/EN copy; dark `#101010` / light `#F7F7F7`; lint/build 0
+- **Evidências:** CDP - `.brand-symbol` presente / `.brand-mark` ausente; PT/EN copy; dark `#101010` / light `#F7F7F7`; lint/build 0
 - **Issues:** nenhuma
 - **Commits:** `fff7f13` (feat Footer), `25b1d1f` (feat montagem scaffold), `7c6d529` (docs aprovação)
 
 ---
 
-### TASK-019 — Root layout / shell
+### TASK-019 - Root layout / shell
 
 **Status:** DONE · **Fase:** 4 · **P0** · **Deps:** TASK-007, TASK-008, TASK-016, TASK-017, TASK-018  
 
@@ -853,8 +853,8 @@ lint/build + smoke home.
 - **Arquivos:** `src/components/layout/site-shell.tsx`, `src/components/layout/footer.tsx`, `src/components/shared/scaffold-placeholder.tsx`, `src/components/shared/header-smoke.tsx`, `src/app/page.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/projects/[slug]/page.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
 - **Decisões técnicas:** `SiteShell` RSC (só Header/Footer client); pages passam locale(+pathname); Footer client com `usePathname` fallback (DEC-V2-010 `/pt`); chrome fora de not-found/error; scaffold vira só `main` body até Fase 5.  
 - **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); HTTP 200 `/` `/pt` `/en` cases; CDP `:3495` shell order header→main→footer; `/` lang `pt-BR` + anti-FOUC; `/en` lang `en`; case CineMap headers/mains/footers = 1 + `.brand-symbol`.  
-- **Commits:** nenhum (ciclo automático — Developer sem commit)  
-- **Evidências:** CDP `/` — order `[header.site-header, main#main-content, footer.site-footer]`, headers/footers/mains=1, skip, font vars×3, `ramon-theme` inline, `data-scroll-behavior=smooth`, smoke `shell-home`; `/en` lang=`en` + EN copy; `/pt/projects/cinemap` route `case-cinemap` + symbol footer.  
+- **Commits:** nenhum (ciclo automático - Developer sem commit)  
+- **Evidências:** CDP `/` - order `[header.site-header, main#main-content, footer.site-footer]`, headers/footers/mains=1, skip, font vars×3, `ramon-theme` inline, `data-scroll-behavior=smooth`, smoke `shell-home`; `/en` lang=`en` + EN copy; `/pt/projects/cinemap` route `case-cinemap` + symbol footer.  
 - **Limitações:** Seções Fase 5 ainda stubs/scaffold; SEO bilíngue por rota = TASK-029; smokes temporários (TASK-010–015/017) ainda no body da home.  
 - **Bloqueios:** nenhum  
 - **Próximo estado sugerido:** READY_FOR_REVIEW  
@@ -864,16 +864,16 @@ lint/build + smoke home.
 
 - **Veredito:** DONE (ciclo 1)  
 - **Review:** `docs/development/reviews/TASK-019.md`  
-- **Evidências:** MCP Lovable `__root` @ ba27f721…; Reviewer `yarn lint`/`yarn build` 0; CDP `:3496` home/en/case/404 — shell order, anti-FOUC, lang, chrome único, 404 bare `main`  
+- **Evidências:** MCP Lovable `__root` @ ba27f721…; Reviewer `yarn lint`/`yarn build` 0; CDP `:3496` home/en/case/404 - shell order, anti-FOUC, lang, chrome único, 404 bare `main`  
 - **Issues:** nenhuma  
 - **Commits:** `4439e7b` (feat SiteShell), `5e48280` (docs review), `e71c7de` (docs progresso)
 
 ---
 
 
-## Fase 5 — Seções e cases
+## Fase 5 - Seções e cases
 
-### TASK-020 — Hero
+### TASK-020 - Hero
 
 **Status:** DONE · **Fase:** 5 · **P0** · **Deps:** TASK-013, TASK-014, TASK-019
 
@@ -894,8 +894,8 @@ Baselines hero + CDP.
 - **Resumo:** Implementou Hero Lovable (`PortfolioHome` hero @ `ba27f721…`): eyebrow/marker, `#hero-title` + `name-period`, role/specialty/description, CTAs editorial `#projects`/`#contact`, WhatsApp condicional (`getContactHref`), resume condicional, Evolution Lines (TASK-014), signature, focus + scroll; CSS mobile-first (LOV-RESP-003/004); home monta Hero + stubs de seções.
 - **Arquivos:** `src/features/portfolio/components/hero-section.tsx`, `src/styles/components/hero.css`, `src/app/globals.css`, `src/app/page.tsx`, `src/app/[locale]/page.tsx`, `docs/development/baselines/{light,dark}/hero-*.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`
 - **Decisões técnicas:** Feature em `features/portfolio/components`; WhatsApp glyph inline (sem `react-icons`); `PortfolioHome` substitui scaffold na home (stubs `#projects`…`#contact` para CTAs/nav); art shell permanece em `graphics.css`.
-- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP `:3520` — ver evidências.
-- **Evidências:** Lovable MCP `home.tsx` + `styles.css` hero @ SSOT; CDP 390×841 dark — `projectsTop` 778 (<841, visível), art 128/overflow hidden, lines 340×280, role 26px, PT copy + WA `wa.me`; light — bg `#f7f7f7` / primary+accent-text `#0369a1`; EN eyebrow/CTAs; 320 — art 112, role 24px, CTA full-width, scroll span `none`; 1440 — grid ~7/5, art 460, role 28px; baselines `docs/development/baselines/light/hero-390.png`, `hero-1440.png`, `dark/hero-390.png`.
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP `:3520` - ver evidências.
+- **Evidências:** Lovable MCP `home.tsx` + `styles.css` hero @ SSOT; CDP 390×841 dark - `projectsTop` 778 (<841, visível), art 128/overflow hidden, lines 340×280, role 26px, PT copy + WA `wa.me`; light - bg `#f7f7f7` / primary+accent-text `#0369a1`; EN eyebrow/CTAs; 320 - art 112, role 24px, CTA full-width, scroll span `none`; 1440 - grid ~7/5, art 460, role 28px; baselines `docs/development/baselines/light/hero-390.png`, `hero-1440.png`, `dark/hero-390.png`.
 - **Limitações:** WhatsApp só com `NEXT_PUBLIC_WHATSAPP_E164` (smoke usou número de teste no build local); seções reais = TASK-021–025; sem commit/push; pixel-perfect vs preview Lovable = Reviewer/TASK-032.
 - **Bloqueios:** nenhum
 - **Próximo estado sugerido:** READY_FOR_REVIEW
@@ -903,28 +903,28 @@ Baselines hero + CDP.
 
 #### Registro (Reviewer)
 
-- **Veredito:** CHANGES_REQUESTED (ciclo 1 — reabertura: aprovação prematura não verificou dimensões das baselines)
+- **Veredito:** CHANGES_REQUESTED (ciclo 1 - reabertura: aprovação prematura não verificou dimensões das baselines)
 - **Review:** `docs/development/reviews/TASK-020.md`
-- **Evidências:** Sessão independente CDP `:3522` — 390×841 projectsTop 778; light `#f7f7f7`/`#0369a1`; dark `#101010`/`#22d3ee`; EN copy; 320/1440 layout OK; lint/build 0; `file`/`identify` baselines
-- **Issues:** REV-001 (medium) — `light/hero-1440.png` é 566×834 (banda mobile), não desktop ~1440
-- **Commits pré-existentes (gcp prematuro):** `0cf918e` (feat), `35777fe` (baselines), `7dffb8c` (docs) — **não** reexecutar gcp neste veredito
+- **Evidências:** Sessão independente CDP `:3522` - 390×841 projectsTop 778; light `#f7f7f7`/`#0369a1`; dark `#101010`/`#22d3ee`; EN copy; 320/1440 layout OK; lint/build 0; `file`/`identify` baselines
+- **Issues:** REV-001 (medium) - `light/hero-1440.png` é 566×834 (banda mobile), não desktop ~1440
+- **Commits pré-existentes (gcp prematuro):** `0cf918e` (feat), `35777fe` (baselines), `7dffb8c` (docs) - **não** reexecutar gcp neste veredito
 - **Nota:** Correção do status DONE→CHANGES_REQUESTED após verificação independente do DoD de baselines
 
-#### Registro (Developer) — ciclo 2 (REV-001)
+#### Registro (Developer) - ciclo 2 (REV-001)
 
 - **Ciclo:** 2
-- **Resumo:** Regenerou `docs/development/baselines/light/hero-1440.png` em viewport real **1440×900** (CDP `Emulation.setDeviceMetricsOverride` + `Page.captureScreenshot` em `:3530`, tema light) — grid 2 colunas `616px 440px`, art h=460; sem alteração de código de produto.
+- **Resumo:** Regenerou `docs/development/baselines/light/hero-1440.png` em viewport real **1440×900** (CDP `Emulation.setDeviceMetricsOverride` + `Page.captureScreenshot` em `:3530`, tema light) - grid 2 colunas `616px 440px`, art h=460; sem alteração de código de produto.
 - **Arquivos:** `docs/development/baselines/light/hero-1440.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`
-- **Verificações:** `yarn build` exit 0 (Next 16.5.0); CDP layout 1440 — grid `616px 440px`, `.hero-art` h=460, theme light; `file`/`identify` → PNG **1440×900** (antes 566×834)
+- **Verificações:** `yarn build` exit 0 (Next 16.5.0); CDP layout 1440 - grid `616px 440px`, `.hero-art` h=460, theme light; `file`/`identify` → PNG **1440×900** (antes 566×834)
 - **Evidências:** Artefato no disco 1440×900 RGB; distinto do baseline mobile 390
 - **Limitações:** Baseline dark 1440 opcional não gerada; sem commit/push
 - **Bloqueios:** nenhum
 - **Próximo estado sugerido:** READY_FOR_REVIEW
 - **Review:** `docs/development/reviews/TASK-020.md`
 
-#### Registro (Reviewer) — ciclo 2
+#### Registro (Reviewer) - ciclo 2
 
-- **Veredito:** DONE (ciclo 2 — REV-001 resolvida)
+- **Veredito:** DONE (ciclo 2 - REV-001 resolvida)
 - **Review:** `docs/development/reviews/TASK-020.md`
 - **Evidências:** `file`/`identify` `light/hero-1440.png` = **1440×900**; visual 2-col + Evolution Lines; CDP `:3530` 1440 grid `616px 440px` art 460; 390 projectsTop 778; `/en` copy; lint/build 0
 - **Issues:** nenhuma (REV-001 fechada)
@@ -932,7 +932,7 @@ Baselines hero + CDP.
 
 ---
 
-### TASK-021 — Projects
+### TASK-021 - Projects
 
 **Status:** DONE · **Fase:** 5 · **P0** · **Deps:** TASK-012, TASK-014, TASK-019
 
@@ -952,9 +952,9 @@ Visual + navegação cases.
 - **Resumo:** Implementou seção Projects Lovable (`PortfolioHome` projects @ `ba27f721…`): heading 01 + título/descrição, lista CineMap/Terra Valor alternada (12-col desktop), `ProjectMedia` conceitual (TASK-014), status honesto via `projectState`, links DEC-V2-010 `/[locale]/projects/[slug]`, nota corporativa só com `isReview()`; stub `#projects` removido.  
 - **Arquivos:** `src/features/portfolio/components/projects-section.tsx`, `src/features/portfolio/components/hero-section.tsx`, `src/styles/components/projects.css`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/projects-*.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
 - **Decisões técnicas:** Feature em `features/portfolio/components` (parity Hero); CSS mobile-first (LOV-RESP); reutiliza `SectionHeading`, `ProjectMedia`, `projectRecords`/`projectIds` (TASK-012), `projectState`/`mediaCaption`; sem Pulse/Nexus; sem inventar mídia.  
-- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP `:3523` — ver evidências.  
-- **Commits:** nenhum (ciclo automático — Developer sem commit)  
-- **Evidências:** Lovable MCP `home.tsx` + `styles.css` projects @ SSOT; CDP 390×841 — 2 entries cine/terra, arts 1.35, statuses review “Estado de implementação a confirmar”, captions conceituais, links `/pt/projects/{cinemap,terra-valor}`, privateNote visível, sem Pulse/Nexus, sectionTop≈778; light bg `#f7f7f7` / primary+accent-text `#0369a1`; 320 arts 1.2 sem overflow-x; 1440 — grid 12, cine copy←fig, terra fig←copy, ratios 1.3/1.45, padding 72/96; EN copy + statuses; case `/pt/projects/cinemap` 200; baselines `docs/development/baselines/light/projects-390.png`, `projects-1440.png`, `dark/projects-1440.png`.  
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP `:3523` - ver evidências.  
+- **Commits:** nenhum (ciclo automático - Developer sem commit)  
+- **Evidências:** Lovable MCP `home.tsx` + `styles.css` projects @ SSOT; CDP 390×841 - 2 entries cine/terra, arts 1.35, statuses review “Estado de implementação a confirmar”, captions conceituais, links `/pt/projects/{cinemap,terra-valor}`, privateNote visível, sem Pulse/Nexus, sectionTop≈778; light bg `#f7f7f7` / primary+accent-text `#0369a1`; 320 arts 1.2 sem overflow-x; 1440 - grid 12, cine copy←fig, terra fig←copy, ratios 1.3/1.45, padding 72/96; EN copy + statuses; case `/pt/projects/cinemap` 200; baselines `docs/development/baselines/light/projects-390.png`, `projects-1440.png`, `dark/projects-1440.png`.  
 - **Limitações:** Case pages ainda scaffold (TASK-026); pixel-perfect vs preview Lovable = Reviewer/TASK-032; sem commit/push.  
 - **Bloqueios:** nenhum  
 - **Próximo estado sugerido:** READY_FOR_REVIEW  
@@ -965,25 +965,25 @@ Visual + navegação cases.
 - **Veredito:** CHANGES_REQUESTED (ciclo 1)  
 - **Review:** `docs/development/reviews/TASK-021.md`  
 - **Evidências:** Lovable MCP home/styles @ SSOT; CDP `:3540` 390/1440/320 light+dark; EN copy; cases HTTP 200; lint/build 0; `file`/`identify` baselines  
-- **Issues:** REV-001 (medium) — `light/projects-1440.png` e `dark/projects-1440.png` são 566×834 (mobile), não desktop ~1440  
+- **Issues:** REV-001 (medium) - `light/projects-1440.png` e `dark/projects-1440.png` são 566×834 (mobile), não desktop ~1440  
 - **Commits:** nenhum (`/gcp` bloqueado até DONE)  
 - **Nota:** Código de produto PASS em critérios/navegação; só regenerar baselines 1440  
 
-#### Registro (Developer) — ciclo 2 (REV-001)
+#### Registro (Developer) - ciclo 2 (REV-001)
 
 - **Ciclo:** 2  
-- **Resumo:** Regenerou `docs/development/baselines/light/projects-1440.png` e `dark/projects-1440.png` em viewport real **1440×900** (CDP `Emulation.setDeviceMetricsOverride` + `Page.captureScreenshot` em `:3550`) — layout 12-col alternado CineMap copy←fig / Terra fig←copy; sem alteração de código de produto; manteve `light/projects-390.png`.  
+- **Resumo:** Regenerou `docs/development/baselines/light/projects-1440.png` e `dark/projects-1440.png` em viewport real **1440×900** (CDP `Emulation.setDeviceMetricsOverride` + `Page.captureScreenshot` em `:3550`) - layout 12-col alternado CineMap copy←fig / Terra fig←copy; sem alteração de código de produto; manteve `light/projects-390.png`.  
 - **Arquivos:** `docs/development/baselines/light/projects-1440.png`, `docs/development/baselines/dark/projects-1440.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
-- **Verificações:** CDP `:3550` 1440×900 — grid 12×70px; cine copyLeft 161 / figLeft 631; terra figLeft 161 / copyLeft 819; light `#f7f7f7`; dark `#101010` / primary `#22d3ee`; `file`/`identify` → ambos PNG **1440×900** (antes 566×834); `projects-390.png` permanece 566×834  
-- **Evidências:** Artefatos no disco 1440×900 RGB; layout alternado confirmado via CDP antes da captura; `browser_take_screenshot` permanece 566×834 (painel IDE) — baselines gravadas só com CDP `Page.captureScreenshot`  
+- **Verificações:** CDP `:3550` 1440×900 - grid 12×70px; cine copyLeft 161 / figLeft 631; terra figLeft 161 / copyLeft 819; light `#f7f7f7`; dark `#101010` / primary `#22d3ee`; `file`/`identify` → ambos PNG **1440×900** (antes 566×834); `projects-390.png` permanece 566×834  
+- **Evidências:** Artefatos no disco 1440×900 RGB; layout alternado confirmado via CDP antes da captura; `browser_take_screenshot` permanece 566×834 (painel IDE) - baselines gravadas só com CDP `Page.captureScreenshot`  
 - **Limitações:** Sem commit/push (ciclo automático); review file não alterado (só Reviewer)  
 - **Bloqueios:** nenhum  
 - **Próximo estado sugerido:** READY_FOR_REVIEW
 - **Review:** `docs/development/reviews/TASK-021.md`
 
-#### Registro (Reviewer) — ciclo 2
+#### Registro (Reviewer) - ciclo 2
 
-- **Veredito:** DONE (ciclo 2 — REV-001 resolvida)
+- **Veredito:** DONE (ciclo 2 - REV-001 resolvida)
 - **Review:** `docs/development/reviews/TASK-021.md`
 - **Evidências:** `file`/`identify` light+dark `projects-1440.png` = **1440×900**; `projects-390` 566×834; thirds MD5 distintos; CDP `:3560` 1440 grid 12×70, cine copy←fig / terra fig←copy; tokens light `#f7f7f7`/`#0369a1` dark `#101010`/`#22d3ee`; sem Pulse/Nexus
 - **Issues:** nenhuma (REV-001 fechada)
@@ -991,7 +991,7 @@ Visual + navegação cases.
 
 ---
 
-### TASK-022 — Experience
+### TASK-022 - Experience
 
 **Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019
 
@@ -1011,7 +1011,7 @@ Visual experience-band.
 - **Resumo:** Implementou Experience Lovable (`PortfolioHome` experience-band @ `ba27f721…`): timeline qualitativa Estágio → Mobile Pleno a partir de `content.experience` quando `verifiedExperience()` vazio; pending note só em modo review; sem empresa/datas inventadas; CSS mobile-first; montado na home no lugar do stub `#experience`.
 - **Arquivos:** `src/features/portfolio/components/experience-section.tsx`, `src/styles/components/experience.css`, `src/features/portfolio/components/hero-section.tsx`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/experience-{390,1440}.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`
 - **Decisões técnicas:** Feature em `features/portfolio/components` (parity Hero/Projects/Contact); banda full-bleed `.experience-band` + `Container` interno (parity Lovable); branch verified entries preservada sem popular `professionalExperience`; pending via `isReview()`.
-- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium — ver evidências.
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium - ver evidências.
 - **Commits:** `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `899864b` (progresso), `5b432fb` (run-state), `0a1c487` (hashes)
 - **Evidências:** Lovable MCP experience @ SSOT; live 1440 grid ~5/7, pad 96; 390 1-col pad 64; path + 3 contributions + pending (review); EN path/label; light `#0369a1` / dark `#22d3ee`; baselines 1440×900 + 390×844.
 - **Limitações:** Pixel-perfect vs preview Lovable = TASK-032 (IMP-V2-001); `professionalExperience` permanece `[]` (IMP-V2-004).
@@ -1022,13 +1022,13 @@ Visual experience-band.
 
 - **Veredito:** DONE (ciclo 1)
 - **Review:** `docs/development/reviews/TASK-022.md`
-- **Evidências:** Revalidação Chromium `:3680` — grid ~5/7, path PT/EN, 3 contributions, pending review, stub removido; `professionalExperience=[]`; lint/build 0; baselines 1440×900 anti-tile (mse@566 578/491) + 390×844; Lovable MCP home/styles @ `ba27f721…`
+- **Evidências:** Revalidação Chromium `:3680` - grid ~5/7, path PT/EN, 3 contributions, pending review, stub removido; `professionalExperience=[]`; lint/build 0; baselines 1440×900 anti-tile (mse@566 578/491) + 390×844; Lovable MCP home/styles @ `ba27f721…`
 - **Issues:** nenhum
 - **Commits (gcp):** `a492f00` (feat), `2551227` (baselines), `e1bf5a3` (review), `899864b` (progresso), `5b432fb` (run-state), `0a1c487` / `89b334a` (hashes), `5ff90b4` (evidência)
 
 ---
 
-### TASK-023 — Expertise
+### TASK-023 - Expertise
 
 **Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
 
@@ -1048,8 +1048,8 @@ Visual 320–1440.
 - **Resumo:** Implementou Expertise Lovable (`PortfolioHome` expertise @ `ba27f721…`): grid assimétrico 12-col (core Mobile 7 + Full Stack/Infra 5), tech lists e copy de `content.ts`, ícones Smartphone/Network/Code2; CSS mobile-first com tokens; montado na home no lugar do stub `#expertise`.  
 - **Arquivos:** `src/features/portfolio/components/expertise-section.tsx`, `src/styles/components/expertise.css`, `src/features/portfolio/components/hero-section.tsx`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/expertise-*.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
 - **Decisões técnicas:** Feature em `features/portfolio/components` (parity Experience/Contact); CSS em `styles/components/expertise.css` (tokens semânticos); breakpoints mobile-first espelhando Lovable max-width 767/1023/1199.  
-- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium — ver evidências.  
-- **Commits:** `e5008d0` (feat), `5e764b0` (baselines), `0152190` (review), `cae5546` (progresso) — baselines do ciclo 1 inválidas (captura Projects); corrigidas no ciclo 2.  
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium - ver evidências.  
+- **Commits:** `e5008d0` (feat), `5e764b0` (baselines), `0152190` (review), `cae5546` (progresso) - baselines do ciclo 1 inválidas (captura Projects); corrigidas no ciclo 2.  
 - **Evidências (ciclo 1 live):** Lovable MCP `home.tsx` + `styles.css` @ SSOT; 22 techs; ícones 3; layout 390 1-col / 1440 ~7/5.  
 - **Limitações:** Preview Lovable 401 (IMP-V2-001); pixel-perfect = TASK-032.  
 - **Bloqueios:** nenhum  
@@ -1057,26 +1057,26 @@ Visual 320–1440.
 
 #### Registro (Reviewer)
 
-- **Veredito:** DONE (ciclo 1) — **reaberto:** baselines commitadas capturavam Projects, não Expertise  
+- **Veredito:** DONE (ciclo 1) - **reaberto:** baselines commitadas capturavam Projects, não Expertise  
 - **Review:** `docs/development/reviews/TASK-023.md`  
 - **Evidências:** Chromium live layout PASS; baselines DoD do ciclo 1 **inválidas** (conteúdo Projects)  
 - **Issues:** baselines expertise-* regeneradas no ciclo 2 Developer  
 - **Commits (gcp ciclo 1):** `e5008d0` / `5e764b0` / `0152190` / `cae5546`  
 
-#### Registro (Developer) — ciclo 2 (baselines + grid-area)
+#### Registro (Developer) - ciclo 2 (baselines + grid-area)
 
 - **Ciclo:** 2  
 - **Resumo:** Regenerou baselines Expertise com scroll verificado (`#expertise` + assert “03 / EXPERTISE” / Mobile Engineering); endureceu `grid-area` completo nos breakpoints (evita shorthand LightningCSS que quebrava colunas após rebuild).  
 - **Arquivos:** `src/styles/components/expertise.css`, `docs/development/baselines/{light,dark}/expertise-{390,1440}.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
 - **Decisões técnicas:** `grid-area: 1/1/3/8` (≥1024) e `auto/8/auto/13` nos apoios; captura via Chromium Playwright + `#expertise` hash scroll + header offset.  
-- **Verificações:** `yarn lint` 0; `yarn build` 0; CDP `:3690` — 320/390 1-col; 768 core `1/7`; 1024/1440 core `1/8` (~634×446); meta `block` ≥1200; light `#f7f7f7`/`#0369a1`; dark `#101010`/`#22d3ee`; EN titles/meta; sem overflow-x.  
-- **Commits:** `89e7fd5` (fix grid-area), `683c7c9` (baselines) — `/gcp` antecipado; review ciclo 2 pendente  
+- **Verificações:** `yarn lint` 0; `yarn build` 0; CDP `:3690` - 320/390 1-col; 768 core `1/7`; 1024/1440 core `1/8` (~634×446); meta `block` ≥1200; light `#f7f7f7`/`#0369a1`; dark `#101010`/`#22d3ee`; EN titles/meta; sem overflow-x.  
+- **Commits:** `89e7fd5` (fix grid-area), `683c7c9` (baselines) - `/gcp` antecipado; review ciclo 2 pendente  
 - **Evidências:** baselines `light|dark/expertise-390.png` **390×844**; `light|dark/expertise-1440.png` **1440×900** (thirds MD5 distintos; L/R content); live grid assimétrico confirmado na PNG 1440.  
 - **Limitações:** IMP-V2-001; server CSS chunk deve corresponder ao build (restart após rebuild).  
 - **Bloqueios:** nenhum  
 - **Review:** `docs/development/reviews/TASK-023.md`  
 
-#### Registro (Reviewer) — ciclo 2
+#### Registro (Reviewer) - ciclo 2
 
 - **Veredito:** DONE (ciclo 2)  
 - **Review:** `docs/development/reviews/TASK-023.md`  
@@ -1086,7 +1086,7 @@ Visual 320–1440.
 
 ---
 
-### TASK-024 — About
+### TASK-024 - About
 
 **Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-019  
 
@@ -1122,7 +1122,7 @@ Visual about-band.
 
 ---
 
-### TASK-025 — Contact
+### TASK-025 - Contact
 
 **Status:** DONE · **Fase:** 5 · **P0** · **Deps:** TASK-012, TASK-019  
 
@@ -1143,21 +1143,21 @@ URL WhatsApp testada (intercept); visual.
 - **Resumo:** Implementou Contact Lovable (`PortfolioHome` contact @ `ba27f721…`): WhatsApp primário via `getContactHref`/`NEXT_PUBLIC_WHATSAPP_E164`, directory review-only para canais não configurados (sem links falsos), sem formulário (DEC-V2-012); CSS mobile-first; montado na home no lugar do stub `#contact`; corrigiu inlining de env no client (`process.env.NEXT_PUBLIC_*` estático) para parity de hidratação do CTA.  
 - **Arquivos:** `src/features/portfolio/components/contact-section.tsx`, `src/styles/components/contact.css`, `src/features/portfolio/components/hero-section.tsx`, `src/features/portfolio/contacts.ts`, `src/app/globals.css`, `docs/development/baselines/{light,dark}/contact-*.png`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
 - **Decisões técnicas:** Feature em `features/portfolio/components` (parity Hero/Projects); ícones LinkedIn/GitHub inline (lucide sem brand icons); directory parity Lovable (`isReview` mostra pending/disabled; public só canais com href); WhatsApp só se `buildWhatsAppUrl` validar E.164; acesso estático a `process.env.NEXT_PUBLIC_*` (acesso dinâmico `process.env[name]` não inline no bundle cliente).  
-- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP `:3590` — ver evidências.  
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP `:3590` - ver evidências.  
 - **Commits:** `142f3ef` (feat), `3762de7` (baselines), `8f56654` (review), `f97684d` (progresso)  
-- **Evidências:** Lovable MCP `home.tsx` + `styles.css` contact @ SSOT; CDP click intercept — `wa.me` + texto PT/EN + `rel=noreferrer noopener` + `target=_blank`; directory 4× `.contact-channel-disabled` (sem `<a>` falsos); `forms=0`; 390 1-col pad 64 / channels 1fr / sem overflow-x; 1440 grid ~7/5 (`606px 433px`), channels 2-col, pad 96; light `#f7f7f7`/`#0369a1`; dark `#101010`/`#22d3ee`; baselines `light/contact-390.png` (390×844), `light/contact-1440.png` (1440×900), `dark/contact-1440.png` (1440×900).  
-- **Limitações:** Número WhatsApp só via env de build (smoke local com E.164 sintético; não documentar número real — IMP-V2-005 / TASK-034); pixel-perfect vs preview Lovable = Reviewer/TASK-032.  
+- **Evidências:** Lovable MCP `home.tsx` + `styles.css` contact @ SSOT; CDP click intercept - `wa.me` + texto PT/EN + `rel=noreferrer noopener` + `target=_blank`; directory 4× `.contact-channel-disabled` (sem `<a>` falsos); `forms=0`; 390 1-col pad 64 / channels 1fr / sem overflow-x; 1440 grid ~7/5 (`606px 433px`), channels 2-col, pad 96; light `#f7f7f7`/`#0369a1`; dark `#101010`/`#22d3ee`; baselines `light/contact-390.png` (390×844), `light/contact-1440.png` (1440×900), `dark/contact-1440.png` (1440×900).  
+- **Limitações:** Número WhatsApp só via env de build (smoke local com E.164 sintético; não documentar número real - IMP-V2-005 / TASK-034); pixel-perfect vs preview Lovable = Reviewer/TASK-032.  
 - **Bloqueios:** nenhum  
 - **Review:** `docs/development/reviews/TASK-025.md`
 
 #### Registro (Reviewer)
 
-- **Veredito:** CHANGES_REQUESTED (ciclo 1) — **REV-001**
+- **Veredito:** CHANGES_REQUESTED (ciclo 1) - **REV-001**
 - **Review:** `docs/development/reviews/TASK-025.md`
 - **Evidências:** CDP `:3610` wa.me PT/EN + `noreferrer noopener`; forms=0; 4× disabled; live 1440 grid ~7/5 + 390 1-col PASS; lint/build 0; `tesseract` OCR `light|dark/contact-1440.png` = Contact mobile repetido (≥2×), sem CTA WhatsApp / sem layout desktop
-- **Issues:** REV-001 (high) — regenerar baselines 1440 reais via Emulation 1440×900 + `#contact`
+- **Issues:** REV-001 (high) - regenerar baselines 1440 reais via Emulation 1440×900 + `#contact`
 
-#### Registro (Developer) — ciclo 2 (REV-001)
+#### Registro (Developer) - ciclo 2 (REV-001)
 
 - **Ciclo:** 2  
 - **Resumo:** Regenerou `light/contact-1440.png` e `dark/contact-1440.png` (REV-001) com CTA WhatsApp filled visível. Smoke `NEXT_PUBLIC_WHATSAPP_E164` sintético; Chromium headless + CDP `Emulation.setDeviceMetricsOverride(1440×900)` + scroll CTA `#contact` ao centro + `Page.captureScreenshot`; temas light/dark. Sem alteração de código de produto; `contact-390` mantido (fill OK).  
@@ -1170,9 +1170,9 @@ URL WhatsApp testada (intercept); visual.
 - **Bloqueios:** nenhum  
 - **Review:** `docs/development/reviews/TASK-025.md`
 
-#### Registro (Reviewer) — ciclo 2
+#### Registro (Reviewer) - ciclo 2
 
-- **Veredito:** DONE — **REV-001 RESOLVED**
+- **Veredito:** DONE - **REV-001 RESOLVED**
 - **Review:** `docs/development/reviews/TASK-025.md` (tentativa 2)
 - **Evidências:** `identify` 1440×900; OCR “Conversar pelo WhatsApp” 1× light/dark (sem tile); CTA fill rows≥300=55; L↔R corr≈0.098; live `:3640` grid `606×433` (~7/5) + popup wa.me PT/EN; forms=0; 4× disabled; build 0; sem produto diff no ciclo 2
 - **Issues:** nenhuma aberta
@@ -1180,7 +1180,7 @@ URL WhatsApp testada (intercept); visual.
 
 ---
 
-### TASK-026 — Case studies
+### TASK-026 - Case studies
 
 **Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-015, TASK-016, TASK-018
 
@@ -1201,7 +1201,7 @@ Navegação cases + visual.
 - **Resumo:** Completou CaseStudy vs Lovable SSOT `ba27f721…` (seções tipadas filtradas, nota `case-validation` única em review, next case, contato só se `availableContacts`, galeria vazia → null); alinhou figcaption do cover; smoke CDP PT/EN + baselines.
 - **Arquivos:** `src/features/projects/components/case-study.tsx`, `src/styles/components/cases.css`, `src/styles/components/projects.css` (figcaption `.case-cover`), `src/app/[locale]/projects/[slug]/page.tsx`, `src/app/globals.css`, baselines `docs/development/baselines/{light,dark}/cinemap-1440.png`, `…/terra-valor-1440.png`, `light/cinemap-390.png`, `docs/development/baselines/README.md`
 - **Decisões técnicas:** Sem inventar decisions/features/outcomes (arrays vazios → seções omitidas); contato discreto ausente sem WhatsApp env (IMP-V2-002/005); feat parcial já em `191e92c`.
-- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium-1255 `:3760` — PT/EN CineMap+Terra Valor; hero 1440 grid 12×70; 390/320 `display:block`; `validation=1`; `evidence=0`; `fictionalSections=false`; next + breadcrumb; pulse 404.
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); CDP Chromium-1255 `:3760` - PT/EN CineMap+Terra Valor; hero 1440 grid 12×70; 390/320 `display:block`; `validation=1`; `evidence=0`; `fictionalSections=false`; next + breadcrumb; pulse 404.
 - **Evidências:** baselines **1440×900** anti-tile + `cinemap-390` **390×844**; Lovable MCP `case-study.tsx` @ SSOT.
 - **Limitações:** IMP-V2-001; contato WA sem env; sem commit/push no ciclo Developer.
 - **Bloqueios:** nenhum
@@ -1217,7 +1217,7 @@ Navegação cases + visual.
 
 ---
 
-### TASK-027 — Remover UI legada v1
+### TASK-027 - Remover UI legada v1
 
 **Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-020–026  
 
@@ -1239,7 +1239,7 @@ Review `remove` + build.
 - **Arquivos alterados:** `src/components/layout/footer.tsx`, `src/styles/base.css`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`, `.cursor/workflow/run-state.json`  
 - **Decisões técnicas:** Smoke/scaffold eram legado de desenvolvimento (TASK-010–019); pages já usam `SiteShell` + `PortfolioHome`/`CaseStudy`. `Stack` permanece como primitive de layout (TASK-013). Sem rotas/estilos Pulse-Nexus/AI/Skills no Next atual.  
 - **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); rotas estáticas só home + cases `cinemap`/`terra-valor`.  
-- **Commits:** nenhum (ciclo automático — `/gcp` pós-DONE)  
+- **Commits:** nenhum (ciclo automático - `/gcp` pós-DONE)  
 - **Evidências:** `rg` em `src/` sem matches smoke/scaffold/pulse/nexus/ai-band/skills; build tree sem imports mortos.  
 - **Limitações:** `Stack` ainda sem consumidor de produto (só DS); arquivo histórico v1 intocado.  
 - **Bloqueios:** nenhum  
@@ -1257,7 +1257,7 @@ Review `remove` + build.
 ---
 
 
-### TASK-034 — Contacts reais (env)
+### TASK-034 - Contacts reais (env)
 
 **Status:** DONE · **Fase:** 5 · **P1** · **Deps:** TASK-012, TASK-025  
 
@@ -1274,12 +1274,12 @@ Review security + smoke links.
 #### Registro (Developer)
 
 - **Ciclo:** 1
-- **Resumo:** Auditei `contacts.ts` / `.env.example` / `.gitignore`: canais só via `NEXT_PUBLIC_*`; sem fallback hardcoded; `.env*` ignorado com `!.env.example`. Reforcei comentários de política em `.env.example` + `.gitignore`. Atualizei IMP-V2-002 (aberto — keys prontas, valores humanos pendentes) e IMP-V2-005 (mitigado — política env). Não inventei LinkedIn/GitHub/e-mail/currículo/WhatsApp reais.
+- **Resumo:** Auditei `contacts.ts` / `.env.example` / `.gitignore`: canais só via `NEXT_PUBLIC_*`; sem fallback hardcoded; `.env*` ignorado com `!.env.example`. Reforcei comentários de política em `.env.example` + `.gitignore`. Atualizei IMP-V2-002 (aberto - keys prontas, valores humanos pendentes) e IMP-V2-005 (mitigado - política env). Não inventei LinkedIn/GitHub/e-mail/currículo/WhatsApp reais.
 - **Arquivos:** `.env.example`, `.gitignore`, `src/features/portfolio/contacts.ts`, `docs/development/TASKS.md`, `docs/development/LOVABLE-AUDIT.md`, `.cursor/workflow/{handoff,run-state}.json`
 - **Decisões técnicas:** Preferir `READY_FOR_REVIEW` com canais vazios honestos (infra completa) vs inventar valores; WhatsApp só com env de build; smoke com E.164 sintético local (não versionado).
 - **Verificações:** `yarn test` 13/13; `yarn lint` 0; `yarn build` 0 (sem env e com `NEXT_PUBLIC_WHATSAPP_E164=15550001111` sintético).
 - **Evidências smoke:** sem env → `waCount=0`, `htmlHasWaMe=false`, 4× `.contact-channel-disabled`, 0 channel `<a>`; com sintético → hero+contact `wa.me/15550001111` PT/EN + `rel=noreferrer noopener` + `target=_blank`; canais secundários ainda 0 links / 4 disabled. Git: só `.env.example` tracked (valores vazios); `.env`/`.env.local` inexistentes e ignorados.
-- **Limitações:** Número/URLs reais ainda não fornecidos pelo responsável — IMP-V2-002 permanece aberto até input humano; deploy precisa `.env.local`/secrets de host. Sem commit/push (ciclo automático).
+- **Limitações:** Número/URLs reais ainda não fornecidos pelo responsável - IMP-V2-002 permanece aberto até input humano; deploy precisa `.env.local`/secrets de host. Sem commit/push (ciclo automático).
 
 #### Registro (Reviewer)
 
@@ -1293,9 +1293,9 @@ Review security + smoke links.
 
 ---
 
-## Fase 6 — Motion e apresentação
+## Fase 6 - Motion e apresentação
 
-### TASK-028 — Motion / reduced-motion
+### TASK-028 - Motion / reduced-motion
 
 **Status:** DONE · **Fase:** 6 · **P1** · **Deps:** TASK-020–026
 
@@ -1314,10 +1314,10 @@ CDP motion.
 - **Ciclo:** 1
 - **Resumo:** Auditei Lovable @ `ba27f721…`: sem `@keyframes`/reveal; só transitions discretas + wipe global `prefers-reduced-motion`. Portei `--motion-ease`, completei wipe em `base.css` (LOV-RESP-005/G8), alinhei fallbacks e removi overrides locais que excediam o SSOT (`transform: none` em projects). Sem animações inventadas.
 - **Arquivos:** `src/styles/tokens.css`, `src/styles/base.css`, `src/styles/components/{projects,contact,hero}.css`, `docs/development/baselines/evidence/task-028-motion-cdp.json`, `docs/development/TASKS.md`, `.cursor/workflow/{handoff,run-state}.json`
-- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0). CDP Playwright `Emulation.setEmulatedMedia` em `http://127.0.0.1:3828/pt` — normal vs reduce; assertions `allPass: true` (evidência JSON).
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0). CDP Playwright `Emulation.setEmulatedMedia` em `http://127.0.0.1:3828/pt` - normal vs reduce; assertions `allPass: true` (evidência JSON).
 - **Evidência reduce off (no-preference):** `scroll-behavior: smooth`; `--motion-quick`/ease presentes; editorial `0.18s`; hero-scroll `0.18s`; orbit `0.3s`; nav `::after` `0.18s`.
 - **Evidência reduce on:** `matchMedia(reduce)=true`; `scroll-behavior: auto`; editorial/hero/orbit/nav/project `transitionDuration: 0s`; probe `animate-in` → `animationName: none`.
-- **Limitações:** `.hero-whatsapp` ausente sem env WhatsApp (amostra via `.hero-scroll svg`); canais contact sem `<a>` ativos quando disabled — wipe global cobre quando presentes. Sem commit/push (ciclo automático).
+- **Limitações:** `.hero-whatsapp` ausente sem env WhatsApp (amostra via `.hero-scroll svg`); canais contact sem `<a>` ativos quando disabled - wipe global cobre quando presentes. Sem commit/push (ciclo automático).
 
 #### Registro (Reviewer)
 
@@ -1328,7 +1328,7 @@ CDP motion.
 
 ---
 
-### TASK-035 — Presentation review vs public
+### TASK-035 - Presentation review vs public
 
 **Status:** DONE · **Fase:** 6 · **P2** · **Deps:** TASK-012, TASK-025, TASK-026 · **Bloqueio:** DEC-V2-011 (fechada)  
 
@@ -1342,9 +1342,9 @@ Se aprovado: flag review/public (avisos admin só em review; noindex em review).
 #### DoD
 Testes de regra + smoke.
 
-#### DEC-V2-011 — Outcome
+#### DEC-V2-011 - Outcome
 
-**Decisão:** manter flag `review` | `public` no Next com **default `review`** — parity Lovable `presentation.ts` @ `ba27f721…` (**default documentado**; responsável indisponível; DoD/autorização de fila permitem).
+**Decisão:** manter flag `review` | `public` no Next com **default `review`** - parity Lovable `presentation.ts` @ `ba27f721…` (**default documentado**; responsável indisponível; DoD/autorização de fila permitem).
 
 | Dimensão | Lovable v2 (SSOT) | Next (rewrite-v2) |
 |---|---|---|
@@ -1356,10 +1356,10 @@ Testes de regra + smoke.
 | Segurança | Não é access control; sem dados confidenciais no frontend | Comentário + regra preservados |
 
 **Rationale (default review):**
-1. **Parity SSOT** — Lovable já publica o site em `review` com noindex e avisos; port já feito na TASK-012.
-2. **Segurança de divulgação** — conteúdo corporativo/canais/experiência ainda parciais (IMP-V2-002–004); `public` indexável só após autorização explícita de produção (ponte TASK-036).
-3. **Sem inventar política** — não criar env/flag extra nem staging-only; um único switch alinhado ao Lovable.
-4. **Flip produção** — trocar `portfolioPresentation.mode` para `"public"` (e validar robots) quando publicação for autorizada; fora do escopo desta TASK.
+1. **Parity SSOT** - Lovable já publica o site em `review` com noindex e avisos; port já feito na TASK-012.
+2. **Segurança de divulgação** - conteúdo corporativo/canais/experiência ainda parciais (IMP-V2-002–004); `public` indexável só após autorização explícita de produção (ponte TASK-036).
+3. **Sem inventar política** - não criar env/flag extra nem staging-only; um único switch alinhado ao Lovable.
+4. **Flip produção** - trocar `portfolioPresentation.mode` para `"public"` (e validar robots) quando publicação for autorizada; fora do escopo desta TASK.
 
 **Fora de escopo:** inventar canais; sitemap/`robots.txt` físico (TASK-036); auth/paywall.
 
@@ -1390,9 +1390,9 @@ Testes de regra + smoke.
 
 ---
 
-## Fase 7 — Qualidade
+## Fase 7 - Qualidade
 
-### TASK-029 — SEO metadata
+### TASK-029 - SEO metadata
 
 **Status:** DONE · **Fase:** 7 · **P1** · **Deps:** TASK-015, TASK-026
 
@@ -1412,9 +1412,9 @@ Inspeção `<head>`.
 - **Resumo:** Conectou a Metadata API do Next a `portfolioMeta` (Lovable @ `ba27f721…`) para home `/` `/pt` `/en` e cases CineMap/Terra Valor; robots via `indexingPolicy()` (review → `noindex, nofollow`); sem `og:image` inventada.
 - **Arquivos:** `src/lib/portfolio-metadata.ts`, `src/app/page.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/projects/[slug]/page.tsx`, `src/app/layout.tsx`, `src/config/site.ts`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
 - **Decisões técnicas:** Mapper em `lib/` (sem Next em `features/portfolio/content`); `createPortfolioMetadata(page, locale)` lê tags de `portfolioMeta`; `og:locale` `pt_BR`/`en_US` derivado do path locale; twitter title/description espelham OG (Next Metadata; Lovable só declara `twitter:card`); root layout herda `indexingPolicy` para fallbacks.
-- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); head prod `:3929` — ver evidências.
+- **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); head prod `:3929` - ver evidências.
 - **Commits:** nenhum (ciclo automático; `/gcp` no Reviewer).
-- **Evidências:** head HTTP 200 — `/` `/pt` description PT; `/en` description EN; cases titles `CineMap|Terra Valor — Ramon Dias · ramon.` + descriptions bilíngues; robots `noindex, nofollow` (mode `review`); `og:type=website`; `twitter:card=summary_large_image`; sem `og:image`/`twitter:image`.
+- **Evidências:** head HTTP 200 - `/` `/pt` description PT; `/en` description EN; cases titles `CineMap|Terra Valor - Ramon Dias · ramon.` + descriptions bilíngues; robots `noindex, nofollow` (mode `review`); `og:type=website`; `twitter:card=summary_large_image`; sem `og:image`/`twitter:image`.
 - **Limitações:** sitemap/robots.txt = TASK-036; modo `public` → `index, follow` não exercitado neste ciclo (presentation default `review`).
 - **Bloqueios:** nenhum
 - **Próximo estado sugerido:** READY_FOR_REVIEW
@@ -1430,7 +1430,7 @@ Inspeção `<head>`.
 
 ---
 
-### TASK-030 — Acessibilidade
+### TASK-030 - Acessibilidade
 
 **Status:** DONE · **Fase:** 7 · **P1** · **Deps:** TASK-016–026  
 
@@ -1457,10 +1457,10 @@ Evidências CDP/axe smoke.
   - Skip: `min-height: 44` + outline explícito em `:focus`/`:focus-visible`
 - **Checklist rule `11`:** teclado/ordem OK; foco visível (`--ring` 2px/offset 5); contraste tokens light/dark AA+; semântica `main`/`nav`/`header`/`footer`; skip `#main-content`; alvos ~44; viewport sem `user-scalable=no`; reflow 320 sem overflow-x; zoom CDP 200%/400% sem overflow-x; `prefers-reduced-motion` (TASK-028); labels em controles.
 - **Divergências visuais por a11y (documentadas):**
-  1. Header tools width 44px também abaixo de 390 (Lovable 40px) — +4px, sem mudança de ícone/cor
-  2. Brand SVG decorativo vs Lovable `role=img`+`aria-label` — só markup AT, zero visual
-  3. Outline `:focus` nos controles do menu mobile (além de `:focus-visible`) — ring ao abrir
-  4. Assinatura hero sem `aria-label` redundante — visual idêntico
+  1. Header tools width 44px também abaixo de 390 (Lovable 40px) - +4px, sem mudança de ícone/cor
+  2. Brand SVG decorativo vs Lovable `role=img`+`aria-label` - só markup AT, zero visual
+  3. Outline `:focus` nos controles do menu mobile (além de `:focus-visible`) - ring ao abrir
+  4. Assinatura hero sem `aria-label` redundante - visual idêntico
 - **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0); prod `:4030`
 - **Commits:** nenhum (ciclo automático; `/gcp` no Reviewer)
 - **Evidências (CDP Playwright + axe-core 4.10.3):**
@@ -1469,7 +1469,7 @@ Evidências CDP/axe smoke.
   - Menu 390: open → `Fechar menu` + outline 2px ring; Escape → `Abrir menu`
   - Touch tools @360: idioma/tema/menu **44×44**
   - Contraste medido: body light 17.63 / dark 17.45; muted 7.29 / 7.54; primary btn 5.93 / 10.53; accent-text link 5.54 (light)
-  - axe home light/dark: **0 violations**, 25 passes; incomplete só `color-contrast` imgNode em textos sobre arte SVG (hero signature + cine-art) — axe não resolve bg; arte conceitual `aria-hidden` no graphic; tokens AA em fundo sólido
+  - axe home light/dark: **0 violations**, 25 passes; incomplete só `color-contrast` imgNode em textos sobre arte SVG (hero signature + cine-art) - axe não resolve bg; arte conceitual `aria-hidden` no graphic; tokens AA em fundo sólido
   - axe case CineMap: **0 violations**, 24 passes, incomplete 0
   - Reflow 320: overflow-x false; viewport `width=device-width, initial-scale=1`
   - CDP `Emulation.setPageScaleFactor` 2 e 4: overflow-x false; main presente
@@ -1482,13 +1482,13 @@ Evidências CDP/axe smoke.
 
 - **Veredito:** DONE (ciclo 1)
 - **Review:** `docs/development/reviews/TASK-030.md`
-- **Evidências:** Playwright+axe `:4040` — 0 violations home light/dark + CineMap; skip/foco/menu/touch 44; reflow 320; lint/build 0
+- **Evidências:** Playwright+axe `:4040` - 0 violations home light/dark + CineMap; skip/foco/menu/touch 44; reflow 320; lint/build 0
 - **Issues:** nenhuma (obs.: overflow ~20px em 640 no header-tools pré-existente)
 - **Commits:** `f6f0e7c` (a11y), `06b1aa4` (docs review), `f7c0368` (docs progresso)
 
 ---
 
-### TASK-031 — Performance
+### TASK-031 - Performance
 
 **Status:** DONE · **Fase:** 7 · **P2** · **Deps:** TASK-002, TASK-007, TASK-020, TASK-021  
 
@@ -1506,23 +1506,23 @@ Notas + build.
 - **Ciclo:** 1  
 - **Resumo:** Migrou mídia raster para `next/image` (`fill` + `sizes` Lovable; `preload` no case cover); hero/covers conceituais permanecem SVG inline (sem raster LCP → sem `preload` de imagem); fontes com `adjustFontFallback` explícito + `display: swap`; notas de build size sem claims Lighthouse.  
 - **Arquivos:** `src/components/shared/graphics/project-media.tsx`, `src/styles/components/graphics.css`, `src/config/fonts.ts`, `next.config.ts` (`images.formats`), `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`  
-- **Decisões técnicas:** Hero = Evolution Lines SVG (parity Lovable) — critério de prioridade de imagem N/A até haver raster LCP; case cover usa `preload` (Next 16; `priority` deprecado); preview/evidence = `loading="lazy"`; HTTPS remoto = `unoptimized` até hosts em `remotePatterns`; media atual dos cases = `null` (covers SVG).  
+- **Decisões técnicas:** Hero = Evolution Lines SVG (parity Lovable) - critério de prioridade de imagem N/A até haver raster LCP; case cover usa `preload` (Next 16; `priority` deprecado); preview/evidence = `loading="lazy"`; HTTPS remoto = `unoptimized` até hosts em `remotePatterns`; media atual dos cases = `null` (covers SVG).  
 - **Verificações:** `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0 Turbopack). Reviewer: lint/build 0; First Load JS revalidado (613.3 / 637.1 / 485.0 KB); sizes parity Lovable.  
 - **Notas de build size (evidência local, uncompressed First Load JS via `.next/diagnostics/route-bundle-stats.json`):** `/` ≈ 613.3 KB; `/[locale]` e cases ≈ 637.1 KB; `/_not-found` ≈ 485.0 KB. Artefatos: `.next/static` ≈ 1.1 MB; CSS chunk ≈ 61.2 KB; woff2 14 arquivos ≈ 189.9 KB. Sem scores Lighthouse.  
 - **Issues:** nenhuma  
-- **Limitações:** Sem mídia raster aprovada no conteúdo (IMP-V2-003) — caminho `next/image` preparado; sem medição Lighthouse/CWV de lab nesta sessão; First Load = bytes JS uncompressed (não transfer gzip).  
+- **Limitações:** Sem mídia raster aprovada no conteúdo (IMP-V2-003) - caminho `next/image` preparado; sem medição Lighthouse/CWV de lab nesta sessão; First Load = bytes JS uncompressed (não transfer gzip).  
 - **Review:** `docs/development/reviews/TASK-031.md`  
 - **Commits:** `31935e7` (perf next/image/fontes), `7f05ce3` (docs review), `36502f9` (docs progresso), `cefd134` (run-state)  
 
 ---
 
-### TASK-033 — Infra de testes
+### TASK-033 - Infra de testes
 
 **Status:** DONE · **Fase:** 7 · **P2** · **Deps:** TASK-001  
 **Review:** [`reviews/TASK-033.md`](./reviews/TASK-033.md)
 
 #### Objetivo
-Opcional: Vitest para rules (contacts, brand colors) — **só com autorização de deps**.
+Opcional: Vitest para rules (contacts, brand colors) - **só com autorização de deps**.
 
 #### Critérios
 - [x] Autorização explícita
@@ -1534,7 +1534,7 @@ CI local yarn test.
 #### Notas (Developer)
 - 2026-12-07 ciclo 1: autorização via `/task-cycle` fila 023…036; deps de desenvolvimento `vitest` + peer `vite` (mínimo para o runner).
 - Config: `vitest.config.mts` (alias `@` → `src`, environment `node`); scripts `yarn test` / `yarn test:watch`.
-- Testes: `src/features/portfolio/contacts.test.ts` (env keys, permissions, `buildWhatsAppUrl` / `contactHref` / `approvedHttps` com fixtures sintéticas `example.com` / `15550001111` — sem canais reais); `src/styles/brand-colors.parity.test.ts` (kit `ramon.tokens.json` ↔ `src/styles/tokens.css`, resolução de `var(--*)`).
+- Testes: `src/features/portfolio/contacts.test.ts` (env keys, permissions, `buildWhatsAppUrl` / `contactHref` / `approvedHttps` com fixtures sintéticas `example.com` / `15550001111` - sem canais reais); `src/styles/brand-colors.parity.test.ts` (kit `ramon.tokens.json` ↔ `src/styles/tokens.css`, resolução de `var(--*)`).
 - **Evidências:** `yarn test` 13/13 exit 0; `yarn lint` exit 0; `yarn build` exit 0 (Next 16.5.0).
 
 #### Registro (Reviewer)
@@ -1548,9 +1548,9 @@ CI local yarn test.
 
 ---
 
-## Fase 8 — Fechamento
+## Fase 8 - Fechamento
 
-### TASK-032 — Validação visual + responsiva final
+### TASK-032 - Validação visual + responsiva final
 
 **Status:** DONE · **Fase:** 8 · **P0** · **Deps:** TASK-003, TASK-004, TASK-028–031  
 **Review:** [`reviews/TASK-032.md`](./reviews/TASK-032.md)
@@ -1567,7 +1567,7 @@ Comparação Next vs Lovable/kit nas viewports da matriz; light/dark; PT/EN; hom
 Relatório + baselines.
 
 #### Notas (Developer)
-- 2026-12-07 ciclo 1: matriz CDP Chromium headless `:4320` — 56 checks home+cases × light/dark × PT/EN × 320/375/390/768/1440(+1920); **0 overflow-X**; overlaps reais 0; falso positivo nav desktop hidden @320.
+- 2026-12-07 ciclo 1: matriz CDP Chromium headless `:4320` - 56 checks home+cases × light/dark × PT/EN × 320/375/390/768/1440(+1920); **0 overflow-X**; overlaps reais 0; falso positivo nav desktop hidden @320.
 - Paridade LOV-RESP: gutters 16/20/32/48; hero art 112/128/380/460; CTAs full-width @320; container max 1200 @1920; tokens kit light/dark OK.
 - Divergências: DIV-032-001…007 em `docs/development/VISUAL-VALIDATION.md` (IMP-V2-001 preview 401; WhatsApp/canais/mídias condicionados a env/IMPs; sem pixel-perfect claim).
 - Baselines atualizadas `docs/development/baselines/` (+ `w320`/`w390`/`w1920`/`w1440-en`) mode 0444; evidências `baselines/evidence/task-032/`.
@@ -1580,13 +1580,13 @@ Relatório + baselines.
 - **Ciclo:** 1 → `DONE`
 - **Veredito:** DONE
 - **Issues:** nenhuma (`REV-*`)
-- **Evidências:** disco 19/19 dims+MD5; mse@566 w1440≈2104/2073 cases≈891–1018; CDP próprio `:4432` home+cases light/dark 320/390/768/1440 — 0 overflow-X, overlaps []; gutters 16/20/32/48; hero 112/128/380/460; `.hero-layout` 616/440; tokens kit; PT/EN; preview 401 / publicado 404
+- **Evidências:** disco 19/19 dims+MD5; mse@566 w1440≈2104/2073 cases≈891–1018; CDP próprio `:4432` home+cases light/dark 320/390/768/1440 - 0 overflow-X, overlaps []; gutters 16/20/32/48; hero 112/128/380/460; `.hero-layout` 616/440; tokens kit; PT/EN; preview 401 / publicado 404
 - **Review:** `docs/development/reviews/TASK-032.md`
 - **Commits:** `89b2fb5` · `fb1a3f6` · `6eb63aa` · `c39e347` · `d563a43` · `0b6f3a4` · `963d1f9` · `6f825c5` · `0e8f33d`
 
 ---
 
-### TASK-036 — Publicação / domínio / sitemap
+### TASK-036 - Publicação / domínio / sitemap
 
 **Status:** DONE · **Fase:** 8 · **P2** · **Deps:** TASK-029, TASK-032
 
@@ -1598,7 +1598,7 @@ Quando autorizado: publish Lovable e/ou Next; canonical; sitemap; robots produç
 - [x] Sem vazar preview como domínio definitivo (`parseSiteUrl` rejeita Lovable preview)
 
 #### DoD
-URLs live documentadas — **gap explícito** (domínio não informado); URLs locais/preparadas em [PUBLISH.md](./PUBLISH.md).
+URLs live documentadas - **gap explícito** (domínio não informado); URLs locais/preparadas em [PUBLISH.md](./PUBLISH.md).
 
 #### Entrega (ciclo 1)
 - `src/app/sitemap.ts` + `src/app/robots.ts` (App Router)
@@ -1613,8 +1613,8 @@ URLs live documentadas — **gap explícito** (domínio não informado); URLs lo
 - **Decisões:** origem só por env validado; robots `Disallow: /` enquanto `review`; flip `public` + domínio live = autorização humana futura; não inventar domínio.
 - **Verificações:** `yarn test` 28/28; `yarn lint` 0; `yarn build` 0 (`○ /robots.txt`, `○ /sitemap.xml`); smoke `yarn start --port 5036`.
 - **Evidências smoke:** robots 200 `Disallow: /` + Sitemap localhost:3000; sitemap 200 com `/` + cases CineMap/Terra Valor + xhtml alternates; head `/` canonical + hreflang pt-BR/en/x-default + `noindex, nofollow`; `/en` e `/pt/projects/cinemap` canônicos corretos.
-- **Limitações:** sem URL live / sem deploy; sitemap/robots bakeiam fallback `http://localhost:3000` no build sem env (porta smoke 5036 ≠ origem bakeada — esperado); Lovable continua não publicado (IMP-V2-001).
-- **Commits:** nenhum (ciclo automático — Reviewer `/gcp` após DONE).
+- **Limitações:** sem URL live / sem deploy; sitemap/robots bakeiam fallback `http://localhost:3000` no build sem env (porta smoke 5036 ≠ origem bakeada - esperado); Lovable continua não publicado (IMP-V2-001).
+- **Commits:** nenhum (ciclo automático - Reviewer `/gcp` após DONE).
 
 #### Registro (Reviewer)
 
@@ -1667,13 +1667,13 @@ URLs live documentadas — **gap explícito** (domínio não informado); URLs lo
 | 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (matriz Next interim 375/768/1440 + MCP official; preview 401; IMP-V2-001 mitigado parcial)
 | 2026-12-07 | TASK-003 → `CHANGES_REQUESTED` (REV-001: w1440+w768 tileados @~566; REV-002 README MD5/dims) |
 | 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (ciclo 2: Playwright anti-tile w375/768/1440 light+dark; README sha256; IMP-V2-001) |
-| 2026-12-07 | TASK-003 → `CHANGES_REQUESTED` (ciclo 2: REV-001/002 persistem — w1440 tileado no disco final; README MD5 stale; REV-003 ok) |
+| 2026-12-07 | TASK-003 → `CHANGES_REQUESTED` (ciclo 2: REV-001/002 persistem - w1440 tileado no disco final; README MD5 stale; REV-003 ok) |
 | 2026-12-07 | TASK-003 → `READY_FOR_REVIEW` (ciclo 3: CDP anti-tile + README md5sum; install 0444; REV-003 ok) |
 | 2026-12-07 | TASK-003 → `DONE` (ciclo 3: anti-tile + README; `/gcp` 970431b/3ffde89/36fd866/ff5d135/d5bf653/88db5cc/4f963b0) |
 | 2026-12-07 | TASK-023 → `DONE` (Expertise assimétrica Mobile/Full Stack/Infra; review + `/gcp`) |
 | 2026-12-07 | TASK-024 → `DONE` (About about-band; `/gcp` a68f981/bb1ae20/c4c82b3/15cdc80/4feeedc) |
 | 2026-12-07 | TASK-023 → `READY_FOR_REVIEW` (ciclo 2: baselines Expertise regeneradas + grid-area endurecido) |
-| 2026-12-07 | `/gcp` parcial: TASK-023 ciclo 2 (`89e7fd5`/`683c7c9`); TASK-026 feat parcial (`191e92c`) — review ainda pendente |
+| 2026-12-07 | `/gcp` parcial: TASK-023 ciclo 2 (`89e7fd5`/`683c7c9`); TASK-026 feat parcial (`191e92c`) - review ainda pendente |
 | 2026-12-07 | TASK-023 → `DONE` (ciclo 2: baselines Expertise + grid-area; review + `/gcp`) |
 | 2026-12-07 | TASK-027 → `READY_FOR_REVIEW` (remove scaffold/smoke órfãos; lint/build 0) |
 | 2026-12-07 | TASK-027 → `DONE` (remove smoke/scaffold; review + `/gcp`) |

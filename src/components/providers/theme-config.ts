@@ -4,7 +4,7 @@ export const THEME_STORAGE_KEY = "ramon-theme" as const;
 export type ThemePreference = "system" | "light" | "dark";
 export type ResolvedTheme = "light" | "dark";
 
-/** Parity Lovable `readThemePreference` — only `light`/`dark` persist; else system. */
+/** Parity Lovable `readThemePreference` - only `light`/`dark` persist; else system. */
 export function readThemePreference(value: string | null): ThemePreference {
   return value === "light" || value === "dark" ? value : "system";
 }
@@ -18,7 +18,7 @@ export function resolveTheme(
 }
 
 /**
- * Parity Lovable `nextTheme` — toggle always yields explicit `light`|`dark`
+ * Parity Lovable `nextTheme` - toggle always yields explicit `light`|`dark`
  * (system is only the unset / initial preference, never a persistent UI option).
  */
 export function nextTheme(
@@ -29,7 +29,7 @@ export function nextTheme(
 }
 
 /**
- * Blocking anti-FOUC init — parity Lovable `__root.tsx` ScriptOnce @ ba27f721…:
+ * Blocking anti-FOUC init - parity Lovable `__root.tsx` ScriptOnce @ ba27f721…:
  * `dark` if stored `dark`, else if not explicitly `light` follow prefers-color-scheme.
  * Also sets `data-theme` so `[data-theme=dark]` tokens match before hydration.
  */

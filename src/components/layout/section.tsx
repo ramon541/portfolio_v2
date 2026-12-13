@@ -22,7 +22,7 @@ export type SectionProps<T extends ElementType = "section"> =
     Omit<ComponentPropsWithoutRef<T>, keyof SectionOwnProps<T>>;
 
 /**
- * Semantic section shell — Lovable section bands; spacing via responsive tokens.
+ * Semantic section shell - Lovable section bands; spacing via responsive tokens.
  */
 export function Section<T extends ElementType = "section">({
   as,

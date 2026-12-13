@@ -1,13 +1,13 @@
 ---
-description: Fidelidade visual obrigatória ao protótipo Lovable — SSOT de UI/UX e identidade
+description: Fidelidade visual obrigatória ao protótipo Lovable - SSOT de UI/UX e identidade
 alwaysApply: true
 ---
 
-# Fidelidade visual — Lovable
+# Fidelidade visual - Lovable
 
 O protótipo Lovable **"Portfólio, Ramon Dias v2"** (commit SSOT em `docs/development/LOVABLE-AUDIT.md`) é a **SSOT** de UI e UX. A identidade oficial **ramon.** (Hidden Identity / Cyber Cyan) está no kit `ramon-brand-kit-v1/` e em `docs/brand/README.md`.
 
-A implementação Next.js deve ser **pixel-perfect** em relação ao protótipo aprovado — mesma interface e experiência, arquitetura superior.
+A implementação Next.js deve ser **pixel-perfect** em relação ao protótipo aprovado - mesma interface e experiência, arquitetura superior.
 
 Arquivo `docs/archive/rewrite-v1/` e UI legada Next **não** são SSOT.
 
@@ -23,13 +23,13 @@ Em divergência (ex.: token HEX do kit vs OKLCH do Lovable): **informe o conflit
 
 ## Antes de qualquer UI
 
-Analisar no Lovable (código, preview, CSS, tema, componentes, assets, **comportamento responsivo**) e no kit (logos, tokens, manual). Sem acesso: declarar a limitação — **não** inventar valores definitivos. Extração: `15`; theming: `17`; shadcn: `16`; regressão: `13`; responsividade: `21`.
+Analisar no Lovable (código, preview, CSS, tema, componentes, assets, **comportamento responsivo**) e no kit (logos, tokens, manual). Sem acesso: declarar a limitação - **não** inventar valores definitivos. Extração: `15`; theming: `17`; shadcn: `16`; regressão: `13`; responsividade: `21`.
 
-Fidelidade **não** justifica reproduzir overflow, overlap ou falhas de a11y — registrar e corrigir preservando a identidade (sem redesenhar).
+Fidelidade **não** justifica reproduzir overflow, overlap ou falhas de a11y - registrar e corrigir preservando a identidade (sem redesenhar).
 
 ## Liberdade vs fidelidade
 
-- **Permitido:** refatorar, Feature-Based, tokens, SOLID, a11y, SEO, RSC, shadcn equivalente, otimizações — **sem regressão** vs SSOT vigente.
+- **Permitido:** refatorar, Feature-Based, tokens, SOLID, a11y, SEO, RSC, shadcn equivalente, otimizações - **sem regressão** vs SSOT vigente.
 - **Proibido:** redesenhar; reinterpretar marca; cores/fontes/espaçamentos genéricos; default shadcn como identidade; seções extras (ex. Stack/AI/Skills da v1); cases/conteúdo inventados; placeholders no lugar de assets do kit; alegar equivalência sem verificação.
 
 ## Temas e marca

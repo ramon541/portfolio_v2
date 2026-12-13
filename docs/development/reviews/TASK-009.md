@@ -1,4 +1,4 @@
-# Review — TASK-009
+# Review - TASK-009
 
 **Tarefa:** Responsive tokens + breakpoints v2  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,11 +10,11 @@
 
 ## Escopo revisado
 
-- `src/styles/tokens/responsive.css` — tokens + MQs mobile-first
-- `src/styles/theme.css` — `@theme` breakpoints + spacing/max-width
-- `src/app/globals.css` — import order
-- `src/components/layout/container.tsx` — consome tokens
-- `docs/development/LOVABLE-RESP.md` — off-by-one + gaps G1/G2/G3/G5
+- `src/styles/tokens/responsive.css` - tokens + MQs mobile-first
+- `src/styles/theme.css` - `@theme` breakpoints + spacing/max-width
+- `src/app/globals.css` - import order
+- `src/components/layout/container.tsx` - consome tokens
+- `docs/development/LOVABLE-RESP.md` - off-by-one + gaps G1/G2/G3/G5
 - Critérios: tokens em `src/styles` + `@theme`; documentar off-by-one
 - DoD: validar contra TASK-004 / LOVABLE-RESP
 - Rules: `21`, `15`, `07`, `18`, `19`, `20`
@@ -50,4 +50,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Tokens responsivos centralizados vs LOVABLE-RESP (TASK-004); off-by-one documentado; gutters/container/section/header/breakpoints coerentes; lint OK. Aplicação completa em Section/grid fica em TASK-013.
+**DONE** - Tokens responsivos centralizados vs LOVABLE-RESP (TASK-004); off-by-one documentado; gutters/container/section/header/breakpoints coerentes; lint OK. Aplicação completa em Section/grid fica em TASK-013.

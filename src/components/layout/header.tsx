@@ -24,7 +24,7 @@ import {
 } from "@/features/portfolio/navigation";
 
 /**
- * Site header — Lovable `PortfolioHeader` @ ba27f721…
+ * Site header - Lovable `PortfolioHeader` @ ba27f721…
  * LOV-UX-001–004: skip, active section, mobile menu a11y, measure collapse.
  * Preferences (idioma + tema) = TASK-017 via PreferencesSlot.
  */

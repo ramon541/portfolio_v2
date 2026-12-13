@@ -1,4 +1,4 @@
-# Review — TASK-034
+# Review - TASK-034
 
 **Tarefa:** Responsive Design Tokens e breakpoints  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -66,7 +66,7 @@ Fonte Lovable: `src/styles.css` @ `91ca9ee99589a10381055b6a6aaf906457c3f0ae`.
 | CDP 801 | gutter 48; header 88; section 86; grid 28; split 45; nav 20 |
 | CDP 1101 | split 90; nav 30 |
 | CDP 1920 | overflow=false; desktop tokens; utilitários `px-gutter`/`py-section`/`gap-*`/`h-header` OK |
-| CDP 360 (boundary) | gutter **20** (Lovable ≤360 = 18) — off-by-one do ladder `min-width: 360` vs `max-width: 360` (§8.5); ver observação |
+| CDP 360 (boundary) | gutter **20** (Lovable ≤360 = 18) - off-by-one do ladder `min-width: 360` vs `max-width: 360` (§8.5); ver observação |
 
 ### Viewports efetivamente testadas (Reviewer)
 
@@ -90,15 +90,15 @@ Nenhum **REV-*** aberto.
 ### Observações (não bloqueantes)
 
 1. **Off-by-one nas bordas exatas** (360/600/800/1100): conversão `max-width: N` → `min-width: N` inclui o pixel N na faixa superior. Em 360 CDP, gutter=20 vs Lovable 18. Mid-bands e smoke 320/1920 corretos; alinhado à recomendação §8.5. Polimento opcional futuro: steps em 361/601/801/1101 se fidelidade no pixel de corte for exigida.
-2. Wordmark / reveal / hero-action não têm utilitários `@theme` dedicados — consumo via CSS vars (adequado a Brand/Button/motion); spacing layout tem utilitários.
+2. Wordmark / reveal / hero-action não têm utilitários `@theme` dedicados - consumo via CSS vars (adequado a Brand/Button/motion); spacing layout tem utilitários.
 3. `--container-max-width` no `@theme` não gerou `max-w-container` observável no smoke; Container (TASK-012) deve usar `var(--container-max)` / padrão do DS.
-4. Smoke na página stub i18n (sem Container/Section reais) — esperado nesta fundação.
+4. Smoke na página stub i18n (sem Container/Section reais) - esperado nesta fundação.
 
 ---
 
 ## Veredito
 
-**DONE** — Breakpoints e tokens de layout responsivos centralizados conforme Lovable §8 / §8.5, consumíveis via CSS vars + utilitários `@theme` de spacing, sem scope creep nem deps novas; lint/build/CDP reexecutados com sucesso.
+**DONE** - Breakpoints e tokens de layout responsivos centralizados conforme Lovable §8 / §8.5, consumíveis via CSS vars + utilitários `@theme` de spacing, sem scope creep nem deps novas; lint/build/CDP reexecutados com sucesso.
 
 ## `/gcp` (pós-aprovação)
 

@@ -27,7 +27,7 @@ export {
  *
  * - Class + `data-theme` (Lovable Preferences applies both after resolve)
  * - Storage: `ramon-theme` (`light` | `dark`; unset → system via `enableSystem`)
- * - Themes list is only light/dark — no persistent “System” UI option (TASK-017)
+ * - Themes list is only light/dark - no persistent “System” UI option (TASK-017)
  * - `setTheme` for Preferences UI (TASK-017)
  */
 export function ThemeProvider({ children, ...props }: ThemeProviderProps) {

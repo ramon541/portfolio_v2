@@ -1,4 +1,4 @@
-# Review — TASK-027
+# Review - TASK-027
 
 **Tarefa:** Remover UI legada v1  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -28,13 +28,13 @@
 
 ---
 
-## Evidências (Reviewer — independente)
+## Evidências (Reviewer - independente)
 
 ### Remoção / ausência legada
 - `git status`: 8 deletes em `src/components/shared/*smoke*` + `scaffold-placeholder.tsx`; footer sem `data-smoke="footer"`; `base.css` sem “scaffold”.
 - `rg` em `src/` (`Pulse|Nexus|Skills|scaffold-smoke|*-smoke|data-smoke|ai-band`): **0 matches**.
 - `find`/`Glob` `*smoke*` / `*scaffold*` sob `src/`: **0 arquivos**.
-- `Stack` restante = primitive DS (`src/components/layout/stack.tsx`, TASK-013) — não seção Skills/Stack v1; copy “Full Stack” em content é conteúdo Lovable, não UI legada.
+- `Stack` restante = primitive DS (`src/components/layout/stack.tsx`, TASK-013) - não seção Skills/Stack v1; copy “Full Stack” em content é conteúdo Lovable, não UI legada.
 - Arquivo `docs/archive/rewrite-v1/` intocado (correto).
 
 ### Lint / build
@@ -58,7 +58,7 @@ Nenhum.
 
 ## Veredito
 
-**DONE** — critérios obrigatórios PASS com evidência independente no ciclo 1. Prosseguir `/gcp`.
+**DONE** - critérios obrigatórios PASS com evidência independente no ciclo 1. Prosseguir `/gcp`.
 
 ---
 

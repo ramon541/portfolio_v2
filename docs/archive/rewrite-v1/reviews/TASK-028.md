@@ -1,4 +1,4 @@
-# Review — TASK-028
+# Review - TASK-028
 
 **Tarefa:** Scroll reveal e animações hero  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -31,8 +31,8 @@
 | Sem animações inventadas | **PASS** | Keyframes/delays/seletores = Lovable `styles.css` @ `91ca9ee…`; só inversão mobile-first dos offsets about/timeline (regra `21`) |
 | Arquitetura React (client mínimo) | **PASS** | Shell Server; client só em `ScrollRevealMain` + hook (`"use client"`); efeito sincroniza IO externo (regra `05`) |
 | A11y motion + focus-within | **PASS** | Reduce desliga attrs e CSS; `[data-reveal="pending"]:focus-within` presente (parity Lovable) |
-| `yarn lint` | **PASS** | Reexecutado nesta sessão — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0 Turbopack; exit 0 |
+| `yarn lint` | **PASS** | Reexecutado nesta sessão - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0 Turbopack; exit 0 |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + CDP comportamental nesta sessão |
 
 ---
@@ -94,7 +94,7 @@ Servidor `yarn start --port 3328` após `yarn build` desta sessão. Emulation + 
 ## Observações (não bloqueantes)
 
 1. Offsets about/timeline em `601px` honram o `max-width: 600px` inclusivo do Lovable (padrão já usado nas seções).
-2. Um elemento pode permanecer `pending` no último frame do scroll máximo por `rootMargin -64px` até um nudge/`scrollIntoView` — mesmo contrato do Lovable; após nudge → 35 visible.
+2. Um elemento pode permanecer `pending` no último frame do scroll máximo por `rootMargin -64px` até um nudge/`scrollIntoView` - mesmo contrato do Lovable; após nudge → 35 visible.
 
 ---
 
@@ -106,4 +106,4 @@ Nenhuma (REV-* vazio).
 
 ## Veredito
 
-**DONE** — Scroll reveal + hero entry fiéis ao Lovable @ `91ca9ee…`; reduced motion desliga attrs e animações; sem animações inventadas; lint/build OK. `/gcp` autorizado pelo workflow.
+**DONE** - Scroll reveal + hero entry fiéis ao Lovable @ `91ca9ee…`; reduced motion desliga attrs e animações; sem animações inventadas; lint/build OK. `/gcp` autorizado pelo workflow.

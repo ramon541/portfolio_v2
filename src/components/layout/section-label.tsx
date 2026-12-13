@@ -8,7 +8,7 @@ type SectionLabelProps = {
 };
 
 /**
- * Section eyebrow — Lovable `SectionLabel` (`.section-label.technical` + `.label-line`).
+ * Section eyebrow - Lovable `SectionLabel` (`.section-label.technical` + `.label-line`).
  */
 export function SectionLabel({ children, className }: SectionLabelProps) {
   return (

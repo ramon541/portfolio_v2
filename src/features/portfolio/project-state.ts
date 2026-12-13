@@ -1,5 +1,5 @@
 /**
- * Project presentation helpers — Lovable `project-state.ts` @ ba27f721…
+ * Project presentation helpers - Lovable `project-state.ts` @ ba27f721…
  * Media CDN paths adapted for Next public assets (`/` paths) instead of Lovable `__l5e`.
  */
 

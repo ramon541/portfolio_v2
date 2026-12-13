@@ -9,7 +9,7 @@ import {
 import { isReview } from "@/features/portfolio/presentation";
 
 /**
- * Experience — Lovable `PortfolioHome` experience-band @ ba27f721…
+ * Experience - Lovable `PortfolioHome` experience-band @ ba27f721…
  * Qualitative path when `verifiedExperience()` is empty; no invented employers/dates.
  */
 export function ExperienceSection({ locale }: { locale: Locale }) {

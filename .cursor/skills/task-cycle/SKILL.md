@@ -51,7 +51,7 @@ Aliases de id: `24` → `TASK-024`, `TASK-024` → `TASK-024`.
 - Teto opcional em `all`: `/task-cycle all --max 12` limita a 12 tarefas nesta execução; `--max 0` reforça “sem teto”.
 - `batch N` sempre tem teto N (não confundir com `all`).
 - Ao atingir `maxCorrectionCycles`: `BLOCKED`, registrar motivo, **não** enfraquecer critérios.
-- Sequencial por padrão. Paralelismo só com deps OK, arquivos sem conflito e coordenação de `TASKS.md` — **não** habilitar por padrão.
+- Sequencial por padrão. Paralelismo só com deps OK, arquivos sem conflito e coordenação de `TASKS.md` - **não** habilitar por padrão.
 
 ## Elegibilidade (seleção)
 
@@ -85,7 +85,7 @@ Arquivo: `.cursor/workflow/run-state.json` (exemplo: `run-state.example.json`).
 ```
 
 - `active=false` / `mode=idle` → hook **não** encadeia próxima tarefa **nem** mid-cycle.
-- `lastHookFollowupKey` — chave `taskId:phase:cycle:kind` gravada pelo hook `stop` para não reemitir o mesmo follow-up.
+- `lastHookFollowupKey` - chave `taskId:phase:cycle:kind` gravada pelo hook `stop` para não reemitir o mesmo follow-up.
 - Não duplicar o backlog: status oficial só em `TASKS.md`.
 - `status` e interrupções devem atualizar `stopReason` + `active=false` quando a execução termina.
 
@@ -111,7 +111,7 @@ Phases: `idle` | `developing` | `awaiting_review` | `awaiting_fixes` | `approved
 
 1. Validar deps + limites do run.
 2. Handoff `developing`; TASK `IN_PROGRESS`.
-3. **Developer** — Task/subagent **nova** (`generalPurpose` ou agente `task-developer` se disponível). Proibido commit/push.
+3. **Developer** - Task/subagent **nova** (`generalPurpose` ou agente `task-developer` se disponível). Proibido commit/push.
 4. Se `awaiting_review` → **Reviewer** nova (`task-reviewer` / `generalPurpose`). Nunca resume do Developer.
 5. Reviewer:
    - `CHANGES_REQUESTED` → `awaiting_fixes`, `issues`, `cycle += 1` se nova rodada; se excedeu → `blocked`.
@@ -129,7 +129,7 @@ Após `idle` + `gcpDone=true`:
 3. Senão, selecionar próxima elegível; se nenhuma → encerrar (`stopReason=backlog_exhausted`).
 4. Continuar no mesmo turno **ou** deixar o hook `stop` emitir follow-up (quando `active=true`).
 
-**Não** executar o backlog automaticamente só por configurar o workflow — só quando o usuário invocar o modo.
+**Não** executar o backlog automaticamente só por configurar o workflow - só quando o usuário invocar o modo.
 
 ## status
 
@@ -177,13 +177,13 @@ Papel Reviewer; sessão limpa; diff+critérios+regras do projeto; review file; `
 
 Somente checks especializados; retorno para o Reviewer; read-only; não marca `DONE`.
 
-## Hook `stop` — quando emite follow-up
+## Hook `stop` - quando emite follow-up
 
 O script `.cursor/hooks/task-cycle-stop.sh` **só** emite `followup_message` se **todas** forem verdadeiras:
 
 1. `run-state.active === true`
 2. Último prompt do usuário no transcript é intenção de ciclo: auto `"Ciclo automático (task-cycle):…"` **ou** comando `/task-cycle` (não basta citar “task-cycle” numa pergunta)
-3. Não é reenvio do **mesmo** passo (`lastHookFollowupKey` / auto-followup já correspondente ao `kind` atual) — evita spam em Ask mode ou recusa sem progresso
+3. Não é reenvio do **mesmo** passo (`lastHookFollowupKey` / auto-followup já correspondente ao `kind` atual) - evita spam em Ask mode ou recusa sem progresso
 4. Handoff em fase que precisa de continuação (`awaiting_review` / `awaiting_fixes` / `approved` sem gcp / multi-tarefa pós-`gcpDone`)
 
 Pergunta avulsa com run ativo → hook emite `{}` (não sequestra o chat). Retomar: `/task-cycle resume` (ou `/task-cycle …`).

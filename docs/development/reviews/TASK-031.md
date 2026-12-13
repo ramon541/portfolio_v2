@@ -1,4 +1,4 @@
-# Review — TASK-031
+# Review - TASK-031
 
 **Tarefa:** Performance imagens/fontes  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,10 +10,10 @@
 
 ## Escopo revisado
 
-- `src/components/shared/graphics/project-media.tsx` — `next/image` + `sizes` + `preload` (case) / `loading="lazy"` (preview/evidence)
-- `src/styles/components/graphics.css` — classes `__img` para `fill` + `object-fit: cover`
-- `src/config/fonts.ts` — `adjustFontFallback: true` + `display: "swap"`
-- `next.config.ts` — `images.formats` AVIF/WebP
+- `src/components/shared/graphics/project-media.tsx` - `next/image` + `sizes` + `preload` (case) / `loading="lazy"` (preview/evidence)
+- `src/styles/components/graphics.css` - classes `__img` para `fill` + `object-fit: cover`
+- `src/config/fonts.ts` - `adjustFontFallback: true` + `display: "swap"`
+- `next.config.ts` - `images.formats` AVIF/WebP
 - Rules: `09`, `19`, `20`
 - SSOT Lovable `graphics.tsx` @ `ba27f721…` (sizes)
 
@@ -30,13 +30,13 @@
 
 ---
 
-## Evidências (Reviewer — independente)
+## Evidências (Reviewer - independente)
 
 ### Código / SSOT
 
-- Lovable `ProjectMedia` sizes: `(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 50vw, 640px`; evidence: `(max-width: 767px) calc(100vw - 40px), 50vw` — parity no Next.
+- Lovable `ProjectMedia` sizes: `(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 50vw, 640px`; evidence: `(max-width: 767px) calc(100vw - 40px), 50vw` - parity no Next.
 - Contêiner `.project-real-media` mantém `position: relative` + `aspect-ratio` (CLS) para `fill`.
-- `media` dos cases = `null` (IMP-V2-003) — caminho `next/image` preparado; runtime atual usa `ProjectGraphic` SVG.
+- `media` dos cases = `null` (IMP-V2-003) - caminho `next/image` preparado; runtime atual usa `ProjectGraphic` SVG.
 - Tipagem Next 16: `preload?: boolean`; `priority` marcado `@deprecated`.
 
 ### Lint / build
@@ -65,15 +65,15 @@ Nenhum bloqueante.
 
 ### Observações (não-REV)
 
-- Total `.next/static` ~1.0 MB nesta máquina vs ~1.1 MB nas notas do Developer — variação aceitável de artefato; First Load JS bate 1:1.
-- Lovable usava `loading="lazy"` também no case; Next aplica `preload` no cover do case (melhoria LCP futura quando houver raster) — coerente com o critério da TASK.
+- Total `.next/static` ~1.0 MB nesta máquina vs ~1.1 MB nas notas do Developer - variação aceitável de artefato; First Load JS bate 1:1.
+- Lovable usava `loading="lazy"` também no case; Next aplica `preload` no cover do case (melhoria LCP futura quando houver raster) - coerente com o critério da TASK.
 - `adjustFontFallback: true` é default do `next/font/google`; explícito documenta intenção anti-CLS.
 
 ---
 
 ## Limitações
 
-- Sem mídia raster aprovada (IMP-V2-003) — otimizador/`preload` não exercitados em runtime de produção atual.
+- Sem mídia raster aprovada (IMP-V2-003) - otimizador/`preload` não exercitados em runtime de produção atual.
 - Sem medição Lighthouse/CWV nesta review.
 - First Load = bytes JS uncompressed (não transfer gzip/brotli).
 
@@ -81,7 +81,7 @@ Nenhum bloqueante.
 
 ## Veredito
 
-**DONE** — critérios obrigatórios PASS com evidência independente no ciclo 1. Prosseguir `/gcp`.
+**DONE** - critérios obrigatórios PASS com evidência independente no ciclo 1. Prosseguir `/gcp`.
 
 ---
 

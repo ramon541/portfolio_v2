@@ -12,7 +12,7 @@ import { getContactHref } from "@/features/portfolio/contacts";
 import { getContent } from "@/features/portfolio/content";
 
 /**
- * Hero — Lovable `PortfolioHome` hero block @ ba27f721…
+ * Hero - Lovable `PortfolioHome` hero block @ ba27f721…
  * CTAs → #projects / #contact. WhatsApp vive só em Contato (UI refinement).
  * Resume aparece quando configurado.
  */

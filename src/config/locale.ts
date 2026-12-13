@@ -19,7 +19,7 @@ export function localeFromPathname(pathname: string): Locale {
   return isLocale(segment) ? segment : DEFAULT_LOCALE;
 }
 
-/** Home path — `/` default PT; `/pt` explicit; `/en` English (DEC-V2-010). */
+/** Home path - `/` default PT; `/pt` explicit; `/en` English (DEC-V2-010). */
 export function homePath(locale: Locale, explicitPt = false): string {
   if (locale === "en") return "/en";
   return explicitPt ? "/pt" : "/";
@@ -52,7 +52,7 @@ export function switchLocalePath(pathname: string, nextLocale: Locale): string {
 }
 
 /**
- * Blocking lang init (DEC-V2-010): path locale — first segment `en` → `en`,
+ * Blocking lang init (DEC-V2-010): path locale - first segment `en` → `en`,
  * otherwise `pt-BR` (covers `/`, `/pt`, and non-locale paths).
  */
 export function getHtmlLangInitScript(): string {

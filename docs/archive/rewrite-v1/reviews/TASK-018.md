@@ -1,4 +1,4 @@
-# Review — TASK-018
+# Review - TASK-018
 
 **Tarefa:** Root Layout composição global  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -11,7 +11,7 @@
 ## Escopo revisado
 
 - `src/app/layout.tsx` (metadata scaffold + document shell polish)
-- `src/config/site.ts` (novo — strings do `__root` head)
+- `src/config/site.ts` (novo - strings do `__root` head)
 - `src/components/layout/portfolio-shell.tsx` (comentário de responsabilidade)
 - `docs/development/TASKS.md` / `.cursor/workflow/handoff.json`
 - Lovable MCP: `get_project` + `read_file` `src/routes/__root.tsx` @ SSOT `91ca9ee99589a10381055b6a6aaf906457c3f0ae`
@@ -31,8 +31,8 @@
 | Estrutura pronta `/`, `/pt`, `/en` + cases com Header/main#main/Footer | **PASS** | `PortfolioShell` em `/` e `/[locale]`; case page Header+main#main+Footer; body `flex min-h-full flex-col` |
 | Instant Navigations preservados | **PASS** | Sem `await params` no root; Suspense+params em locale/case pages; `data-scroll-behavior="smooth"` no `<html>` |
 | Sem seções Fase 5 | **PASS** | Shell mantém stubs TASK-015; sem features Hero/Projects/etc. |
-| `yarn lint` | **PASS** | Reexecutado nesta sessão — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK |
+| `yarn lint` | **PASS** | Reexecutado nesta sessão - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + smoke CDP/HTTP nesta sessão |
 
 ---
@@ -43,7 +43,7 @@ Fonte Lovable: `src/routes/__root.tsx` @ `91ca9ee…`.
 
 | Aspecto | Lovable | Next |
 |---|---|---|
-| title / description / author | Ramon Dias — Mobile Developer / Engenharia mobile… / Ramon Dias | Idem via `siteConfig` |
+| title / description / author | Ramon Dias - Mobile Developer / Engenharia mobile… / Ramon Dias | Idem via `siteConfig` |
 | og:title / og:description / og:type | Idem + website | Idem Metadata API |
 | twitter:card | summary_large_image | Idem |
 | favicon | `/favicon.svg` svg+xml | Idem |
@@ -51,7 +51,7 @@ Fonte Lovable: `src/routes/__root.tsx` @ `91ca9ee…`.
 | lang script | path `[1]==='en'?'en':'pt-BR'` | `getHtmlLangInitScript()` |
 | theme anti-FOUC | `ramon-theme` + prefers-color-scheme | `getThemeInitScript(THEME_STORAGE_KEY)` (+ trata `system`) |
 | Header/Footer no root | Não (Outlet/routes) | Não (PortfolioShell / case page) |
-| Fontes | Google Fonts CDN | `next/font` (`fontVariables`) — TASK-007 |
+| Fontes | Google Fonts CDN | `next/font` (`fontVariables`) - TASK-007 |
 | `data-scroll-behavior` | N/A (SPA) | `smooth` (Next Instant Navigations) |
 | body flex column | plain `<body>` | `flex min-h-full flex-col` (slots Header/main/Footer) |
 
@@ -75,7 +75,7 @@ Viewports UI pixel: N/A (tarefa de document shell; sem mudança visual de seçõ
 
 ## Observações (não bloqueantes)
 
-1. SEO bilíngue por rota (`portfolioHead`) permanece TASK-029 — correto fora do escopo.
+1. SEO bilíngue por rota (`portfolioHead`) permanece TASK-029 - correto fora do escopo.
 2. `body` flex e `data-scroll-behavior` são adaptações Next documentadas no escopo; não divergem da identidade Lovable.
 3. 404 custom / `notFoundComponent` Lovable = fora do escopo.
 
@@ -89,4 +89,4 @@ Nenhuma (REV-* vazio).
 
 ## Veredito
 
-**DONE** — critérios obrigatórios PASS; `/gcp` autorizado pelo workflow.
+**DONE** - critérios obrigatórios PASS; `/gcp` autorizado pelo workflow.

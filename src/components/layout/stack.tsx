@@ -25,7 +25,7 @@ export type StackProps<T extends ElementType = "div"> = StackOwnProps<T> &
   Omit<ComponentPropsWithoutRef<T>, keyof StackOwnProps<T>>;
 
 /**
- * Simple flex stack — vertical by default; gap from spacing scale / layout tokens.
+ * Simple flex stack - vertical by default; gap from spacing scale / layout tokens.
  */
 export function Stack<T extends ElementType = "div">({
   as,

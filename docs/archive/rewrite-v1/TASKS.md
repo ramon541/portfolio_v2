@@ -1,4 +1,4 @@
-# TASKS — Portfólio Ramon Dias (Next.js)
+# TASKS - Portfólio Ramon Dias (Next.js)
 
 **Projeto Next:** `portfolio_v2`  
 **Referência Lovable:** Portfólio, Ramon Dias · commit SSOT `91ca9ee99589a10381055b6a6aaf906457c3f0ae` · URL https://bilingual-work-and-wonder.lovable.app/  
@@ -16,7 +16,7 @@
 3. **Aprovação:** só o Reviewer marca `DONE`; em seguida executa a skill `gcp` (commit atômico + push de código + review/docs). Developer não commitá no ciclo.  
 4. Não reutilizar IDs; não renumerar; não enfraquecer critérios.  
 5. Progresso = `DONE` / total de tarefas ativas (não canceladas).  
-6. Não dispare `all`/`batch` só por existir o workflow — só sob invocação explícita.
+6. Não dispare `all`/`batch` só por existir o workflow - só sob invocação explícita.
 
 ### Papéis
 
@@ -122,7 +122,7 @@
 
 | ID | Descrição | Impacta |
 |---|---|---|
-| — | Nenhum impedimento aberto | — |
+| - | Nenhum impedimento aberto | - |
 
 ### Impedimentos resolvidos
 
@@ -147,7 +147,7 @@
 | LOV-UX-001–012 | TASK-015, 016, 026, 028, 008 |
 | LOV-FUNC-001–003 | TASK-011, 020, 027 |
 | TECH-001–013 | Fase 0–8 conforme gaps |
-| TECH-014 form | Excluído — DEC-005 |
+| TECH-014 form | Excluído - DEC-005 |
 | TECH-015 responsive (breakpoints/tokens/DoD) | TASK-033, 034, 012, 015, 032, 035 |
 | Regra `21` / DoD responsivo | Critérios em tarefas de UI + TASK-032 |
 
@@ -155,12 +155,12 @@
 
 # Fases e tarefas detalhadas
 
-## Fase 0 — Preparação
+## Fase 0 - Preparação
 
-### TASK-001 — Autorizar e instalar dependências de fundação
+### TASK-001 - Autorizar e instalar dependências de fundação
 
 **Status:** DONE  
-**Fase:** 0 — Preparação  
+**Fase:** 0 - Preparação  
 **Prioridade:** P0  
 **Complexidade:** S  
 **Tipo:** FOUNDATION  
@@ -204,7 +204,7 @@ Manter Next 16.5.0 / React 19.3.1 / Tailwind 4.3.3. Preferir parity funcional Lo
 
 #### Dependências e pré-condições
 
-Aprovação do responsável (IMP-001). **Autorizado** via `/task-cycle TASK-001` pelo responsável do projeto (2026-12-04) — IMP-001 resolvido.
+Aprovação do responsável (IMP-001). **Autorizado** via `/task-cycle TASK-001` pelo responsável do projeto (2026-12-04) - IMP-001 resolvido.
 
 #### Checklist de implementação
 
@@ -245,7 +245,7 @@ Reviewer confirma deps + build/lint sem regressão de scaffold.
 - Verificações executadas: `yarn add …`; `yarn lint`; `yarn build`  
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK)  
 - Evidências: `package.json` dependencies listam as 8 libs + stack pinada; `yarn.lock` atualizado; versões resolvidas: class-variance-authority@0.7.1, clsx@2.1.1, tailwind-merge@3.7.3, @radix-ui/react-dialog@1.3.2, @radix-ui/react-slot@1.5.1, lucide-react@1.87.0, zod@4.6.7, next-themes@0.4.6; next@16.5.0, react@19.3.1, react-dom@19.3.1, tailwindcss@4.3.3  
-- Limitações: warning yarn sobre padrão zod unpack (transitivo ESLint vs direto 4.x) — não bloqueante; lucide-react resolveu 1.x (Lovable usava 0.575.x) — API de ícones permanece compatível para uso futuro; shadcn init / UI fora do escopo (TASK-005+)  
+- Limitações: warning yarn sobre padrão zod unpack (transitivo ESLint vs direto 4.x) - não bloqueante; lucide-react resolveu 1.x (Lovable usava 0.575.x) - API de ícones permanece compatível para uso futuro; shadcn init / UI fora do escopo (TASK-005+)  
 - Revisão ou commit de referência: `ca8fb2ddbf062f19e5bd3e974d6f894db2843650` (deps), `1932a1ce7c1f3ef2c797b10c93b35b985b600b25` (docs review)  
 
 #### Registro de revisão
@@ -260,7 +260,7 @@ Reviewer confirma deps + build/lint sem regressão de scaffold.
 
 ---
 
-### TASK-002 — Exportar assets oficiais do Lovable
+### TASK-002 - Exportar assets oficiais do Lovable
 
 **Status:** DONE  
 **Fase:** 0  
@@ -354,8 +354,8 @@ Reviewer confirma assets oficiais no repo.
 - Decisões técnicas: Layout `public/brand/*` + `public/tech/*` + favicon na raiz de `public/`; binários originais sem SVGO; fonte primária = preview `/__l5e` (tamanhos = asset JSON); favicon via MCP `read_file`.  
 - Verificações executadas: existência em disco; `Content-Type: image/svg+xml`; byte size vs asset JSON (001–006); inspeção de conteúdo (`<svg>`, titles React/Expo/TypeScript/Zod; wordmark paths; monogram/favicon path geometry correlata); sha256 prefixos registrados nas evidências.  
 - Resultados: 7 SVGs presentes e referenciáveis localmente; tamanhos 001–006 idênticos ao Lovable; sem stub vazio.  
-- Evidências: sizes — wordmark 2453, monogram 7922, react 2926, expo 451, typescript 1294, zod 515, favicon 7924; sha256[:16] — `4464ce74df0fc523`, `f6e63999390890b6`, `ab9136a1a4a8be72`, `fe31b54a03887873`, `7f023e8d1e767370`, `e8808a8b34a76aa0`, `83deff119697d73a`; origem URLs `/__l5e/assets-v1/<id>/…` no preview + MCP path `public/favicon.svg`.  
-- Limitações: comparação visual lado a lado no preview autenticado ainda depende de IMP-003; favicon não re-baixável via preview HTTP (401) — conteúdo obtido só via MCP; scaffold SVGs Vercel em `public/` intactos (fora do escopo).  
+- Evidências: sizes - wordmark 2453, monogram 7922, react 2926, expo 451, typescript 1294, zod 515, favicon 7924; sha256[:16] - `4464ce74df0fc523`, `f6e63999390890b6`, `ab9136a1a4a8be72`, `fe31b54a03887873`, `7f023e8d1e767370`, `e8808a8b34a76aa0`, `83deff119697d73a`; origem URLs `/__l5e/assets-v1/<id>/…` no preview + MCP path `public/favicon.svg`.  
+- Limitações: comparação visual lado a lado no preview autenticado ainda depende de IMP-003; favicon não re-baixável via preview HTTP (401) - conteúdo obtido só via MCP; scaffold SVGs Vercel em `public/` intactos (fora do escopo).  
 - Revisão ou commit de referência: `1be97ae761ffe2dde5b43e5aa4703027c3b06ebf` (assets), `ab5b273ff378b55d05d5e2093832f285aefd647a` (docs review)  
 
 #### Registro de revisão
@@ -370,7 +370,7 @@ Reviewer confirma assets oficiais no repo.
 
 ---
 
-### TASK-003 — Desbloquear preview autenticado e baseline visual
+### TASK-003 - Desbloquear preview autenticado e baseline visual
 
 **Status:** DONE  
 **Fase:** 0  
@@ -411,8 +411,8 @@ Implementar UI Next.
 
 #### Critérios de aceite
 
-- [x] Preview/produção acessível ao time/agentes **OU** procedimento claro + IMP residual — **URL pública** `https://bilingual-work-and-wonder.lovable.app/` (HTTP 200); `id-preview` segue 401  
-- [x] Baselines light mínimos **utilizáveis** para 375, 768, 1440 — PNGs no disco (`docs/development/baselines/light/w{375,768,1440}.png`)  
+- [x] Preview/produção acessível ao time/agentes **OU** procedimento claro + IMP residual - **URL pública** `https://bilingual-work-and-wonder.lovable.app/` (HTTP 200); `id-preview` segue 401  
+- [x] Baselines light mínimos **utilizáveis** para 375, 768, 1440 - PNGs no disco (`docs/development/baselines/light/w{375,768,1440}.png`)  
 - [x] Ideal: 320, 390, 800, 1100, 1600, 1920 documentados no inventário (ainda pendentes de captura)  
 - [x] Dark: matriz mínima 375/768/1440 capturada (`dark/w*.png`)  
 
@@ -444,8 +444,8 @@ Completar mapeamento estrutural de breakpoints/problemas em TASK-033.
 - Tentativa de revisão: 1  
 - Resultado: BLOCKED  
 - Relatório: docs/development/reviews/TASK-003.md  
-- Revisão ou commit validado: working tree (baselines + docs; sem commit — `/gcp` não executado)  
-- Pendências (ciclo 1): REV-001 / REV-002 — **endereçadas no ciclo 2** (PNGs + URL pública).  
+- Revisão ou commit validado: working tree (baselines + docs; sem commit - `/gcp` não executado)  
+- Pendências (ciclo 1): REV-001 / REV-002 - **endereçadas no ciclo 2** (PNGs + URL pública).  
 
 #### Registro de revisão (ciclo 2)
 
@@ -460,9 +460,9 @@ Completar mapeamento estrutural de breakpoints/problemas em TASK-033.
 
 ---
 
-## Fase 1 — Fundação arquitetural
+## Fase 1 - Fundação arquitetural
 
-### TASK-004 — Migrar estrutura Feature-Based `src/`
+### TASK-004 - Migrar estrutura Feature-Based `src/`
 
 **Status:** DONE  
 **Fase:** 1  
@@ -537,7 +537,7 @@ Reviewer valida estrutura + build.
 
 ---
 
-### TASK-005 — Inicializar shadcn/ui
+### TASK-005 - Inicializar shadcn/ui
 
 **Status:** DONE  
 **Fase:** 1  
@@ -549,7 +549,7 @@ Reviewer valida estrutura + build.
 
 #### Objetivo
 
-`components.json` + base shadcn (RSC, CSS variables, Tailwind v4) sem estética default permanente — tokens virão na TASK-006.
+`components.json` + base shadcn (RSC, CSS variables, Tailwind v4) sem estética default permanente - tokens virão na TASK-006.
 
 #### Escopo
 
@@ -579,7 +579,7 @@ Custom visual final; todos os primitives.
 - Verificações executadas: `npx shadcn@latest info`; `yarn lint`; `yarn build`  
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK); CLI reconhece style new-york, RSC, aliases `@/*` → `src/`  
 - Evidências: `components.json` (style new-york, rsc true, cssVariables true, css `src/app/globals.css`); `src/lib/utils.ts` exporta `cn`; `shadcn info` → framework Next.js 16.5.0, TW v4, aliases resolvidos; package.json mantém next@16.5.0 / react@19.3.1 / tailwindcss@4.3.3  
-- Limitações: tokens shadcn default (neutral/oklch) são temporários até TASK-006; dark via classe `.dark` (ThemeProvider na TASK-008); CLI `add button` atual pode sugerir deps `cn`/`radix-ui` unificadas — fora do escopo; estética default não é a identidade Lovable (esperado).  
+- Limitações: tokens shadcn default (neutral/oklch) são temporários até TASK-006; dark via classe `.dark` (ThemeProvider na TASK-008); CLI `add button` atual pode sugerir deps `cn`/`radix-ui` unificadas - fora do escopo; estética default não é a identidade Lovable (esperado).  
 - Revisão ou commit de referência: `5cfeec6474440f7ef79ea83951bbd4e86650c4bb`  
 
 #### Registro de revisão
@@ -594,9 +594,9 @@ Custom visual final; todos os primitives.
 
 ---
 
-## Fase 2 — Design System
+## Fase 2 - Design System
 
-### TASK-006 — Extrair Design Tokens do Lovable
+### TASK-006 - Extrair Design Tokens do Lovable
 
 **Status:** DONE  
 **Fase:** 2  
@@ -680,7 +680,7 @@ Reviewer confere amostra de tokens vs auditoria/CSS Lovable.
 
 ---
 
-### TASK-007 — Fontes oficiais com `next/font`
+### TASK-007 - Fontes oficiais com `next/font`
 
 **Status:** DONE  
 **Fase:** 2  
@@ -750,7 +750,7 @@ Reviewer confirma fontes oficiais via `next/font`, sem Geist/CDN, lint/build OK.
 
 ---
 
-### TASK-008 — ThemeProvider light/dark + anti-FOUC
+### TASK-008 - ThemeProvider light/dark + anti-FOUC
 
 **Status:** DONE  
 **Fase:** 2  
@@ -834,9 +834,9 @@ Script inline síncrono no `<head>` do root layout (parity Lovable `__root.tsx` 
 
 ---
 
-## Fase 3 — Componentes compartilhados
+## Fase 3 - Componentes compartilhados
 
-### TASK-009 — Primitivos Button e Sheet
+### TASK-009 - Primitivos Button e Sheet
 
 **Status:** DONE  
 **Fase:** 3  
@@ -883,7 +883,7 @@ PendingButton (TASK-013); Header/nav wiring (TASK-015); Preferences toggle (TASK
 
 #### Critérios de aceite visuais / tokens
 
-- [x] CTA `lg`: altura `var(--hero-action-height)` (48px), `px-[23px]`, `text-[13px]`, `shadow-none`, `rounded-md` (6px) — parity CSS Lovable `.hero-actions` / `.contact-actions`  
+- [x] CTA `lg`: altura `var(--hero-action-height)` (48px), `px-[23px]`, `text-[13px]`, `shadow-none`, `rounded-md` (6px) - parity CSS Lovable `.hero-actions` / `.contact-actions`  
 - [x] Sheet: `bg-background`, overlay `bg-black/80`, slide sides, padding `p-6` como Lovable @ `91ca9ee…`  
 
 #### Definition of Done
@@ -896,7 +896,7 @@ Reviewer confirma fontes vs Lovable Button/Sheet, tokens/radius/altura CTA, a11y
 - Data: 2026-12-04  
 - Arquivos alterados: `src/components/ui/button.tsx`, `src/components/ui/sheet.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`; removido `src/components/ui/.gitkeep`  
 - Resumo: Adicionou primitivos Button e Sheet alinhados ao Lovable (`91ca9ee…`): CVA + Slot/Dialog Radix já instalados; CTA `lg` com `--hero-action-height` (48px) e radius md (6px); Sheet mobile-ready com Title/Description/Trigger.  
-- Decisões técnicas: CLI `shadcn add` gerou scaffold com deps não autorizadas (`cn`, `radix-ui`) — removidas; reescrito sobre Lovable + `@/lib/utils` / `@radix-ui/react-*`; `lg` embute métricas de CTA do CSS Lovable (altura/padding/font/shadow); sr-only do close em pt-BR (`Fechar`); secondary/destructive/link mantidos por parity da API Lovable (não usados ainda).  
+- Decisões técnicas: CLI `shadcn add` gerou scaffold com deps não autorizadas (`cn`, `radix-ui`) - removidas; reescrito sobre Lovable + `@/lib/utils` / `@radix-ui/react-*`; `lg` embute métricas de CTA do CSS Lovable (altura/padding/font/shadow); sr-only do close em pt-BR (`Fechar`); secondary/destructive/link mantidos por parity da API Lovable (não usados ainda).  
 - Verificações executadas: leitura MCP Lovable `button.tsx` / `sheet.tsx` / header+sections usage + CSS hero-actions; `yarn lint`; `yarn build`  
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, rotas `/` e `/_not-found` OK)  
 - Evidências: Button variants default/outline/ghost + sizes lg/icon; Sheet exports Content/Trigger/Title/Description; tokens `--hero-action-height` / `--radius-md` já em `src/styles/`; package.json sem `cn`/`radix-ui`; next@16.5.0 / react@19.3.1 / tailwindcss@4.3.3 inalterados  
@@ -915,7 +915,7 @@ Reviewer confirma fontes vs Lovable Button/Sheet, tokens/radius/altura CTA, a11y
 
 ---
 
-### TASK-010 — Brand e favicon
+### TASK-010 - Brand e favicon
 
 **Status:** DONE  
 **Fase:** 3  
@@ -989,7 +989,7 @@ Reviewer confirma Brand vs Lovable (`brand.tsx` @ 91ca9ee…), logo-filter, favi
 
 ---
 
-### TASK-011 — Camada de conteúdo bilíngue
+### TASK-011 - Camada de conteúdo bilíngue
 
 **Status:** DONE  
 **Fase:** 3  
@@ -1017,7 +1017,7 @@ UI; inventar links reais.
 
 #### Nota Zod
 
-Opcional nesta tarefa: schema Zod dos contents **somente** se agregar validação sem mudar dados — senão adiar.
+Opcional nesta tarefa: schema Zod dos contents **somente** se agregar validação sem mudar dados - senão adiar.
 
 #### Checklist de implementação
 
@@ -1065,7 +1065,7 @@ Reviewer confirma parity de strings vs Lovable SSOT + lint/build; sem commit do 
 
 ---
 
-### TASK-012 — Container, Section, Heading
+### TASK-012 - Container, Section, Heading
 
 **Status:** DONE  
 **Fase:** 3  
@@ -1100,7 +1100,7 @@ Primitivos de layout/tipografia de seção fiéis às classes Lovable (`.contain
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack); CDP `overflow=false` em todas as larguras testadas; container 284→552→704→1200→1200; section pad 55/64/86 conforme tokens (limites 600/800 = ladder mobile-first TASK-034)
 - Evidências: CDP 320 gutter 18 / section 55 / h2 29 / container 284; 600 gutter 24 / section 64 / h2 30; 800 gutter 48 / section 86 / h2 38; 1440+ container 1200px; sem scroll horizontal
 - Limitações: stubs de página só exercitam os primitivos (sem seções de produto); boundary off-by-one 600/800 herdado do ladder `min-width` TASK-034 vs Lovable `max-width`; `.split-section .section-heading h2` 36px fica para features; sem pixel-perfect visual vs baselines PNG neste ciclo; sem commit
-- Revisão ou commit de referência: —
+- Revisão ou commit de referência: -
 
 #### Registro de revisão
 
@@ -1114,7 +1114,7 @@ Primitivos de layout/tipografia de seção fiéis às classes Lovable (`.contain
 
 ---
 
-### TASK-013 — PendingButton
+### TASK-013 - PendingButton
 
 **Status:** DONE  
 **Fase:** 3  
@@ -1157,7 +1157,7 @@ Wiring em Hero/About/Contact (TASK-019/025/026); inventar links profissionais; o
 
 - [x] Toggle mensagem `role="status"`  
 - [x] Visual alinhado (`.pending-control` / `.pending-message` + tokens `--card` / `--border` / `--shadow-soft`)  
-- [x] API: `label`, `message`, `icon?` — parity Lovable  
+- [x] API: `label`, `message`, `icon?` - parity Lovable  
 - [x] Client Component mínimo (`useState`); sem wiring de seções  
 
 #### Definition of Done
@@ -1189,9 +1189,9 @@ Reviewer confirma fonte vs Lovable `PendingButton`, a11y do status, tokens/estil
 
 ---
 
-## Fase 4 — Layout e navegação
+## Fase 4 - Layout e navegação
 
-### TASK-014 — Rotas i18n App Router
+### TASK-014 - Rotas i18n App Router
 
 **Status:** DONE  
 **Fase:** 4  
@@ -1222,7 +1222,7 @@ Conteúdo visual das pages (stubs OK até features).
 - Decisões técnicas: `[locale]` dinâmico + `generateStaticParams` para PT/EN e slugs `mobile`/`engineering`; `/` permanece portfólio PT (como Lovable) com `LocaleRootRedirect` só se `localStorage["ramon-locale"]==="en"`; root layout continua Server; script de lang no `<head>` (parity `__root.tsx`); persistência da preferência fica para TASK-016 (Preferences).
 - Verificações executadas: `yarn lint`; `yarn build`
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack, Cache Components)
-- Evidências: rotas geradas — `○ /`, `○ /pt`, `○ /en`, `○ /pt/projects/mobile`, e paths PPR para `/pt/projects/engineering`, `/en/projects/mobile`, `/en/projects/engineering` (+ shells `[locale]`); Lovable MCP `read_file` de `index.tsx` / `$locale.projects.$slug.tsx` / `__root.tsx` @ `91ca9ee…`
+- Evidências: rotas geradas - `○ /`, `○ /pt`, `○ /en`, `○ /pt/projects/mobile`, e paths PPR para `/pt/projects/engineering`, `/en/projects/mobile`, `/en/projects/engineering` (+ shells `[locale]`); Lovable MCP `read_file` de `index.tsx` / `$locale.projects.$slug.tsx` / `__root.tsx` @ `91ca9ee…`
 - Limitações: stubs sem UI de seções/Header/SEO Metadata API (TASK-015/018/027/029); escrita de `ramon-locale` só na TASK-016; invalid locale/slug → `notFound()` (UI 404 default Next)
 - Revisão ou commit de referência: sem commit (ciclo automático)
 
@@ -1238,7 +1238,7 @@ Conteúdo visual das pages (stubs OK até features).
 
 ---
 
-### TASK-015 — Header responsivo
+### TASK-015 - Header responsivo
 
 **Status:** DONE  
 **Fase:** 4  
@@ -1250,7 +1250,7 @@ Conteúdo visual das pages (stubs OK até features).
 
 #### Objetivo
 
-Header sticky, nav desktop, Sheet mobile, skip link, active section observer — adaptação ao espaço real (não só a um breakpoint fixo).
+Header sticky, nav desktop, Sheet mobile, skip link, active section observer - adaptação ao espaço real (não só a um breakpoint fixo).
 
 #### Critérios visuais
 
@@ -1275,7 +1275,7 @@ Header sticky, nav desktop, Sheet mobile, skip link, active section observer —
 - Resultados: lint exit 0; build exit 0 (rotas `/`, `/pt`, `/en`, cases); overflow=false em 320–1440; 320/799 Sheet + header 73px; ≥800 desktop 88px; compact nav gap 20@800 → 30@1100+
 - Evidências: CDP 320 sticky/Sheet/73px/no overflow; 800 desktop gap 20 / margin-right 15 / mobile none; 1100+ gap 30 / margin-right 40; Sheet dialog 240×900 fits viewport, foco inicial Fechar, Escape fecha; skip → `#main`
 - Limitações: Preferences UI completa = TASK-016 (slot vazio); seções são stubs; boundary 1px @800/@1100 herdado do ladder TASK-034 (Lovable `max-width` vs `min-width`); sem pixel-perfect vs baselines PNG; skip `:focus` top via Tab (CDP programmatic focus não reaplicou `top:12px` de forma confiável)
-- Revisão ou commit de referência: —
+- Revisão ou commit de referência: -
 
 #### Registro de revisão
 
@@ -1290,7 +1290,7 @@ Header sticky, nav desktop, Sheet mobile, skip link, active section observer —
 ---
 
 
-### TASK-016 — Preferences (PT/EN + tema)
+### TASK-016 - Preferences (PT/EN + tema)
 
 **Status:** DONE  
 **Fase:** 4  
@@ -1322,7 +1322,7 @@ Inventar terceira opção de tema na UI; Footer; seções completas.
 
 #### Checklist de implementação
 
-- [x] `src/components/shared/preferences.tsx` (client) — PT/EN + Moon/Sun  
+- [x] `src/components/shared/preferences.tsx` (client) - PT/EN + Moon/Sun  
 - [x] Persistência `ramon-locale` + `document.documentElement.lang`  
 - [x] Tema via `useTheme` / `setTheme` (sem terceira opção de UI)  
 - [x] `PreferencesSlot` no Header preenchido com `locale`  
@@ -1375,7 +1375,7 @@ Reviewer confirma parity Lovable Preferences @ `91ca9ee…`, persistência local
 
 ---
 
-### TASK-017 — Footer
+### TASK-017 - Footer
 
 **Status:** DONE  
 **Fase:** 4  
@@ -1387,7 +1387,7 @@ Reviewer confirma parity Lovable Preferences @ `91ca9ee…`, persistência local
 
 #### Objetivo
 
-Footer com Brand, copyright/copy do content e “voltar ao topo” para `#main` — parity visual/responsiva com o Lovable.
+Footer com Brand, copyright/copy do content e “voltar ao topo” para `#main` - parity visual/responsiva com o Lovable.
 
 #### Escopo
 
@@ -1407,8 +1407,8 @@ Polish completo do root layout (TASK-018); inventar copy; seções de conteúdo 
 
 #### Checklist de implementação
 
-- [x] `src/components/layout/footer.tsx` — Brand + copyright + rights + CTA topo  
-- [x] `src/styles/footer.css` — parity Lovable + wrap ≤600 mobile-first  
+- [x] `src/components/layout/footer.tsx` - Brand + copyright + rights + CTA topo  
+- [x] `src/styles/footer.css` - parity Lovable + wrap ≤600 mobile-first  
 - [x] Wired em `PortfolioShell` e `/[locale]/projects/[slug]`  
 - [x] Back-to-top `href="#main"` com `aria-label`/`title` de `copy[locale].top`  
 - [x] Ano via `use cache` + `cacheLife("max")` (Cache Components / Next 16)  
@@ -1435,7 +1435,7 @@ Reviewer confirma parity Lovable Footer @ `91ca9ee…`, back-to-top `#main`, res
 - Decisões técnicas: `Container as="footer"` (`layout-container` + `.footer`); ano com `getCopyrightYear` + `"use cache"`/`cacheLife("max")` (Next 16 Cache Components bloqueia `new Date()` no prerender); subtítulo EN hardcoded como no SSOT Lovable; Server Component async.
 - Verificações executadas: Lovable MCP `read_file`/`grep_files` Footer + CSS @ `91ca9ee…`; `yarn lint`; `yarn build`; CDP smoke footer 320/599/600/1440 + click `#main`
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK)
-- Evidências: CDP — 320 wrap/`order:3`/brand 99/no overflow; 599 wrap/`order:3`; 600 nowrap (boundary min-width 37.5rem); 1440 nowrap/gap 24/pad 36/`margin-right` 35; click “Voltar ao topo” → `/pt#main`
+- Evidências: CDP - 320 wrap/`order:3`/brand 99/no overflow; 599 wrap/`order:3`; 600 nowrap (boundary min-width 37.5rem); 1440 nowrap/gap 24/pad 36/`margin-right` 35; click “Voltar ao topo” → `/pt#main`
 - Limitações: sem pixel-perfect vs baselines PNG; boundary 1px @600 (Lovable `max-width:600` wrap vs nosso `min-width:37.5rem` desktop) herdado do ladder TASK-034; polish root layout = TASK-018
 - Revisão ou commit de referência: `bde16987b1954161ba4ced0837b7d8263126d3f0`
 
@@ -1451,7 +1451,7 @@ Reviewer confirma parity Lovable Footer @ `91ca9ee…`, back-to-top `#main`, res
 
 ---
 
-### TASK-018 — Root Layout composição global
+### TASK-018 - Root Layout composição global
 
 **Status:** DONE  
 **Fase:** 4  
@@ -1512,7 +1512,7 @@ Reviewer confirma Server Component root, parity `__root` @ `91ca9ee…`, metadat
 - Data: 2026-12-04
 - Arquivos alterados: `src/app/layout.tsx`, `src/config/site.ts`, `src/components/layout/portfolio-shell.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
 - Resumo: Poliu o document shell Next vs Lovable `__root.tsx` @ `91ca9ee…`: metadata scaffold oficial, composição Server + ThemeProvider, slots Header/Footer nas pages, lang/scroll/anti-FOUC preservados.
-- Decisões técnicas: strings de meta do `__root` head (não `portfolioHead` — TASK-029); Header/Footer fora do root (parity Lovable — chrome nas routes); lang via script (sem await params no layout — Instant Navigations).
+- Decisões técnicas: strings de meta do `__root` head (não `portfolioHead` - TASK-029); Header/Footer fora do root (parity Lovable - chrome nas routes); lang via script (sem await params no layout - Instant Navigations).
 - Verificações executadas: Lovable MCP `get_project` + `read_file` `__root.tsx` @ `91ca9ee…`; docs Next layout/metadata/scroll-behavior; `yarn lint`; `yarn build`; CDP/curl smoke document shell
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK)
 - Evidências: title/description/author/og/twitter/favicon = Lovable `__root`; CDP `/en` → `lang=en`, `/pt` → `lang=pt-BR`; `data-scroll-behavior=smooth`; `.dark` + font vars no `<html>`; Header+main#main+Footer presentes; HTTP 200 em `/` `/pt` `/en` `/pt/projects/mobile`
@@ -1531,9 +1531,9 @@ Reviewer confirma Server Component root, parity `__root` @ `91ca9ee…`, metadat
 
 ---
 
-## Fase 5 — Features
+## Fase 5 - Features
 
-### TASK-019 — Hero Section
+### TASK-019 - Hero Section
 
 **Status:** DONE  
 **Fase:** 5  
@@ -1595,7 +1595,7 @@ Hero pixel-faithful: copy, CTAs, social pending, identity-scene, hero-bottom.
 
 ---
 
-### TASK-020 — Projects Section
+### TASK-020 - Projects Section
 
 **Status:** DONE  
 **Fase:** 5  
@@ -1642,7 +1642,7 @@ Grid de projetos demo com ilustrações Pulse/Nexus e links para cases.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `colCount=1` @320/600; `colCount=2` @601/800/1440/1920; sem `docOverflow`/`itemOverflow`/`visualOverflow`; aspects 1.35→1.1→1.55; gap 35→20→28; side-note hidden ≤600; stubs experience/skills/about/contact intactos; links `/pt|/en/projects/mobile|engineering`.
 - Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy verificados no snapshot.
 - Limitações: páginas de case ainda stubs (TASK-027); scroll reveal = TASK-028; screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária); sem pixel-diff vs baselines PNG; light/dark visual smoke parcial (tokens `--pulse` já no DS).
-- Revisão ou commit de referência: `docs/development/reviews/TASK-020.md` (DONE) — hashes via `/gcp`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-020.md` (DONE) - hashes via `/gcp`
 
 #### Registro de revisão
 
@@ -1654,7 +1654,7 @@ Grid de projetos demo com ilustrações Pulse/Nexus e links para cases.
 
 ---
 
-### TASK-021 — Experience Section
+### TASK-021 - Experience Section
 
 **Status:** DONE  
 **Fase:** 5  
@@ -1710,12 +1710,12 @@ Review independente com evidências visuais.
 - Data: 2026-12-04
 - Arquivos alterados: `src/features/home/components/experience.tsx`, `src/styles/experience.css`, `src/app/globals.css`, `src/components/layout/portfolio-shell.tsx`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
 - Resumo: Implementou a seção Experience fiel ao Lovable (`Experience` em `sections.tsx` + CSS `.split-section`/`.timeline`/`#experience` @ `91ca9ee…`): heading 02, timeline pendente, `<details>`/`<summary>` nativo, bilíngue via `src/content`.
-- Decisões técnicas: organism Server em `features/home` (sem client — details nativo); `Container as="section" id="experience"`; gap via `--split-gap`; breakpoints estruturais em `601px`/`801px` para honrar max-width inclusivo do Lovable (1 col ≤600; h2 split 36px ≥801); scroll reveal adiado (TASK-028).
+- Decisões técnicas: organism Server em `features/home` (sem client - details nativo); `Container as="section" id="experience"`; gap via `--split-gap`; breakpoints estruturais em `601px`/`801px` para honrar max-width inclusivo do Lovable (1 col ≤600; h2 split 36px ≥801); scroll reveal adiado (TASK-028).
 - Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` Experience + CSS @ `91ca9ee…`; `yarn lint`; `yarn build`; CDP Emulation + Runtime.evaluate em 320/600/601/800/801/1100/1101/1440/1920; smoke EN copy; focus/toggle no summary; screenshots `experience-320.png` / `experience-1920.png` / `experience-1440.png`.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `colCount=1` @320/600; `colCount=2` @601+; heading left of timeline; h2 29→30→36; sem `docOverflow`/`sectionOverflow`/`visualOverflow`; details open/close + summary focus (`tabIndex=0`); stubs skills/about/contact intactos; Hero/Projects intactos.
 - Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy no snapshot.
 - Limitações: dados profissionais reais fora do escopo (copy pendente Lovable); scroll reveal = TASK-028; gap `--split-gap` herda off-by-one dos tokens TASK-034 nos limites exatos 600/800/1100 (estrutura/tipografia da seção usam 601/801); screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária); light/dark visual smoke parcial.
-- Revisão ou commit de referência: `docs/development/reviews/TASK-021.md` (DONE) — hashes via `/gcp`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-021.md` (DONE) - hashes via `/gcp`
 
 #### Registro de revisão
 
@@ -1731,7 +1731,7 @@ Review independente com evidências visuais.
 
 ---
 
-### TASK-022 — Stack Section
+### TASK-022 - Stack Section
 
 **Status:** DONE  
 **Fase:** 5  
@@ -1786,7 +1786,7 @@ Review com comparação visual da seção.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `coreCols=2` @320/600; `coreCols=3` @601+; `lowerCols=1` @≤600 / `2` @≥601; `lowerGap` 8→30→55; `--official-icon-filter` dark=`invert(1)` / light=`none`; sem `docOverflow`/`sectionOverflow`; complementary=12, tools=10; stubs skills/about/contact + Hero/Projects/Experience intactos.
 - Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy no snapshot.
 - Limitações: gaps do Stack usam valores literais do Lovable (não há `--stack-gap` em TASK-034); scroll reveal = TASK-028; screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária).
-- Revisão ou commit de referência: `docs/development/reviews/TASK-022.md` (DONE) — hashes via `/gcp`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-022.md` (DONE) - hashes via `/gcp`
 
 #### Registro de revisão
 
@@ -1800,7 +1800,7 @@ Review com comparação visual da seção.
 
 ---
 
-### TASK-023 — AI Section
+### TASK-023 - AI Section
 
 **Status:** DONE  
 **Fase:** 5  
@@ -1848,7 +1848,7 @@ Review visual + conteúdo.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `colCount=1` @320/600 (border-left timeline); `colCount=5` @601+; h3/p 18/12 → 14/11 (601–800) → 17/12 (≥801); sem `docOverflow`/`sectionOverflow`; steps=5; pillars PT/EN do `copy`; stubs skills/about/contact + Hero/Projects/Experience/Stack intactos.
 - Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy no snapshot.
 - Limitações: 601–800 permanece 5 col apertadas por fidelidade (LOV-RESP-001); scroll reveal = TASK-028; screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária).
-- Revisão ou commit de referência: `docs/development/reviews/TASK-023.md` — DONE (Reviewer); hashes via `/gcp`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-023.md` - DONE (Reviewer); hashes via `/gcp`
 
 #### Registro de revisão
 
@@ -1862,7 +1862,7 @@ Review visual + conteúdo.
 
 ---
 
-### TASK-024 — Skills Section
+### TASK-024 - Skills Section
 
 **Status:** DONE  
 **Fase:** 5  
@@ -1906,7 +1906,7 @@ Review independente.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `cols=1` @320/600; `cols=2` @601+; `gap` 0→30 (601–800)→60 (≥801); sem `docOverflow`/`sectionOverflow`/`itemOverflow`; 4 itens + tags 4/4/4/3; stub `#skills` removido; about/contact stubs + Hero/Projects/Experience/Stack/AI intactos.
 - Evidências: métricas CDP acima; screenshots browser; preview SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; EN headings/copy no snapshot.
 - Limitações: scroll reveal = TASK-028; screenshot tool viewport ≠ Emulation ocasionalmente (métricas CDP são evidência primária); tema da sessão de screenshot pode estar dark por preferência persistida.
-- Revisão ou commit de referência: `docs/development/reviews/TASK-024.md` — DONE (Reviewer); hashes via `/gcp`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-024.md` - DONE (Reviewer); hashes via `/gcp`
 
 #### Registro de revisão
 
@@ -1920,7 +1920,7 @@ Review independente.
 
 ---
 
-### TASK-025 — About Section
+### TASK-025 - About Section
 
 **Status:** DONE  
 **Fase:** 5  
@@ -1963,7 +1963,7 @@ Review visual.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `cols=1` @320/600; `cols=2` @601+; gap 28→35 (601–800)→65 (≥801); artMinH 275→370→355; brand 130→170; `artOverflow`/`docOverflow`/`sectionOverflow` false; light artBg lab~93 / dark lab~8; brandFilter light `brightness(0)` / dark `none`; sideBySide @1440; 4 paragraphs + pending; contact stub intacto.
 - Evidências: métricas CDP acima; screenshots `about-320-light.png` / `about-320-dark.png` / `about-1440-light.png` / `about-1440-dark.png` (browser); SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`.
 - Limitações: scroll reveal = TASK-028; screenshot tool viewport ocasionalmente ≠ Emulation (métricas CDP são evidência primária); produção local `yarn start --port 3190` só para smoke.
-- Revisão ou commit de referência: `docs/development/reviews/TASK-025.md` — DONE (Reviewer); hashes via `/gcp`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-025.md` - DONE (Reviewer); hashes via `/gcp`
 
 #### Registro de revisão
 
@@ -1977,7 +1977,7 @@ Review visual.
 
 ---
 
-### TASK-026 — Contact Section (mailto)
+### TASK-026 - Contact Section (mailto)
 
 **Status:** DONE  
 **Fase:** 5  
@@ -2029,7 +2029,7 @@ Review funcional + visual.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: h2 29@≤360 / 33@600 / 38@601–800 / 46@≥801; actions/meta wrap@≤600 nowrap@≥601; mailto `mailto:ramondiasmonteiro@gmail.com`; CTA h=48; forms=0; pending=2; `docOverflow`/`sectionOverflow`/`visualOverflow` false; light bandBg lab~100 / dark lab~8; EN “Get in touch” / “View LinkedIn”.
 - Evidências: métricas CDP acima; screenshots `contact-320-light.png` / `contact-320-dark.png` / `contact-1440-light.png` / `contact-1440-dark.png` (browser); SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`.
 - Limitações: scroll reveal = TASK-028; screenshot tool viewport ocasionalmente ≠ Emulation (métricas CDP são evidência primária); produção local `yarn start --port 3220` só para smoke; LinkedIn/GitHub continuam pending (DEC-004).
-- Revisão ou commit de referência: `docs/development/reviews/TASK-026.md` — DONE (Reviewer); hashes via `/gcp`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-026.md` - DONE (Reviewer); hashes via `/gcp`
 
 #### Registro de revisão
 
@@ -2043,7 +2043,7 @@ Review funcional + visual.
 
 ---
 
-### TASK-027 — Páginas de case study
+### TASK-027 - Páginas de case study
 
 **Status:** DONE  
 **Fase:** 5  
@@ -2092,10 +2092,10 @@ Review de ambas as rotas PT/EN.
 - Resumo: Implementou páginas de case Pulse/Nexus fiéis ao Lovable (`$locale.projects.$slug.tsx` + `.case-page`/`.case-sections` @ `91ca9ee…`): back link, Heading, tech-tags, role, 10 seções bilíngues, Header `casePage` + Footer; `generateMetadata` com `robots: noindex, follow`.  
 - Decisões técnicas: organism Server em `features/projects`; CSS mobile-first (pad 30→60, cols 40→70, h2 22→25 @601); Instant Nav: `params` em Suspense + `generateMetadata` com `"use cache"` (docs Next + `generateStaticParams`); WebMCP omitido (shell Next); disclaimer demo inline como no Lovable (não `caseIntro`); galeria = copy textual (sem imagens inventadas); SEO bilíngue completo = TASK-029.  
 - Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` case route + CSS @ `91ca9ee…`; docs Next `generate-metadata` / Instant Nav; `yarn lint`; `yarn build`; CDP Emulation + Runtime.evaluate 320/601/1440/1920; smoke PT Pulse + EN Nexus; GET 404 slug inválido; curl robots meta.  
-- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `docOverflow`/`mainOverflow`/`tagsOverflow` false; tags `flex-wrap`; cols `40px`@320 / `70px`@≥601; h2 22→25; pad 30→60; container max 1200@1440/1920; `meta robots=noindex, follow`; title `Pulse/Nexus — Ramon Dias`; Header nav casePage → `/{locale}#…`; 404 `/pt/projects/invalid-slug`.  
+- Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). CDP: `docOverflow`/`mainOverflow`/`tagsOverflow` false; tags `flex-wrap`; cols `40px`@320 / `70px`@≥601; h2 22→25; pad 30→60; container max 1200@1440/1920; `meta robots=noindex, follow`; title `Pulse/Nexus - Ramon Dias`; Header nav casePage → `/{locale}#…`; 404 `/pt/projects/invalid-slug`.  
 - Evidências: métricas CDP acima; screenshots `case-nexus-en-320.png` / `case-pulse-pt-1440.png` (browser); snapshot a11y EN Nexus + PT Pulse; SSOT `91ca9ee99589a10381055b6a6aaf906457c3f0ae`; prod local `yarn start --port 3285`.  
 - Limitações: galeria de imagens de produto fora do escopo (copy Lovable); SEO OG/locale completo = TASK-029; screenshot tool viewport ocasionalmente ≠ Emulation (CDP = evidência primária); sem pixel-diff vs baselines PNG; sem commit (ciclo automático).  
-- Revisão ou commit de referência: `docs/development/reviews/TASK-027.md` (DONE) — hashes via `/gcp`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-027.md` (DONE) - hashes via `/gcp`
 
 #### Registro de revisão
 
@@ -2109,9 +2109,9 @@ Review de ambas as rotas PT/EN.
 
 ---
 
-## Fase 6 — Comportamentos
+## Fase 6 - Comportamentos
 
-### TASK-028 — Scroll reveal e animações hero
+### TASK-028 - Scroll reveal e animações hero
 
 **Status:** DONE  
 **Fase:** 6  
@@ -2158,7 +2158,7 @@ Review comportamental + a11y motion.
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack). Motion: hero `editorial-entry` (2º child delay 80ms); monogram `identity-entry` 180ms; orbit `orbit-entry` 280ms; 35 `[data-reveal=pending]` below fold (todos os seletores Lovable); após scroll completo → pending 0 / visible 35 (stagger delay `1`/`2` em project/tech items). Reduce: `matchMedia` true; `data-reveal` attrs 0; hero/monogram `animation: none`; project opacity 1 / transition none.
 - Evidências: métricas CDP acima; SSOT commit `91ca9ee99589a10381055b6a6aaf906457c3f0ae`.
 - Limitações: evidência em viewport do browser tool (não matriz completa 320–1920); sem pixel-diff vs Lovable preview; focus-within reveal não exercitado via teclado neste ciclo (CSS parity presente).
-- Revisão ou commit de referência: `docs/development/reviews/TASK-028.md` (DONE) — `86b0e00`, `c4b41da`, `e5ed9bc`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-028.md` (DONE) - `86b0e00`, `c4b41da`, `e5ed9bc`
 
 #### Registro de revisão
 
@@ -2172,9 +2172,9 @@ Review comportamental + a11y motion.
 
 ---
 
-## Fase 7 — Qualidade
+## Fase 7 - Qualidade
 
-### TASK-029 — SEO metadata bilíngue
+### TASK-029 - SEO metadata bilíngue
 
 **Status:** DONE  
 **Fase:** 7  
@@ -2225,14 +2225,14 @@ Review inspeciona head das rotas.
 - Verificações executadas: Lovable MCP `get_project` + `read_file`/`grep_files` (`metadata.ts`, `index.tsx`, `pt.tsx`, `en.tsx`, `$locale.projects.$slug.tsx`, `__root.tsx`) @ `91ca9ee…`; docs Next `generate-metadata.md`; `yarn lint`; `yarn build`; inspeção de `<head>` em `yarn start --port 3342`  
 - Resultados: lint exit 0; build exit 0 (Next 16.5.0 Turbopack); heads alinhados ao Lovable  
 - Evidências (prod `http://127.0.0.1:3342`):  
-  - `/` — title `Ramon Dias — Portfólio de Engenharia Mobile`; description PT portfolioHead; `og:locale=pt_BR`; sem robots  
-  - `/pt` — title `Ramon Dias — Desenvolvimento Mobile e Engenharia de Software`; description PT; `og:locale=pt_BR`  
-  - `/en` — title `Ramon Dias — Mobile Developer & Software Engineering`; description EN; `og:locale=en_US`  
-  - `/pt/projects/mobile` — title `Pulse — Ramon Dias`; description Pulse PT; `robots=noindex, follow`; `og:locale=pt_BR`  
-  - `/en/projects/engineering` — title `Nexus — Ramon Dias`; description Nexus EN; `robots=noindex, follow`; `og:locale=en_US`  
+  - `/` - title `Ramon Dias - Portfólio de Engenharia Mobile`; description PT portfolioHead; `og:locale=pt_BR`; sem robots  
+  - `/pt` - title `Ramon Dias - Desenvolvimento Mobile e Engenharia de Software`; description PT; `og:locale=pt_BR`  
+  - `/en` - title `Ramon Dias - Mobile Developer & Software Engineering`; description EN; `og:locale=en_US`  
+  - `/pt/projects/mobile` - title `Pulse - Ramon Dias`; description Pulse PT; `robots=noindex, follow`; `og:locale=pt_BR`  
+  - `/en/projects/engineering` - title `Nexus - Ramon Dias`; description Nexus EN; `robots=noindex, follow`; `og:locale=en_US`  
   - Todos: `og:type=website`, `twitter:card=summary_large_image`; sem og/twitter image  
 - Limitações: sitemap/robots.txt fora do escopo; sem comparação HTTP vs preview Lovable autenticado; root `/` description = portfolioHead PT (como Lovable index), não o scaffold `__root`
-- Revisão ou commit de referência: `docs/development/reviews/TASK-029.md` (DONE) — `0b6103e`, `7e17967`, `da0c26b`
+- Revisão ou commit de referência: `docs/development/reviews/TASK-029.md` (DONE) - `0b6103e`, `7e17967`, `da0c26b`
 
 #### Registro de revisão
 
@@ -2246,7 +2246,7 @@ Review inspeciona head das rotas.
 
 ---
 
-### TASK-030 — Acessibilidade
+### TASK-030 - Acessibilidade
 
 **Status:** IN_PROGRESS  
 **Fase:** 7  
@@ -2291,7 +2291,7 @@ Template ao final.
 
 ---
 
-### TASK-031 — Performance imagens e fontes
+### TASK-031 - Performance imagens e fontes
 
 **Status:** PENDING  
 **Fase:** 7  
@@ -2332,9 +2332,9 @@ Template ao final.
 
 ---
 
-## Fase 8 — Validação final
+## Fase 8 - Validação final
 
-### TASK-032 — Validação visual e responsiva final
+### TASK-032 - Validação visual e responsiva final
 
 **Status:** PENDING  
 **Fase:** 8  
@@ -2389,10 +2389,10 @@ Template ao final + relatório dedicado.
 
 ---
 
-### TASK-033 — Auditoria responsiva do Lovable
+### TASK-033 - Auditoria responsiva do Lovable
 
 **Status:** DONE  
-**Fase:** 0 — Preparação  
+**Fase:** 0 - Preparação  
 **Prioridade:** P0  
 **Complexidade:** M  
 **Tipo:** VALIDATION  
@@ -2401,7 +2401,7 @@ Template ao final + relatório dedicado.
 
 #### Objetivo
 
-Documentar o comportamento responsivo oficial do Lovable: breakpoints, mudanças de layout/tipo/espaço, nav, gaps e problemas (overflow/a11y) — base para tokens e implementação.
+Documentar o comportamento responsivo oficial do Lovable: breakpoints, mudanças de layout/tipo/espaço, nav, gaps e problemas (overflow/a11y) - base para tokens e implementação.
 
 #### Escopo
 
@@ -2446,10 +2446,10 @@ Reviewer confirma que a auditoria é utilizável como SSOT responsivo para TASK-
 
 ---
 
-### TASK-034 — Responsive Design Tokens e breakpoints
+### TASK-034 - Responsive Design Tokens e breakpoints
 
 **Status:** DONE  
-**Fase:** 2 — Design System  
+**Fase:** 2 - Design System  
 **Prioridade:** P0  
 **Complexidade:** M  
 **Tipo:** FOUNDATION  
@@ -2492,8 +2492,8 @@ Review independente dos valores vs auditoria + namespaces Tailwind.
 - Agente: Developer Agent (task-cycle)
 - Data: 2026-12-04
 - Arquivos alterados: `src/styles/tokens/responsive.css` (novo), `src/styles/tokens.css`, `src/styles/theme.css`, `src/styles/brand.css`, `src/app/globals.css`, `docs/development/TASKS.md`, `.cursor/workflow/handoff.json`
-- Resumo: Centralizou `--breakpoint-xs|sm|md|lg|xl` (360/600/800/1100/1600) e tokens de layout responsivos mobile-first; expôs utilitários `@theme` (`px-gutter`, `py-section`, `gap-grid`, `gap-split`, `gap-nav`, `h-header`); documentou fixed vs fluid (sem clamp — Lovable stepped).
-- Decisões técnicas: SSOT §8.5 — **não** aliasar defaults TW 768/1024; overrides via `min-width` rem; ownership dos layout steps em `tokens/responsive.css` (sem duplicar tipografia/spacing de `tokens.css`); wordmark compact via token (removida MQ local de `brand.css`); `--grid-gap` = `.project-grid`, `--split-gap` = `.split-section`, `--nav-gap` = `.desktop-nav`.
+- Resumo: Centralizou `--breakpoint-xs|sm|md|lg|xl` (360/600/800/1100/1600) e tokens de layout responsivos mobile-first; expôs utilitários `@theme` (`px-gutter`, `py-section`, `gap-grid`, `gap-split`, `gap-nav`, `h-header`); documentou fixed vs fluid (sem clamp - Lovable stepped).
+- Decisões técnicas: SSOT §8.5 - **não** aliasar defaults TW 768/1024; overrides via `min-width` rem; ownership dos layout steps em `tokens/responsive.css` (sem duplicar tipografia/spacing de `tokens.css`); wordmark compact via token (removida MQ local de `brand.css`); `--grid-gap` = `.project-grid`, `--split-gap` = `.split-section`, `--nav-gap` = `.desktop-nav`.
 - Verificações executadas: `yarn lint`; `yarn build`; smoke CDP `/pt` em 320/601/801/1101/1920 (tokens + overflow).
 - Resultados: lint OK; build OK; overflow=false em 320 e 1920; tokens batem com §8.2 (ex.: 320→gutter 18/header 73/section 55; 1920→48/88/86/split 90/nav 30).
 - Evidências: CDP `scrollWidth === clientWidth` (320, 1920); ladder 601→24/73/64; 801→48/88/86/nav 20/split 45; 1101→nav 30/split 90.
@@ -2511,10 +2511,10 @@ Review independente dos valores vs auditoria + namespaces Tailwind.
 
 ---
 
-### TASK-035 — Infraestrutura de testes responsivos
+### TASK-035 - Infraestrutura de testes responsivos
 
 **Status:** PENDING  
-**Fase:** 7 — Qualidade  
+**Fase:** 7 - Qualidade  
 **Prioridade:** P2  
 **Complexidade:** M  
 **Tipo:** FOUNDATION  
@@ -2523,7 +2523,7 @@ Review independente dos valores vs auditoria + namespaces Tailwind.
 
 #### Objetivo
 
-Quando autorizado: configurar Playwright (ou equivalente) para smoke responsivo — overflow horizontal, viewports-chave, regressão visual opcional.
+Quando autorizado: configurar Playwright (ou equivalente) para smoke responsivo - overflow horizontal, viewports-chave, regressão visual opcional.
 
 #### Escopo
 
@@ -2568,7 +2568,7 @@ Template ao final.
 | 2026-12-04 | Reviewer: TASK-002 aprovada (DONE); parity `/__l5e`+MCP reexecutada; relatório em reviews/TASK-002.md |
 | 2026-12-04 | Developer: TASK-003 baselines MCP + procedimento auth-bridge; IMP-003 residual; status READY_FOR_REVIEW |
 | 2026-12-04 | Reviewer: TASK-003 BLOCKED (DoD: regressão multi-viewport não viável sem PNGs 375/768/1440); relatório reviews/TASK-003.md; sem `/gcp` |
-| 2026-12-05 | Developer: TASK-003 ciclo 2 — URL pública + PNGs light/dark 375/768/1440; IMP-003 resolvido; status READY_FOR_REVIEW; sem commit |
+| 2026-12-05 | Developer: TASK-003 ciclo 2 - URL pública + PNGs light/dark 375/768/1440; IMP-003 resolvido; status READY_FOR_REVIEW; sem commit |
 | 2026-12-05 | Reviewer: TASK-003 DONE (tentativa 2); REV-001/002 cleared; DoD PASS; reviews/TASK-003.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-004 migrou App Router para `src/` + pastas Feature-Based + alias `@/*`; status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-004 DONE (tentativa 1); estrutura + lint/build OK; reviews/TASK-004.md; TECH-001 → RESOLVED; `/gcp` |
@@ -2606,9 +2606,9 @@ Template ao final.
 | 2026-12-04 | Developer: TASK-020 Projects Section (grid Pulse/Nexus, CSS illustrations, shell wiring); status READY_FOR_REVIEW; sem commit |
 | 2026-12-04 | Reviewer: TASK-020 DONE (tentativa 1); parity Projects vs Lovable @ 91ca9ee…; CDP 320/600/800/1440/1920; lint/build OK; reviews/TASK-020.md; `/gcp` |
 | 2026-12-04 | Developer: TASK-021 Experience Section (split/timeline/details, experience.css, shell wiring); status READY_FOR_REVIEW; sem commit |
-| 2026-12-05 | Reviewer: TASK-021 DONE — Experience fiel ao Lovable @ 91ca9ee…; lint/build/CDP OK; review `docs/development/reviews/TASK-021.md`; `/gcp` |
+| 2026-12-05 | Reviewer: TASK-021 DONE - Experience fiel ao Lovable @ 91ca9ee…; lint/build/CDP OK; review `docs/development/reviews/TASK-021.md`; `/gcp` |
 | 2026-12-05 | Developer: TASK-022 Stack Section (core grid/tags/ícones oficiais, stack.css, shell wiring); status READY_FOR_REVIEW; sem commit |
-| 2026-12-05 | Reviewer: TASK-022 DONE — Stack fiel ao Lovable @ 91ca9ee…; lint/build/CDP OK; review `docs/development/reviews/TASK-022.md`; `/gcp` |
+| 2026-12-05 | Reviewer: TASK-022 DONE - Stack fiel ao Lovable @ 91ca9ee…; lint/build/CDP OK; review `docs/development/reviews/TASK-022.md`; `/gcp` |
 | 2026-12-05 | Developer: TASK-026 Contact Section (mailto CTA + e-mail + PendingButton LinkedIn/GitHub; contact-band; sem form); status READY_FOR_REVIEW; sem commit |
 | 2026-12-05 | Reviewer: TASK-026 DONE (tentativa 1); Contact fiel ao Lovable @ 91ca9ee… (mailto, contact-band, pending socials, sem form); lint/build/CDP 320–1440 OK; reviews/TASK-026.md; `/gcp` |
 | 2026-12-05 | Developer: TASK-027 páginas de case study Pulse/Nexus (seções, stack tags, voltar, noindex); status READY_FOR_REVIEW; sem commit |

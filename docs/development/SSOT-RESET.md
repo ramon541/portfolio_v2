@@ -1,4 +1,4 @@
-# Reset de SSOT — rewrite-v2
+# Reset de SSOT - rewrite-v2
 
 **Data reset:** 2026-12-06  
 **Auditoria Lovable v2:** 2026-12-06  

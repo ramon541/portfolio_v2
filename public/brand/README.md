@@ -1,6 +1,6 @@
 # Assets de marca em produção (`public/brand`)
 
-Cópia byte-a-byte do kit [`ramon-brand-kit-v1/logos/`](../../ramon-brand-kit-v1/logos/) — **sem redesenho**.  
+Cópia byte-a-byte do kit [`ramon-brand-kit-v1/logos/`](../../ramon-brand-kit-v1/logos/) - **sem redesenho**.  
 Fonte SSOT do kit: `ramon-brand-kit-v1/` · Manual: `docs/brand/README.md`.
 
 Variantes **light** / **dark** = pares oficiais para os temas do portfólio.  
@@ -10,14 +10,14 @@ Demais variantes (sky, cyber, preto, branco, assinatura) permanecem só no kit.
 
 | Uso | Path público | Origem no kit |
 |---|---|---|
-| Combinada (header) — fundo claro | `/brand/ramon-combinada-light.svg` | `logos/ramon-combinada-light.svg` |
-| Combinada (header) — fundo escuro | `/brand/ramon-combinada-dark.svg` | `logos/ramon-combinada-dark.svg` |
-| Combinada PNG — fundo claro | `/brand/ramon-combinada-light.png` | `logos/ramon-combinada-light.png` |
-| Combinada PNG — fundo escuro | `/brand/ramon-combinada-dark.png` | `logos/ramon-combinada-dark.png` |
-| Símbolo RD (footer) — fundo claro | `/brand/ramon-simbolo-light.svg` | `logos/ramon-simbolo-light.svg` |
-| Símbolo RD (footer) — fundo escuro | `/brand/ramon-simbolo-dark.svg` | `logos/ramon-simbolo-dark.svg` |
-| Símbolo PNG — fundo claro | `/brand/ramon-simbolo-light.png` | `logos/ramon-simbolo-light.png` |
-| Símbolo PNG — fundo escuro | `/brand/ramon-simbolo-dark.png` | `logos/ramon-simbolo-dark.png` |
+| Combinada (header) - fundo claro | `/brand/ramon-combinada-light.svg` | `logos/ramon-combinada-light.svg` |
+| Combinada (header) - fundo escuro | `/brand/ramon-combinada-dark.svg` | `logos/ramon-combinada-dark.svg` |
+| Combinada PNG - fundo claro | `/brand/ramon-combinada-light.png` | `logos/ramon-combinada-light.png` |
+| Combinada PNG - fundo escuro | `/brand/ramon-combinada-dark.png` | `logos/ramon-combinada-dark.png` |
+| Símbolo RD (footer) - fundo claro | `/brand/ramon-simbolo-light.svg` | `logos/ramon-simbolo-light.svg` |
+| Símbolo RD (footer) - fundo escuro | `/brand/ramon-simbolo-dark.svg` | `logos/ramon-simbolo-dark.svg` |
+| Símbolo PNG - fundo claro | `/brand/ramon-simbolo-light.png` | `logos/ramon-simbolo-light.png` |
+| Símbolo PNG - fundo escuro | `/brand/ramon-simbolo-dark.png` | `logos/ramon-simbolo-dark.png` |
 
 ## Favicons (raiz de `public/`)
 

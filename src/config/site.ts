@@ -1,10 +1,10 @@
 /**
  * Site document defaults + canonical origin.
- * Production domain only via `NEXT_PUBLIC_SITE_URL` — never invent or use Lovable preview.
+ * Production domain only via `NEXT_PUBLIC_SITE_URL` - never invent or use Lovable preview.
  */
 
 export const siteConfig = {
-  title: "Ramon Dias — Software Engineer · ramon.",
+  title: "Ramon Dias - Software Engineer · ramon.",
   description:
     "Ramon Dias: Software Engineer especializado em mobile, com visão de ponta a ponta. Projetos, experiência e abordagem de engenharia.",
   author: "Ramon Dias",
@@ -63,7 +63,7 @@ export function isSiteUrlConfigured(): boolean {
 
 /**
  * Canonical site origin for Metadata `metadataBase`, sitemap and robots.
- * Unset / invalid / preview → `LOCAL_SITE_URL` (documented gap — not a live domain).
+ * Unset / invalid / preview → `LOCAL_SITE_URL` (documented gap - not a live domain).
  */
 export function getSiteUrl(): string {
   return parseSiteUrl(process.env.NEXT_PUBLIC_SITE_URL) ?? LOCAL_SITE_URL;

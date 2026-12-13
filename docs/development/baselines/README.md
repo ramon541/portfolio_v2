@@ -1,12 +1,12 @@
-# Baselines visuais — rewrite-v2 (Lovable v2)
+# Baselines visuais - rewrite-v2 (Lovable v2)
 
-**Status:** matriz TASK-032 (2026-12-07) — origem **Next interim** + screenshot MCP oficial  
+**Status:** matriz TASK-032 (2026-12-07) - origem **Next interim** + screenshot MCP oficial  
 **Projeto:** Portfólio, Ramon Dias v2  
 **Project ID:** `cd23562f-96e5-4679-b5cb-da6622de5e54`  
 **Commit SSOT:** `ba27f72172ee447ce09385c1d19ffcbc7da4e7be`  
 **Preview Lovable:** https://id-preview--cd23562f-96e5-4679-b5cb-da6622de5e54.lovable.app  
 **Editor:** https://lovable.dev/projects/cd23562f-96e5-4679-b5cb-da6622de5e54  
-**Publicado:** não (`is_published: false`) — **IMP-V2-001**  
+**Publicado:** não (`is_published: false`) - **IMP-V2-001**  
 **Relatório final:** [`../VISUAL-VALIDATION.md`](../VISUAL-VALIDATION.md)  
 **Captura:** 2026-12-07 (Developer Agent, TASK-032 ciclo 1)
 
@@ -26,11 +26,11 @@
 
 > A matriz `w{N}.png` **não** é captura do sandbox Lovable. Não tratar como pixel-perfect proof do Lovable.
 
-Baselines do ciclo v1: [`docs/archive/rewrite-v1/baselines/`](../../archive/rewrite-v1/baselines/) — **não** usar como SSOT.
+Baselines do ciclo v1: [`docs/archive/rewrite-v1/baselines/`](../../archive/rewrite-v1/baselines/) - **não** usar como SSOT.
 
 ---
 
-## Inventário — matriz home (TASK-032)
+## Inventário - matriz home (TASK-032)
 
 Valores de **Dimensões** = `identify`; **MD5** = `md5sum` (disco pós-install).
 
@@ -60,8 +60,8 @@ Anti-tile `w1440`: mse@566 ≈ **2104** (light) / **2073** (dark).
 | 1440×900 CineMap | dark | [`dark/cinemap-1440.png`](./dark/cinemap-1440.png) | 1440×900 | `1594b9154c2969581b44fd4fc253e151` | ≈ 992 |
 | 1440×900 Terra Valor | light | [`light/terra-valor-1440.png`](./light/terra-valor-1440.png) | 1440×900 | `fbb40b22e7aba3561b7d0d75599edc25` | ≈ 970 |
 | 1440×900 Terra Valor | dark | [`dark/terra-valor-1440.png`](./dark/terra-valor-1440.png) | 1440×900 | `82b275953fa8aef8d1464e92e0c84c34` | ≈ 1018 |
-| 390×844 CineMap | light | [`light/cinemap-390.png`](./light/cinemap-390.png) | 390×844 | `3a14f1e7b25e627f306c2a064f4bf2e3` | — |
-| 390×844 Terra Valor | light | [`light/terra-valor-390.png`](./light/terra-valor-390.png) | 390×844 | `2b8066a9c1671a78cd3b8ef9a5d53c5f` | — |
+| 390×844 CineMap | light | [`light/cinemap-390.png`](./light/cinemap-390.png) | 390×844 | `3a14f1e7b25e627f306c2a064f4bf2e3` | - |
+| 390×844 Terra Valor | light | [`light/terra-valor-390.png`](./light/terra-valor-390.png) | 390×844 | `2b8066a9c1671a78cd3b8ef9a5d53c5f` | - |
 
 ### Evidência TASK-032
 
@@ -74,7 +74,7 @@ Anti-tile `w1440`: mse@566 ≈ **2104** (light) / **2073** (dark).
 | [`evidence/task-032/preview-401-headers.txt`](./evidence/task-032/preview-401-headers.txt) | Lovable preview 401 |
 | [`evidence/task-032/published-404-headers.txt`](./evidence/task-032/published-404-headers.txt) | publicado 404 |
 
-### Metadados — baseline MCP hero
+### Metadados - baseline MCP hero
 
 | Campo | Valor |
 |---|---|

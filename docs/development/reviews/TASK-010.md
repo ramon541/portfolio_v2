@@ -1,4 +1,4 @@
-# Review — TASK-010
+# Review - TASK-010
 
 **Tarefa:** Button editorial + Sheet/Dialog menu  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,10 +10,10 @@
 
 ## Escopo revisado
 
-- `src/components/ui/button.tsx` — variantes `editorial` / `editorialOutline` / `editorialGhost` / `editorialLink` + focus `--ring`
-- `src/styles/components/editorial-button.css` — CSS alinhado ao Lovable `styles.css` @ `ba27f721…`
-- `src/components/ui/sheet.tsx` — overlay `--overlay`, width `min(400px,100%)`, Title/Description, close `sr-only` + focus `--ring`
-- `src/styles/tokens.css` — `--overlay`, `--motion-quick`, `--hero-action-height`
+- `src/components/ui/button.tsx` - variantes `editorial` / `editorialOutline` / `editorialGhost` / `editorialLink` + focus `--ring`
+- `src/styles/components/editorial-button.css` - CSS alinhado ao Lovable `styles.css` @ `ba27f721…`
+- `src/components/ui/sheet.tsx` - overlay `--overlay`, width `min(400px,100%)`, Title/Description, close `sr-only` + focus `--ring`
+- `src/styles/tokens.css` - `--overlay`, `--motion-quick`, `--hero-action-height`
 - Smoke: `src/components/shared/editorial-primitives-smoke.tsx` (scaffold)
 - SSOT Lovable: `cd23562f-96e5-4679-b5cb-da6622de5e54` @ `ba27f72172ee447ce09385c1d19ffcbc7da4e7be`
 - Rules: `16`, `18`, `11`, `15`, `19`, `20`
@@ -24,7 +24,7 @@
 
 | Item Lovable | Next | Paridade |
 |---|---|---|
-| `.editorial-button-*` (primary/outline/ghost/link) | `editorial-button.css` + CVA | PASS — mesmas props (`--primary`/`--primary-hover`/`--primary-active`, border/accent, link 44px) |
+| `.editorial-button-*` (primary/outline/ghost/link) | `editorial-button.css` + CVA | PASS - mesmas props (`--primary`/`--primary-hover`/`--primary-active`, border/accent, link 44px) |
 | Focus global `outline: 2px solid var(--ring); offset 5px` | Button + SheetClose `focus-visible:outline-[var(--ring)]` offset 5px | PASS (melhor que ring shadcn default do Lovable `button.tsx`) |
 | Menu: Dialog + `.mobile-menu` width `min(400px,100%)` + `.menu-overlay` `--overlay` | Sheet (Radix Dialog) `w-[min(400px,100%)]` + `bg-[var(--overlay)]` | PASS |
 | Menu a11y `Dialog.Title` + `Dialog.Description` | `SheetTitle` + `SheetDescription` no smoke | PASS |
@@ -60,6 +60,6 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Critérios e DoD atendidos; paridade editorial/Sheet vs Lovable v2 SSOT confirmada de forma independente. Commits já versionados no `/gcp` anterior.
+**DONE** - Critérios e DoD atendidos; paridade editorial/Sheet vs Lovable v2 SSOT confirmada de forma independente. Commits já versionados no `/gcp` anterior.
 
 **Commits (gcp):** `f05a9e8` (feat), `36e547f` / `23a50c9` / `278c43a` / `c6d4bf8` (docs)

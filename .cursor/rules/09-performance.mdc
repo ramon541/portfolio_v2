@@ -9,7 +9,7 @@ alwaysApply: false
 
 1. Minimizar JS no cliente (RSC por padrão; client só na folha interativa).
 2. Evitar dependências pesadas sem justificativa.
-3. Imagens com `next/image`, `sizes` coerente, aspect-ratio e espaço reservado (CLS) — regra `21`.
+3. Imagens com `next/image`, `sizes` coerente, aspect-ratio e espaço reservado (CLS) - regra `21`.
 4. Fontes via `next/font`.
 5. Evitar waterfalls e fetches redundantes.
 6. Cache com Cache Components (`'use cache'`, `cacheLife`, tags) conforme natureza do conteúdo.

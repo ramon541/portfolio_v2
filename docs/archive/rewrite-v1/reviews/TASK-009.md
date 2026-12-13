@@ -1,4 +1,4 @@
-# Review — TASK-009
+# Review - TASK-009
 
 **Tarefa:** Primitivos Button e Sheet  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -40,8 +40,8 @@
 | Tokens semânticos (não hex/zinc ad hoc) | PASS | `bg-primary`, `text-primary-foreground`, `bg-background`, `border-input`, `ring-ring`, etc. |
 | Arquitetura (`06` / `16`) | PASS | Atoms em `components/ui/`; estética adaptada ao Lovable, não default shadcn CTA |
 | Fidelidade (`18`) | PASS | Parity estrutural + CTA metrics do CSS Lovable embutidos em `lg` |
-| `yarn lint` | PASS | Reexecutado pelo Reviewer — exit 0 |
-| `yarn build` | PASS | Reexecutado pelo Reviewer — exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
+| `yarn lint` | PASS | Reexecutado pelo Reviewer - exit 0 |
+| `yarn build` | PASS | Reexecutado pelo Reviewer - exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
 | DoD: fontes vs Lovable, tokens/radius/altura CTA, a11y Dialog, lint/build, sem Header | PASS | Conferido independentemente |
 
 ---
@@ -57,16 +57,16 @@ Fonte Lovable: `src/components/ui/button.tsx`, `sheet.tsx`, `src/styles.css` (`.
 | `size="lg"` no componente | `h-10 px-8` (override via CSS de seção) | `h-[var(--hero-action-height)] px-[23px] text-[13px] shadow-none` (métricas do CSS Lovable) |
 | CTA altura / padding / font / radius | CSS: 48px / 23px / 13px / 6px | Token + classes no `lg` |
 | Sheet overlay / content | `bg-black/80` / `bg-background p-6` + sides | Idêntico |
-| Close sr-only | `Close` (EN) | `Fechar` (pt-BR — regra UI) |
+| Close sr-only | `Close` (EN) | `Fechar` (pt-BR - regra UI) |
 | Destructive text | `text-destructive-foreground` (token não mapeado no @theme Lovable) | `text-primary-foreground` (par visual seguro; variante não usada no portfolio) |
 
 ---
 
 ## Observações (não bloqueantes)
 
-1. Embutir métricas de CTA em `size="lg"` é desvio consciente e preferível ao `h-10` do Lovable button puro — reproduz o resultado visual das seções Hero/Contact sem depender das classes CSS de seção ainda não portadas (TASK-015/019/026).
+1. Embutir métricas de CTA em `size="lg"` é desvio consciente e preferível ao `h-10` do Lovable button puro - reproduz o resultado visual das seções Hero/Contact sem depender das classes CSS de seção ainda não portadas (TASK-015/019/026).
 2. Altura 46px em ≤600px e paddings de nav/mobile permanecem nas tarefas de layout/seções (documentado pelo Developer).
-3. Sem demo visual na página — aceitável para primitivo; wiring = TASK-015+.
+3. Sem demo visual na página - aceitável para primitivo; wiring = TASK-015+.
 4. `destructive` com `text-primary-foreground` diverge do texto Lovable mas o Lovable não expõe `--destructive-foreground` no `@theme`; sem uso no portfolio.
 
 ---
@@ -79,4 +79,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Button e Sheet sob `src/components/ui/` alinhados ao Lovable @ `91ca9ee…` (variantes default/outline/ghost + icon; Sheet Dialog completo), CTA `lg` com `--hero-action-height` (48px) e radius md (6px), `cn()` + Radix packages autorizados (sem meta `cn`/`radix-ui`), a11y Slot/Dialog preservada, sem PendingButton/Header; lint/build reexecutados com sucesso.
+**DONE** - Button e Sheet sob `src/components/ui/` alinhados ao Lovable @ `91ca9ee…` (variantes default/outline/ghost + icon; Sheet Dialog completo), CTA `lg` com `--hero-action-height` (48px) e radius md (6px), `cn()` + Radix packages autorizados (sem meta `cn`/`radix-ui`), a11y Slot/Dialog preservada, sem PendingButton/Header; lint/build reexecutados com sucesso.

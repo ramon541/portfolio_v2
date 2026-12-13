@@ -6,7 +6,7 @@ import kitTokens from "../../ramon-brand-kit-v1/tokens/ramon.tokens.json";
 
 /**
  * Brand color parity: Next `src/styles/tokens.css` vs kit `ramon.tokens.json`.
- * Values come only from the brand kit — no invented palette.
+ * Values come only from the brand kit - no invented palette.
  */
 
 const ROOT = path.resolve(__dirname, "../..");

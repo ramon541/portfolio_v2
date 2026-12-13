@@ -24,7 +24,7 @@ import { isReview } from "@/features/portfolio/presentation";
 import { mediaCaption, projectState } from "@/features/portfolio/project-state";
 
 /**
- * Case study — Lovable `CaseStudy` @ ba27f721…
+ * Case study - Lovable `CaseStudy` @ ba27f721…
  * Typed sections; empty lists do not render; validation note only in review when needed.
  */
 export function CaseStudy({

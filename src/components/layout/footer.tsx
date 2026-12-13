@@ -18,9 +18,9 @@ export interface FooterProps {
 }
 
 /**
- * Site footer — Lovable `PortfolioFooter` @ ba27f721…
+ * Site footer - Lovable `PortfolioFooter` @ ba27f721…
  * Brand `symbolOnly` (RD); signature; meta; back-to-top → same-page `#top`
- * (not home — logo already returns to the portfolio).
+ * (not home - logo already returns to the portfolio).
  * Client leaf so SiteShell layouts can omit pathname (parity Header).
  */
 export function Footer({ locale, pathname: pathnameHint }: FooterProps) {

@@ -1,10 +1,10 @@
 /*
- * Scroll reveal — low/medium intensity.
+ * Scroll reveal - low/medium intensity.
  * Active only under html.reveal-ready (set by RevealObserver after JS boot).
  */
 
 :root {
-  --reveal-distance: 0.75rem; /* 12px — between subtle and medium */
+  --reveal-distance: 0.75rem; /* 12px - between subtle and medium */
   --reveal-duration: 580ms;
   --reveal-ease: var(--motion-ease);
 }

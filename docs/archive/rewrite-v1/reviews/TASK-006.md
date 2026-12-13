@@ -1,4 +1,4 @@
-# Review — TASK-006
+# Review - TASK-006
 
 **Tarefa:** Extrair Design Tokens do Lovable  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -33,8 +33,8 @@
 | `@theme inline` namespaces | PASS | `--color-*`, `--font-*`, `--radius-*`, spacing section/gutter/header |
 | shadcn semantics alinhados | PASS | muted/accent/input/ring/card-foreground materializados com mesmos valores que aliases `@theme` do Lovable |
 | Fora de escopo respeitado | PASS | Geist permanece no layout; sem ThemeProvider; sem `responsive.css` / media queries de seção |
-| `yarn lint` | PASS | Reexecutado pelo Reviewer — exit 0 |
-| `yarn build` | PASS | Reexecutado pelo Reviewer — exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
+| `yarn lint` | PASS | Reexecutado pelo Reviewer - exit 0 |
+| `yarn build` | PASS | Reexecutado pelo Reviewer - exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
 | DoD: amostra vs auditoria/CSS Lovable | PASS | LOV-TOKEN-020–030, 040+, 050, 060 conferidos independentemente |
 
 ---
@@ -59,9 +59,9 @@ Fonte Lovable: `src/styles.css` @ `91ca9ee99589a10381055b6a6aaf906457c3f0ae`.
 
 ## Observações (não bloqueantes)
 
-1. Lovable usa `@custom-variant dark (&:is(.dark *))`; Next usa `:where(.dark, .dark *)` conforme regra `17` — coerente com next-themes futuro.
-2. Lovable aliasa muted/accent/input no `@theme`; Next materializa CSS vars equivalentes — sem inventar paleta.
-3. chart/sidebar: aliases semânticos documentados (sem SSOT Lovable) — aceitável.
+1. Lovable usa `@custom-variant dark (&:is(.dark *))`; Next usa `:where(.dark, .dark *)` conforme regra `17` - coerente com next-themes futuro.
+2. Lovable aliasa muted/accent/input no `@theme`; Next materializa CSS vars equivalentes - sem inventar paleta.
+3. chart/sidebar: aliases semânticos documentados (sem SSOT Lovable) - aceitável.
 4. Famílias Inter/Space Grotesk/JetBrains Mono em `theme.css` como nomes CSS; carregamento `next/font` fica na TASK-007 (Geist ainda no layout).
 5. Breakpoints e overrides fluidos permanecem na TASK-034.
 
@@ -75,4 +75,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Design Tokens do Lovable portados para `src/styles/` com valores críticos conferidos no commit SSOT `91ca9ee…`, arquitetura de entry/`@theme`/`.dark` alinhada às rules, escopo respeitado, lint/build reexecutados com sucesso.
+**DONE** - Design Tokens do Lovable portados para `src/styles/` com valores críticos conferidos no commit SSOT `91ca9ee…`, arquitetura de entry/`@theme`/`.dark` alinhada às rules, escopo respeitado, lint/build reexecutados com sucesso.

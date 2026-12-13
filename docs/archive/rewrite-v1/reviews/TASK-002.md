@@ -1,4 +1,4 @@
-# Review — TASK-002
+# Review - TASK-002
 
 **Tarefa:** Exportar assets oficiais do Lovable  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -63,7 +63,7 @@
 | tech-expo | 200 | image/svg+xml | YES |
 | tech-typescript | 200 | image/svg+xml | YES |
 | tech-zod | 200 | image/svg+xml | YES |
-| favicon (`/favicon.svg`) | 401 | — | N/A — validado via MCP `read_file` (path `d` idêntico ao monogram; `viewBox="0 -49.5 683 683"`) |
+| favicon (`/favicon.svg`) | 401 | - | N/A - validado via MCP `read_file` (path `d` idêntico ao monogram; `viewBox="0 -49.5 683 683"`) |
 
 ### sha256[:16] locais (confirmados)
 
@@ -73,9 +73,9 @@
 
 ## Observações (não bloqueantes)
 
-1. **IMP-003 residual:** comparação visual interativa lado a lado no preview autenticado permanece indisponível; **não** enfraquece o DoD desta tarefa — parity byte/MCP + inspeção de markup/imagens SVG cobrem o critério.
+1. **IMP-003 residual:** comparação visual interativa lado a lado no preview autenticado permanece indisponível; **não** enfraquece o DoD desta tarefa - parity byte/MCP + inspeção de markup/imagens SVG cobrem o critério.
 2. Favicon não é re-baixável via preview HTTP (401), coerente com DEC-002; fonte oficial confirmada por MCP no commit SSOT.
-3. Scaffold `public/{globe,next,vercel,window,file}.svg` permanece — fora do escopo TASK-002.
+3. Scaffold `public/{globe,next,vercel,window,file}.svg` permanece - fora do escopo TASK-002.
 
 ---
 
@@ -87,4 +87,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — todos os critérios obrigatórios PASS com verificação independente (MCP asset JSON + re-fetch `/__l5e` byte-identical + MCP favicon + inspeção visual dos SVGs + ausência de `/__l5e` no app).
+**DONE** - todos os critérios obrigatórios PASS com verificação independente (MCP asset JSON + re-fetch `/__l5e` byte-identical + MCP favicon + inspeção visual dos SVGs + ausência de `/__l5e` no app).

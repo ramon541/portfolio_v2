@@ -1,4 +1,4 @@
-# Review — TASK-020
+# Review - TASK-020
 
 **Tarefa:** Hero Section  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -31,7 +31,7 @@
 
 ---
 
-## Evidências (Reviewer — tentativa 2)
+## Evidências (Reviewer - tentativa 2)
 
 - Disco: `file`/`identify` → `hero-1440.png` PNG 1440x900 RGB; análise de densidade: conteúdo à esquerda (~180–380) + art à direita (~840–1060); primary `#0369a1` presente.
 - Visual do artefato: hero light desktop 2 colunas, Evolution Lines + “Engineering evolution.” à direita.
@@ -51,4 +51,4 @@ Nenhuma aberta. **REV-001** resolvida (baseline desktop 1440×900 válida).
 
 ## Veredito
 
-**DONE** — REV-001 corrigida; DoD de baselines hero atendido; critérios obrigatórios PASS com evidência. Prosseguir `/gcp` (escopo: baseline + docs/review/TASKS/workflow; código Hero já commitado no gcp prematuro `0cf918e`/`35777fe`/`7dffb8c` — não reescrever histórico).
+**DONE** - REV-001 corrigida; DoD de baselines hero atendido; critérios obrigatórios PASS com evidência. Prosseguir `/gcp` (escopo: baseline + docs/review/TASKS/workflow; código Hero já commitado no gcp prematuro `0cf918e`/`35777fe`/`7dffb8c` - não reescrever histórico).

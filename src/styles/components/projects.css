@@ -1,5 +1,5 @@
 /*
- * Projects section — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Projects section - Lovable Portfólio v2 styles.css @ ba27f721…
  * Mobile-first (rule 21). Art shell in graphics.css (TASK-014).
  */
 
@@ -13,19 +13,19 @@
 }
 
 .projects-section {
-  padding-top: var(--space-8); /* 32 — LOV-RESP-003 */
-  padding-bottom: var(--space-12); /* 48 — mobile compact */
+  padding-top: var(--space-8); /* 32 - LOV-RESP-003 */
+  padding-bottom: var(--space-12); /* 48 - mobile compact */
 }
 
 .project-list {
-  margin-top: 2rem; /* 32 — mobile compact */
+  margin-top: 2rem; /* 32 - mobile compact */
 }
 
 .project-entry {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem; /* 20 */
-  padding-block: 2.25rem; /* 36 — mobile compact */
+  padding-block: 2.25rem; /* 36 - mobile compact */
   border-top: 1px solid var(--border);
   align-items: center;
 }
@@ -50,7 +50,7 @@
 }
 
 .project-copy h3 {
-  font-size: 2rem; /* 32 — Lovable base (kept on mobile for fidelity) */
+  font-size: 2rem; /* 32 - Lovable base (kept on mobile for fidelity) */
   letter-spacing: 0;
 }
 
@@ -74,7 +74,7 @@
 
 .project-subtitle {
   font-family: var(--font-display);
-  font-size: 1.25rem; /* 20 — Lovable ≤1023; bumped at ≥1024 */
+  font-size: 1.25rem; /* 20 - Lovable ≤1023; bumped at ≥1024 */
   line-height: 1.35;
   letter-spacing: 0;
   white-space: pre-line;
@@ -135,7 +135,7 @@
 .case-cover figcaption {
   color: var(--foreground);
   opacity: 0.72;
-  font-size: 0.8125rem; /* 13 — caption contrast */
+  font-size: 0.8125rem; /* 13 - caption contrast */
   padding-top: 0.75rem; /* 12 */
 }
 

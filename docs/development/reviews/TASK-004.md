@@ -1,4 +1,4 @@
-# Review — TASK-004
+# Review - TASK-004
 
 **Tarefa:** Auditoria responsiva Lovable v2 (matriz MQ)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -53,18 +53,18 @@
 
 ## Diff do Developer (ciclo 1)
 
-- `docs/development/LOVABLE-RESP.md` — novo anexo matriz
-- `docs/development/LOVABLE-AUDIT.md` — resumo + link + gap responsivo → G1–G10
-- `docs/development/TASKS.md` / handoff — registro Developer
+- `docs/development/LOVABLE-RESP.md` - novo anexo matriz
+- `docs/development/LOVABLE-AUDIT.md` - resumo + link + gap responsivo → G1–G10
+- `docs/development/TASKS.md` / handoff - registro Developer
 
-Sem alteração de código de produto (escopo docs) — coerente.
+Sem alteração de código de produto (escopo docs) - coerente.
 
 ---
 
 ## Observações (não bloqueantes)
 
 1. G10 cita breakpoints v1 `360/600/800/1100/1600`: no arquivo v1 os MQs estruturais mais citados são 600/800/1100 (+ viewports de QA). A proibição de reutilizar o ladder v1 permanece correta (regra `21`).
-2. Sem baselines PNG/CDP de preview — limitação declarada (TASK-003 / IMP-V2-001); aceitável para auditoria documental.
+2. Sem baselines PNG/CDP de preview - limitação declarada (TASK-003 / IMP-V2-001); aceitável para auditoria documental.
 
 ---
 
@@ -76,4 +76,4 @@ Nenhuma (sem `REV-*`).
 
 ## Veredito
 
-**DONE** — critérios e DoD PASS com verificação independente via Lovable MCP (`get_project`, `grep_files`, `read_file` `styles.css`/handoff/hooks @ SSOT) e snapshot Next (`Container`, `base.css`, kit, ausência de `responsive.css`).
+**DONE** - critérios e DoD PASS com verificação independente via Lovable MCP (`get_project`, `grep_files`, `read_file` `styles.css`/handoff/hooks @ SSOT) e snapshot Next (`Container`, `base.css`, kit, ausência de `responsive.css`).

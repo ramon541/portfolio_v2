@@ -1,4 +1,4 @@
-# Review — TASK-021
+# Review - TASK-021
 
 **Tarefa:** Projects Section (CineMap / Terra Valor)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -34,10 +34,10 @@
 
 ---
 
-## Evidências (Reviewer — tentativa 2)
+## Evidências (Reviewer - tentativa 2)
 
 - Disco: `file`/`identify` → `light/projects-1440.png` e `dark/projects-1440.png` PNG **1440×900** RGB; `light/projects-390.png` **566×834**.
-- Análise de pixels: left–right MSE alto (~1600); hashes dos terços horizontais distintos (`a2dc…` / `89a7…` / `ead6…`) — não é captura mobile tiled.
+- Análise de pixels: left–right MSE alto (~1600); hashes dos terços horizontais distintos (`a2dc…` / `89a7…` / `ead6…`) - não é captura mobile tiled.
 - Produção: `http://localhost:3560` (build existente).
 - CDP Emulation 1440×900: `#projects` 2 entries; grid `70px`×12; CineMap copy←fig; Terra Valor fig←copy; padding `72px 48px 96px`; sem Pulse/Nexus; status + private note.
 - Tokens: dark `#101010` / `#22d3ee`; light `#f7f7f7` / `#0369a1`.
@@ -48,7 +48,7 @@
 
 Nenhuma aberta. **REV-001** resolvida (baselines desktop 1440×900 válidas).
 
-### Histórico — REV-001 (ciclo 1, fechada)
+### Histórico - REV-001 (ciclo 1, fechada)
 
 Baselines `*-projects-1440.png` eram **566×834** (banda mobile). Developer regenerou via CDP `Emulation.setDeviceMetricsOverride` + `Page.captureScreenshot`.
 
@@ -56,4 +56,4 @@ Baselines `*-projects-1440.png` eram **566×834** (banda mobile). Developer rege
 
 ## Veredito
 
-**DONE** — REV-001 corrigida; DoD de baselines Projects atendido; critérios obrigatórios PASS com evidência. Prosseguir `/gcp` (feat + baselines + docs/review/TASKS/workflow).
+**DONE** - REV-001 corrigida; DoD de baselines Projects atendido; critérios obrigatórios PASS com evidência. Prosseguir `/gcp` (feat + baselines + docs/review/TASKS/workflow).

@@ -1,5 +1,5 @@
 ---
-description: Convenções TypeScript strict — tipos, inferência, Zod e proibições
+description: Convenções TypeScript strict - tipos, inferência, Zod e proibições
 globs: "**/*.{ts,tsx}"
 alwaysApply: false
 ---

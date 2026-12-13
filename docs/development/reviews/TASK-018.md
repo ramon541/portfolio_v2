@@ -1,4 +1,4 @@
-# Review — TASK-018
+# Review - TASK-018
 
 **Tarefa:** Footer (símbolo RD)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -10,7 +10,7 @@
 
 ## Escopo revisado
 
-- `Footer` — Lovable `PortfolioFooter` @ ba27f721…
+- `Footer` - Lovable `PortfolioFooter` @ ba27f721…
 - `footer.css` + scaffold
 - Critérios: sem combinada; copy bilíngue
 - DoD: visual light/dark
@@ -37,4 +37,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — Footer com símbolo RD (não combinada), meta bilíngue e back-to-top; parity Lovable @ ba27f721…; shell global = TASK-019.
+**DONE** - Footer com símbolo RD (não combinada), meta bilíngue e back-to-top; parity Lovable @ ba27f721…; shell global = TASK-019.

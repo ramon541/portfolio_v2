@@ -1,4 +1,4 @@
-# Review — TASK-025
+# Review - TASK-025
 
 **Tarefa:** About Section  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -35,8 +35,8 @@
 | Tokens semânticos; sem hex locais | **PASS** | `about.css` usa vars; sem hex ad hoc |
 | Arquitetura (`01`/`06`/`07`) | **PASS** | Organism `features/home`; Server; CSS de seção; `Container` + `Heading` + `Brand` + `PendingButton`; sem novas deps |
 | Sem redesign / inventar copy | **PASS** | Markup e textos = Lovable `About` / `portfolio.ts` |
-| `yarn lint` | **PASS** | Reexecutado nesta sessão — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0 Turbopack; rotas OK |
+| `yarn lint` | **PASS** | Reexecutado nesta sessão - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0 Turbopack; rotas OK |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + CDP/browser nesta sessão |
 
 ---
@@ -51,13 +51,13 @@ Fonte Lovable: `About` em `src/components/portfolio/sections.tsx` + `#about` / `
 | Heading | 06 + label/title | Idem via shared `Heading` |
 | Art panel | `Brand mark` + RAMON DIAS / MOBILE DEVELOPER + `about-plus` | Idem |
 | Text | 4 paragraphs + `PendingButton` currículo | Idem |
-| CSS strategy | Desktop-first `max-width` 600/800 | Mobile-first `min-width` 601/801 — bandas equivalentes |
+| CSS strategy | Desktop-first `max-width` 600/800 | Mobile-first `min-width` 601/801 - bandas equivalentes |
 | Desktop | 2 cols `0.9fr 1.1fr`; gap 65; art min-h 355; brand 170 | Idem (≥801) |
 | Tablet (≤800) | gap 35; art min-h 370 | Idem (601–800) |
 | Mobile (≤600) | 1 col; gap 28; mt 28; art 275; brand 130 | Idem (≤600) |
 | Light/dark art | `--art-background` + `--logo-filter` | Idem via tokens |
 | Scroll reveal | `data-reveal` on art/text | Adiado → TASK-028 |
-| Overflow defense | — | `min-width: 0` em `.about-art` / `.about-text` |
+| Overflow defense | - | `min-width: 0` em `.about-art` / `.about-text` |
 
 ---
 
@@ -92,9 +92,9 @@ Ordem e stub `#contact` intactos; stub `#about` ausente.
 
 ## Observações (não bloqueantes)
 
-1. Organism Server sem `"use client"` — correto; PendingButton client na folha.
-2. `min-width: 0` no art/text — defesa extra contra overflow; equivalente visual ao Lovable.
-3. Mobile-first inversion das media queries Lovable — bandas 320–600 / 601–800 / ≥801 fiéis.
+1. Organism Server sem `"use client"` - correto; PendingButton client na folha.
+2. `min-width: 0` no art/text - defesa extra contra overflow; equivalente visual ao Lovable.
+3. Mobile-first inversion das media queries Lovable - bandas 320–600 / 601–800 / ≥801 fiéis.
 
 ---
 
@@ -106,4 +106,4 @@ Nenhuma (REV-* vazio).
 
 ## Veredito
 
-**DONE** — About Section fiel ao Lovable @ `91ca9ee…` (heading 06, art panel Brand mark + labels, 4 parágrafos, PendingButton currículo, grid 1→2 cols, light/dark tokens); feature `home` + wiring após Skills; stub contact preservado; lint/build OK; reveal deferido corretamente. `/gcp` autorizado pelo workflow.
+**DONE** - About Section fiel ao Lovable @ `91ca9ee…` (heading 06, art panel Brand mark + labels, 4 parágrafos, PendingButton currículo, grid 1→2 cols, light/dark tokens); feature `home` + wiring após Skills; stub contact preservado; lint/build OK; reveal deferido corretamente. `/gcp` autorizado pelo workflow.

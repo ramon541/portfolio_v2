@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * Progressive scroll reveal — low/medium intensity.
+ * Progressive scroll reveal - low/medium intensity.
  * Marks `html.reveal-ready` only after evaluating above-the-fold nodes,
  * so content stays visible without JS and avoids a hide flash.
  */

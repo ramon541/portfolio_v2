@@ -1,4 +1,4 @@
-# Review — TASK-024
+# Review - TASK-024
 
 **Tarefa:** Skills Section  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -36,8 +36,8 @@
 | Tokens semânticos; sem hex locais | **PASS** | `--border`, `--muted-foreground`, `--primary`, `--font-mono` |
 | Arquitetura (`01`/`06`/`07`) | **PASS** | Organism `features/home`; Server; CSS de seção; `Container` + `Heading`; sem novas deps |
 | Sem inventar skills/copy / redesign | **PASS** | 4 skills + tags = Lovable `portfolio.ts` |
-| `yarn lint` | **PASS** | Reexecutado nesta sessão — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0 Turbopack; rotas OK |
+| `yarn lint` | **PASS** | Reexecutado nesta sessão - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0 Turbopack; rotas OK |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + CDP/browser nesta sessão |
 
 ---
@@ -52,12 +52,12 @@ Fonte Lovable: `Skills` em `src/components/portfolio/sections.tsx` + `.skills-gr
 | Heading | 05 + label/title/description | Idem via shared `Heading` |
 | Grid | 4 articles; index + Lucide 21; h3; p; tags | Idem |
 | Icons | MessageSquare / ScanSearch / Compass / Layers | Idem + `aria-hidden` |
-| CSS strategy | Desktop-first `max-width` 600/800 | Mobile-first `min-width` 601/801 — bandas equivalentes |
+| CSS strategy | Desktop-first `max-width` 600/800 | Mobile-first `min-width` 601/801 - bandas equivalentes |
 | Desktop | 2 cols; gap 60 | 2 cols; gap 60 (≥801) |
 | Tablet | gap 30 (≤800) | gap 30 (601–800) |
 | Mobile | 1 col; margin-top 29; pad 25; h3 mt 16 | Idem (≤600) |
 | Scroll reveal | `data-reveal` on `.skill-item` | Adiado → TASK-028 |
-| Overflow defense | — | `min-width: 0` em `.skill-item` (sem regressão visual) |
+| Overflow defense | - | `min-width: 0` em `.skill-item` (sem regressão visual) |
 
 ---
 
@@ -70,9 +70,9 @@ Servidor `yarn start --port 3160` após `yarn build` desta sessão. Emulation + 
 | 320 | 1 | 0 | 29 | 16 / 25 | não |
 | 600 | 1 | 0 | 29 | 16 / 25 | não |
 | 601 | 2 | 30 | 42 | 24 / 30 | não |
-| 800 | 2 | 30 | — | — | não |
-| 801 | 2 | 60 | — | — | não |
-| 1440 | 2 | 60 | — | — | não |
+| 800 | 2 | 30 | - | - | não |
+| 801 | 2 | 60 | - | - | não |
+| 1440 | 2 | 60 | - | - | não |
 
 PT: `05 / COMPETÊNCIAS PROFISSIONAIS`, 4 headings PT, tags 4/4/4/3.  
 EN: `05 / PROFESSIONAL SKILLS`, Engineering is about people…, 4 headings EN.  
@@ -90,9 +90,9 @@ Ordem e stubs about/contact intactos; stub `#skills` ausente.
 
 ## Observações (não bloqueantes)
 
-1. `aria-hidden` nos ícones Lucide — melhoria a11y vs Lovable sem regressão visual.
-2. Organism Server sem `"use client"` — correto.
-3. `min-width: 0` no `.skill-item` — defesa extra contra overflow; equivalente visual ao Lovable.
+1. `aria-hidden` nos ícones Lucide - melhoria a11y vs Lovable sem regressão visual.
+2. Organism Server sem `"use client"` - correto.
+3. `min-width: 0` no `.skill-item` - defesa extra contra overflow; equivalente visual ao Lovable.
 
 ---
 
@@ -104,4 +104,4 @@ Nenhuma (REV-* vazio).
 
 ## Veredito
 
-**DONE** — Skills Section fiel ao Lovable @ `91ca9ee…` (heading 05, 4 competências + tags, grid 1→2 cols, Lucide, copy bilíngue, tokens); feature `home` + wiring após AI; stubs about/contact preservados; lint/build OK; reveal deferido corretamente. `/gcp` autorizado pelo workflow.
+**DONE** - Skills Section fiel ao Lovable @ `91ca9ee…` (heading 05, 4 competências + tags, grid 1→2 cols, Lucide, copy bilíngue, tokens); feature `home` + wiring após AI; stubs about/contact preservados; lint/build OK; reveal deferido corretamente. `/gcp` autorizado pelo workflow.

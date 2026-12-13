@@ -1,16 +1,16 @@
 /*
- * Contact section — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Contact section - Lovable Portfólio v2 styles.css @ ba27f721…
  * Mobile-first (rule 21). WhatsApp primary; directory only when configured / review.
  */
 
 .contact-section {
-  padding-block: var(--space-16); /* 64 — Lovable ≤767 */
+  padding-block: var(--space-16); /* 64 - Lovable ≤767 */
 }
 
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem; /* 40 — Lovable ≤767 */
+  gap: 2.5rem; /* 40 - Lovable ≤767 */
   border-top: 2px solid var(--primary);
   padding-top: 2.5rem; /* 40 */
 }
@@ -32,7 +32,7 @@
 .contact-primary-action {
   align-self: start;
   width: 100%;
-  max-width: 30rem; /* 480 — Lovable ≤767 */
+  max-width: 30rem; /* 480 - Lovable ≤767 */
 }
 
 .contact-primary-action .editorial-button {
@@ -53,7 +53,7 @@
 }
 
 .contact-directory {
-  margin-top: 3rem; /* 48 — Lovable ≤767 */
+  margin-top: 3rem; /* 48 - Lovable ≤767 */
   border-top: 1px solid var(--border);
 }
 
@@ -108,7 +108,7 @@
   padding-block: 1rem; /* 16 */
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem; /* 12 — Lovable ≤389 */
+  gap: 0.75rem; /* 12 - Lovable ≤389 */
   color: var(--muted-foreground);
   font-size: 0.875rem; /* 14 */
 }

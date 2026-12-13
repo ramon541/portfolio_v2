@@ -10,7 +10,7 @@ alwaysApply: false
 Zod **não** está no `package.json`. Antes de usá-lo:
 
 1. Obter autorização para adicionar `zod` como dependência direta.
-2. Preferir Zod 4.x alinhado ao ecossistema atual (transitivo já resolve 4.6.7 — pinar versão autorizada).
+2. Preferir Zod 4.x alinhado ao ecossistema atual (transitivo já resolve 4.6.7 - pinar versão autorizada).
 3. Não importar Zod transitivo do ESLint.
 
 ## Organização (feature)
@@ -50,5 +50,5 @@ Retornos tipados e previsíveis (`ok: true | false`). Nunca expor stack traces, 
 ## Integração
 
 - Separar validação, UI e envio (e-mail/API).
-- Rate limiting / anti-spam compatível com o deploy — proporcional ao portfólio.
+- Rate limiting / anti-spam compatível com o deploy - proporcional ao portfólio.
 - Minimizar dados pessoais coletados.

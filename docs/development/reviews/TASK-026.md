@@ -1,4 +1,4 @@
-# Review — TASK-026
+# Review - TASK-026
 
 **Tarefa:** Páginas de case study  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -36,13 +36,13 @@
 
 ---
 
-## Evidências (Reviewer — independente)
+## Evidências (Reviewer - independente)
 
 ### Produto
 - Chromium Playwright (`chromium-1255`) + `playwright-core` em `:3760` (Next production).
 - Rotas: `/pt|/en/projects/{cinemap,terra-valor}` HTTP 200; `/pt/projects/pulse` **404**.
 - JSON: `/tmp/task026-reviewer-evidence.json`.
-- Lovable MCP `read_file` `src/components/portfolio/case-study.tsx` @ SSOT — seções tipadas + `case-validation` + next case + contact condicional.
+- Lovable MCP `read_file` `src/components/portfolio/case-study.tsx` @ SSOT - seções tipadas + `case-validation` + next case + contact condicional.
 - IDE CDP (painel estreito): confirma `validation=1`, 4 seções, next href; colunas ~36px por largura do painel (não usar como baseline 1440).
 
 ### Baselines
@@ -52,7 +52,7 @@
 | `dark/cinemap-1440.png` | **1440×900** | ≈ **1406** | bg `#101010`; CineMap |
 | `light/terra-valor-1440.png` | **1440×900** | ≈ **921** | Terra Valor + cover TV–02 |
 | `dark/terra-valor-1440.png` | **1440×900** | ≈ **1029** | Terra dark |
-| `light/cinemap-390.png` | **390×844** | — | 1-col; figcaption; menu hamburger |
+| `light/cinemap-390.png` | **390×844** | - | 1-col; figcaption; menu hamburger |
 
 MD5 idênticos às capturas Developer em `/tmp/task026-shots/`.
 
@@ -67,7 +67,7 @@ Nenhum.
 ## Limitações
 
 - IMP-V2-001: baselines Next interim (preview Lovable 401).
-- Contato discreto não exercitado sem WhatsApp env (IMP-V2-002/005) — coerente com Lovable `availableContacts()[0]`.
+- Contato discreto não exercitado sem WhatsApp env (IMP-V2-002/005) - coerente com Lovable `availableContacts()[0]`.
 - Pixel-perfect vs preview live Lovable = TASK-032.
 - IDE `browser_take_screenshot` / CDP no painel ~566px não substitui Emulation 1440.
 
@@ -75,7 +75,7 @@ Nenhum.
 
 ## Veredito
 
-**DONE** — critérios obrigatórios PASS com evidência independente no ciclo 1. Prosseguir `/gcp`.
+**DONE** - critérios obrigatórios PASS com evidência independente no ciclo 1. Prosseguir `/gcp`.
 
 ---
 

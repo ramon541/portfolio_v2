@@ -1,5 +1,5 @@
 /**
- * Hero Evolution Lines — Lovable `graphics.tsx` @ ba27f721…
+ * Hero Evolution Lines - Lovable `graphics.tsx` @ ba27f721…
  * Mobile composition reduced via `.hero-art` / `.evolution-lines` CSS (LOV-RESP-003/004).
  */
 export function EvolutionLines() {

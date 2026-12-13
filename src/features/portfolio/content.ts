@@ -5,7 +5,7 @@ import type { ProjectId } from "@/features/portfolio/project-ids";
 export { isProjectId, projectIds, type ProjectId } from "@/features/portfolio/project-ids";
 
 /**
- * Lovable `content.ts` @ ba27f721… — bilingual copy + projectRecords + caseContent.
+ * Lovable `content.ts` @ ba27f721… - bilingual copy + projectRecords + caseContent.
  * Locale keys mapped `pt-BR` → `pt` (DEC-V2-010 path locale); string values unchanged.
  */
 
@@ -24,7 +24,7 @@ export const content = {
     navigation: "Navegação",
     theme: "Escolher tema",
     themeAction: "Alternar para",
-    homeLabel: "ramon. — Voltar ao início",
+    homeLabel: "ramon. - Voltar ao início",
     expertiseMeta: "01 / ESPECIALIZAÇÃO · 02 / SISTEMAS · 03 / OPERAÇÕES",
     errors: {
       notFoundTitle: "Página não encontrada",
@@ -243,7 +243,7 @@ export const content = {
     navigation: "Navigation",
     theme: "Choose theme",
     themeAction: "Switch to",
-    homeLabel: "ramon. — Back to home",
+    homeLabel: "ramon. - Back to home",
     expertiseMeta: "01 / CORE · 02 / SYSTEMS · 03 / OPERATIONS",
     errors: {
       notFoundTitle: "Page not found",
@@ -795,8 +795,8 @@ export const caseContent: Record<Locale, Record<ProjectId, CaseText>> = {
 export function portfolioMeta(page: "home" | ProjectId, locale: Locale) {
   const title =
     page === "home"
-      ? "Ramon Dias — Software Engineer · ramon."
-      : `${projectRecords[page].name} — Ramon Dias · ramon.`;
+      ? "Ramon Dias - Software Engineer · ramon."
+      : `${projectRecords[page].name} - Ramon Dias · ramon.`;
   const description =
     page === "home"
       ? locale === "en"

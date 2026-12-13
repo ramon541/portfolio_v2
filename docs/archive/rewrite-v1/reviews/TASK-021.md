@@ -1,4 +1,4 @@
-# Review — TASK-021
+# Review - TASK-021
 
 **Tarefa:** Experience Section  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -32,8 +32,8 @@
 | Split → stack; sem overflow em 320 | **PASS** | 1 col ≤600; 2 col ≥601; `docOverflow=false` em 320–1920; stack confirmado @320 |
 | Wiring PortfolioShell; Hero/Projects intactos | **PASS** | `<Hero />` + `<Projects />` + `<Experience />`; stubs skills/about/contact; CDP/snapshot |
 | Arquitetura (`01`/`06`/`07`) | **PASS** | Organism em `features/home`; Server Component; CSS de seção; Container + Heading compartilhados |
-| `yarn lint` | **PASS** | Reexecutado nesta sessão — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0 Turbopack; rotas OK |
+| `yarn lint` | **PASS** | Reexecutado nesta sessão - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0 Turbopack; rotas OK |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + CDP/browser nesta sessão |
 
 ---
@@ -51,7 +51,7 @@ Fonte Lovable: `Experience` em `src/components/portfolio/sections.tsx` + `.split
 | Fields | `e.fields` em `<ul>/<li>` | Idem |
 | Borders | `#experience` top/bottom `--border` | Idem `#experience.section` |
 | Gap | 90 / 45 / 30 / 32 por max-width | `var(--split-gap)` (TASK-034) |
-| CSS strategy | Desktop-first `max-width` | Mobile-first `min-width` 601/801 — bandas equivalentes |
+| CSS strategy | Desktop-first `max-width` | Mobile-first `min-width` 601/801 - bandas equivalentes |
 | Scroll reveal | `data-reveal` no timeline | Adiado → TASK-028 |
 
 ---
@@ -72,7 +72,7 @@ Servidor `yarn start --port 3121` após `yarn build` desta sessão. Emulation + 
 | 1440 | 2 | 90 | 36 | não |
 | 1920 | 2 | 90 | 36 | não |
 
-\* Boundary 1px vs Lovable `max-width` inclusivo (tokens TASK-034) — estrutura da seção usa 601/801 corretamente.
+\* Boundary 1px vs Lovable `max-width` inclusivo (tokens TASK-034) - estrutura da seção usa 601/801 corretamente.
 
 EN smoke: `02 / PROFESSIONAL JOURNEY`, expand “What each experience will include”, fields EN.  
 PT smoke: `02 / TRAJETÓRIA PROFISSIONAL`, expand “O que cada experiência vai apresentar”.  
@@ -86,7 +86,7 @@ Screenshots Reviewer: `review-experience-1920-light.png` (browser-screenshots); 
 ## Não comparado / limitações
 
 - Sem pixel-diff lado a lado vs baselines PNG nem matriz completa 360/375/768.
-- Boundary gap 1px nos limites exatos 600/800/1100 (TASK-034) — não regressão estrutural.
+- Boundary gap 1px nos limites exatos 600/800/1100 (TASK-034) - não regressão estrutural.
 - Scroll reveal = TASK-028.
 - `browser_press_key` Space não disparou o default UA do summary neste harness; foco + toggle nativo + HTML `<summary>` suficientes para o critério.
 - Em EN @320 o SVG Plus pode avançar ~3px na gutter sem scrollbar de documento.
@@ -95,9 +95,9 @@ Screenshots Reviewer: `review-experience-1920-light.png` (browser-screenshots); 
 
 ## Observações (não bloqueantes)
 
-1. `aria-hidden` no Plus — melhoria a11y vs Lovable sem regressão visual.
-2. Organism Server sem `"use client"` — correto com details nativo.
-3. Shell exclui `experience` dos stubs via `sectionIds.filter` — Hero/Projects intactos.
+1. `aria-hidden` no Plus - melhoria a11y vs Lovable sem regressão visual.
+2. Organism Server sem `"use client"` - correto com details nativo.
+3. Shell exclui `experience` dos stubs via `sectionIds.filter` - Hero/Projects intactos.
 
 ---
 
@@ -109,4 +109,4 @@ Nenhuma (REV-* vazio).
 
 ## Veredito
 
-**DONE** — Experience fiel ao Lovable @ `91ca9ee…` (split, heading 02, timeline pending, details/summary, copy bilíngue, tokens); feature `home` + wiring no PortfolioShell; responsivo 1 col ≤600 sem overflow de documento; lint/build OK; reveal deferido corretamente. `/gcp` autorizado pelo workflow.
+**DONE** - Experience fiel ao Lovable @ `91ca9ee…` (split, heading 02, timeline pending, details/summary, copy bilíngue, tokens); feature `home` + wiring no PortfolioShell; responsivo 1 col ≤600 sem overflow de documento; lint/build OK; reveal deferido corretamente. `/gcp` autorizado pelo workflow.

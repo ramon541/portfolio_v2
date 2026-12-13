@@ -1,4 +1,4 @@
-# Review — TASK-010
+# Review - TASK-010
 
 **Tarefa:** Brand e favicon  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -40,8 +40,8 @@
 | Sem Header/Footer scope creep | PASS | Sem componentes Header/Footer; Brand não importado fora de `shared/` |
 | Arquitetura (`01` / `06`) | PASS | Molecule em `shared/`; estilos em `styles/`; tokens semânticos; sem feature coupling |
 | Fidelidade (`18`) | PASS | Parity estrutural + CSS + favicon vs Lovable @ `91ca9ee…` |
-| `yarn lint` | PASS | Reexecutado pelo Reviewer — exit 0 |
-| `yarn build` | PASS | Reexecutado pelo Reviewer — exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
+| `yarn lint` | PASS | Reexecutado pelo Reviewer - exit 0 |
+| `yarn build` | PASS | Reexecutado pelo Reviewer - exit 0 (Next 16.5.0 Turbopack; `○ /`, `○ /_not-found`) |
 | DoD: Brand vs Lovable, logo-filter, favicon SVG, lint/build | PASS | Conferido independentemente |
 
 ---
@@ -65,10 +65,10 @@ Fonte Lovable: `src/components/portfolio/brand.tsx`, `src/styles.css` (`.brand*`
 
 ## Observações (não bloqueantes)
 
-1. Brand ainda não montado em Header/Footer — esperado; wiring = TASK-015/017.
+1. Brand ainda não montado em Header/Footer - esperado; wiring = TASK-015/017.
 2. Sem comparação visual pixel-perfect light/dark no browser neste ciclo (componente isolado); filtro via tokens CSS é suficiente para o DoD da tarefa.
-3. `next/image` adiado a TASK-031 — decisão alinhada ao escopo e à necessidade de `filter` CSS em SVG.
-4. Title/description scaffold intactos — TASK-029.
+3. `next/image` adiado a TASK-031 - decisão alinhada ao escopo e à necessidade de `filter` CSS em SVG.
+4. Title/description scaffold intactos - TASK-029.
 
 ---
 
@@ -80,4 +80,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — `Brand` em `shared/` com assets oficiais e API parity Lovable @ `91ca9ee…`, `--logo-filter` light/dark via tokens, favicon SVG no metadata com scaffold `.ico` removido, sem Header/Footer; lint/build reexecutados com sucesso.
+**DONE** - `Brand` em `shared/` com assets oficiais e API parity Lovable @ `91ca9ee…`, `--logo-filter` light/dark via tokens, favicon SVG no metadata com scaffold `.ico` removido, sem Header/Footer; lint/build reexecutados com sucesso.

@@ -1,5 +1,5 @@
 /*
- * Layout primitives — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Layout primitives - Lovable Portfólio v2 styles.css @ ba27f721…
  * Container width/gutter = TASK-009 tokens (`.portfolio-container` parity via Container).
  * Mobile-first (rule 21); Lovable desktop-first MQs translated.
  */
@@ -34,7 +34,7 @@
 
 .section-heading > p {
   color: var(--muted-foreground);
-  max-width: 33.75rem; /* 540px — Lovable mobile */
+  max-width: 33.75rem; /* 540px - Lovable mobile */
   margin-top: 1.5rem; /* 24px */
 }
 
@@ -42,7 +42,7 @@
   .section-heading {
     display: grid;
     grid-template-columns: 7fr 5fr;
-    gap: 4rem; /* 64px — Lovable base; 48px @ ≤1199 handled when gaps compress in sections */
+    gap: 4rem; /* 64px - Lovable base; 48px @ ≤1199 handled when gaps compress in sections */
     align-items: end;
   }
 
@@ -55,6 +55,6 @@
 
 @media (min-width: 48rem) and (max-width: 74.9375rem) {
   .section-heading {
-    gap: 3rem; /* 48px — Lovable ≤1199 */
+    gap: 3rem; /* 48px - Lovable ≤1199 */
   }
 }

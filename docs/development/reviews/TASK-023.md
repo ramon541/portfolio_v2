@@ -1,4 +1,4 @@
-# Review — TASK-023
+# Review - TASK-023
 
 **Tarefa:** Expertise Section  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -56,16 +56,16 @@ Nenhum aberto. Issue do ciclo 1 (baselines Projects) **resolvida** pelas regener
 
 ---
 
-## Evidências (Reviewer — ciclo 2)
+## Evidências (Reviewer - ciclo 2)
 
 ### Produto (revalidação independente)
-- Chromium Playwright (`chromium-1255`) + CDP Emulation em `:3740` — `/pt` 320/390/768/1023/1440 light; `/en` 1440 dark.
+- Chromium Playwright (`chromium-1255`) + CDP Emulation em `:3740` - `/pt` 320/390/768/1023/1440 light; `/en` 1440 dark.
 - Lovable MCP `home.tsx` + `styles.css` + `content.ts` expertise @ `ba27f721…`.
 - Tech lists cruzadas Next ↔ Lovable; `grid-area` live confirma `1/1/3/8` (≥1024) e `1/1/3/7` (768–1023).
 
 ### Baselines
 - `identify`: 390×844 e 1440×900 (light/dark).
-- Inspeção visual das 4 PNGs: label `03 / EXPERTISE`, Mobile Engineering, stack RN/Expo/… — **não** Projects.
+- Inspeção visual das 4 PNGs: label `03 / EXPERTISE`, Mobile Engineering, stack RN/Expo/… - **não** Projects.
 - Anti-tile mse@566 ≫ 0; thirds MD5 distintos.
 
 ### Limitações
@@ -76,4 +76,4 @@ Nenhum aberto. Issue do ciclo 1 (baselines Projects) **resolvida** pelas regener
 
 ## Veredito
 
-**DONE** — critérios obrigatórios PASS com evidência independente no ciclo 2. Prosseguir `/gcp` (docs/review/progresso; feat/baselines já commitados).
+**DONE** - critérios obrigatórios PASS com evidência independente no ciclo 2. Prosseguir `/gcp` (docs/review/progresso; feat/baselines já commitados).

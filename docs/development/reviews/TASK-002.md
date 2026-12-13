@@ -1,4 +1,4 @@
-# Review — TASK-002
+# Review - TASK-002
 
 **Tarefa:** Exportar logos/favicons do kit para `public/`  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -55,25 +55,25 @@ Favicons SVG primários já estavam tracked; `cmp` confirma identidade com o kit
 
 ## Layout / paths
 
-- `src/app/layout.tsx` `metadata.icons`: `/favicon-light.svg` (light) + `/favicon-dark.svg` (dark) — alinhado à documentação e ao padrão Lovable citado pelo Developer.
-- Nenhuma alteração TS/TSX nesta TASK (escopo assets/docs); Brand React = TASK-011 — coerente.
+- `src/app/layout.tsx` `metadata.icons`: `/favicon-light.svg` (light) + `/favicon-dark.svg` (dark) - alinhado à documentação e ao padrão Lovable citado pelo Developer.
+- Nenhuma alteração TS/TSX nesta TASK (escopo assets/docs); Brand React = TASK-011 - coerente.
 
 ---
 
 ## Diff do Developer (ciclo 1)
 
-- `public/brand/*` — 8 assets + README de paths
+- `public/brand/*` - 8 assets + README de paths
 - `public/favicon-{light,dark}.{ico}` + `favicon-{light,dark}-32.png` (companions)
-- `docs/brand/README.md` — seção Paths estáveis + ponte para `public/brand/`
-- `docs/development/TASKS.md` / handoff — registro Developer
+- `docs/brand/README.md` - seção Paths estáveis + ponte para `public/brand/`
+- `docs/development/TASKS.md` / handoff - registro Developer
 
-Variantes sky/cyber/preto/branco/assinatura **não** copiadas — justificativa aceitável (permanecem no kit; chrome Lovable usa light/dark).
+Variantes sky/cyber/preto/branco/assinatura **não** copiadas - justificativa aceitável (permanecem no kit; chrome Lovable usa light/dark).
 
 ---
 
 ## Observações (não bloqueantes)
 
-1. `run-state.json` é do orquestrador — fora do escopo de aprovação desta TASK.  
+1. `run-state.json` é do orquestrador - fora do escopo de aprovação desta TASK.  
 2. Componente Brand inline SVG permanece na TASK-011; esta TASK entrega só a exportação estática oficial.
 
 ---
@@ -86,4 +86,4 @@ Nenhuma.
 
 ## Veredito
 
-**DONE** — os três critérios obrigatórios PASS com verificação independente (`cmp` 14/14, docs de paths, `layout.tsx` wired light/dark).
+**DONE** - os três critérios obrigatórios PASS com verificação independente (`cmp` 14/14, docs de paths, `layout.tsx` wired light/dark).

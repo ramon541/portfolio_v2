@@ -1,5 +1,5 @@
 /*
- * Hero — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Hero - Lovable Portfólio v2 styles.css @ ba27f721…
  * Mobile-first (rule 21). Art shell lives in graphics.css (TASK-014).
  */
 
@@ -16,7 +16,7 @@
 
 .hero-section {
   position: relative;
-  padding-top: var(--space-8); /* 32 — LOV-RESP-003 */
+  padding-top: var(--space-8); /* 32 - LOV-RESP-003 */
   isolation: isolate;
 }
 
@@ -64,7 +64,7 @@
 .hero-copy {
   position: relative;
   z-index: 1;
-  max-width: 38.75rem; /* 620 — Lovable mobile */
+  max-width: 38.75rem; /* 620 - Lovable mobile */
 }
 
 .hero-eyebrow {
@@ -72,7 +72,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem; /* 12 */
-  margin-bottom: var(--space-4); /* 16 — LOV-RESP-003 */
+  margin-bottom: var(--space-4); /* 16 - LOV-RESP-003 */
 }
 
 .hero-marker {
@@ -84,12 +84,12 @@
 }
 
 .hero-position {
-  margin-top: var(--space-3); /* 12 — LOV-RESP-003 */
+  margin-top: var(--space-3); /* 12 - LOV-RESP-003 */
 }
 
 .hero-role {
   font-family: var(--font-display);
-  font-size: 1.5rem; /* 24 — LOV-RESP-004 */
+  font-size: 1.5rem; /* 24 - LOV-RESP-004 */
   line-height: 1.2;
   font-weight: 500;
   letter-spacing: 0;
@@ -104,7 +104,7 @@
 }
 
 .hero-description {
-  max-width: 35rem; /* 560 — Lovable mobile */
+  max-width: 35rem; /* 560 - Lovable mobile */
   color: var(--muted-foreground);
   margin-top: var(--space-4); /* 16 */
 }
@@ -113,19 +113,19 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem; /* 12 */
-  margin-top: var(--space-6); /* 24 — LOV-RESP-003 */
+  margin-top: var(--space-6); /* 24 - LOV-RESP-003 */
 }
 
 .hero-actions .editorial-button {
   min-height: var(--hero-action-height);
-  padding-inline: 1rem; /* 16 — LOV-RESP-004 full-width CTAs */
+  padding-inline: 1rem; /* 16 - LOV-RESP-004 full-width CTAs */
   width: 100%;
 }
 
 .hero-art-signature {
   position: absolute;
   left: 0;
-  bottom: 1rem; /* 16 — LOV-RESP-003 */
+  bottom: 1rem; /* 16 - LOV-RESP-003 */
   display: flex;
   flex-direction: column;
   font-family: var(--font-display);
@@ -141,7 +141,7 @@
 }
 
 .hero-bottom {
-  padding-block: var(--space-3); /* 12 — LOV-RESP-003 */
+  padding-block: var(--space-3); /* 12 - LOV-RESP-003 */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -210,7 +210,7 @@
 
   .hero-layout {
     grid-template-columns: minmax(0, 3fr) minmax(16.25rem, 2fr); /* ≤1023 band */
-    gap: 2rem; /* 32 — ≤1199 */
+    gap: 2rem; /* 32 - ≤1199 */
     flex: 1 1 auto;
     min-height: 32.5rem; /* 520 */
   }
@@ -242,7 +242,7 @@
 
   .hero-art-signature {
     bottom: 4rem; /* 64 */
-    font-size: 2.5rem; /* 40 — ≤1023 */
+    font-size: 2.5rem; /* 40 - ≤1023 */
   }
 
   .hero-bottom {
@@ -257,7 +257,7 @@
   }
 
   .hero-art-signature {
-    font-size: 2.75rem; /* 44 — ≤1199 */
+    font-size: 2.75rem; /* 44 - ≤1199 */
   }
 }
 

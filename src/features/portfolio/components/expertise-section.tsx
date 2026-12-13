@@ -8,7 +8,7 @@ import { getContent } from "@/features/portfolio/content";
 const expertiseIcons: LucideIcon[] = [Smartphone, Network, Code2];
 
 /**
- * Expertise — Lovable `PortfolioHome` expertise block @ ba27f721…
+ * Expertise - Lovable `PortfolioHome` expertise block @ ba27f721…
  * Asymmetric grid: Mobile core + Full Stack + Infra; tech lists from content SSOT.
  */
 export function ExpertiseSection({ locale }: { locale: Locale }) {

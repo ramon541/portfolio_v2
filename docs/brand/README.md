@@ -1,4 +1,4 @@
-# Marca — ramon. (Brand Kit v1)
+# Marca - ramon. (Brand Kit v1)
 
 **Conceito:** Hidden Identity / Cyber Cyan  
 **Fonte oficial do kit:** [`ramon-brand-kit-v1/`](../../ramon-brand-kit-v1/) (raiz do repo; **versionado no git**, não ignorado)  
@@ -7,7 +7,7 @@
 - Project ID: `cd23562f-96e5-4679-b5cb-da6622de5e54`  
 - Commit SSOT: `ba27f72172ee447ce09385c1d19ffcbc7da4e7be`  
 - Detalhes: [`docs/development/LOVABLE-AUDIT.md`](../development/LOVABLE-AUDIT.md)  
-**Arquivo v1:** [`docs/archive/rewrite-v1/`](../archive/rewrite-v1/) — **não** é SSOT de marca nem de UI
+**Arquivo v1:** [`docs/archive/rewrite-v1/`](../archive/rewrite-v1/) - **não** é SSOT de marca nem de UI
 
 ## Prioridade de referências
 
@@ -15,7 +15,7 @@
 2. Protótipo Lovable v2 (commit SSOT)  
 3. Manual + kit `ramon-brand-kit-v1`  
 4. Design System extraído no Next  
-5. shadcn/ui (técnico — nunca prevalece sobre a marca)
+5. shadcn/ui (técnico - nunca prevalece sobre a marca)
 
 ## Decisões aprovadas (kit)
 
@@ -28,7 +28,7 @@
 - Marca prioritariamente monocromática (`--logo`); ponto do wordmark usa `--primary` no Lovable  
 - Fontes: **Space Grotesk** (display), **Geist** (corpo), **Geist Mono** (técnica)  
 - Tokens: `tokens/ramon.tokens.css` + `ramon.tailwind.css` + `ramon.tokens.json`  
-- Logos: símbolo RD, assinatura, combinada (RD + ramon.), favicons light/dark — SVG + PNG  
+- Logos: símbolo RD, assinatura, combinada (RD + ramon.), favicons light/dark - SVG + PNG  
 
 ## Integração no Next
 

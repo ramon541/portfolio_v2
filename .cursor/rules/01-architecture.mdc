@@ -7,7 +7,7 @@ alwaysApply: true
 
 Feature-Based pragmática + Design System centralizado. Criar diretórios só com responsabilidade concreta.
 
-**Visual SSOT:** Lovable **Portfólio, Ramon Dias v2** + brand kit `ramon-brand-kit-v1` (commit em `LOVABLE-AUDIT.md`) — regra `18`. Alterações visuais/layout: regra `21`. A estrutura de pastas/código **não** precisa espelhar o Lovable; a aparência e o comportamento do usuário, sim.
+**Visual SSOT:** Lovable **Portfólio, Ramon Dias v2** + brand kit `ramon-brand-kit-v1` (commit em `LOVABLE-AUDIT.md`) - regra `18`. Alterações visuais/layout: regra `21`. A estrutura de pastas/código **não** precisa espelhar o Lovable; a aparência e o comportamento do usuário, sim.
 
 ## Estrutura alvo
 
@@ -27,7 +27,7 @@ src/
 └── types/
 ```
 
-A estrutura de `styles/` (tokens/themes/responsive) é referência de responsabilidades — agrupar arquivos enquanto a complexidade não justificar separação. Ver regras `15`, `17` e `21`.
+A estrutura de `styles/` (tokens/themes/responsive) é referência de responsabilidades - agrupar arquivos enquanto a complexidade não justificar separação. Ver regras `15`, `17` e `21`.
 
 Feature sob demanda: `components/`, `hooks/`, `schemas/`, `actions/`, `services/`, `data/`, `utils/`, `types/`, `constants/`.
 
@@ -40,7 +40,7 @@ Feature sob demanda: `components/`, `hooks/`, `schemas/`, `actions/`, `services/
 | `features/` | Domínio co-localizado | Internos de outras features; tokens ad hoc |
 | `components/ui/` | Primitivos shadcn/acessíveis | Negócio, fetch, copy de feature |
 | `components/shared/` | Compostos multi-feature | Específicos de uma feature |
-| `components/layout/` | Container, Section, Header, Footer (tokens responsivos — `21`) | Domínio de portfolio/contato |
+| `components/layout/` | Container, Section, Header, Footer (tokens responsivos - `21`) | Domínio de portfolio/contato |
 | `components/providers/` | Fronteiras client (tema) | Layout inteiro como client |
 | `config/fonts.ts` | Fonte única de verdade tipográfica (`next/font`) | Famílias hardcoded em componentes |
 | `lib/` | Infra (`cn`, helpers) | Dump de utils |

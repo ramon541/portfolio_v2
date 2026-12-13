@@ -35,7 +35,7 @@ App Router + RSC, TypeScript, Tailwind v4, CSS Variables, aliases `@/*`, CSS ent
 
 ## Integração
 
-Tokens semânticos (`primary`, `background`…) carregam os valores do Lovable. Temas conforme regra `17`. Classes `bg-primary text-primary-foreground` — sem pares zinc/white default como “marca”.
+Tokens semânticos (`primary`, `background`…) carregam os valores do Lovable. Temas conforme regra `17`. Classes `bg-primary text-primary-foreground` - sem pares zinc/white default como “marca”.
 
 ## Responsividade
 

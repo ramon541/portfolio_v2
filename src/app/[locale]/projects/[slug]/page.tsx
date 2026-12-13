@@ -31,7 +31,7 @@ export async function generateMetadata({
 }
 
 /**
- * Case route — `params` stay behind Suspense so Partial Prefetching can share
+ * Case route - `params` stay behind Suspense so Partial Prefetching can share
  * an App Shell across `/[locale]/projects/[slug]` links (instant-shell-url-data).
  */
 export default function CasePage({

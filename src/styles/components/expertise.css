@@ -1,10 +1,10 @@
 /*
- * Expertise section — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Expertise section - Lovable Portfólio v2 styles.css @ ba27f721…
  * Mobile-first (rule 21). Asymmetric 12-col: core 7 + support 5 (desktop).
  */
 
 .expertise-section {
-  padding-block: var(--space-16); /* 64 — Lovable ≤767 */
+  padding-block: var(--space-16); /* 64 - Lovable ≤767 */
 }
 
 .expertise-heading {
@@ -28,7 +28,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem; /* 24 */
-  margin-top: 2.5rem; /* 40 — Lovable ≤767 */
+  margin-top: 2.5rem; /* 40 - Lovable ≤767 */
 }
 
 .expertise-column {
@@ -44,7 +44,7 @@
 }
 
 .expertise-column--1 {
-  padding: 1.5rem; /* 24 — Lovable ≤767 */
+  padding: 1.5rem; /* 24 - Lovable ≤767 */
   background: var(--secondary);
   border-top: 2px solid var(--primary);
 }
@@ -68,7 +68,7 @@
 }
 
 .expertise-core h3 {
-  font-size: 1.625rem; /* 26 — Lovable ≤767 */
+  font-size: 1.625rem; /* 26 - Lovable ≤767 */
   font-weight: var(--type-h3-weight);
   line-height: var(--type-h3-line-height);
 }
@@ -106,7 +106,7 @@
 }
 
 .expertise-core li {
-  font-size: 1rem; /* 16 — Lovable ≤767 */
+  font-size: 1rem; /* 16 - Lovable ≤767 */
   font-weight: 500;
   padding-bottom: 0.25rem; /* 4 */
   border-bottom: 1px solid var(--border);

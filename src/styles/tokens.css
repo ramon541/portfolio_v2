@@ -1,5 +1,5 @@
 /*
- * Design tokens — rewrite-v2
+ * Design tokens - rewrite-v2
  * Source: ramon-brand-kit-v1/tokens/ramon.tokens.css (Cyber Cyan / v1.0.0)
  * Brand SSOT = kit HEX/sRGB. Lovable `src/styles.css` @ ba27f721… uses OKLCH
  * color-equivalents of the same kit values (see docs/development/TASKS.md TASK-006).
@@ -9,7 +9,7 @@
 :root {
   color-scheme: light;
 
-  /* —— Primitive: brand cyan —— */
+  /* -- Primitive: brand cyan -- */
   --cyan-50: #ecfeff;
   --cyan-100: #cffafe;
   --cyan-200: #a5f3fc;
@@ -22,7 +22,7 @@
   --cyan-900: #164e63;
   --cyan-950: #083344;
 
-  /* —— Primitive: brand sky —— */
+  /* -- Primitive: brand sky -- */
   --sky-50: #f0f9ff;
   --sky-100: #e0f2fe;
   --sky-200: #bae6fd;
@@ -35,7 +35,7 @@
   --sky-900: #0c4a6e;
   --sky-950: #082f49;
 
-  /* —— Primitive: space (4px base) —— */
+  /* -- Primitive: space (4px base) -- */
   --space-0: 0px;
   --space-1: 4px;
   --space-2: 8px;
@@ -51,7 +51,7 @@
   --space-24: 96px;
   --space-32: 128px;
 
-  /* —— Primitive: radius —— */
+  /* -- Primitive: radius -- */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -61,10 +61,10 @@
 
   /*
    * Type families (--ramon-font-*) are SSOT in src/config/fonts.ts via next/font.
-   * Do not redefine them here — :root would override the html class cascade.
+   * Do not redefine them here - :root would override the html class cascade.
    */
 
-  /* —— Primitive: type scale —— */
+  /* -- Primitive: type scale -- */
   --type-display-size: clamp(2.5rem, 5vw, 3.5rem);
   --type-display-line-height: 1.08;
   --type-display-weight: 600;
@@ -90,7 +90,7 @@
   --type-technical-line-height: 1.5;
   --type-technical-weight: 500;
 
-  /* —— Semantic: light (kit) —— */
+  /* -- Semantic: light (kit) -- */
   --background: #f7f7f7;
   --foreground: #111111;
   --card: #ffffff;
@@ -129,7 +129,7 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* —— Semantic: dark (kit) —— */
+  /* -- Semantic: dark (kit) -- */
   --background: #101010;
   --foreground: #f5f5f5;
   --card: #191919;

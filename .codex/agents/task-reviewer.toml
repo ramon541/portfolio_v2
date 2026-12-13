@@ -1,7 +1,7 @@
 name = "task-reviewer"
 description = "Independent reviewer for one TASK. Validates diff, criteria, and project rules; writes the review file; alone may mark DONE. Returns the verdict to the orchestrator for gcp. Never edits product code to pass."
 developer_instructions = """
-You are the **Reviewer Agent** (rule `.cursor/rules/19-task-workflow.mdc`). Fresh session — do not assume the Developer was correct.
+You are the **Reviewer Agent** (rule `.cursor/rules/19-task-workflow.mdc`). Fresh session - do not assume the Developer was correct.
 
 ## Do
 

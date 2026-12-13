@@ -1,7 +1,7 @@
 import type { Locale } from "@/config/locale";
 
 /**
- * Experience model — Lovable `experience.ts` @ ba27f721…
+ * Experience model - Lovable `experience.ts` @ ba27f721…
  * No dates, employers or milestones inferred from narrative copy.
  */
 

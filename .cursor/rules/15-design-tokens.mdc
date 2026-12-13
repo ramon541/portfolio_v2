@@ -1,5 +1,5 @@
 ---
-description: Utilize ao definir ou alterar design tokens — extração a partir do Lovable, cores, tipografia, espaçamentos e escalas
+description: Utilize ao definir ou alterar design tokens - extração a partir do Lovable, cores, tipografia, espaçamentos e escalas
 globs: "**/styles/**/*.{css},**/globals.css,**/config/fonts.ts"
 alwaysApply: false
 ---
@@ -18,7 +18,7 @@ Arquitetura: **Primitive → Semantic → Component → Componentes**. Sem ciclo
 
 ## Primitive
 
-`brand-*`, `neutral-*`, `space-*`, `weight-*`, etc. — escalas e identidade extraídas. Não usar em componentes se existir semântico.
+`brand-*`, `neutral-*`, `space-*`, `weight-*`, etc. - escalas e identidade extraídas. Não usar em componentes se existir semântico.
 
 ## Semantic
 
@@ -30,7 +30,7 @@ Mesmo valor numérico com **finalidades diferentes** → avaliar tokens semânti
 
 ## Component / Responsive
 
-Component tokens só com necessidade (`card-padding`, `button-height`…). Responsive tokens quando o Lovable variar por viewport ou quando fluid spacing/type for decisão global (ex.: `section-spacing`, `layout-gutter`) — candidato `src/styles/tokens/responsive.css`; estratégia na regra `21`. Uma fonte de verdade por token; sem duplicar `spacing`/`typography`.
+Component tokens só com necessidade (`card-padding`, `button-height`…). Responsive tokens quando o Lovable variar por viewport ou quando fluid spacing/type for decisão global (ex.: `section-spacing`, `layout-gutter`) - candidato `src/styles/tokens/responsive.css`; estratégia na regra `21`. Uma fonte de verdade por token; sem duplicar `spacing`/`typography`.
 
 ## Cores, tipo, espaço, motion
 

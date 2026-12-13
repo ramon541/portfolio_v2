@@ -1,4 +1,4 @@
-# Review — TASK-020
+# Review - TASK-020
 
 **Tarefa:** Projects Section  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -34,8 +34,8 @@
 | 1 col ≤600; sem overflow; aspect preservado | **PASS** | CDP: 1 col @320/600; 2 col @601+; aspects 1.35→1.1→1.55; overflow false |
 | Validar 320 / 600 / 800 / 1440 / 1920 | **PASS** | CDP Emulation nesta sessão (tabela abaixo) |
 | Arquitetura (`06`/`07`/`15`) | **PASS** | Organism na feature; Server Component; CSS de seção; tokens no DS |
-| `yarn lint` | **PASS** | Reexecutado nesta sessão — exit 0 |
-| `yarn build` | **PASS** | Reexecutado — Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK |
+| `yarn lint` | **PASS** | Reexecutado nesta sessão - exit 0 |
+| `yarn build` | **PASS** | Reexecutado - Next 16.5.0 Turbopack; rotas `/`, `/pt`, `/en`, cases OK |
 | DoD Reviewer independente | **PASS** | MCP + lint/build + CDP/browser nesta sessão |
 
 ---
@@ -47,14 +47,14 @@ Fonte Lovable: `Projects` em `src/components/portfolio/sections.tsx` + `.project
 | Aspecto | Lovable | Next |
 |---|---|---|
 | Root | `<section id="projects" className="section container">` | `<Container as="section" id="projects" className="section">` |
-| Heading | 01 + label/title/description + side-note `01 — 02` | Idem via shared `Heading` |
+| Heading | 01 + label/title/description + side-note `01 - 02` | Idem via shared `Heading` |
 | Cards | Pulse + Nexus (`demoProjects`) | Idem |
 | Visual meta | `REACT NATIVE / EXPO` / `ARCHITECTURE / SYSTEMS` | Idem |
 | Pulse UI | greeting/habits/ring bilíngues | Idem |
 | Nexus | Layers/Code2/ShieldCheck → UI/DOMAIN/DATA | Idem |
 | CTAs | visual link + `Ver case` / `View case` | `next/link` equivalentes |
 | WebMCP | `list_displayed_projects` | Não portado (fora do escopo Next) |
-| CSS strategy | Desktop-first `max-width` | Mobile-first `min-width` 601/801/1101 — bandas equivalentes |
+| CSS strategy | Desktop-first `max-width` | Mobile-first `min-width` 601/801/1101 - bandas equivalentes |
 | Scroll reveal | `data-reveal` | Adiado → TASK-028 |
 
 ---
@@ -81,7 +81,7 @@ Screenshots Reviewer: `review-projects-1920.png`, `review-projects-320.png` (bro
 ## Não comparado / limitações
 
 - Sem pixel-diff lado a lado vs baselines PNG nem matriz completa 360/375/768/1100.
-- Boundary 1px (`min-width` 601/801/1101 vs Lovable `max-width` inclusivo) — estratégia mobile-first (TASK-034); interiores das faixas OK.
+- Boundary 1px (`min-width` 601/801/1101 vs Lovable `max-width` inclusivo) - estratégia mobile-first (TASK-034); interiores das faixas OK.
 - Scroll reveal = TASK-028; WebMCP não portado.
 - Páginas de case permanecem stubs (TASK-027).
 - Screenshot tool viewport ≠ Emulation ocasionalmente.
@@ -90,9 +90,9 @@ Screenshots Reviewer: `review-projects-1920.png`, `review-projects-320.png` (bro
 
 ## Observações (não bloqueantes)
 
-1. Gaps explícitos (35/20/28) em vez de `--grid-gap` no boundary 600 — coerente com Lovable e evita colapso para 1 col com gap errado.
-2. `prefers-reduced-motion` desliga transição de hover do visual — adequado.
-3. Shell filtra `projects` dos stubs via `sectionIds.filter` — Hero permanece intacto.
+1. Gaps explícitos (35/20/28) em vez de `--grid-gap` no boundary 600 - coerente com Lovable e evita colapso para 1 col com gap errado.
+2. `prefers-reduced-motion` desliga transição de hover do visual - adequado.
+3. Shell filtra `projects` dos stubs via `sectionIds.filter` - Hero permanece intacto.
 
 ---
 
@@ -104,4 +104,4 @@ Nenhuma (REV-* vazio).
 
 ## Veredito
 
-**DONE** — Projects fiel ao Lovable @ `91ca9ee…` (grid Pulse/Nexus, copy, links de case, tokens/CSS); feature `home` + wiring no PortfolioShell; responsivo 1 col ≤600 e aspects sem overflow verificados por CDP; lint/build OK; reveal/WebMCP/cases completos deferidos corretamente. `/gcp` autorizado pelo workflow.
+**DONE** - Projects fiel ao Lovable @ `91ca9ee…` (grid Pulse/Nexus, copy, links de case, tokens/CSS); feature `home` + wiring no PortfolioShell; responsivo 1 col ≤600 e aspects sem overflow verificados por CDP; lint/build OK; reveal/WebMCP/cases completos deferidos corretamente. `/gcp` autorizado pelo workflow.

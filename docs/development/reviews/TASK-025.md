@@ -1,4 +1,4 @@
-# Review — TASK-025
+# Review - TASK-025
 
 **Tarefa:** Contact Section (WhatsApp + directory)  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -32,13 +32,13 @@
 | Sem inventar contatos | PASS | Secundários `approved: false` / env null; WA só via env sintético de smoke |
 | Layout responsivo live | PASS | 1440: grid `606.656px 433.328px` (~7/5), channels `528px 528px` (2-col) |
 | Tokens light/dark | PASS | Live CTA `rgb(3,105,161)`; baselines dark CTA `(34,211,238)` |
-| Lint / build | PASS | Ciclo 1: lint/build 0; ciclo 2: `yarn build` (WA env) exit 0 — **sem diff de produto** no ciclo 2 |
+| Lint / build | PASS | Ciclo 1: lint/build 0; ciclo 2: `yarn build` (WA env) exit 0 - **sem diff de produto** no ciclo 2 |
 | Baseline 390 | PASS | `light/contact-390.png` **390×844**; OCR WhatsApp + pending |
 | Baselines DoD visual **1440 reais** | **PASS** | Ver resolução **REV-001** |
 
 ---
 
-## REV-001 — resolução (ciclo 2)
+## REV-001 - resolução (ciclo 2)
 
 | Check | Resultado | Evidência |
 |---|---|---|
@@ -54,7 +54,7 @@
 
 ---
 
-## Evidências (Reviewer — tentativa 2)
+## Evidências (Reviewer - tentativa 2)
 
 ### Produto (smoke regressão)
 - Chromium Playwright cache + viewport 1440×900 → `http://localhost:3640/{pt,en}` com `NEXT_PUBLIC_WHATSAPP_E164=5511999999999` (sintético; não documentar número real).
@@ -68,8 +68,8 @@
 
 ## Histórico
 
-### Tentativa 1 — CHANGES_REQUESTED
-- Baselines `*-contact-1440.png` tiled/mobile (OCR Contact repetido; sem CTA WhatsApp; sem desktop 7/5) — **REV-001**.
+### Tentativa 1 - CHANGES_REQUESTED
+- Baselines `*-contact-1440.png` tiled/mobile (OCR Contact repetido; sem CTA WhatsApp; sem desktop 7/5) - **REV-001**.
 
 ---
 
@@ -81,11 +81,11 @@ Nenhum aberto. **REV-001** fechado.
 
 ## Veredito
 
-**DONE** — critérios funcionais/Lovable/DEC-V2-012 e DoD visual de baselines 1440 PASS com evidência independente.
+**DONE** - critérios funcionais/Lovable/DEC-V2-012 e DoD visual de baselines 1440 PASS com evidência independente.
 
 ---
 
 ## Próximo estado
 
 - Status TASKS: `DONE`
-- Próxima elegível sugerida: **TASK-003** (P1; sem P0 elegível — TASK-032 bloqueada em deps)
+- Próxima elegível sugerida: **TASK-003** (P1; sem P0 elegível - TASK-032 bloqueada em deps)

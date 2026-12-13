@@ -41,7 +41,7 @@ Orquestração via skill `task-cycle` + Task/subagents + hook `stop`. Sessão in
 
 ### Modos (`/task-cycle`)
 
-`single` · `next` · `all` · `batch N` · `status` · `resume` — detalhes e parsing na skill.
+`single` · `next` · `all` · `batch N` · `status` · `resume` - detalhes e parsing na skill.
 
 ### Handoff (`.cursor/workflow/handoff.json`)
 
@@ -63,10 +63,10 @@ Controla execução multi-tarefa (`active`, `mode`, `maxTasks`, `maxCorrectionCy
 ### Limites
 
 - **maxCorrectionCycles = 3** por tarefa (`cycle` no handoff). Se excedido → `BLOCKED`.
-- **`all`:** `maxTasks = 0` por padrão (sem teto — processa todas as elegíveis em sequência). Teto opcional: `/task-cycle all --max N`.
+- **`all`:** `maxTasks = 0` por padrão (sem teto - processa todas as elegíveis em sequência). Teto opcional: `/task-cycle all --max N`.
 - **`batch N`:** `maxTasks = N` (teto obrigatório do modo).
 - Hook `stop` `loop_limit` cobre follow-ups mid-cycle **e** encadeamento multi-tarefa; não aborta se usuário `aborted`/`error`.
-- Hook **não** segue se `active=false`, se o último prompt não for `/task-cycle` (ou auto-followup do ciclo), ou se for reenvio do mesmo passo (idempotência) — perguntas avulsas não disparam Reviewer/Developer.
+- Hook **não** segue se `active=false`, se o último prompt não for `/task-cycle` (ou auto-followup do ciclo), ou se for reenvio do mesmo passo (idempotência) - perguntas avulsas não disparam Reviewer/Developer.
 - Sequencial por padrão.
 
 ### Sequência (uma TASK)
@@ -87,12 +87,12 @@ Controla execução multi-tarefa (`active`, `mode`, `maxTasks`, `maxCorrectionCy
 2. Implementar só o escopo; tokens/DS/fidelidade conforme regras.
 3. Rodar checks reais; registrar evidências; `READY_FOR_REVIEW`.
 4. No ciclo automático: **não** commitár nem push.
-5. Parar — não iniciar outra TASK; só reentrar se `awaiting_fixes`.
+5. Parar - não iniciar outra TASK; só reentrar se `awaiting_fixes`.
 
 ## Reviewer (resumo)
 
-1. Diff + critérios + SSOT + rules — sem assumir correção.
-2. Arquitetura, DS, visual/responsivo (quando aplicável — `21`), funcional, qualidade.
+1. Diff + critérios + SSOT + rules - sem assumir correção.
+2. Arquitetura, DS, visual/responsivo (quando aplicável - `21`), funcional, qualidade.
 3. Relatório em `reviews/`; `REV-*` com severidade; evidências reais.
 4. Só `DONE` se critérios obrigatórios PASS (não UNVERIFIED).
 5. Em `DONE` no ciclo: invocar skill `gcp`.

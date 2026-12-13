@@ -21,9 +21,9 @@ Exemplo:
 
 Três blocos, separados por um único espaço:
 
-1. **Gitmoji** — shortcode oficial da finalidade.
-2. **Type** — tag de classificação (inglês, minúsculas).
-3. **Description** — o que foi realizado (português brasileiro).
+1. **Gitmoji** - shortcode oficial da finalidade.
+2. **Type** - tag de classificação (inglês, minúsculas).
+3. **Description** - o que foi realizado (português brasileiro).
 
 Não use scopes, IDs de tarefa nem extras no título, salvo solicitação explícita.
 
@@ -249,7 +249,7 @@ Quando autorizado a commitár: tags de documentação/configuração.
 
 ### Developer Agent
 
-No **ciclo automático** (`19` / skill `task-cycle`): implementar, verificar, `READY_FOR_REVIEW` — **sem** `git commit` nem push. Os commits da implementação entram no `/gcp` após `DONE` do Reviewer.
+No **ciclo automático** (`19` / skill `task-cycle`): implementar, verificar, `READY_FOR_REVIEW` - **sem** `git commit` nem push. Os commits da implementação entram no `/gcp` após `DONE` do Reviewer.
 
 Fora do ciclo, quando autorizado explicitamente:
 
@@ -292,7 +292,7 @@ Não criar commits automaticamente, salvo pedido do usuário, invocação da ski
 
 Se pedirem só sugestão de mensagem: retornar exclusivamente a mensagem padronizada.
 
-Exigem autorização explícita: `git push`, `git push --force`, `git reset --hard`, `git clean -fd`, `git commit --amend` (exceto remoção de coautoria de agente antes do push — ver acima), `git rebase`, reescrita de histórico, exclusão de branches, alteração de config global do Git.
+Exigem autorização explícita: `git push`, `git push --force`, `git reset --hard`, `git clean -fd`, `git commit --amend` (exceto remoção de coautoria de agente antes do push - ver acima), `git rebase`, reescrita de histórico, exclusão de branches, alteração de config global do Git.
 
 Antes de qualquer `git push` autorizado: validar `git log` do(s) commit(s) a enviar; se houver coautoria de agente, amend de limpeza **obrigatório** e só depois o push.
 

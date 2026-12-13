@@ -24,7 +24,7 @@ export async function generateMetadata({
 }
 
 /**
- * Locale home — `params` behind Suspense for Partial Prefetching App Shell
+ * Locale home - `params` behind Suspense for Partial Prefetching App Shell
  * (instant-shell-url-data).
  */
 export default function LocalePage({

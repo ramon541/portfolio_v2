@@ -1,9 +1,9 @@
-# Baselines visuais — Lovable SSOT
+# Baselines visuais - Lovable SSOT
 
 **Projeto:** Portfólio, Ramon Dias  
 **Project ID:** `16d2d058-200e-4499-8a53-81f0c5f97705`  
 **Commit SSOT (publicado / `latest_commit_sha`):** `91ca9ee99589a10381055b6a6aaf906457c3f0ae`  
-**Commit SSOT (auditoria inicial):** `bde64b41478c880776d4a633ea031f4e9cf4c217` *(drift documentado — preferir o commit publicado atual)*  
+**Commit SSOT (auditoria inicial):** `bde64b41478c880776d4a633ea031f4e9cf4c217` *(drift documentado - preferir o commit publicado atual)*  
 **URL pública (produção):** https://bilingual-work-and-wonder.lovable.app/  
 **Preview (auth):** https://id-preview--16d2d058-200e-4499-8a53-81f0c5f97705.lovable.app · slug preview `preview--bilingual-work-and-wonder.lovable.app`  
 **Editor:** https://lovable.dev/projects/16d2d058-200e-4499-8a53-81f0c5f97705  
@@ -18,7 +18,7 @@
 |---|---|---|
 | URL pública `bilingual-work-and-wonder.lovable.app` | **Acessível** (HTTP 200, `is_published: true`, `publish_audience: public`) | Captura multi-viewport light/dark sem login |
 | MCP `get_project` → `latest_screenshot_url` | **Acessível** (público) | Baseline hero light oficial 1920×1080 |
-| Preview HTML `id-preview--…` | **Bloqueado** sem login — HTTP 401 → auth-bridge | Staging; não usar para agentes |
+| Preview HTML `id-preview--…` | **Bloqueado** sem login - HTTP 401 → auth-bridge | Staging; não usar para agentes |
 | Preview assets `/__l5e/assets-v1/...` | **Acessível** (HTTP 200) | Assets estáticos (TASK-002) |
 | Editor Lovable | Requer sessão humana | DevTools / Publish dialog (revelou slug público) |
 
@@ -37,12 +37,12 @@
 | 375 | dark | [`dark/w375.png`](./dark/w375.png) | Public URL + toggle + CDP | 375×900 | **Capturado** 2026-12-05 |
 | 768 | dark | [`dark/w768.png`](./dark/w768.png) | Public URL + toggle + CDP | 768×900 | **Capturado** 2026-12-05 |
 | 1440 | dark | [`dark/w1440.png`](./dark/w1440.png) | Public URL + toggle + CDP | 1440×900 | **Capturado** 2026-12-05 |
-| 320 | light | `light/w320.png` | — | — | Ideal / pendente |
-| 390 | light | `light/w390.png` | — | — | Ideal / pendente |
-| 800 | light | `light/w800.png` | — | — | Ideal / pendente |
-| 1100 | light | `light/w1100.png` | — | — | Ideal / pendente |
-| 1600 | light | `light/w1600.png` | — | — | Ideal / pendente |
-| 1920 (full page ou viewport) | light | `light/w1920.png` | — | — | Ideal / pendente (MCP cobre hero ~1920) |
+| 320 | light | `light/w320.png` | - | - | Ideal / pendente |
+| 390 | light | `light/w390.png` | - | - | Ideal / pendente |
+| 800 | light | `light/w800.png` | - | - | Ideal / pendente |
+| 1100 | light | `light/w1100.png` | - | - | Ideal / pendente |
+| 1600 | light | `light/w1600.png` | - | - | Ideal / pendente |
+| 1920 (full page ou viewport) | light | `light/w1920.png` | - | - | Ideal / pendente (MCP cobre hero ~1920) |
 
 ### Evidência histórica (bloqueio ciclo 1)
 
@@ -50,17 +50,17 @@
 |---|---|
 | [`evidence/auth-bridge-login.png`](./evidence/auth-bridge-login.png) | Browser Cursor em 2026-12-04: redirect do preview → tela “Log in” do auth-bridge |
 
-### Metadados — baseline MCP hero
+### Metadados - baseline MCP hero
 
 | Campo | Valor |
 |---|---|
 | URL origem | https://screenshot2.lovable.dev/lovp_5nwpcvxdqn9hdbwtd9j5m23mp6/36932623b5d88f7ee852a088c7fa21ef_1796432974627.png |
 | Dimensões | 1920×1080 PNG |
 | sha256 | `78c18ded14595018987b16490dea77797846cc9e15c810ec44119f54005ae8e1` |
-| Conteúdo | Hero + header light (PT), above-the-fold — **não** página inteira |
+| Conteúdo | Hero + header light (PT), above-the-fold - **não** página inteira |
 | Commit alinhado | `91ca9ee99589a10381055b6a6aaf906457c3f0ae` |
 
-### Metadados — matriz mínima (ciclo 2)
+### Metadados - matriz mínima (ciclo 2)
 
 | Arquivo | sha256 | Notas |
 |---|---|---|
@@ -81,7 +81,7 @@ Matriz mínima dark **capturada** (375 / 768 / 1440) na URL pública. Ideais dar
 
 ---
 
-## Procedimento — capturar matriz de viewports (DEC-003)
+## Procedimento - capturar matriz de viewports (DEC-003)
 
 ### Preferência atual (agentes)
 
@@ -128,7 +128,7 @@ Não versionar placeholders vazios nem imagens inventadas.
 |---|---|
 | `get_project` | `is_published: true`; `publish_audience: public`; `latest_commit_sha` = `91ca9ee…`; screenshot MCP atualizado |
 | Publish dialog (editor autenticado) | Website URL = `bilingual-work-and-wonder.lovable.app` |
-| `curl` URL pública `/` | HTTP 200; title “Ramon Dias — Portfólio…” |
+| `curl` URL pública `/` | HTTP 200; title “Ramon Dias - Portfólio…” |
 | `curl` preview `id-preview--…` | HTTP 401 (inalterado) |
 | CDP screenshots 375/768/1440 light+dark | PNGs no disco com dims CSS corretas |
 | `identify` / `sha256sum` | Conferidos (tabelas acima) |

@@ -1,5 +1,5 @@
 /*
- * Case study pages — Lovable Portfólio v2 styles.css @ ba27f721…
+ * Case study pages - Lovable Portfólio v2 styles.css @ ba27f721…
  * Mobile-first (rule 21). Empty section lists do not render (component filter).
  */
 
@@ -12,8 +12,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem; /* 8 — Lovable ≤767 */
-  margin-top: 1.5rem; /* 24 — Lovable ≤767 */
+  gap: 0.5rem; /* 8 - Lovable ≤767 */
+  margin-top: 1.5rem; /* 24 - Lovable ≤767 */
 }
 
 .case-breadcrumb > span {
@@ -23,7 +23,7 @@
 
 .case-hero {
   display: block;
-  padding-block: 2.5rem 2rem; /* 40 32 — Lovable ≤767 */
+  padding-block: 2.5rem 2rem; /* 40 32 - Lovable ≤767 */
 }
 
 .case-hero h1 {
@@ -33,7 +33,7 @@
 }
 
 .case-hero > h2 {
-  font-size: 1.625rem; /* 26 — Lovable ≤767 */
+  font-size: 1.625rem; /* 26 - Lovable ≤767 */
   margin-top: 1.5rem; /* 24 */
 }
 
@@ -183,7 +183,7 @@
 .case-section {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem; /* 24 — Lovable ≤767 */
+  gap: 1.5rem; /* 24 - Lovable ≤767 */
   padding-block: 2.5rem; /* 40 */
   border-bottom: 1px solid var(--border);
 }
@@ -204,7 +204,7 @@
 
 .case-section .case-lead {
   color: var(--foreground);
-  font-size: 1rem; /* 16 — Lovable ≤767 */
+  font-size: 1rem; /* 16 - Lovable ≤767 */
 }
 
 .case-scope-list {
@@ -296,7 +296,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: 2rem 3rem; /* 32 48 — Lovable ≤767 */
+  padding-block: 2rem 3rem; /* 32 48 - Lovable ≤767 */
 }
 
 .next-case > span {
@@ -311,7 +311,7 @@
 
 .next-case-name {
   font-family: var(--font-display);
-  font-size: 1.625rem; /* 26 — Lovable ≤389 uses 26; ≤767 32 on desktop */
+  font-size: 1.625rem; /* 26 - Lovable ≤389 uses 26; ≤767 32 on desktop */
   letter-spacing: var(--type-tracking);
 }
 

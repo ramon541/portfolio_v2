@@ -17,12 +17,12 @@ Se o pedido for para preparar o material, entregue os textos e as mídias. Se fo
 
 **Case.** Título, visão geral, contribuição em primeira pessoa, estado atual e links autorizados de repositório e demonstração, quando disponíveis. Preencha as seções que tiverem material.
 
-- **Contexto e problema** — público e necessidade.
-- **Escopo** — funcionalidades entregues, em desenvolvimento ou planejadas, com uma breve evidência para cada uma.
-- **Abordagem e arquitetura** — stack usada, relação entre as partes e contribuição pessoal.
-- **Decisões e trade-offs** — até duas escolhas, com contexto, alternativas, decisão, concessão e efeito observado, quando houver.
-- **Restrições e validação** — limitações, o que foi testado e o que está pendente.
-- **Resultados e aprendizados** — entrega, impacto observado e o que faria diferente.
+- **Contexto e problema** - público e necessidade.
+- **Escopo** - funcionalidades entregues, em desenvolvimento ou planejadas, com uma breve evidência para cada uma.
+- **Abordagem e arquitetura** - stack usada, relação entre as partes e contribuição pessoal.
+- **Decisões e trade-offs** - até duas escolhas, com contexto, alternativas, decisão, concessão e efeito observado, quando houver.
+- **Restrições e validação** - limitações, o que foi testado e o que está pendente.
+- **Resultados e aprendizados** - entrega, impacto observado e o que faria diferente.
 
 ## Prepare as imagens e os mockups
 

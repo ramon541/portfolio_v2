@@ -1,4 +1,4 @@
-# Review — TASK-022
+# Review - TASK-022
 
 **Tarefa:** Experience Section  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -64,4 +64,4 @@ Nenhum aberto.
 
 ## Veredito
 
-**DONE** — critérios obrigatórios PASS com evidência independente. `/gcp` do escopo TASK-022 já concluído no remote.
+**DONE** - critérios obrigatórios PASS com evidência independente. `/gcp` do escopo TASK-022 já concluído no remote.

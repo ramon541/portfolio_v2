@@ -1,7 +1,7 @@
 import { homePath, type Locale } from "@/config/locale";
 
 /**
- * Portfolio section ids — Lovable `navigation.ts` @ ba27f721…
+ * Portfolio section ids - Lovable `navigation.ts` @ ba27f721…
  */
 
 export const portfolioSections = [

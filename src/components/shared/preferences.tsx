@@ -20,7 +20,7 @@ export interface PreferencesProps {
 }
 
 /**
- * Language + theme controls — Lovable header tools @ ba27f721…
+ * Language + theme controls - Lovable header tools @ ba27f721…
  * LOV-UX-005 / LOV-UX-006: toggle light/dark (no System UI); path locale + hash/scroll.
  */
 export function Preferences({ locale }: PreferencesProps) {

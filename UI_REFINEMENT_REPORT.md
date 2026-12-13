@@ -1,6 +1,6 @@
-# UI Refinement Report — ramon. Portfolio
+# UI Refinement Report - ramon. Portfolio
 
-**Etapa:** 1 — Auditoria · **Etapa 2 (parcial)** — implementação 2026-12-08  
+**Etapa:** 1 - Auditoria · **Etapa 2 (parcial)** - implementação 2026-12-08  
 **Data:** 2026-12-08  
 **Escopo:** Home (`/pt`, `/en`) · Cases CineMap / Terra Valor · temas light / dark  
 **Stack auditada:** Next.js 16.5 · React 19 · Tailwind 4 · tokens kit Cyber Cyan  
@@ -30,7 +30,7 @@ O gap para **senioridade visual máxima** está menos na marca e mais em:
 1. **Prova visual incompleta** (foto Sobre placeholder; projetos com composições conceituais; canais de contato em modo `review` exibindo “Não configurado”).  
 2. **Ritmo de tela irregular** (hero < 1 viewport; Projects > 2 viewports no mobile).  
 3. **Densidade de CTAs no hero** e microinterações ainda só funcionais (cor/underline), sem presença refinada.  
-4. Alguns sinais que, em conjunto, lembram portfólios “honest but unfinished” para recrutadores — mesmo com copy ética e tokens corretos.
+4. Alguns sinais que, em conjunto, lembram portfólios “honest but unfinished” para recrutadores - mesmo com copy ética e tokens corretos.
 
 **Medições live (CDP, light, 390×844 e dark 1440×900):**
 
@@ -48,7 +48,7 @@ O gap para **senioridade visual máxima** está menos na marca e mais em:
 
 Tokens confirmados: light `bg #F7F7F7` / primary `#0369A1`; dark `bg #101010` / primary `#22D3EE`. Botão editorial light = `rgb(3, 105, 161)`. Sem overflow-X nas amostras medidas.
 
-**Modo de apresentação:** `portfolioPresentation.mode = "review"` (DEC-V2-011). Isso explica directory de contato com placeholders e notas de implementação — correto para honestidade, frágil para percepção de “site pronto”.
+**Modo de apresentação:** `portfolioPresentation.mode = "review"` (DEC-V2-011). Isso explica directory de contato com placeholders e notas de implementação - correto para honestidade, frágil para percepção de “site pronto”.
 
 ---
 
@@ -91,7 +91,7 @@ Severidade: **P0** bloqueia percepção profissional / conversão · **P1** poli
 | I10 | Microinterações limitadas (só color / arrow 2px) | **P2** | `editorial-button.css`, projects hover |
 | I11 | Case study é tipográfico + disclaimer; pouco “produto vivo” | **P2** | `/pt/projects/cinemap` |
 | I12 | Currículo ausente no hero (ok se não configurado) mas WhatsApp + CTA Contato competem | **P2** | Hero live |
-| I13 | Labels Taste “Explore…” nos CTAs EN/scroll | **P3** | Copy SSOT Lovable — **não alterar sem DEC** |
+| I13 | Labels Taste “Explore…” nos CTAs EN/scroll | **P3** | Copy SSOT Lovable - **não alterar sem DEC** |
 | I14 | Faixas experience/about com `--secondary`/`--card` | **P3** | Bom contraste de ritmo; não tratar como bug |
 
 ---
@@ -121,7 +121,7 @@ Nenhuma sugestão altera logo, tipografia-família, paleta ou tokens base.
 
 **Aceite S-HERO-01/02:** em 1440 e 390, primeiro viewport = header + hero completo; no máximo 2 CTAs de botão; WhatsApp não compete visualmente com primary.
 
-**Risco:** forçar `100svh` no hero pode cortar Evolution Lines em 768 — validar LOV-RESP.
+**Risco:** forçar `100svh` no hero pode cortar Evolution Lines em 768 - validar LOV-RESP.
 
 ### 4.3 Projetos (home)
 
@@ -130,9 +130,9 @@ Nenhuma sugestão altera logo, tipografia-família, paleta ou tokens base.
 | S-PROJ-01 | Quando houver captura real aprovada, priorizar media real; manter caption honesta só se necessário | Prova > metáfora para recrutadores | P0* | Alto | M | `project-media.tsx`, assets, `project-state.ts` |
 | S-PROJ-02 | Compactar ritmo vertical no mobile (gaps/padding tokens responsivos, sem mudar desktop) | Projects a 2.49 screens cansa; melhora one-job-per-screen | P1 | Alto | M | `projects.css`, `responsive.css` |
 | S-PROJ-03 | Hover: lift 2px no figure linkado + zoom 1.02 no art (overflow hidden) | Presença sem tilt/carousel | P2 | Médio | B | `projects.css`, `graphics.css` |
-| S-PROJ-04 | Harmonizar tipografia do índice/status (já boa) — só garantir contraste `muted` ≥ 4.5:1 em captions longas | A11y + polish | P2 | Baixo | B | `projects.css` |
+| S-PROJ-04 | Harmonizar tipografia do índice/status (já boa) - só garantir contraste `muted` ≥ 4.5:1 em captions longas | A11y + polish | P2 | Baixo | B | `projects.css` |
 
-\*P0 **condicionado a asset real** — não inventar screenshot.
+\*P0 **condicionado a asset real** - não inventar screenshot.
 
 **Aceite:** em 390, Projects ≤ ~2 screens ou com cortes tipográficos aprovados; hover não altera layout; captions honestas preservadas até media real.
 
@@ -144,16 +144,16 @@ Nenhuma sugestão altera logo, tipografia-família, paleta ou tokens base.
 | S-EXP-02 | Tratar nota “aguardam revisão” como chip/aside técnico, não como footer visual dominante | Reduz sensação de WIP sem inventar empresa/datas | P1 | Médio | B | `experience-section.tsx`, `experience.css` |
 | S-EXP-03 | Ajustar padding da band para ~1 screen em desktop quando conteúdo qualitativo for curto | Evita sparse (Taste section-air) | P2 | Médio | B | `experience.css` |
 
-\*Depende de conteúdo autorizado — UI não inventa.
+\*Depende de conteúdo autorizado - UI não inventa.
 
 ### 4.5 Expertise
 
 | ID | Melhoria | Justificativa | Pri | Impacto | Complexidade | Arquivos |
 |---|---|---|---|---|---|---|
 | S-XPRT-01 | Substituir Lucide genéricos por glifos brand-aligned (SVG próprios) **ou** ícones reais de stack (RN/Expo) em tamanho controlado | Menos “AI portfolio icon row”; mais produto | P2 | Médio | M | `expertise-section.tsx`, assets opcionais |
-| S-XPRT-02 | Refinar hierarquia tipográfica tech lists (já underlined) — espaçamento consistente entre colunas 2/3 | Clareza de scan para recrutador técnico | P3 | Baixo | B | `expertise.css` |
+| S-XPRT-02 | Refinar hierarquia tipográfica tech lists (já underlined) - espaçamento consistente entre colunas 2/3 | Clareza de scan para recrutador técnico | P3 | Baixo | B | `expertise.css` |
 
-**Risco S-XPRT-01:** ícones coloridos de terceiros podem poluir Cyber Cyan — preferir monocromáticos com `--accent-text` no core.
+**Risco S-XPRT-01:** ícones coloridos de terceiros podem poluir Cyber Cyan - preferir monocromáticos com `--accent-text` no core.
 
 ### 4.6 Sobre
 
@@ -171,7 +171,7 @@ Nenhuma sugestão altera logo, tipografia-família, paleta ou tokens base.
 |---|---|---|---|---|---|---|
 | S-CTA-01 | Em `public`: ocultar canais sem href (já previsto); em `review`: estado visual “pendente” mais discreto (não grid de 4 “Não configurado”) | Recrutador não deve ver WIP como produto | P0 | Muito alto | M | `contact-section.tsx`, `contact.css`, `presentation.ts` |
 | S-CTA-02 | Destacar único CTA primário WhatsApp; secondary channels como lista limpa quando configurados | Conversão clara | P1 | Alto | B | `contact-section.tsx`, `contact.css` |
-| S-CTA-03 | Quando LinkedIn/GitHub/Email/Resume existirem, ligar e remover copy de “aguardam dados” | Completar funil | P0* | Alto | B | `contacts.ts` / env — **conteúdo, não UI inventada** |
+| S-CTA-03 | Quando LinkedIn/GitHub/Email/Resume existirem, ligar e remover copy de “aguardam dados” | Completar funil | P0* | Alto | B | `contacts.ts` / env - **conteúdo, não UI inventada** |
 
 ### 4.8 Cases (CineMap / Terra Valor)
 
@@ -179,7 +179,7 @@ Nenhuma sugestão altera logo, tipografia-família, paleta ou tokens base.
 |---|---|---|---|---|---|---|
 | S-CASE-01 | Slot para evidências reais (`EvidenceGallery`) quando aprovadas | Case deixa de ser só briefing tipográfico | P0* | Muito alto | M | `case-study.tsx`, graphics |
 | S-CASE-02 | Refinar hierarquia hero do case (título + lead) e sticky CTA “conversar” sem sticky agressivo | Scan rápido para hiring manager | P2 | Médio | M | case CSS / `case-study.tsx` |
-| S-CASE-03 | Manter disclaimers até confirmação — só tipografia/posição | Honestidade > polish falso | — | — | — | (preservar) |
+| S-CASE-03 | Manter disclaimers até confirmação - só tipografia/posição | Honestidade > polish falso | - | - | - | (preservar) |
 
 ### 4.9 Motion / sistema / global
 
@@ -188,7 +188,7 @@ Nenhuma sugestão altera logo, tipografia-família, paleta ou tokens base.
 | S-SYS-01 | Reduzir reveal: hero + 1 momento por página longa; resto estático | Taste desencoraja fade-in em toda seção; menos “template AI” | P2 | Médio | M | `reveal-observer.tsx`, `reveal.css`, seções |
 | S-SYS-02 | Underline draw em links editoriais (nav + case links) | Microinteração de marca, sutil | P2 | Baixo–médio | B | `header.css`, link styles |
 | S-SYS-03 | Auditoria de contraste captions/pending notes light+dark | A11y WCAG AA | P1 | Médio | B | componentes + tokens semânticos **sem mudar HEX de marca** |
-| S-SYS-04 | Não introduzir shaders/grain/glow/violet | Fora da marca; Taste tech-effects conflitam com kit monocromático | — | — | — | **proibido neste refinement** |
+| S-SYS-04 | Não introduzir shaders/grain/glow/violet | Fora da marca; Taste tech-effects conflitam com kit monocromático | - | - | - | **proibido neste refinement** |
 
 ### 4.10 Footer
 
@@ -200,26 +200,26 @@ Nenhuma sugestão altera logo, tipografia-família, paleta ou tokens base.
 
 ## 5. Roadmap sugerido (após aprovação)
 
-### Fase A — Percepção de “pronto” (P0)
+### Fase A - Percepção de “pronto” (P0)
 
-1. Foto Sobre real (S-ABOUT-01/02) — **adiado** (aguardando asset) · placeholder refinado ✓  
-2. Contato: estados review vs public (S-CTA-01/02) ✓ · dados reais (S-CTA-03) — **adiado**  
-3. Media real de projetos/cases (S-PROJ-01, S-CASE-01) — **adiado**  
-4. Experiência verificada (S-EXP-01) — **adiado** · nota pending refinada ✓  
+1. Foto Sobre real (S-ABOUT-01/02) - **adiado** (aguardando asset) · placeholder refinado ✓  
+2. Contato: estados review vs public (S-CTA-01/02) ✓ · dados reais (S-CTA-03) - **adiado**  
+3. Media real de projetos/cases (S-PROJ-01, S-CASE-01) - **adiado**  
+4. Experiência verificada (S-EXP-01) - **adiado** · nota pending refinada ✓  
 
-### Fase B — Ritmo e hierarquia (P1)
+### Fase B - Ritmo e hierarquia (P1)
 
 1. Hero first-screen + CTA declutter (S-HERO-01/02) ✓  
 2. Compactação mobile Projects/About (S-PROJ-02, S-ABOUT-03) ✓  
 3. Nota de experiência menos dominante (S-EXP-02) ✓  
 4. Contraste captions (S-SYS-03) ✓  
 
-### Fase C — Sofisticação (P2)
+### Fase C - Sofisticação (P2)
 
 1. Microinterações botão/card/underline (S-HERO-04, S-PROJ-03, S-SYS-02) ✓  
 2. Reveal mais seletivo + hero enter (S-SYS-01, S-HERO-03) ✓ parcial  
-3. Ícones Expertise brand-aligned (S-XPRT-01) — pendente (baixo risco/benefício sem assets)  
-4. Nav collapse polish (S-NAV-01) — pendente
+3. Ícones Expertise brand-aligned (S-XPRT-01) - pendente (baixo risco/benefício sem assets)  
+4. Nav collapse polish (S-NAV-01) - pendente
 
 ---
 
@@ -255,7 +255,7 @@ Implementação só após aprovação explícita deste relatório. Cada PR/TASK 
 
 ## 8. Limitações desta auditoria
 
-- Preview Lovable anônimo historicamente 401 — comparação pixel a pixel Lovable↔Next **não** foi refeita aqui; usaram-se baselines Next + runtime local.  
+- Preview Lovable anônimo historicamente 401 - comparação pixel a pixel Lovable↔Next **não** foi refeita aqui; usaram-se baselines Next + runtime local.  
 - Browser MCP pode croppar chrome em screenshots; métricas CDP e baselines oficiais compensam.  
 - Não foi executado o gate headless do Taste Skill (`gate.mjs`) sobre o app Next (stack diferente do starter HTML); recomendações Taste foram aplicadas por leitura das house rules + evidência visual.  
 - Conteúdo profissional pendente (foto, canais, experiences verificadas, screens) limita o teto de polish sem decisão de produto.
@@ -270,17 +270,17 @@ A base visual está **sólida e alinhada à marca**. O refinement de maior ROI n
 
 ---
 
-## Apêndice A — Inventário de superfície auditada
+## Apêndice A - Inventário de superfície auditada
 
 | Superfície | Rotas | Temas | Viewports (evidência) |
 |---|---|---|---|
 | Home | `/pt`, estrutura `/en` | light, dark | 390, 768, 1440 (+ baselines 320/375/1920) |
 | Case CineMap | `/pt/projects/cinemap` | light (live) | 390 live + baselines |
 | Case Terra Valor | baselines | light/dark | 390, 768, 1440 |
-| Tokens / DS | `src/styles/tokens.css`, `responsive.css`, component CSS | — | leitura |
-| Brand | `docs/brand/README.md`, kit v1 | — | leitura |
+| Tokens / DS | `src/styles/tokens.css`, `responsive.css`, component CSS | - | leitura |
+| Brand | `docs/brand/README.md`, kit v1 | - | leitura |
 
-## Apêndice B — Mapa rápido problema → sugestão
+## Apêndice B - Mapa rápido problema → sugestão
 
 | Problema | Sugestões |
 |---|---|

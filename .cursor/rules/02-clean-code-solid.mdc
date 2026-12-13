@@ -1,5 +1,5 @@
 ---
-description: Clean Code e SOLID pragmáticos — SRP, OCP, LSP, ISP, DIP, DRY, KISS, YAGNI
+description: Clean Code e SOLID pragmáticos - SRP, OCP, LSP, ISP, DIP, DRY, KISS, YAGNI
 alwaysApply: true
 ---
 
@@ -41,7 +41,7 @@ No Design System: UI depende de tokens semânticos (DIP); extensão via tokens/v
 
 | Princípio | Regra |
 |---|---|
-| DRY | Evitar duplicar conhecimento/regras — não micro-helpers triviais |
+| DRY | Evitar duplicar conhecimento/regras - não micro-helpers triviais |
 | KISS | Preferir a solução mais simples que atenda |
 | YAGNI | Não implementar o hipotético |
 | SoC | Separar concerns com motivos distintos de mudança |

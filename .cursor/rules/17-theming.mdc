@@ -1,5 +1,5 @@
 ---
-description: Utilize ao implementar ou revisar Light/Dark/System Mode, ThemeProvider ou next-themes — alinhado ao Lovable
+description: Utilize ao implementar ou revisar Light/Dark/System Mode, ThemeProvider ou next-themes - alinhado ao Lovable
 alwaysApply: false
 ---
 
@@ -21,19 +21,19 @@ Temas efetivos = Lovable v2 + kit **ramon.**: **light** (`#F7F7F7` / primary `#0
 - Preferir `bg-background text-foreground` em vez de pares `dark:` hardcoded.
 - `dark:` pontual só se o protótipo exigir e tokens não cobrirem.
 
-Tailwind v4 — override para classe (validar no init shadcn):
+Tailwind v4 - override para classe (validar no init shadcn):
 
 ```css
 @custom-variant dark (&:where(.dark, .dark *));
 ```
 
-Estado atual do repo: `prefers-color-scheme` em `globals.css` — migrar só na implementação alinhada ao Lovable.
+Estado atual do repo: `prefers-color-scheme` em `globals.css` - migrar só na implementação alinhada ao Lovable.
 
 ## ThemeProvider
 
 `next-themes` preferencial **se** houver necessidade real (multi-tema ou seletor no Lovable/aprovado).
 
-Local: `src/components/providers/theme-provider.tsx` — fronteira client; Root Layout permanece Server Component; `suppressHydrationWarning` só no atributo gerenciado (ex. `<html>`).
+Local: `src/components/providers/theme-provider.tsx` - fronteira client; Root Layout permanece Server Component; `suppressHydrationWarning` só no atributo gerenciado (ex. `<html>`).
 
 ## Responsividade
 

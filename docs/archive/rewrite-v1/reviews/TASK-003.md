@@ -1,4 +1,4 @@
-# Review — TASK-003
+# Review - TASK-003
 
 **Tarefa:** Desbloquear preview autenticado e baseline visual  
 **Revisor:** Reviewer Agent (task-cycle, sessão independente)  
@@ -28,9 +28,9 @@
 
 | Critério | Resultado | Evidência |
 |---|---|---|
-| Preview/produção acessível ao time/agentes | **PASS** | `curl` URL pública → HTTP **200**; HTML title “Ramon Dias — Portfólio…”; snapshot browser: hero + seções reais (não auth-bridge). `id-preview` permanece inacessível (401/404) — OK com URL pública. |
+| Preview/produção acessível ao time/agentes | **PASS** | `curl` URL pública → HTTP **200**; HTML title “Ramon Dias - Portfólio…”; snapshot browser: hero + seções reais (não auth-bridge). `id-preview` permanece inacessível (401/404) - OK com URL pública. |
 | Baselines light mínimos 375 / 768 / 1440 no disco | **PASS** | Arquivos existem; `file`/`identify`: **375×900**, **768×900**, **1440×900**. sha256 confere com `baselines/README.md`. |
-| Ideais 320 / 390 / 800 / 1100 / 1600 / 1920 documentados | **PASS** | Inventário lista como Ideal / pendente — honesto. |
+| Ideais 320 / 390 / 800 / 1100 / 1600 / 1920 documentados | **PASS** | Inventário lista como Ideal / pendente - honesto. |
 | Dark capturado **OU** residual explícito | **PASS** (capturado) | `dark/w375.png`, `w768.png`, `w1440.png` no disco com dims corretas; README dark atualizado. |
 | Evidência auth-bridge (histórico) | **PASS** | `evidence/auth-bridge-login.png` mantida. |
 | Baseline MCP hero light | **PASS** | `light/hero-mcp-official.png` 1920×1080; sha256 `78c18ded…` confere. |
@@ -44,13 +44,13 @@
 | Check | Resultado |
 |---|---|
 | `curl -sI` https://bilingual-work-and-wonder.lovable.app/ | HTTP **200** |
-| Browser snapshot + screenshot URL pública | Portfólio PT light completo (hero, projetos, stack, contato) — **não** login |
+| Browser snapshot + screenshot URL pública | Portfólio PT light completo (hero, projetos, stack, contato) - **não** login |
 | Disco `light/w{375,768,1440}.png` | Presentes; dims CSS corretas |
 | Disco `dark/w{375,768,1440}.png` | Presentes; dims CSS corretas |
 | `sha256sum` vs README | **Match** nos 6 PNGs + hero MCP |
 | Inspeção visual Read tool (6 viewports) | UI portfólio real light/dark; **não** auth-bridge; **não** blank |
-| Halves w1440 (anti-duplicação) | Não idênticos (`mean_channel_diff≈11.6`); layout wide com whitespace — OK |
-| Preview `id-preview` | Ainda bloqueado — residual documentado; não bloqueia DoD |
+| Halves w1440 (anti-duplicação) | Não idênticos (`mean_channel_diff≈11.6`); layout wide com whitespace - OK |
+| Preview `id-preview` | Ainda bloqueado - residual documentado; não bloqueia DoD |
 
 ---
 
@@ -58,8 +58,8 @@
 
 | Issue | Severidade original | Disposition |
 |---|---|---|
-| **REV-001** — Baselines light 375/768/1440 ausentes | blocker | **CLEARED** — PNGs no disco, dims corretas, UI real, hashes documentados |
-| **REV-002** — Preview HTML inacessível a agentes | blocker | **CLEARED** — URL pública publicada HTTP 200; captura automatizada viável sem login |
+| **REV-001** - Baselines light 375/768/1440 ausentes | blocker | **CLEARED** - PNGs no disco, dims corretas, UI real, hashes documentados |
+| **REV-002** - Preview HTML inacessível a agentes | blocker | **CLEARED** - URL pública publicada HTTP 200; captura automatizada viável sem login |
 
 Nenhum **REV-*** novo aberto nesta tentativa.
 
@@ -67,15 +67,15 @@ Nenhum **REV-*** novo aberto nesta tentativa.
 
 ## Observações (não bloqueantes)
 
-1. Viewports capturados com altura 900 (above-the-fold / viewport), não full-page — documentado pelo Developer; suficiente para matriz mínima de regressão.
-2. Ideais 320/390/800/1100/1600/1920 ainda pendentes — inventário honesto; não exigidos pelo mínimo do DoD.
+1. Viewports capturados com altura 900 (above-the-fold / viewport), não full-page - documentado pelo Developer; suficiente para matriz mínima de regressão.
+2. Ideais 320/390/800/1100/1600/1920 ainda pendentes - inventário honesto; não exigidos pelo mínimo do DoD.
 3. Drift SSOT auditoria `bde64b4…` → publicado `91ca9ee…` documentado; preferir commit publicado.
 
 ---
 
 ## Veredito
 
-**DONE** — Critérios de aceite e DoD PASS com evidência independente (HTTP 200, PNGs reais light+dark, inspeção visual, docs alinhados). REV-001/REV-002 cleared.
+**DONE** - Critérios de aceite e DoD PASS com evidência independente (HTTP 200, PNGs reais light+dark, inspeção visual, docs alinhados). REV-001/REV-002 cleared.
 
 ## `/gcp` (pós-aprovação)
 

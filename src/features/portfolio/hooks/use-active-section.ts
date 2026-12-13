@@ -31,7 +31,7 @@ function pathActiveSection(pathname: string): SectionId | null {
 }
 
 /**
- * Active nav section — Lovable `useActiveSection` @ ba27f721…
+ * Active nav section - Lovable `useActiveSection` @ ba27f721…
  * Reading line = header bottom + 32px (LOV-UX-002).
  */
 export function useActiveSection(): SectionId | null {
