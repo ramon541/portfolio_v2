@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import { homePath, projectPath, type Locale } from "@/config/locale";
 import {
   portfolioMeta,
+  projectRecords,
   type ProjectId,
 } from "@/features/portfolio/content";
 import { indexingPolicy } from "@/features/portfolio/presentation";
+import { approvedMedia } from "@/features/portfolio/project-state";
 
 function homeCanonical(locale: Locale): string {
   return homePath(locale);
@@ -18,7 +20,6 @@ function caseCanonical(locale: Locale, project: ProjectId): string {
 /**
  * Maps Lovable `portfolioMeta` (ba27f721…) to the Next.js Metadata API.
  * Canonical / hreflang via site `metadataBase` + relative paths (TASK-036).
- * No og:image / twitter:image — Lovable does not define them.
  */
 export function createPortfolioMetadata(
   page: "home" | ProjectId,
@@ -45,6 +46,10 @@ export function createPortfolioMetadata(
   }
 
   const normalized = robotsPolicy.toLowerCase();
+  const cover = page === "home" ? null : approvedMedia(projectRecords[page].media);
+  const images = cover
+    ? [{ url: cover.src, width: cover.width, height: cover.height, alt: cover.alt[locale] }]
+    : undefined;
   const canonical =
     page === "home" ? homeCanonical(locale) : caseCanonical(locale, page);
   const languages =
@@ -73,11 +78,13 @@ export function createPortfolioMetadata(
       type: "website",
       locale: locale === "en" ? "en_US" : "pt_BR",
       url: canonical,
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images,
     },
     robots: {
       index: !normalized.includes("noindex"),

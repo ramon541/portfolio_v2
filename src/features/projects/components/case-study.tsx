@@ -13,17 +13,15 @@ import { Button } from "@/components/ui/button";
 import { homePath, projectPath, type Locale } from "@/config/locale";
 import { availableContacts } from "@/features/portfolio/contacts";
 import {
+  caseContent,
   getContent,
+  projectIds,
   projectRecords,
   type FeatureState,
   type ProjectId,
 } from "@/features/portfolio/content";
 import { isReview } from "@/features/portfolio/presentation";
-import {
-  mediaCaption,
-  projectState,
-  projectText,
-} from "@/features/portfolio/project-state";
+import { mediaCaption, projectState } from "@/features/portfolio/project-state";
 
 /**
  * Case study — Lovable `CaseStudy` @ ba27f721…
@@ -39,14 +37,9 @@ export function CaseStudy({
   const t = getContent(locale);
   const record = projectRecords[project];
   const state = projectState(record, locale);
-  const text = projectText(
-    project,
-    locale,
-    undefined,
-    record.implementation === "confirmed",
-  );
-  const nextProject: ProjectId =
-    project === "cinemap" ? "terra-valor" : "cinemap";
+  const production = state.production;
+  const text = caseContent[locale][project];
+  const nextProject = projectIds[(projectIds.indexOf(project) + 1) % projectIds.length];
   const contact = availableContacts(locale)[0];
   const labels: Record<FeatureState, string> = {
     delivered: t.cases.delivered,
@@ -73,7 +66,7 @@ export function CaseStudy({
     },
     {
       id: "scope",
-      title: t.cases.scope,
+      title: production ? t.projects.productionScope : t.cases.scope,
       visible: text.scope.length > 0 || text.features.length > 0,
       body: (
         <>
@@ -89,18 +82,24 @@ export function CaseStudy({
           ) : null}
           {text.features.length > 0 ? (
             <div className="case-features">
-              <h3>{t.cases.featureStatus}</h3>
+              {production ? null : <h3>{t.cases.featureStatus}</h3>}
               <ul>
                 {text.features.map((feature) => (
                   <li key={feature.title}>
                     <div>
-                      <h4>{feature.title}</h4>
-                      <span
-                        className="technical"
-                        data-feature-state={feature.state}
-                      >
-                        {labels[feature.state]}
-                      </span>
+                      {production ? (
+                        <h3>{feature.title}</h3>
+                      ) : (
+                        <>
+                          <h4>{feature.title}</h4>
+                          <span
+                            className="technical"
+                            data-feature-state={feature.state}
+                          >
+                            {labels[feature.state]}
+                          </span>
+                        </>
+                      )}
                     </div>
                     <p>{feature.evidence}</p>
                   </li>
@@ -113,7 +112,7 @@ export function CaseStudy({
     },
     {
       id: "architecture",
-      title: t.cases.approach,
+      title: production ? t.projects.productionArchitecture : t.cases.approach,
       visible: text.architecture.length > 0 || record.stack.length > 0,
       body: (
         <div className="architecture-items">
@@ -170,7 +169,7 @@ export function CaseStudy({
     },
     {
       id: "results",
-      title: t.cases.learning,
+      title: production ? t.projects.productionDelivery : t.cases.learning,
       visible: text.outcomes.length > 0 || text.learnings.length > 0,
       body: (
         <>
@@ -188,6 +187,15 @@ export function CaseStudy({
       ),
     },
   ].filter((section) => section.visible);
+
+  const evidenceGallery = (
+    <EvidenceGallery
+      media={state.evidence}
+      locale={locale}
+      title={production ? t.projects.captureGallery : t.projects.evidence}
+      inspectDesktopCaptures={Boolean(production)}
+    />
+  );
 
   return (
     <main
@@ -208,70 +216,119 @@ export function CaseStudy({
         </div>
 
         <section
-          className="case-hero"
+          className={`case-hero${production ? " case-hero--production hero" : ""}`}
           aria-labelledby="case-title"
-          data-reveal
+          data-enter={production ? "" : undefined}
+          data-reveal={production ? undefined : ""}
         >
-          <p className="section-label technical">
-            <span className="label-line" aria-hidden="true" />
-            {record.name} / {t.cases.overview}
-          </p>
-          <h1 id="case-title">
-            {record.name}
-            <span className="name-period">.</span>
-          </h1>
-          <h2>{text.title}</h2>
-          <p>{text.description}</p>
-        </section>
-
-        <figure
-          className="case-cover"
-          data-reveal
-          style={{ ["--reveal-delay" as string]: "70ms" }}
-        >
-          <ProjectMedia project={project} locale={locale} placement="case" />
-          <figcaption className="technical">
-            {mediaCaption(record.media, locale)}
-          </figcaption>
-        </figure>
-
-        <div
-          className="case-meta"
-          data-reveal
-          style={{ ["--reveal-delay" as string]: "110ms" }}
-        >
-          <div>
-            <span className="technical">{t.cases.role}</span>
-            <p>{text.role}</p>
-          </div>
-          <div>
-            <span className="technical">{t.cases.status}</span>
-            <p className="case-status">
-              <span className="status-outline" aria-hidden="true" />
+          {production ? (
+            <p className="production-status technical">
+              <span className="production-status__dot" aria-hidden="true" />
               {state.status}
             </p>
-            {state.repository ? (
-              <Button variant="editorialLink" asChild>
-                <a
-                  href={state.repository}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  {t.cases.repository}
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </Button>
+          ) : (
+            <p className="section-label technical">
+              <span className="label-line" aria-hidden="true" />
+              {record.name} / {t.cases.overview}
+            </p>
+          )}
+          <h1 id="case-title">
+            {record.name}
+            {production ? null : <span className="name-period">.</span>}
+          </h1>
+          {production ? (
+            <>
+              <div className="case-hero__intro">
+                <p className="case-hero__subtitle">{text.title}</p>
+                <p>{text.description}</p>
+                <p className="case-hero__role">{text.role}</p>
+                <Button asChild className="case-production-link">
+                  <a href={production} target="_blank" rel="noopener noreferrer">
+                    {t.projects.openProduction}
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </Button>
+              </div>
+              <figure className="case-cover">
+                <ProjectMedia project={project} locale={locale} placement="case" />
+              </figure>
+            </>
+          ) : (
+            <>
+              <h2>{text.title}</h2>
+              <p>{text.description}</p>
+            </>
+          )}
+        </section>
+
+        {production ? null : (
+          <>
+            {state.hasCover ? (
+              <figure
+                className="case-cover"
+                data-reveal
+                style={{ ["--reveal-delay" as string]: "70ms" }}
+              >
+                <ProjectMedia project={project} locale={locale} placement="case" />
+                <figcaption className="technical">
+                  {mediaCaption(record.media, locale)}
+                </figcaption>
+              </figure>
             ) : null}
-            {state.demo ? (
-              <Button variant="editorialLink" asChild>
-                <a href={state.demo} target="_blank" rel="noreferrer noopener">
-                  {t.cases.demo}
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </Button>
-            ) : null}
-          </div>
-        </div>
+
+            <div
+              className="case-meta"
+              data-reveal
+              style={{ ["--reveal-delay" as string]: "110ms" }}
+            >
+              {text.role ? (
+                <div>
+                  <span className="technical">{t.cases.role}</span>
+                  <p>{text.role}</p>
+                </div>
+              ) : null}
+              <div>
+                <span className="technical">{t.cases.status}</span>
+                <p className="case-status">
+                  <span className="status-outline" aria-hidden="true" />
+                  {state.status}
+                </p>
+                {state.repository ? (
+                  <Button variant="editorialLink" asChild>
+                    <a
+                      href={state.repository}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      {t.cases.repository}
+                      <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </Button>
+                ) : null}
+                {state.demo ? (
+                  <Button variant="editorialLink" asChild>
+                    <a href={state.demo} target="_blank" rel="noreferrer noopener">
+                      {t.cases.demo}
+                      <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </Button>
+                ) : null}
+                {state.storeLinks.length > 0 ? (
+                  <div className="flex flex-wrap gap-x-4">
+                    {state.storeLinks.map(({ href, label }) => (
+                      <Button key={href} variant="editorialLink" asChild>
+                        <a href={href} target="_blank" rel="noreferrer noopener">
+                          {label}
+                          <ArrowUpRight aria-hidden="true" />
+                        </a>
+                      </Button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          </>
+        )}
 
         {isReview() && state.needsReview ? (
           <p className="case-validation">
@@ -280,11 +337,7 @@ export function CaseStudy({
           </p>
         ) : null}
 
-        <EvidenceGallery
-          media={state.evidence}
-          locale={locale}
-          title={t.projects.evidence}
-        />
+        {production ? null : evidenceGallery}
 
         <div className="case-body">
           {sections.map((section, index) => (
@@ -292,19 +345,27 @@ export function CaseStudy({
               className="case-section"
               aria-labelledby={`case-${section.id}`}
               key={section.id}
-              data-reveal
-              style={{ ["--reveal-delay" as string]: `${index * 60}ms` }}
+              data-reveal={production ? undefined : ""}
+              style={
+                production
+                  ? undefined
+                  : { ["--reveal-delay" as string]: `${index * 60}ms` }
+              }
             >
               <div>
-                <span className="technical case-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                {production ? null : (
+                  <span className="technical case-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                )}
                 <h2 id={`case-${section.id}`}>{section.title}</h2>
               </div>
               <div>{section.body}</div>
             </section>
           ))}
         </div>
+
+        {production ? evidenceGallery : null}
 
         {contact ? (
           <div className="case-contact">

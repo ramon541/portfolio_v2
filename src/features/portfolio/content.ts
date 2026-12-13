@@ -1,5 +1,8 @@
 import type { Locale } from "@/config/locale";
 import { indexingPolicy } from "@/features/portfolio/presentation";
+import type { ProjectId } from "@/features/portfolio/project-ids";
+
+export { isProjectId, projectIds, type ProjectId } from "@/features/portfolio/project-ids";
 
 /**
  * Lovable `content.ts` @ ba27f721… — bilingual copy + projectRecords + caseContent.
@@ -54,24 +57,35 @@ export const content = {
         "Uma seleção de projetos que conecta especialização mobile, visão sistêmica e decisões de engenharia.",
       view: "Explorar estudo de caso",
       pending: "Estado de implementação a confirmar",
-      concept: "Composição conceitual · não representa telas do produto",
       real: "Registro real do projeto",
       mockup: "Mockup com captura real do projeto",
       diagram: "Diagrama conceitual",
       confirmed: "Implementação confirmada",
       released: "Publicado",
+      inProduction: "Em produção",
+      openProduction: "Acessar o aplicativo",
+      captureGallery: "Capturas do aplicativo",
+      productionScope: "Funcionalidades entregues",
+      productionArchitecture: "Arquitetura e DevOps",
+      productionDelivery: "Entrega em produção",
       conceptual: "Projeto conceitual · implementação não verificada",
       evidence: "Evidências do projeto",
-      cineCategory: "Mobile Engineering · Projeto pessoal",
-      terraCategory: "Full Stack Engineering · Projeto independente",
-      cineTitle: "Uma experiência mobile\npara explorar o cinema.",
-      terraTitle: "Engenharia para um\ndomínio agrícola complexo.",
-      cineSummary:
-        "Uma proposta de descoberta e registro de filmes, conectando experiência mobile, avaliações e listas de interesse.",
-      terraSummary:
-        "Um sistema de gestão agrícola que reúne modelagem de domínio, autenticação e dados geoespaciais.",
-      cineFocus: "Produto mobile / Integração frontend–backend",
-      terraFocus: "Arquitetura / Autenticação / Dados geoespaciais",
+      cards: {
+        "lms-evolog": {
+          category: "Aplicativo Android · Logística",
+          title: "Registro de atividades no armazém.",
+          summary:
+            "Desenvolvi e publiquei um app para operadores registrarem suas atividades e gestores acompanharem a execução no armazém.",
+          focus: "Arquitetura mobile · Cache de buscas",
+        },
+        "evolog-comercial": {
+          category: "Aplicativo Android e iOS · Logística",
+          title: "Acompanhamento de entregas, notas fiscais e estoque.",
+          summary:
+            "Migrei o aplicativo de React Native CLI para Expo e reduzi o tempo da busca de clientes de cerca de 25 s para 2,5 s.",
+          focus: "Migração para Expo · Desempenho de busca",
+        },
+      },
       privateNote: "Projetos corporativos não são exibidos sem autorização de divulgação.",
     },
     experience: {
@@ -203,6 +217,8 @@ export const content = {
       noLinks: "Demonstração e repositório não disponibilizados",
       repository: "Repositório",
       demo: "Demonstração",
+      openGooglePlay: "Ver na Google Play",
+      openAppStore: "Ver na App Store",
       contact: "Vamos conversar sobre engenharia",
       alternatives: "Alternativas",
       decision: "Decisão",
@@ -260,24 +276,35 @@ export const content = {
         "Selected projects connecting mobile specialization, a systems perspective, and engineering decisions.",
       view: "Explore case study",
       pending: "Implementation status to be confirmed",
-      concept: "Conceptual composition · not product screenshots",
       real: "Real project record",
       mockup: "Mockup with a real project screenshot",
       diagram: "Conceptual diagram",
       confirmed: "Implementation confirmed",
       released: "Released",
+      inProduction: "In production",
+      openProduction: "Open the app",
+      captureGallery: "App screenshots",
+      productionScope: "Delivered features",
+      productionArchitecture: "Architecture and DevOps",
+      productionDelivery: "Production release",
       conceptual: "Concept project · implementation not verified",
       evidence: "Project evidence",
-      cineCategory: "Mobile Engineering · Personal project",
-      terraCategory: "Full Stack Engineering · Independent project",
-      cineTitle: "A mobile experience\nfor exploring cinema.",
-      terraTitle: "Engineering for a\ncomplex agricultural domain.",
-      cineSummary:
-        "A concept for discovering and logging films, connecting the mobile experience, ratings, and watchlists.",
-      terraSummary:
-        "An agricultural management system bringing together domain modeling, authentication, and geospatial data.",
-      cineFocus: "Mobile product / Frontend–backend integration",
-      terraFocus: "Architecture / Authentication / Geospatial data",
+      cards: {
+        "lms-evolog": {
+          category: "Android app · Logistics",
+          title: "Activity tracking for warehouse operations.",
+          summary:
+            "I built and released an app for warehouse operators to log activities and managers to track their progress.",
+          focus: "Mobile architecture · Search caching",
+        },
+        "evolog-comercial": {
+          category: "Android and iOS app · Logistics",
+          title: "Delivery, invoice, and inventory tracking.",
+          summary:
+            "I migrated the app from React Native CLI to Expo and cut customer search time from about 25 seconds to 2.5 seconds.",
+          focus: "Expo migration · Search performance",
+        },
+      },
       privateNote: "Corporate projects are not shown without disclosure authorization.",
     },
     experience: {
@@ -409,6 +436,8 @@ export const content = {
       noLinks: "Demo and repository not provided",
       repository: "Repository",
       demo: "Live demo",
+      openGooglePlay: "View on Google Play",
+      openAppStore: "View on the App Store",
       contact: "Let’s talk engineering",
       alternatives: "Alternatives",
       decision: "Decision",
@@ -420,9 +449,6 @@ export const content = {
     },
   },
 } satisfies Record<Locale, unknown>;
-
-export const projectIds = ["cinemap", "terra-valor"] as const;
-export type ProjectId = (typeof projectIds)[number];
 
 export type ProjectMediaAsset = {
   kind: "screenshot" | "mobile-mockup" | "web-interface" | "diagram";
@@ -442,41 +468,146 @@ export type ProjectLink = {
 
 export type ProjectRecord = {
   name: string;
-  kind: "personal" | "independent";
+  kind: "personal" | "independent" | "corporate";
   disclosure: "allowed";
   implementation: "unconfirmed" | "confirmed";
   released: boolean;
   repository: ProjectLink | null;
   demo: ProjectLink | null;
+  production?: ProjectLink;
+  googlePlay?: ProjectLink;
+  appStore?: ProjectLink;
   stack: readonly string[];
   media: ProjectMediaAsset | null;
   evidence: ProjectMediaAsset[];
 };
 
 export const projectRecords: Record<ProjectId, ProjectRecord> = {
-  cinemap: {
-    name: "CineMap",
-    kind: "personal",
+  "lms-evolog": {
+    name: "Evolog LMS",
+    kind: "corporate",
     disclosure: "allowed",
-    implementation: "unconfirmed",
-    released: false,
+    implementation: "confirmed",
+    released: true,
     repository: null,
     demo: null,
-    stack: ["React Native", "Node.js / Express", "TypeScript", "Prisma", "MySQL"],
-    media: null,
-    evidence: [],
+    googlePlay: {
+      href: "https://play.google.com/store/apps/details?id=com.lms.evolog",
+      approved: true,
+    },
+    stack: ["React Native", "Expo", "React Query", "Zod", "MMKV"],
+    media: {
+      kind: "mobile-mockup",
+      src: "/projects/lms-evolog/capa.webp",
+      approved: true,
+      width: 1800,
+      height: 1280,
+      alt: {
+        pt: "Dois mockups do Evolog LMS mostram o registro de uma atividade e a lista de atividades do gestor.",
+        en: "Two Evolog LMS mockups show an activity being logged and the manager's activity list.",
+      },
+      caption: {
+        pt: "Telas de operador e gestor divulgadas na Google Play",
+        en: "Operator and manager screens from Google Play",
+      },
+    },
+    evidence: [
+      {
+        kind: "mobile-mockup",
+        src: "/projects/lms-evolog/operador.webp",
+        approved: true,
+        width: 1242,
+        height: 2688,
+        alt: {
+          pt: "Tela do operador com a atividade em andamento, os horários e o botão para finalizar o registro.",
+          en: "Operator screen with an activity in progress, its timing, and a button to finish logging it.",
+        },
+        caption: {
+          pt: "Registro de atividade pelo operador, na Google Play",
+          en: "Operator activity logging, from Google Play",
+        },
+      },
+      {
+        kind: "mobile-mockup",
+        src: "/projects/lms-evolog/gestor.webp",
+        approved: true,
+        width: 1242,
+        height: 2688,
+        alt: {
+          pt: "Tela do gestor com filtros, lista de atividades e botão para atribuir uma atividade.",
+          en: "Manager screen with filters, an activity list, and a button to assign an activity.",
+        },
+        caption: {
+          pt: "Acompanhamento de atividades pelo gestor, na Google Play",
+          en: "Activity tracking for managers, from Google Play",
+        },
+      },
+    ],
   },
-  "terra-valor": {
-    name: "Terra Valor",
-    kind: "independent",
+  "evolog-comercial": {
+    name: "Evolog",
+    kind: "corporate",
     disclosure: "allowed",
-    implementation: "unconfirmed",
-    released: false,
+    implementation: "confirmed",
+    released: true,
     repository: null,
     demo: null,
-    stack: ["Next.js", "NestJS", "Keycloak", "PostgreSQL / PostGIS"],
-    media: null,
-    evidence: [],
+    googlePlay: {
+      href: "https://play.google.com/store/apps/details?id=com.comercial",
+      approved: true,
+    },
+    appStore: {
+      href: "https://apps.apple.com/br/app/evolog/id1558292870",
+      approved: true,
+    },
+    stack: ["React Native", "Expo", "Zod", "MMKV"],
+    media: {
+      kind: "mobile-mockup",
+      src: "/projects/evolog-comercial/capa.webp",
+      approved: true,
+      width: 1800,
+      height: 1280,
+      alt: {
+        pt: "Dois mockups do Evolog mostram a busca de clientes e o painel de estoque do armazém.",
+        en: "Two Evolog mockups show the customer search and warehouse inventory dashboard.",
+      },
+      caption: {
+        pt: "Busca de clientes e estoque do Evolog, na Google Play",
+        en: "Evolog customer search and inventory, from Google Play",
+      },
+    },
+    evidence: [
+      {
+        kind: "mobile-mockup",
+        src: "/projects/evolog-comercial/busca-de-clientes.webp",
+        approved: true,
+        width: 1320,
+        height: 2868,
+        alt: {
+          pt: "Tela do Evolog com filtros de filial e de cliente e uma lista de clientes encontrados.",
+          en: "Evolog screen with branch and customer filters and a list of matching customers.",
+        },
+        caption: {
+          pt: "Busca de clientes, na Google Play",
+          en: "Customer search, from Google Play",
+        },
+      },
+      {
+        kind: "mobile-mockup",
+        src: "/projects/evolog-comercial/estoque.webp",
+        approved: true,
+        width: 1320,
+        height: 2868,
+        alt: {
+          pt: "Tela do Evolog com indicadores de estoque e movimentação no armazém.",
+          en: "Evolog screen with inventory and stock movement indicators for a warehouse.",
+        },
+        caption: {
+          pt: "Painel de estoque, na Google Play",
+          en: "Inventory dashboard, from Google Play",
+        },
+      },
+    ],
   },
 };
 
@@ -506,138 +637,156 @@ export type CaseText = {
 
 export const caseContent: Record<Locale, Record<ProjectId, CaseText>> = {
   pt: {
-    cinemap: {
-      category: "Mobile Engineering · Projeto pessoal",
-      title: "Uma experiência mobile para explorar o cinema.",
+    "lms-evolog": {
+      category: "Aplicativo Android · Logística",
+      title: "Registro e acompanhamento de atividades no armazém",
       description:
-        "Da descoberta de filmes ao registro de experiências: uma proposta de produto que conecta interface mobile e serviços backend.",
-      role: "Concepção de produto mobile e integração entre frontend e backend, conforme o escopo descrito.",
+        "O Evolog LMS reúne o apontamento de tarefas operacionais, o tempo gasto em cada atividade e a distribuição de trabalho em um app para operadores e gestores de armazém.",
+      role: "Defini a arquitetura, desenvolvi o aplicativo de ponta a ponta, fiz a publicação na Google Play e sigo implementando melhorias.",
       context:
-        "CineMap é um projeto de aplicativo inspirado em experiências de descoberta e registro de filmes. A proposta reúne detalhes de títulos, avaliações, reviews e listas de interesse em uma jornada mobile.",
+        "O app atende equipes de armazém que precisam registrar tarefas diretas sem medição por volume e atividades indiretas.",
       problem:
-        "O desafio de produto proposto é conectar descoberta, organização e registro de filmes em uma experiência consistente. A implementação e os fluxos disponíveis ainda precisam de confirmação.",
-      scope: [
-        "Descoberta e detalhes de filmes",
-        "Avaliações e reviews",
-        "Listas de interesse",
-        "Integração da aplicação mobile com o backend",
-      ],
+        "O operador precisa registrar quando iniciou e concluiu uma atividade. O gestor precisa atribuir tarefas e acompanhar o que a equipe já executou.",
+      scope: [],
       architecture: [
         {
-          title: "Experiência mobile",
-          text: "React Native é a tecnologia descrita para o aplicativo. A proposta permite explorar navegação, organização de conteúdo e experiência de uso mobile.",
+          title: "Arquitetura do aplicativo",
+          text: "Defini a arquitetura mobile em React Native e Expo. Usei Zod para validação de dados e MMKV para armazenamento local.",
         },
         {
-          title: "Serviços e dados",
-          text: "O backend descrito utiliza Node.js/Express, TypeScript, Prisma e MySQL. Validação e arquitetura fazem parte dos temas a documentar com exemplos reais.",
+          title: "Cache de resultados de busca",
+          text: "Usei React Query para guardar os resultados das buscas no aplicativo. Ao repetir uma busca, o app pode mostrar de imediato os dados já carregados. Quando esses dados ainda estão válidos, o app evita uma nova requisição à API e reduz a carga sobre o servidor.",
         },
       ],
-      boundaries:
-        "Telas próprias, funcionalidades disponíveis e decisões detalhadas ainda precisam de revisão. Não há confirmação de publicação, usuários ativos ou links públicos. A composição visual desta página é conceitual.",
+      boundaries: "",
       decisions: [],
-      features: [],
-      outcomes: [],
+      features: [
+        {
+          title: "Apontamento e histórico do operador",
+          state: "delivered",
+          evidence: "O operador pode iniciar, pausar e concluir atividades, acompanhar o tempo gasto e consultar o histórico. A galeria mostra uma atividade em andamento.",
+        },
+        {
+          title: "Atribuição e acompanhamento pelo gestor",
+          state: "delivered",
+          evidence: "O gestor pode atribuir tarefas aos operadores e consultar os registros da equipe. A tela publicada mostra a lista de atividades e os filtros de acompanhamento.",
+        },
+      ],
+      outcomes: ["Publiquei o app Android na Google Play e sigo entregando melhorias."],
       learnings: [],
     },
-    "terra-valor": {
-      category: "Full Stack Engineering · Projeto independente",
-      title: "Engenharia para um domínio agrícola complexo.",
+    "evolog-comercial": {
+      category: "Aplicativo Android e iOS · Logística",
+      title: "Migração para Expo e melhoria de desempenho nas buscas",
       description:
-        "Gestão agrícola como contexto para conectar modelagem de domínio, autenticação, dados geoespaciais e infraestrutura.",
-      role: "Atuação na estruturação de uma solução Full Stack e no domínio descrito; detalhes de implementação a validar.",
+        "O Evolog reúne o acompanhamento de entregas, a consulta de notas fiscais e estoque e o contato com o atendimento em um aplicativo para Android e iOS.",
+      role: "Refatorei o aplicativo, defini a nova arquitetura mobile e conduzi a migração para Expo. Sou responsável pelas publicações na Google Play e na App Store e sigo entregando melhorias.",
       context:
-        "Terra Valor é um sistema de gestão agrícola cujo domínio envolve propriedades, talhões, safras, ciclos e operações agrícolas. O projeto reúne diferentes camadas de engenharia em uma solução integrada.",
+        "Clientes usam o app para consultar informações de suas operações logísticas e acompanhar o andamento das entregas.",
       problem:
-        "O domínio exige organizar entidades e relações complexas, considerando acesso por perfis, auditoria e informações geográficas. O estado de cada funcionalidade precisa ser separado do escopo planejado.",
-      scope: [
-        "Propriedades, talhões, safras e ciclos",
-        "Operações agrícolas",
-        "Controle de acesso por perfis e auditoria",
-        "Dados geoespaciais e armazenamento de arquivos",
-      ],
+        "A base legada em React Native CLI dificultava a manutenção, e a busca de clientes demorava a retornar os resultados.",
+      scope: [],
       architecture: [
         {
-          title: "Aplicação e domínio",
-          text: "O briefing descreve frontend em Next.js e backend em NestJS, com foco na modelagem do domínio agrícola e na estruturação das aplicações.",
-        },
-        {
-          title: "Identidade e dados",
-          text: "Keycloak é descrito para autenticação; PostgreSQL/PostGIS para dados e recursos geoespaciais. Autorização, auditoria e arquivos integram o escopo a validar.",
+          title: "Arquitetura mobile",
+          text: "Defini a nova arquitetura em React Native com Expo para facilitar a manutenção e a evolução do código. A stack inclui Zod para validação de dados e MMKV para armazenamento local.",
         },
       ],
       boundaries:
-        "Não serão expostos dados de clientes ou ambientes privados. Funcionalidades implementadas, lançamento, demonstrações e disponibilidade pública precisam ser confirmados. O diagrama é conceitual, não uma documentação validada de produção.",
+        "Comparei os planos de execução antes e depois do ajuste e validei que a consulta retornava o mesmo resultado.",
       decisions: [],
-      features: [],
-      outcomes: [],
+      features: [
+        {
+          title: "Migração do aplicativo para Expo",
+          state: "delivered",
+          evidence: "Reestruturei a base de código que vinha do React Native CLI para reduzir a complexidade da manutenção.",
+        },
+        {
+          title: "Otimização da busca de clientes",
+          state: "delivered",
+          evidence: "Ajustei a consulta de busca de clientes no banco de dados.",
+        },
+      ],
+      outcomes: [
+        "Na comparação antes e depois do ajuste, o tempo da busca de clientes caiu de cerca de 25 s para 2,5 s.",
+      ],
       learnings: [],
     },
   },
   en: {
-    cinemap: {
-      category: "Mobile Engineering · Personal project",
-      title: "A mobile experience for exploring cinema.",
+    "lms-evolog": {
+      category: "Android app · Logistics",
+      title: "Logging and tracking warehouse activities",
       description:
-        "From film discovery to logging experiences: a product concept connecting a mobile interface and backend services.",
-      role: "Mobile product conception and frontend–backend integration, according to the described scope.",
+        "Evolog LMS brings task logging, time tracking, and work assignments into one app for warehouse operators and managers.",
+      role: "I defined the architecture, built the app end to end, published it on Google Play, and continue to ship improvements.",
       context:
-        "CineMap is an application project inspired by film discovery and logging experiences. Its concept brings title details, ratings, reviews, and watchlists into a mobile journey.",
+        "The app serves warehouse teams that need to log direct tasks that lack a volume-based measure, as well as indirect activities.",
       problem:
-        "The proposed product challenge is to connect discovery, organization, and film logging in a consistent experience. Implementation and available flows still need confirmation.",
-      scope: [
-        "Film discovery and details",
-        "Ratings and reviews",
-        "Watchlists",
-        "Mobile application and backend integration",
-      ],
+        "Operators need to record when they start and finish an activity. Managers need to assign work and track what their teams have completed.",
+      scope: [],
       architecture: [
         {
-          title: "Mobile experience",
-          text: "React Native is the described application technology. The concept provides a setting for exploring navigation, content organization, and mobile user experience.",
+          title: "App architecture",
+          text: "I designed the mobile architecture with React Native and Expo. I used Zod for data validation and MMKV for local storage.",
         },
         {
-          title: "Services and data",
-          text: "The described backend uses Node.js/Express, TypeScript, Prisma, and MySQL. Validation and architecture are topics to document with real examples.",
+          title: "Caching search results",
+          text: "I used React Query to cache search results in the app. Users can see previously loaded results immediately when they repeat a search. If the cached data is still fresh, the app can skip another API request and reduce server load.",
         },
       ],
-      boundaries:
-        "Original screens, available features, and detailed decisions still need review. Release, active users, and public links are not confirmed. This page's visual composition is conceptual.",
+      boundaries: "",
       decisions: [],
-      features: [],
-      outcomes: [],
+      features: [
+        {
+          title: "Operator activity logging and history",
+          state: "delivered",
+          evidence: "Operators can start, pause, and finish activities, track time spent, and review their history. The gallery shows an activity in progress.",
+        },
+        {
+          title: "Task assignment and tracking for managers",
+          state: "delivered",
+          evidence: "Managers can assign tasks to operators and review team records. The published screen shows the activity list and tracking filters.",
+        },
+      ],
+      outcomes: ["I released the Android app on Google Play and continue to deliver improvements."],
       learnings: [],
     },
-    "terra-valor": {
-      category: "Full Stack Engineering · Independent project",
-      title: "Engineering for a complex agricultural domain.",
+    "evolog-comercial": {
+      category: "Android and iOS app · Logistics",
+      title: "Expo migration and faster search",
       description:
-        "Agricultural management as a context for connecting domain modeling, authentication, geospatial data, and infrastructure.",
-      role: "Work on structuring a Full Stack solution and the described domain; implementation details to be validated.",
+        "Evolog brings delivery tracking, invoice and inventory lookup, and customer support into one app for Android and iOS.",
+      role: "I refactored the app, designed its new mobile architecture, and led the migration to Expo. I manage releases on Google Play and the App Store and continue to ship improvements.",
       context:
-        "Terra Valor is an agricultural management system covering properties, plots, harvests, cycles, and agricultural operations. The project connects multiple engineering layers in an integrated solution.",
+        "Customers use the app to check information about their logistics operations and track the progress of deliveries.",
       problem:
-        "The domain requires organizing complex entities and relationships while considering role-based access, auditing, and geographic information. Delivered features need to be distinguished from planned scope.",
-      scope: [
-        "Properties, plots, harvests, and cycles",
-        "Agricultural operations",
-        "Role-based access and auditing",
-        "Geospatial data and file storage",
-      ],
+        "The legacy React Native CLI codebase was difficult to maintain, and customer searches were slow to return results.",
+      scope: [],
       architecture: [
         {
-          title: "Application and domain",
-          text: "The brief describes a Next.js frontend and NestJS backend, with a focus on agricultural domain modeling and application structure.",
-        },
-        {
-          title: "Identity and data",
-          text: "Keycloak is described for authentication; PostgreSQL/PostGIS for data and geospatial capabilities. Authorization, auditing, and files are part of the scope awaiting validation.",
+          title: "Mobile architecture",
+          text: "I designed a new React Native and Expo architecture to make the app easier to maintain and extend. The stack includes Zod for data validation and MMKV for local storage.",
         },
       ],
       boundaries:
-        "No client data or private environments will be exposed. Implemented features, release, demos, and public availability need confirmation. The diagram is conceptual, not validated production documentation.",
+        "I compared the execution plans before and after tuning the query and verified that it returned the same results.",
       decisions: [],
-      features: [],
-      outcomes: [],
+      features: [
+        {
+          title: "App migration to Expo",
+          state: "delivered",
+          evidence: "I restructured the React Native CLI codebase to simplify ongoing maintenance.",
+        },
+        {
+          title: "Customer search optimization",
+          state: "delivered",
+          evidence: "I tuned the database query behind the customer search.",
+        },
+      ],
+      outcomes: [
+        "In the before-and-after comparison, customer search time fell from about 25 seconds to 2.5 seconds.",
+      ],
       learnings: [],
     },
   },
@@ -667,8 +816,4 @@ export function portfolioMeta(page: "home" | ProjectId, locale: Locale) {
 
 export function getContent(locale: Locale) {
   return content[locale];
-}
-
-export function isProjectId(value: string): value is ProjectId {
-  return (projectIds as readonly string[]).includes(value);
 }

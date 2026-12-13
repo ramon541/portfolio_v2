@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, LockKeyhole } from "lucide-react";
-import type { CSSProperties } from "react";
 
 import { SectionHeading } from "@/components/layout/section-heading";
 import { ProjectMedia } from "@/components/shared/graphics";
@@ -20,7 +19,7 @@ import {
 
 /**
  * Projects — Lovable `PortfolioHome` projects block @ ba27f721…
- * CineMap / Terra Valor only; honest status; case links via DEC-V2-010 paths.
+ * Project cards link to their localized cases via DEC-V2-010 paths.
  */
 export function ProjectsSection({ locale }: { locale: Locale }) {
   const t = getContent(locale);
@@ -41,11 +40,10 @@ export function ProjectsSection({ locale }: { locale: Locale }) {
         />
       </div>
       <div className="project-list">
-        {projectIds.map((project, index) => (
+        {projectIds.map((project) => (
           <ProjectEntry
             key={project}
             project={project}
-            index={index}
             locale={locale}
           />
         ))}
@@ -62,47 +60,39 @@ export function ProjectsSection({ locale }: { locale: Locale }) {
 
 function ProjectEntry({
   project,
-  index,
   locale,
 }: {
   project: ProjectId;
-  index: number;
   locale: Locale;
 }) {
   const t = getContent(locale);
-  const cine = project === "cinemap";
+  const card = t.projects.cards[project];
   const data = projectRecords[project];
   const state = projectState(data, locale);
   const destination = projectPath(locale, project);
+  const showStatusInCopy = Boolean(state.production || state.storeLinks.length || !state.hasCover);
 
   return (
-    <article
-      className={`project-entry project-entry--${project}`}
-      data-reveal
-      style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}
-    >
+    <article className={`project-entry project-entry--${project}`}>
       <div className="project-copy">
-        <div className="project-index technical">
-          <span>{`0${index + 1}`}</span>
-          <span>
-            {cine ? t.projects.cineCategory : t.projects.terraCategory}
-          </span>
+        <div className="project-category technical">
+          <span>{card.category}</span>
         </div>
+        {showStatusInCopy ? (
+          <p className="production-status technical">
+            <span className="production-status__dot" aria-hidden="true" />
+            {state.status}
+          </p>
+        ) : null}
         <h3>
           <Link href={destination}>
             {data.name}
             <ArrowUpRight aria-hidden="true" />
           </Link>
         </h3>
-        <p className="project-subtitle">
-          {cine ? t.projects.cineTitle : t.projects.terraTitle}
-        </p>
-        <p className="project-description">
-          {cine ? t.projects.cineSummary : t.projects.terraSummary}
-        </p>
-        <p className="project-focus technical">
-          {cine ? t.projects.cineFocus : t.projects.terraFocus}
-        </p>
+        <p className="project-subtitle">{card.title}</p>
+        <p className="project-description">{card.summary}</p>
+        <p className="project-focus technical">{card.focus}</p>
         <ul className="technology-inline" aria-label={t.cases.stack}>
           {data.stack.slice(0, 3).map((tech) => (
             <li key={tech}>{tech}</li>
@@ -115,22 +105,28 @@ function ProjectEntry({
           </Link>
         </Button>
       </div>
-      <figure className="project-figure">
-        <Link
-          className="project-art-link"
-          href={destination}
-          aria-label={`${data.name} — ${t.projects.view}`}
-        >
-          <ProjectMedia project={project} locale={locale} />
-        </Link>
-        <figcaption className="technical">
-          {mediaCaption(data.media, locale)}
-        </figcaption>
-        <p className="project-status technical">
-          <span className="status-outline" aria-hidden="true" />
-          {state.status}
-        </p>
-      </figure>
+      {state.hasCover ? (
+        <figure className="project-figure">
+          <Link
+            className="project-art-link"
+            href={destination}
+            aria-label={`${data.name} — ${t.projects.view}`}
+          >
+            <ProjectMedia project={project} locale={locale} />
+          </Link>
+          {state.production ? null : (
+            <figcaption className="technical">
+              {mediaCaption(data.media, locale)}
+            </figcaption>
+          )}
+          {showStatusInCopy ? null : (
+            <p className="project-status technical">
+              <span className="status-outline" aria-hidden="true" />
+              {state.status}
+            </p>
+          )}
+        </figure>
+      ) : null}
     </article>
   );
 }

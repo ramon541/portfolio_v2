@@ -32,17 +32,13 @@ Identidade visual: **Hidden Identity / Cyber Cyan** (`ramon.`). A UI segue o pro
 ### Projetos e contato
 
 <p align="center">
-  <img src="docs/preview/projects-light.webp" alt="Seção de projetos selecionados em tema claro, com destaque para o CineMap" width="820" />
-</p>
-
-<p align="center">
   <img src="docs/preview/contact-dark.webp" alt="Seção de contato em tema escuro com os canais profissionais" width="820" />
 </p>
 
 ## O que o site entrega
 
 - Home com seções: Hero, Projetos, Experiência, Expertise, Sobre e Contato
-- Cases detalhados (ex.: CineMap, Terra Valor) em rotas localizadas
+- Cases do Evolog LMS e do Evolog Comercial em rotas localizadas
 - Temas **light** e **dark**
 - Locales **pt** e **en**
 - CTAs e canais via variáveis de ambiente (sem dados sensíveis no código)

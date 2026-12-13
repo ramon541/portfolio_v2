@@ -1,6 +1,6 @@
 /*
  * Graphics — Lovable Portfólio v2 styles.css @ ba27f721…
- * Evolution Lines + project conceptual covers. Mobile-first (rule 21).
+ * Evolution Lines and project media. Mobile-first (rule 21).
  */
 
 /* —— Hero Evolution Lines shell —— */
@@ -62,8 +62,7 @@
   }
 }
 
-/* —— Project conceptual covers —— */
-.project-art,
+/* —— Project covers —— */
 .project-real-media {
   position: relative;
   overflow: hidden;
@@ -73,127 +72,94 @@
   border-radius: 0.5rem;
 }
 
-.project-art.cine-art {
-  background: var(--accent);
-}
-
 .project-real-media__img {
   object-fit: cover;
 }
 
-.art-topline,
-.art-bottomline {
-  position: absolute;
-  left: 1rem;
-  right: 1rem;
+.project-capture {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(0.75rem, 3vw, 2.75rem);
+  border: 1px solid light-dark(#c7d8cf, #2f4a40);
+  border-radius: var(--radius-lg);
+  background: light-dark(#e3eee6, #1a3028);
+}
+
+.project-desktop {
+  width: min(100%, 47rem);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #3c4b44;
+  border-radius: clamp(0.375rem, 1vw, 0.875rem);
+  background: #202c27;
+  box-shadow: 0 14px 32px -14px #10241e80;
+}
+
+.project-desktop__bar {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  z-index: 1;
+  align-items: center;
+  gap: clamp(0.1875rem, 0.4vw, 0.375rem);
+  height: clamp(0.875rem, 1.9vw, 1.625rem);
+  padding-inline: clamp(0.375rem, 0.9vw, 0.75rem);
 }
 
-.art-topline {
-  top: 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--muted-foreground);
+.project-desktop__bar span {
+  width: clamp(0.1875rem, 0.5vw, 0.375rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #a1b0a9;
 }
 
-.art-bottomline {
-  bottom: 1.25rem;
-  align-items: flex-end;
+.project-desktop__screen {
+  overflow: hidden;
+  background: #f8f9fa;
 }
 
-.art-bottomline > span:first-child {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  line-height: 1.2;
-  font-weight: 500;
-}
-
-.art-bottomline > span:last-child {
-  max-width: 58%;
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--muted-foreground);
-}
-
-.cine-orbit,
-.terra-map {
-  position: absolute;
+.project-desktop__img {
+  display: block;
   width: 100%;
-  height: 100%;
-  inset: 0;
-  stroke: var(--primary);
-  stroke-width: 1;
+  height: auto;
 }
 
-.cine-orbit ellipse {
-  opacity: 0.45;
+.project-capture--device {
+  padding-bottom: clamp(1.75rem, 6vw, 5rem);
 }
 
-.art-axis {
-  stroke: var(--border);
+.project-capture--device .project-desktop {
+  width: min(100%, 56rem);
+  overflow: visible;
+  position: relative;
 }
 
-.art-center {
-  fill: var(--background);
-  stroke: var(--primary);
-  stroke-width: 1.2;
+.project-capture--device .project-desktop__screen {
+  border-radius: 0 0 0.375rem 0.375rem;
 }
 
-.art-play,
-.art-dot {
-  fill: var(--primary);
-  stroke: none;
+.project-capture--device .project-desktop::after {
+  position: absolute;
+  inset: 100% -3% auto;
+  height: clamp(0.4375rem, 1.4vw, 0.9375rem);
+  border: 1px solid #597165;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: #34473d;
+  box-shadow: 0 7px 14px #0d221c40;
+  content: "";
 }
 
-.map-grid {
-  color: var(--border);
-  fill-opacity: 0.8;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .project-art-link .project-desktop {
+    transition: transform 300ms var(--motion-ease);
+  }
 
-.terra-map {
-  top: 12%;
-  height: 76%;
-}
-
-.map-grid circle,
-.terra-map pattern circle {
-  fill: var(--border);
-}
-
-.map-fields {
-  fill: var(--accent);
-  stroke: var(--primary);
-  stroke-opacity: 0.6;
-}
-
-.map-route {
-  stroke: var(--primary);
-  stroke-width: 2;
-  fill: none;
-}
-
-.map-cross {
-  stroke: var(--primary);
+  .project-art-link:hover .project-desktop {
+    transform: scale(1.025);
+  }
 }
 
 @media (min-width: 48rem) {
-  .project-art,
   .project-real-media {
     aspect-ratio: 1.4;
-  }
-
-  .art-topline,
-  .art-bottomline {
-    left: 1.5rem;
-    right: 1.5rem;
   }
 }
 

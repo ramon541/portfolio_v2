@@ -87,8 +87,8 @@ describe("absoluteUrl", () => {
     process.env.NEXT_PUBLIC_SITE_URL = "https://example.com";
     expect(absoluteUrl("/")).toBe("https://example.com/");
     expect(absoluteUrl("/en")).toBe("https://example.com/en");
-    expect(absoluteUrl("pt/projects/cinemap")).toBe(
-      "https://example.com/pt/projects/cinemap",
+    expect(absoluteUrl("pt/projects/lms-evolog")).toBe(
+      "https://example.com/pt/projects/lms-evolog",
     );
   });
 });
