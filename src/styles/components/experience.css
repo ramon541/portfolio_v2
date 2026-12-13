@@ -105,7 +105,21 @@
 }
 
 .experience-item:has(h3) {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.experience-responsibilities {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 0.875rem;
+  padding-left: 1.125rem;
+  list-style: disc;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.experience-responsibilities > li::marker {
+  color: var(--accent-text);
 }
 
 .pending-note {

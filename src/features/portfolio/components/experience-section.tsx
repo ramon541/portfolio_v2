@@ -4,7 +4,7 @@ import type { Locale } from "@/config/locale";
 import { getContent } from "@/features/portfolio/content";
 import {
   verifiedExperience,
-  type ExperienceEntry,
+  type VerifiedExperienceEntry,
 } from "@/features/portfolio/experience";
 import { isReview } from "@/features/portfolio/presentation";
 
@@ -28,7 +28,9 @@ export function ExperienceSection({ locale }: { locale: Locale }) {
           <SectionLabel>{t.experience.label}</SectionLabel>
           <h2 id="experience-title">{t.experience.title}</h2>
           <p>{t.experience.description}</p>
-          <p className="experience-note technical">{t.experience.note}</p>
+          {experiences.length === 0 ? (
+            <p className="experience-note technical">{t.experience.note}</p>
+          ) : null}
         </div>
         <div
           className="experience-content"
@@ -84,24 +86,38 @@ function VerifiedExperienceList({
   experiences,
 }: {
   locale: Locale;
-  experiences: ExperienceEntry[];
+  experiences: VerifiedExperienceEntry[];
 }) {
-  const presentLabel = locale === "en" ? "Present" : "Atual";
+  const presentLabel = locale === "en" ? "Present" : "Atualmente";
+  const dateFormat = new Intl.DateTimeFormat(locale === "pt" ? "pt-BR" : "en", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  const formatMonth = (month: string) =>
+    dateFormat.format(new Date(`${month}-01T00:00:00Z`));
 
   return (
     <ol className="experience-contributions">
       {experiences.map((entry) => (
         <li className="experience-item" key={entry.id}>
           <span className="technical">
-            {entry.start} →{" "}
-            {entry.end === "current" ? presentLabel : entry.end}
+            <time dateTime={entry.start}>{formatMonth(entry.start)}</time>
+            {" - "}
+            {entry.end === "current" ? (
+              presentLabel
+            ) : (
+              <time dateTime={entry.end}>{formatMonth(entry.end)}</time>
+            )}
           </span>
           <div>
             <h3>{entry.role[locale]}</h3>
             {entry.company ? <p>{entry.company}</p> : null}
-            {entry.responsibilities[locale].map((item) => (
-              <p key={item}>{item}</p>
-            ))}
+            <ul className="experience-responsibilities">
+              {entry.responsibilities[locale].map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
             {entry.evidence[locale].map((item) => (
               <p key={item}>{item}</p>
             ))}

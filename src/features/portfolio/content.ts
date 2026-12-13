@@ -90,9 +90,9 @@ export const content = {
     },
     experience: {
       label: "02 / EXPERIÊNCIA",
-      title: "Evolução que vai\nalém do código.",
+      title: "Experiência profissional",
       description:
-        "Da construção de funcionalidades à participação em decisões técnicas, com autonomia e responsabilidade crescentes.",
+        "Minha trajetória na engenharia de software é marcada pela evolução contínua das minhas responsabilidades técnicas. Comecei no desenvolvimento e na manutenção de aplicações mobile e evoluí para a definição de arquiteturas, modernização de sistemas e condução do ciclo de desenvolvimento, da concepção à publicação de aplicativos.",
       path: "Estágio → Desenvolvimento Mobile Pleno",
       team: "Aplicações corporativas · Squad Mobile",
       pending: "Empresa, cargos e períodos oficiais serão publicados após revisão.",
@@ -309,9 +309,9 @@ export const content = {
     },
     experience: {
       label: "02 / EXPERIENCE",
-      title: "Growth beyond\nthe code.",
+      title: "Professional Experience",
       description:
-        "From building features to contributing to technical decisions, with growing autonomy and responsibility.",
+        "My software engineering journey has been shaped by continuously expanding technical responsibilities. I started by developing and maintaining mobile applications and progressed into defining architectures, modernizing systems, and managing the development lifecycle, from initial design to application release.",
       path: "Internship → Mid-level Mobile Development",
       team: "Enterprise applications · Mobile Squad",
       pending: "Company, titles, and dates will be published after review.",
