@@ -8,6 +8,11 @@ import { LOCALE_HEADER, localeFromPathname } from "@/config/locale";
  * without Client `useParams` (DEC-V2-010).
  */
 export function proxy(request: NextRequest) {
+  const actionId = request.headers.get("next-action");
+  if (request.method === "POST" && actionId && /^.{1,9}$/.test(actionId)) {
+    return new Response("Bad Request", { status: 400 });
+  }
+
   const locale = localeFromPathname(request.nextUrl.pathname);
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set(LOCALE_HEADER, locale);
@@ -20,5 +25,9 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/((?!_next/static|_next/image|favicon[^/]*$|.*\\..*).*)",
+    {
+      source: "/:path*",
+      has: [{ type: "header", key: "next-action", value: ".{1,9}" }],
+    },
   ],
 };
