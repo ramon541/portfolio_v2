@@ -1,20 +1,19 @@
-import { BookOpen } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import Image from "next/image";
 
 import { Container } from "@/components/layout/container";
 import { SectionLabel } from "@/components/layout/section-label";
+import { Button } from "@/components/ui/button";
 import type { Locale } from "@/config/locale";
 import portrait from "@/features/portfolio/assets/ramon-dias.webp";
-import { getContent } from "@/features/portfolio/content";
-import { isReview } from "@/features/portfolio/presentation";
+import {
+  featuredArticles,
+  getContent,
+  mediumProfile,
+} from "@/features/portfolio/content";
 
 export function AboutSection({ locale }: { locale: Locale }) {
   const t = getContent(locale);
-  const knowledgeCopy = isReview()
-    ? t.about.knowledgeText
-    : locale === "en"
-      ? "Internal initiatives on SOLID, mobile security and productivity are part of my engineering practice."
-      : "Iniciativas internas sobre SOLID, segurança mobile e produtividade fazem parte da minha prática de engenharia.";
 
   return (
     <section
@@ -52,11 +51,32 @@ export function AboutSection({ locale }: { locale: Locale }) {
               ))}
             </div>
           </div>
-          <div className="knowledge-row">
+          <section className="knowledge-row" aria-labelledby="knowledge-title">
             <BookOpen aria-hidden="true" />
-            <h3>{t.about.knowledge}</h3>
-            <p>{knowledgeCopy}</p>
-          </div>
+            <div>
+              <h3 id="knowledge-title">{t.about.knowledge}</h3>
+              <p className="knowledge-intro">{t.about.knowledgeText}</p>
+            </div>
+            <div className="knowledge-articles">
+              <ul>
+                {featuredArticles.map((article) => (
+                  <li key={article.href}>
+                    <a href={article.href} target="_blank" rel="noopener noreferrer">
+                      {article[locale].title}
+                      <ArrowUpRight aria-hidden="true" />
+                    </a>
+                    <p>{article[locale].description}</p>
+                  </li>
+                ))}
+              </ul>
+              <Button asChild variant="editorialLink">
+                <a href={mediumProfile} target="_blank" rel="noopener noreferrer">
+                  {t.about.allArticles}
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
+          </section>
         </div>
       </Container>
     </section>

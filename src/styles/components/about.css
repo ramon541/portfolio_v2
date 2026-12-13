@@ -71,7 +71,7 @@
 
 .knowledge-row {
   display: grid;
-  grid-template-columns: 1.5rem 1fr; /* 24 - Lovable ≤1023 */
+  grid-template-columns: 1.5rem minmax(0, 1fr);
   gap: 0.75rem 1rem; /* 12 16 - Lovable ≤767 */
   align-items: start;
   border-top: 1px solid var(--border);
@@ -79,7 +79,7 @@
   margin-top: 1.5rem; /* 24 */
 }
 
-.knowledge-row svg {
+.knowledge-row > svg {
   color: var(--accent-text);
   width: 1.25rem; /* 20 */
   height: 1.25rem;
@@ -92,9 +92,49 @@
 }
 
 .knowledge-row p {
-  grid-column: 2; /* Lovable ≤1023 */
   font-size: 0.875rem; /* 14 */
   color: var(--muted-foreground);
+}
+
+.knowledge-intro {
+  margin-top: var(--space-2);
+}
+
+.knowledge-articles {
+  grid-column: 2;
+}
+
+.knowledge-articles li {
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.knowledge-articles li:first-child {
+  padding-top: 0;
+}
+
+.knowledge-articles li a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.knowledge-articles li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.knowledge-articles li a svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  align-self: center;
+}
+
+.knowledge-articles li p {
+  margin-top: var(--space-1);
 }
 
 @media (min-width: 48rem) {
@@ -144,11 +184,11 @@
   }
 
   .knowledge-row {
-    grid-template-columns: 1.5rem 1fr 1.7fr; /* 24px 1fr 1.7fr */
+    grid-template-columns: 1.5rem minmax(0, 1fr) minmax(0, 1.7fr);
   }
 
-  .knowledge-row p {
-    grid-column: auto;
+  .knowledge-articles {
+    grid-column: 3;
   }
 }
 

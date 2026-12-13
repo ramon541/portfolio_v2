@@ -177,7 +177,8 @@ export const content = {
       ],
       knowledge: "Conhecimento compartilhado",
       knowledgeText:
-        "Iniciativas internas sobre SOLID, segurança mobile e produtividade fazem parte da minha trajetória. Materiais, datas e permissões de divulgação ainda aguardam confirmação.",
+        "Artigos em português sobre desenvolvimento mobile, React e arquitetura de software.",
+      allArticles: "Ver todos os artigos no Medium",
     },
     contact: {
       label: "05 / CONTATO",
@@ -396,7 +397,8 @@ export const content = {
       ],
       knowledge: "Knowledge sharing",
       knowledgeText:
-        "Internal initiatives on SOLID, mobile security, and productivity are part of my experience. Materials, dates, and disclosure permissions are still to be confirmed.",
+        "Articles in Portuguese on mobile development, React, and software architecture.",
+      allArticles: "View all articles on Medium",
     },
     contact: {
       label: "05 / CONTACT",
@@ -449,6 +451,44 @@ export const content = {
     },
   },
 } satisfies Record<Locale, unknown>;
+
+export const mediumProfile = "https://medium.com/@ramondiasmonteiro";
+
+export const featuredArticles = [
+  {
+    href: `${mediumProfile}/react-native-com-expo-como-implementar-dark-light-mode-usando-unistyles-671783a4951b`,
+    pt: {
+      title: "Dark e Light Mode com Expo e Unistyles",
+      description: "Como implementar temas claro e escuro em um aplicativo React Native.",
+    },
+    en: {
+      title: "Light and dark themes with Expo and Unistyles",
+      description: "How to implement light and dark themes in a React Native app.",
+    },
+  },
+  {
+    href: `${mediumProfile}/dominando-o-useeffect-no-react-conceitos-boas-pr%C3%A1ticas-e-erros-comuns-d8c318256098`,
+    pt: {
+      title: "Dominando o useEffect no React",
+      description: "Como usar efeitos, lidar com dependências e evitar erros comuns.",
+    },
+    en: {
+      title: "Mastering useEffect in React",
+      description: "How to use effects, handle dependencies, and avoid common mistakes.",
+    },
+  },
+  {
+    href: `${mediumProfile}/entendendo-o-d-do-solid-dependency-inversion-principle-02d8280f0fdf`,
+    pt: {
+      title: "O D do SOLID - Inversão de Dependência",
+      description: "Como usar abstrações para reduzir o acoplamento entre módulos.",
+    },
+    en: {
+      title: "The D in SOLID - Dependency Inversion",
+      description: "How abstractions reduce coupling between modules.",
+    },
+  },
+] as const;
 
 export type ProjectMediaAsset = {
   kind: "screenshot" | "mobile-mockup" | "web-interface" | "diagram";
