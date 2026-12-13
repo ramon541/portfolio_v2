@@ -11,6 +11,7 @@ import {
   approvedMedia,
   mediaCaption,
 } from "@/features/portfolio/project-state";
+import { ProjectImageViewer } from "@/components/shared/graphics/project-image-viewer";
 
 type ProjectMediaProps = {
   project: ProjectId;
@@ -76,7 +77,7 @@ export function ProjectMedia({
 
   const isCaseCover = placement === "case";
 
-  return media.device === "desktop" ? (
+  const cover = media.device === "desktop" ? (
     <div className="project-capture project-capture--cover" data-visual data-enter-media>
       <DesktopCapture media={media} locale={locale} preload={isCaseCover} />
     </div>
@@ -99,6 +100,12 @@ export function ProjectMedia({
       />
     </div>
   );
+
+  return isCaseCover ? (
+    <ProjectImageViewer asset={media} locale={locale}>
+      {cover}
+    </ProjectImageViewer>
+  ) : cover;
 }
 
 export function EvidenceGallery({
@@ -126,24 +133,28 @@ export function EvidenceGallery({
           inspectDesktopCaptures && asset.device === "desktop" ? (
             <figure key={asset.src}>
               <h3 className="case-capture-heading">{asset.caption[locale]}</h3>
-              <div className="project-capture project-capture--device" data-visual>
-                <DesktopCapture media={asset} locale={locale} />
-              </div>
+              <ProjectImageViewer asset={asset} locale={locale}>
+                <div className="project-capture project-capture--device" data-visual>
+                  <DesktopCapture media={asset} locale={locale} />
+                </div>
+              </ProjectImageViewer>
             </figure>
           ) : (
             <figure key={asset.src}>
-              <div className="evidence-frame" data-device={asset.device}>
-                <Image
-                  src={asset.src}
-                  alt={asset.alt[locale]}
-                  width={asset.width}
-                  height={asset.height}
-                  sizes={asset.device === "mobile" ? "224px" : EVIDENCE_SIZES}
-                  className="evidence-grid__img"
-                  loading="lazy"
-                  unoptimized={isRemoteSrc(asset.src)}
-                />
-              </div>
+              <ProjectImageViewer asset={asset} locale={locale}>
+                <div className="evidence-frame" data-device={asset.device}>
+                  <Image
+                    src={asset.src}
+                    alt={asset.alt[locale]}
+                    width={asset.width}
+                    height={asset.height}
+                    sizes={asset.device === "mobile" ? "224px" : EVIDENCE_SIZES}
+                    className="evidence-grid__img"
+                    loading="lazy"
+                    unoptimized={isRemoteSrc(asset.src)}
+                  />
+                </div>
+              </ProjectImageViewer>
               <figcaption className="technical">
                 {mediaCaption(asset, locale)}
               </figcaption>

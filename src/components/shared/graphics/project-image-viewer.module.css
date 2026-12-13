@@ -1,0 +1,159 @@
+.preview {
+  position: relative;
+  isolation: isolate;
+}
+
+.trigger {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  cursor: zoom-in;
+}
+
+.triggerIcon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+}
+
+.trigger:hover .triggerIcon {
+  color: var(--accent-text);
+}
+
+.overlay {
+  position: fixed;
+  z-index: 110;
+  inset: 0;
+  background: rgb(0 0 0 / 72%);
+}
+
+.dialog {
+  position: fixed;
+  z-index: 111;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(75rem, calc(100% - 1rem));
+  height: calc(100dvh - 1rem);
+  max-height: 58rem;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 1rem 4rem rgb(0 0 0 / 30%);
+}
+
+.header,
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+.header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.toolbar {
+  justify-content: center;
+  border-top: 1px solid var(--border);
+}
+
+.control {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.control:hover:not([aria-disabled="true"]) {
+  color: var(--accent-text);
+}
+
+.control[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.control svg,
+.triggerIcon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.zoomLevel {
+  min-width: 3.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewport {
+  display: flex;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container-type: size;
+  background: var(--muted);
+}
+
+.canvas {
+  flex: none;
+  width: calc(
+    min(var(--image-width), 100cqw - 1rem, (100cqh - 1rem) * var(--image-ratio)) *
+    var(--image-zoom)
+  );
+  aspect-ratio: var(--image-ratio);
+  margin: auto;
+}
+
+.canvas[data-zoomed] {
+  cursor: grab;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.canvas[data-dragging] {
+  cursor: grabbing;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.trigger:focus-visible,
+.control:focus-visible,
+.viewport:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -3px;
+}
